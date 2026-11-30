@@ -182,10 +182,10 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:12px;text-align:center;l
     </div>
   </div>
 </div>
-<footer>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11300948</span></footer>
+<footer>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301002</span></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "11300948";
+(function(){ var VER = "11301002";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -226,7 +226,7 @@ const dmIt = a => (a || []).includes(DM_ALL) ? [...DM_ITEMS] : (a || []).filter(
 const OPT_BATH = [["젠다이",["세면대까지 조적","옆까지 풀 조적","기존 젠다이"],"세면대·변기 뒤 선반"],["욕조",["치마 타일","플라스틱"],""],["파티션",["하프 조적","풀 조적","하프 폼","풀 폼"],"샤워 공간 나누는 벽"],["파티션 선반",[],"파티션 위·옆 선반"],["시다지",[],"바닥 구배 바탕"],["비드벽",[],"기존에 서 있는 모서리 벽 마감"],["창틀",[],"창틀 타일 마감"],["싯기",["타일 싯기","대리석 싯기"],"선반 윗면 마감"],["코너선반",[],"샤워 모서리 선반"],["모자이크 포인트",["거울장 쪽 벽","샤워 쪽 벽"],"보통 거울장 쪽 한 벽만 포인트"],["졸리컷",null,"모서리 45° 마감"]];
 const JOLLY = ["젠다이","파티션","비드벽","창틀"];
 const SUBL = {"하프 조적":"조적 (하프)","풀 조적":"조적 (풀)","하프 폼":"폼세라믹 (하프)","풀 폼":"폼세라믹 (풀)"};
-const SUBN = {"하프 조적":"허리 높이 · 벽돌","풀 조적":"천장까지 · 벽돌","세면대까지 조적@젠다이":"변기·세면대 뒤까지만","옆까지 풀 조적@젠다이":"샤워 쪽 옆벽까지 전부 채움","하프 폼@파티션":"허리 높이 + 유리 · 가벼운 판","하프 조적@파티션":"허리 높이 + 유리 · 벽돌","하프 폼":"허리 높이 · 가벼운 판","풀 폼":"천장까지 · 가벼운 판","기존 젠다이":"있는 것 살리기","치마 타일":"앞면 타일 마감","플라스틱":"일반 매립 욕조","타일 싯기":"타일로","대리석 싯기":"대리석으로","샤워 쪽 벽":"유리 안쪽 한 벽","거울장 쪽 벽":"세면대 뒤 한 벽"};
+const SUBN = {"하프 조적":"허리 높이 · 벽돌","풀 조적":"천장까지 · 벽돌","세면대까지 조적@젠다이":"변기·세면대 뒤까지만","옆까지 풀 조적@젠다이":"샤워 쪽 옆벽까지 전부 채움","하프 폼@파티션":"허리 높이 + 유리 · 가벼운 판","하프 조적@파티션":"허리 높이 + 유리 · 벽돌","하프 폼":"허리 높이 · 가벼운 판","풀 폼":"천장까지 · 가벼운 판","기존 젠다이":"있는 것 살리기","치마 타일":"앞면 타일 마감","플라스틱":"일반 매립 욕조","타일 싯기":"타일로","대리석 싯기":"대리석으로","샤워 쪽 벽":"유리 안쪽 한 벽","거울장 쪽 벽":"젠다이 있는 안쪽 벽 전체"};
 const floorDemo = x => x.work === "철거 후 시공" && dmIt(x.demo).includes("바닥 철거");
 function optList(r, x){
   if (isBath(r)) return OPT_BATH.filter(([n]) => (n !== "시다지" || floorDemo(x)) && (n !== "졸리컷" || (x.size !== "300×600" && x.size !== "모자이크" && JOLLY.some(j => x.opts?.[j]))) && (n !== "파티션 선반" || x.opts?.파티션) && (n !== "코너선반" || x.size === "600각" || x.size === "600×1200"));
@@ -576,8 +576,9 @@ function buildBath(r, x){
 
   // 모자이크 포인트: 샤워 쪽(유리 안 오른쪽 벽 전체) 또는 거울장 쪽(세면대 뒤 한 벽)
   if (o["모자이크 포인트"]){ const g = P("모자이크 포인트"), mc = COLORS[x.mcolor || "charcoal"][1];
-    if (o["모자이크 포인트"] === "거울장 쪽 벽"){ const x0 = Math.max(-W/2, vx0 - 0.08), x1 = o.파티션 ? xp - 0.05 : Math.min(W/2 - SZ, vx1 + 0.08), y0 = jd && jx1 > xv ? JH : 0, w = x1 - x0, h = H - y0;
-      const m = plane(w, h, tileMat("모자이크", mc, w, h, 0.4)); g.add(at(m, (x0 + x1)/2, y0 + h/2, back + 0.003)); }
+    if (o["모자이크 포인트"] === "거울장 쪽 벽"){ // 젠다이 있는 안쪽 벽 전체 — 젠다이 부분만 빼고 다 들어감
+      const segs = !jd ? [[-W/2, W/2, 0]] : [[jx0, jx1, JH], ...(jx1 < W/2 - 0.01 ? [[jx1, W/2, 0]] : [])];
+      for (const [x0, x1, y0] of segs){ const w = x1 - x0, h = H - y0, m = plane(w, h, tileMat("모자이크", mc, w, h, 0.4)); g.add(at(m, (x0 + x1)/2, y0 + h/2, back + 0.003)); } }
     else { const y0 = tub ? 0.56 : 0, h = H - y0; const m = plane(D, h, tileMat("모자이크", mc, D, h, 0.4)); m.rotation.y = -Math.PI/2; g.add(at(m, W/2 - 0.003, y0 + h/2, 0)); } }
   // 코너선반 (샤워 구역 안쪽 오른쪽 모서리)
   if (o.코너선반){ const g = P("코너선반");
