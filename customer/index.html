@@ -129,6 +129,64 @@ button,input,textarea,select{font:inherit;color:inherit}
 footer{padding:24px 0 40px;color:var(--muted);font-size:12px;text-align:center;line-height:1.7}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+
+/* ---- 견적서 톤 (흑백 굵은 외곽선 · 둥근 모서리 · 점선 · 잉크 채움) ---- */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
+  --bg:#E4E6E8; --surface:#FFFFFF; --surface2:#F4F5F7; --line:#D5D8DD; --fg:#111214; --muted:#5B6068; --accent:#111214; --ink:#111214; --view:#F4F5F7; --lime:#111214; --fx:"Poppins","Noto Sans KR",sans-serif; color-scheme:light;
+}
+body{background:var(--bg)}
+.wrap{max-width:1180px}
+.top{border-bottom:4px solid var(--ink);padding:16px 0 14px;margin-bottom:0}
+.top img,:root:not([data-theme="light"]) .top img{height:52px;filter:none!important}
+.top a{border:2px solid var(--ink);border-radius:8px;padding:7px 12px;color:var(--ink);font-weight:800;font-size:12.5px;background:#fff}
+.hero{padding:22px 0 24px}
+.hero .tag{border-radius:6px;background:var(--ink);color:#fff;letter-spacing:.18em;padding:7px 11px;font-family:var(--fx)}
+.hero h1{font-weight:900;letter-spacing:-.04em;margin:16px 0 12px}
+.hero h1 em,:root:not([data-theme="light"]) .hero h1 em{background:var(--ink);color:#fff;padding:0 .22em;border-radius:10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero p{color:var(--muted)}
+.view{border:2px solid var(--ink);border-radius:16px;background:var(--view)}
+.vtab,.ibtn{border:1.5px solid var(--ink);background:#fff;backdrop-filter:none}
+.vtab[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chip{background:var(--ink);border-radius:6px;backdrop-filter:none}
+.pop{background:var(--ink);color:#fff;border-radius:8px}
+.hint{border-radius:8px;background:var(--ink)}
+.note{color:var(--muted)}
+.card{border:2px solid var(--ink);border-radius:16px;padding:20px 18px}
+.card h2{font-weight:900;font-size:19px;padding-bottom:12px;margin-bottom:12px;border-bottom:1.5px dashed var(--ink)}
+.card h2 .n{background:var(--ink);color:#fff;border-radius:6px;width:auto;min-width:26px;height:26px;padding:0 7px;font-family:var(--fx);letter-spacing:.06em}
+.card .sub{margin-bottom:12px;color:var(--muted)}
+.q{border-top:1px dashed #BFC3C9}
+.q.first{border-top:0}
+.ql{font-weight:800}
+.qs{border-left:2px solid var(--ink)}
+.opt{border:1.5px solid #CDD1D6;background:#fff;border-radius:10px}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.opt[aria-pressed="true"] small{color:#C9CDD3}
+.opt.add[aria-pressed="true"]::before{color:#fff}
+.opt .fin{border-color:rgba(255,255,255,.5)}
+.sw{border:1.5px solid #CDD1D6;border-radius:10px}
+.sw[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
+.ztab{background:#fff;border:1.5px solid var(--ink);border-radius:8px}
+.ztab[aria-pressed="true"]{background:var(--ink);color:#fff}
+.proc{border:1.5px solid var(--ink);border-radius:12px}
+.proc>button{background:#fff}
+.proc.on{border-width:2px}
+.proc.on>button{background:var(--surface2)}
+.proc.on>button i{background:var(--ink);border-color:var(--ink)}
+.dim input,.f input,.f textarea,.f select{border:1.5px solid #CDD1D6;border-radius:10px;background:#fff}
+.dim input:focus,.f input:focus,.f textarea:focus,.f select:focus{border-color:var(--ink)}
+.f span i{color:#E5484D}
+.auto{border:1.5px dashed var(--ink);background:#fff}
+.sum{background:#fff;border:1.5px dashed var(--ink);border-radius:12px}
+.agree input{accent-color:var(--ink)}
+.send{background:var(--ink);border-radius:12px;letter-spacing:.06em;border:2px solid var(--ink)}
+.send:hover{background:#2a2c31}
+.mlink{border:1.5px solid var(--ink);border-radius:10px;color:var(--ink)}
+.pcard .opt .ph{border-radius:8px}
+.done h2{border:0}
+footer{margin-top:8px;padding:22px 0 44px;border-top:1.5px dashed var(--ink);font-family:var(--fx);letter-spacing:.14em;font-size:10.5px;font-weight:700;color:var(--muted)}
+.toast{border-radius:8px}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -136,7 +194,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:12px;text-align:center;l
 <div class="wrap">
   <div class="top"><img src="../logo-t.png" alt="90.4 BATH INTERIOR DESIGN"><a href="#form">견적 요청 ↓</a></div>
   <section class="hero">
-    <span class="tag">3D BATH PREVIEW</span>
+    <span class="tag">ESTIMATE REQUEST · 3D BATH PREVIEW</span>
     <h1>우리 집 욕실,<br><em>3D로 미리 보고</em> 견적 받기</h1>
     <p>시공할 곳을 고르고 타일, 젠다이, 욕조, 파티션부터 변기·세면대·수전·욕실장까지 골라 보세요. 고르는 대로 3D 욕실이 바로 바뀌어요. 손가락으로 돌려서 볼 수 있어요.</p>
   </section>
@@ -182,10 +240,10 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:12px;text-align:center;l
     </div>
   </div>
 </div>
-<footer>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301120</span></footer>
+<footer>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301130</span></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "11301120";
+(function(){ var VER = "11301130";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
