@@ -182,10 +182,10 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:12px;text-align:center;l
     </div>
   </div>
 </div>
-<footer>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301049</span></footer>
+<footer>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301053</span></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "11301049";
+(function(){ var VER = "11301053";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -265,7 +265,8 @@ function norm(r, x){
   x.tfin = x.tfin || "유광"; x.tpat = x.tpat || "단색"; if (isBath(r)){ x.prod = Object.assign(blankProd(), x.prod || {}); const P = x.prod;
     if (P.cabinet === "여닫이 거울장") P.cabinet = "여닫이장"; /* 예전 저장값 변환 */
     if (P.cabinet === "원형 거울" || P.cabinet === "LED 거울"){ P.mirror = P.cabinet; P.cabinet = "없음"; }
-    if (P.cabinet === "슬라이드장") P.mirror = "없음"; /* 슬라이드장은 거울 포함 */ }
+    if (P.cabinet === "슬라이드장") P.mirror = "없음"; /* 슬라이드장은 거울 포함 */
+    if (P.shower === "매립 레인샤워") P.shower = "해바라기"; /* 시공 안 함 */ }
   if (isBath(r)){ if (x.size === "모자이크") x.size = "300×600"; if (!FLOOR_SIZES.includes(x.fsize)) x.fsize = FLOOR_AUTO[x.size] || "300각"; if (!x.mcolor) x.mcolor = "charcoal"; x.fcolor = x.color; /* 바닥 색은 벽 색과 같게 */ }
   if (x.method && !methodsFor(r, x).includes(x.method)) x.method = "";
   const ok = new Set(optList(r, x).map(([n]) => n)), o = x.opts;
@@ -650,18 +651,16 @@ function buildBath(r, x){
     else { const bp = mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.02, 28), sMat); bp.rotation.x = Math.PI/2; g.add(at(bp, sx, vy, vz + 0.01));
       g.add(at(rbox(0.02, 0.02, 0.1, 0.008, sMat), sx + 0.03, vy + 0.02, vz + 0.07)); g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.06, 0.02), sMat), sx + 0.03, vy + 0.03, vz + 0.12)); }
     // 해바라기(샤워기) — 수전과 따로: 해바라기 기둥 · 슬라이드바 · 매립 레인
-    const hh = (hx, hy, hz) => { const hg = new THREE.Group(); hg.add(at(mesh(new THREE.CylinderGeometry(0.022, 0.03, 0.05, 20), sMat), 0, 0.12, 0)); hg.add(at(mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.2, 14), sMat), 0, 0, 0)); hg.position.set(hx, hy, hz); g.add(hg); }; // 핸드샤워
+    const hh = (hx, hy, hz) => { const hg = new THREE.Group(); hg.add(at(mesh(new THREE.CylinderGeometry(0.014, 0.012, 0.2, 14), sMat), 0, 0, 0)); const hd = mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.016, 32), sMat); hd.rotation.x = Math.PI/2.6; hg.add(at(hd, 0, 0.12, 0.012)); hg.position.set(hx, hy, hz); g.add(hg); }; // 핸드샤워(손잡이 + 둥근 헤드)
     const hose = (hx, hy, hz) => { const c = new THREE.CatmullRomCurve3([new THREE.Vector3(sx + 0.02, vy + 0.0, vz + 0.04), new THREE.Vector3(sx + 0.07, vy - 0.12, vz + 0.1), new THREE.Vector3(sx + 0.1, vy + 0.1, vz + 0.1), new THREE.Vector3(hx, hy - 0.1, hz)]); g.add(mesh(new THREE.TubeGeometry(c, 30, 0.006, 8), sMat)); };
     if (Ps === "해바라기"){ g.add(at(mesh(new THREE.CylinderGeometry(0.013, 0.013, 1.25, 14), sMat), sx, 1.4, sz));
       const arm = mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.42, 12), sMat); arm.rotation.x = Math.PI/2; g.add(at(arm, sx, 2.03, sz + 0.21));
       g.add(at(mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.012, 40), sMat), sx, 2.02, sz + 0.42));
       g.add(at(rbox(0.05, 0.03, 0.04, 0.008, sMat), sx, 1.32, sz + 0.03)); hh(sx, 1.32, sz + 0.05); hose(sx, 1.32, sz + 0.05); }
-    else if (Ps === "슬라이드바"){ g.add(at(mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.9, 12), sMat), sx, 1.45, sz + 0.03));
+    else /* 슬라이드바 */{ g.add(at(mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.9, 12), sMat), sx, 1.45, sz + 0.03));
       for (const yy of [1.0, 1.9]) g.add(at(rbox(0.04, 0.04, 0.04, 0.01, sMat), sx, yy, sz + 0.02));
       g.add(at(rbox(0.05, 0.05, 0.05, 0.01, sMat), sx, 1.5, sz + 0.06)); hh(sx, 1.5, sz + 0.09); hose(sx, 1.5, sz + 0.09); }
-    else { g.add(at(rbox(0.32, 0.012, 0.32, 0.004, sMat), sx, H - 0.006, sz + 0.3)); // 천장 매립 레인
-      for (let i = -3; i <= 3; i++) g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.002, 0.005), wdk), sx, H - 0.013, sz + 0.3 + i * 0.04));
-      g.add(at(rbox(0.04, 0.04, 0.04, 0.01, sMat), sx, 1.45, sz + 0.03)); hh(sx, 1.45, sz + 0.06); hose(sx, 1.45, sz + 0.06); }
+    /* 매립 레인샤워는 시공 안 함 */
     g.traverse(o => { o.castShadow = false; }); } // 샤워 수전·샤워기는 벽에 그림자 안 지게
   // 배수구 (샤워 구역)
   if (!tub){ const dx = (xp + W/2) / 2, dz = back + 0.035 + 0.42; // 해바라기 바로 아래
@@ -890,7 +889,7 @@ const PROD = [
   ["basin","세면대",[["긴다리","젠다이에 붙는 다리형"],["반다리","짧은 다리"],["하부장 일체형","아래 수납장"],["탑볼","상판 위에 올리는 볼"]]],
   ["faucet","세면대 수전",[["원홀","기본형"],["높은 원홀","탑볼용 · 모던"],["벽부 매립","벽에서 나오는 수전"]]],
   ["valve","샤워 수전 (물 조절)",[["단일 레버","냉온 한 레버 · 기본"],["온도조절(써모)","다이얼 2개 · 온도 고정"],["매립 플레이트","벽에 납작하게 매립"]]],
-  ["shower","해바라기 (샤워기)",[["해바라기","머리 위 레인샤워 + 핸드샤워"],["슬라이드바","핸드샤워만 · 높이 조절"],["매립 레인샤워","천장에 납작하게 매립"]]],
+  ["shower","해바라기 (샤워기)",[["해바라기","머리 위 레인샤워 + 핸드샤워"],["슬라이드바","핸드샤워만 · 높이 조절"]]],
   ["mirror","거울",[["사각 거울","세면대 위 기본"],["원형 거울","동그란 거울"],["LED 거울","조명 달린 거울"],["없음","슬라이드장은 거울 포함"]]],
   ["cabinet","수납장",[["슬라이드장","거울+수납 일체 · 벽 크게"],["여닫이장","열고 닫는 문 수납"],["플랩장","위로 여는 수납"],["없음","수납장 안 함"]]],
 ];
