@@ -197,7 +197,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(check.p
 @media (max-width:700px){ .topband .top img{height:62px} }
 footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;padding:22px 16px 44px}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","three-gpu-pathtracer":"https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.23/build/index.module.js","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.8/build/index.module.js"}}</script>
 </head>
 <body>
 <div class="topband"><div class="wrap"><div class="top"><img src="logo-904.png" alt="90.4 BATH INTERIOR DESIGN"><a href="#form">견적 요청 ↓</a></div></div></div>
@@ -212,7 +212,7 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     <div class="stage">
       <div class="view" id="view">
         <div class="vtabs" id="vtabs"></div>
-        <div class="vbtns"><button type="button" class="ibtn" id="reset">정면으로</button></div>
+        <div class="vbtns"><button type="button" class="ibtn" id="pt">사진처럼 보기</button><button type="button" class="ibtn" id="reset">정면으로</button></div>
         <div class="case" id="case"></div>
         <div class="pop" id="pop"></div>
         <div class="hint" id="hint">끌어서 돌려 보세요</div>
@@ -249,10 +249,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301400</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301430</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "11301400";
+(function(){ var VER = "11301430";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -875,7 +875,7 @@ function render3D(){
     if (!(k in prevSig) || (prevSig[k] !== sig[k] && /^(젠다이|욕조|파티션|비드벽|파티션 선반|코너선반|창틀|걸레받이|단|샷시 아래)/.test(k) && !(k in prevSig))) { g.scale.set(1, 0.001, 1); anims.push({g, t0:performance.now(), dur:520}); } } }
   const dimChanged = room.W !== nb.W || room.D !== nb.D || prevKey !== r;
   room = {W:nb.W, D:nb.D}; if (dimChanged) resetCam();
-  built = {all}; prevKey = r; prevSig = sig;
+  built = {all}; prevKey = r; prevSig = sig; window.__ptOff && window.__ptOff();
 }
 const easeOutBack = t => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
 let visible = true;
@@ -883,8 +883,32 @@ if (ok){
   new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(view);
   renderer.setAnimationLoop(now => { if (!visible) return;
     anims = anims.filter(a => { const t = Math.min(1, (now - a.t0) / a.dur); a.g.scale.y = Math.max(0.001, easeOutBack(t)); return t < 1; });
-    controls.update(); renderer.render(scene, camera); });
+    controls.update();
+    if (ptOn && PT){ const k = camera.matrixWorld.elements.join() + camera.fov; if (k !== ptKey){ ptKey = k; PT.updateCamera(); PT.reset(); } PT.renderSample(); ptTxt(); }
+    else renderer.render(scene, camera); });
 }
+/* 사진처럼 보기: 브라우저에서 빛을 실제로 계산(패스트레이싱). 가만히 두면 점점 선명해짐 */
+let PT = null, ptOn = false, ptKey = "", ptSwap = [], ptSig = "";
+function ptTxt(){ const b = $("#pt"); if (b) b.textContent = ptOn ? (PT.samples < 150 ? "계산 중… " + Math.round(PT.samples / 150 * 100) + "%" : "사진 모드 끄기") : "사진처럼 보기"; }
+let ptEnv = null, ptBg = null, ptLights = [];
+function ptMats(on){ // 패스트레이서는 표준 재질만 지원 → 거울 등 단순 재질을 임시로 바꿔 줌
+  if (on){ ptEnv = scene.environment; ptBg = scene.background; scene.environment = null; scene.background = new THREE.Color(0xe4e8ed);
+    ptLights = [[0, 1.0, 1.1], [-0.6, 1.0, 0.2]].map(([lx, ly, lz]) => { const l = new THREE.PointLight(0xfff1dc, 1.8, 0, 2); l.position.set(lx, ZH - 0.3, lz); scene.add(l); return l; });
+    scene.traverse(o => { const m = o.material; if (!m || Array.isArray(m) || m.isMeshStandardMaterial) return;
+      const n = new THREE.MeshStandardMaterial({color:m.color ? m.color.clone() : 0xffffff, map:m.map || null, transparent:m.transparent, opacity:m.opacity});
+      if (m.map && m.toneMapped === false && m.map === mirTex){ n.color.set(0xdde3e8); n.metalness = 0.7; n.roughness = 0.06; n.map = null; n.emissive = new THREE.Color(0x9aa6b0); n.emissiveIntensity = 0.5; }
+      ptSwap.push([o, m]); o.material = n; }); }
+  else { ptSwap.forEach(([o, m]) => { o.material = m; }); ptSwap = []; scene.environment = ptEnv; scene.background = ptBg; ptLights.forEach(l => scene.remove(l)); ptLights = []; } }
+async function togglePT(){
+  const b = $("#pt");
+  if (ptOn){ ptOn = false; ptMats(false); renderer.toneMappingExposure = 1.25; b.textContent = "사진처럼 보기"; return; }
+  if (!ok) return; b.textContent = "불러오는 중…";
+  try{ const { WebGLPathTracer } = await import("three-gpu-pathtracer");
+    if (!PT){ { const SP0 = THREE.Scene.prototype; SP0.environmentRotation ||= new THREE.Euler(); SP0.backgroundRotation ||= new THREE.Euler(); SP0.environmentIntensity ??= 1; SP0.backgroundIntensity ??= 1; } PT = new WebGLPathTracer(renderer); PT.tiles.set(2, 2); PT.bounces = 5; PT.filterGlossyFactor = 0.5; }
+    ptMats(true); scene.updateMatrixWorld(true); PT.setScene(scene, camera); ptKey = ""; ptOn = true;
+  } catch (e){ console.warn(e); ptMats(false); ptOn = false; b.textContent = "이 기기에선 불가"; setTimeout(ptTxt, 2500); } }
+$("#pt").addEventListener("click", togglePT);
+window.__ptOff = () => { if (ptOn){ ptOn = false; ptSwap = []; ptLights = []; scene.environment = ptEnv; scene.background = ptBg; $("#pt").textContent = "사진처럼 보기"; } };
 
 /* ═══════════ 화면 ═══════════ */
 function pop(t){ const p = $("#pop"); p.textContent = t; p.classList.add("on"); clearTimeout(pop.t); pop.t = setTimeout(() => p.classList.remove("on"), 1300); }
