@@ -182,10 +182,10 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:12px;text-align:center;l
     </div>
   </div>
 </div>
-<footer>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301048</span></footer>
+<footer>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301100</span></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "11301048";
+(function(){ var VER = "11301100";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -370,9 +370,9 @@ function tileMaps(size){
   const mk = cv => { const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = ok ? renderer.capabilities.getMaxAnisotropy() : 1; return t; };
   const out = {n: mk(nc), r: mk(rc)}; mapCache.set(size, out); return out;
 }
-function tileMat(size, hex, w, h, rough = 0.5){
-  const s = sheet(size, hex), m = tileMaps(size), rep = [w / s.w, h / s.h];
-  const cl = t => { const c = t.clone(); c.needsUpdate = true; c.repeat.set(...rep); return c; };
+function tileMat(size, hex, w, h, rough = 0.5, ouRaw = 0){
+  const s = sheet(size, hex), m = tileMaps(size), rep = [w / s.w, h / s.h], tw = (TILE[size] || TILE["기타"])[0], ou = ((ouRaw % tw) + tw) % tw;
+  const cl = t => { const c = t.clone(); c.needsUpdate = true; c.repeat.set(...rep); c.offset.set(-ou / s.w, 0); return c; }; // 메지라인: 방 전체 격자에 맞춤
   return new THREE.MeshStandardMaterial({map:cl(s.tex), normalMap:cl(m.n), normalScale:new THREE.Vector2(0.9, 0.9), roughnessMap:cl(m.r), roughness:rough, envMapIntensity:0.75});
 }
 // 둥근 모서리 박스 (가운데 기준)
@@ -410,13 +410,16 @@ const marbleMat = (w, h) => { const t = marble().clone(); t.needsUpdate = true; 
 const paint = new THREE.MeshStandardMaterial({color:0xf2f0eb, roughness:0.92});
 const plane = (w, h, mat) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.receiveShadow = true; return m; };
 // 타일 박스 (아래 중심) · top은 싯기(대리석)로 바꿀 수 있음
-function tiledBox(w, h, d, size, hex, faces = ["front","top","left","right","back"], topMarble = false){
+let GRID = null; // 방 타일 격자 기준: [x 시작(왼쪽 벽), z 시작(문 쪽)] — 바닥·벽·젠다이 줄눈이 한 줄로 이어지게
+function tiledBox(w, h, d, size, hex, faces = ["front","top","left","right","back"], topMarble = false, atXZ = null){
   const g = new THREE.Group();
-  const add = (pw, ph, pos, rot, mat) => { const m = plane(pw, ph, mat || tileMat(size, hex, pw, ph)); m.position.set(...pos); m.rotation.set(...rot); m.castShadow = true; g.add(m); };
-  if (faces.includes("front")) add(w, h, [0, h/2, d/2], [0, 0, 0]);
-  if (faces.includes("back")) add(w, h, [0, h/2, -d/2], [0, Math.PI, 0]);
-  if (faces.includes("right")) add(d, h, [w/2, h/2, 0], [0, Math.PI/2, 0]);
-  if (faces.includes("left")) add(d, h, [-w/2, h/2, 0], [0, -Math.PI/2, 0]);
+  const ou = f => { if (!atXZ || !GRID) return 0; const [cx, cz] = atXZ, [X0, Z0] = GRID;
+    return f === "front" ? X0 - (cx - w/2) : f === "back" ? (cx + w/2) - X0 : f === "right" ? (cz + d/2) - Z0 : Z0 - (cz - d/2); };
+  const add = (pw, ph, pos, rot, mat, f) => { const m = plane(pw, ph, mat || tileMat(size, hex, pw, ph, 0.5, f ? ou(f) : 0)); m.position.set(...pos); m.rotation.set(...rot); m.castShadow = true; g.add(m); };
+  if (faces.includes("front")) add(w, h, [0, h/2, d/2], [0, 0, 0], null, "front");
+  if (faces.includes("back")) add(w, h, [0, h/2, -d/2], [0, Math.PI, 0], null, "back");
+  if (faces.includes("right")) add(d, h, [w/2, h/2, 0], [0, Math.PI/2, 0], null, "right");
+  if (faces.includes("left")) add(d, h, [-w/2, h/2, 0], [0, -Math.PI/2, 0], null, "left");
   if (faces.includes("top")) add(w, d, [0, h + 0.001, 0], [-Math.PI/2, 0, 0], topMarble ? marbleMat(w, d) : null);
   return g;
 }
@@ -434,8 +437,8 @@ function beads(g, segs){ for (const [x, y, z, len, axis] of segs){ const b = box
 function buildRoomShell(W, D, H, wallMat, floorMat, parts){
   const g = parts.room;
   const back = plane(W, H, wallMat(W, H)); back.position.set(0, H/2, -D/2); g.add(back);
-  const lw = plane(D, H, wallMat(D, H)); lw.rotation.y = Math.PI/2; lw.position.set(-W/2, H/2, 0); g.add(lw);
-  const rw = plane(D, H, wallMat(D, H)); rw.rotation.y = -Math.PI/2; rw.position.set(W/2, H/2, 0); g.add(rw);
+  const lw = plane(D, H, wallMat(D, H, 0)); lw.rotation.y = Math.PI/2; lw.position.set(-W/2, H/2, 0); g.add(lw);
+  const rw = plane(D, H, wallMat(D, H, D)); // 오른쪽 벽은 시작점이 뒤쪽이라 D만큼 보정 rw.rotation.y = -Math.PI/2; rw.position.set(W/2, H/2, 0); g.add(rw);
   const fl = plane(W, D, floorMat(W, D)); fl.rotation.x = -Math.PI/2; g.add(fl);
   const ce = plane(W, D, new THREE.MeshStandardMaterial({color:0xf5f5f3, roughness:0.85})); ce.rotation.x = Math.PI/2; ce.position.y = H; g.add(ce);
   floorAO(g, W, D); cornerAO(g, W, D, H);
@@ -448,9 +451,10 @@ function buildBath(r, x){
   const W = Math.max(a, b), D = Math.min(a, b), H = ZH; // W = 안쪽 긴 벽, D = 깊이
   const wc = COLORS[x.color][1], fc = COLORS[x.fcolor][1], o = x.opts, pr = S.proc;
   const jolly = new Set(Array.isArray(o.졸리컷) ? o.졸리컷 : []), marbleTop = o.싯기 === "대리석 싯기";
-  buildRoomShell(W, D, H, (w, h) => tileMat(x.size, wc, w, h, 0.42), (w, h) => tileMat(x.fsize || "300각", fc, w, h, 0.8), parts);
+  GRID = [-W/2, D/2];
+  buildRoomShell(W, D, H, (w, h, ou = 0) => tileMat(x.size, wc, w, h, 0.42, ou), (w, h) => tileMat(x.fsize || "300각", fc, w, h, 0.8), parts);
   const tub = !!o.욕조, TUBW = 0.75, SZ = tub ? TUBW : Math.min(1.0, Math.max(0.8, W * 0.36)); // 오른쪽 샤워·욕조 구역 폭
-  const back = -D/2, JD = 0.2, JH = 1.05, jd = !!o.젠다이, jfull = o.젠다이 === "옆까지 풀 조적";
+  const back = -D/2, JD = 0.2, JH = 1.2, /* 1.2m = 300·600 줄눈에 딱 맞는 높이 */ jd = !!o.젠다이, jfull = o.젠다이 === "옆까지 풀 조적";
   const jx0 = -W/2, jx1 = jfull ? W/2 - (tub ? TUBW : 0) : W/2 - SZ - 0.1;
   const wallZ = xx => back + (jd && xx >= jx0 - 0.01 && xx <= jx1 + 0.01 ? JD : 0);
   const xt = -W/2 + 0.42, vx0 = -W/2 + 0.84, vx1 = W/2 - SZ - (o.파티션 ? 0.16 : 0.08), xv = (vx0 + vx1) / 2, vw = Math.min(0.8, Math.max(0.5, vx1 - vx0 - 0.04));
@@ -480,7 +484,7 @@ function buildBath(r, x){
   // 욕조 (오른쪽 벽 따라, 깊이 전체)
   if (tub){ const g = P("욕조"), th = 0.56, tx = W/2 - TUBW/2, tl = D;
     if (o.욕조 === "플라스틱"){ g.add(at(rbox(TUBW, th, tl, 0.03, white), tx, th/2, 0)); }
-    else { const sk = tiledBox(TUBW, th, tl, x.size, wc, ["left","top","front"], marbleTop); sk.position.set(tx, 0, 0); g.add(sk);
+    else { const sk = tiledBox(TUBW, th, tl, x.size, wc, ["left","top","front"], marbleTop, [tx, 0]); sk.position.set(tx, 0, 0); g.add(sk);
       if (!jolly.size) beads(g, [[tx - TUBW/2, th, 0, tl, "z"]]); }
     // 안쪽 오목한 욕조 몸체
     const iw = TUBW - 0.14, il = tl - 0.16, inner = new THREE.Group();
@@ -494,7 +498,7 @@ function buildBath(r, x){
 
   // 젠다이 (안쪽 벽)
   if (jd){ const g = P("젠다이"), len = jx1 - jx0, cx = (jx0 + jx1) / 2;
-    const j = tiledBox(len, JH, JD, x.size, wc, ["top","front", ...(jx1 < W/2 - 0.01 ? ["right"] : [])], marbleTop); j.position.set(cx, 0, back + JD/2); g.add(j);
+    const j = tiledBox(len, JH, JD, x.size, wc, ["top","front", ...(jx1 < W/2 - 0.01 ? ["right"] : [])], marbleTop, [cx, back + JD/2]); j.position.set(cx, 0, back + JD/2); g.add(j);
     if (!jolly.has("젠다이")) beads(g, [[cx, JH, back + JD, len, "x"], ...(jx1 < W/2 - 0.01 ? [[jx1, JH/2, back + JD, JH, "y"], [jx1, JH, back + JD/2, JD, "z"]] : [])]);
     // 소품: 디퓨저 · 수건 · 화분
     g.add(at(mesh(new THREE.CylinderGeometry(0.03, 0.035, 0.12, 24), new THREE.MeshStandardMaterial({color:0x3b3a38, roughness:0.15, transparent:true, opacity:0.85})), xt - 0.12, JH + 0.06, back + 0.1));
@@ -517,7 +521,7 @@ function buildBath(r, x){
 
   // 비드벽: 기존에 서 있는 모서리 벽(변기 옆 모서리)에 타일·비드 마감
   if (o.비드벽){ const g = P("비드벽"), bx = -W/2 + 0.07, z0 = wallZ(bx), len = 0.5, h = H; // 기존에 옆으로 튀어나와 서 있는 벽(천장까지)
-    const bw = tiledBox(0.14, h, len, x.size, wc, ["left","right","front"], marbleTop); bw.position.set(bx, 0, z0 + len/2); g.add(bw);
+    const bw = tiledBox(0.14, h, len, x.size, wc, ["left","right","front"], marbleTop, [bx, z0 + len/2]); bw.position.set(bx, 0, z0 + len/2); g.add(bw);
     if (!jolly.has("비드벽")) beads(g, [[bx - 0.07, h/2, z0 + len, h, "y"], [bx + 0.07, h/2, z0 + len, h, "y"]]); }
 
   // 세면대: 긴다리 세면대(가운데) · 거울 또는 거울장 · 간접등
@@ -558,7 +562,7 @@ function buildBath(r, x){
         else if (Pm === "사각 거울"){ const mw = Math.min(vw, 0.7);
           g.add(at(rbox(mw + 0.02, 0.82, 0.025, 0.01, dark), xv, my, back + 0.013)); box(mw, 0.8, 0.004, mirMat, xv, my, back + 0.028); }
         if (Pc === "플랩장" || Pc === "여닫이장"){ // 변기 위 벽 수납장 (거울과 따로)
-          const cw = 0.55, ch = Pc === "플랩장" ? 0.4 : 0.6, cx = xt + (bead ? 0.08 : 0), cy = 1.5 + ch/2, dp = Pc === "플랩장" ? 0.18 : 0.15, fz = back + dp;
+          const cw = 0.55, ch = Pc === "플랩장" ? 0.5 : 0.8, cx = xt + (bead ? 0.08 : 0), cy = (my + 0.41) - ch/2, /* 거울 윗선에 맞춤 */ dp = Pc === "플랩장" ? 0.18 : 0.15, fz = back + dp;
           g.add(at(rbox(cw, ch, dp, 0.01, body), cx, cy, back + dp/2));
           if (Pc === "플랩장"){ const fg = new THREE.Group(); fg.position.set(cx, cy + ch/2, fz); fg.rotation.x = -0.32;
             const door = new THREE.Mesh(new THREE.BoxGeometry(cw - 0.02, ch - 0.02, 0.012), new THREE.MeshStandardMaterial({color:0xe9e7e1, roughness:0.45})); door.position.set(0, -ch/2, 0.006); fg.add(door);
@@ -572,15 +576,15 @@ function buildBath(r, x){
     blob(g0, xv, z0 + dep/2, vw + 0.1, dep + 0.2, 0.3); }
 
   // 파티션 (세면대와 샤워 사이, 안쪽 벽에서 앞으로)
-  if (o.파티션){ const g = P("파티션"), half = !/^풀/.test(o.파티션 === true ? "하프" : o.파티션), z0 = wallZ(xp), len = Math.min(0.95, (D - (z0 - back)) * 0.62), ph = half ? 1.1 : H;
-    const p = tiledBox(0.1, ph, len, x.size, wc, half ? ["left","right","top","front"] : ["left","right","front"], marbleTop); p.position.set(xp, 0, z0 + len/2); g.add(p);
+  if (o.파티션){ const g = P("파티션"), half = !/^풀/.test(o.파티션 === true ? "하프" : o.파티션), z0 = wallZ(xp), len = Math.min(0.95, (D - (z0 - back)) * 0.62), ph = half ? 1.2 : H;
+    const p = tiledBox(0.1, ph, len, x.size, wc, half ? ["left","right","top","front"] : ["left","right","front"], marbleTop, [xp, z0 + len/2]); p.position.set(xp, 0, z0 + len/2); g.add(p);
     if (!jolly.has("파티션")) beads(g, [[xp - 0.05, ph/2, z0 + len, ph, "y"], [xp + 0.05, ph/2, z0 + len, ph, "y"], ...(half ? [[xp - 0.05, ph, z0 + len/2, len, "z"], [xp + 0.05, ph, z0 + len/2, len, "z"]] : [])]);
     if (half){ const glassH = 0.95;
       g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.008, glassH, len - 0.02), glassMat), xp, ph + glassH/2, z0 + len/2));
       g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.02, len), sMat), xp, ph + 0.01, z0 + len/2));
       g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.02, glassH, 0.015), sMat), xp, ph + glassH/2, z0 + len - 0.008)); }
     if (o["파티션 선반"]){ const sh = tiledBox(0.24, 0.03, len - 0.06, x.size, wc, ["front","top","left","right"], marbleTop);
-      sh.position.set(half ? xp : xp + 0.17, half ? 1.1 : 1.2, z0 + len/2); P("파티션 선반").add(sh); } }
+      sh.position.set(half ? xp : xp + 0.17, half ? 1.2 : 1.2, z0 + len/2); P("파티션 선반").add(sh); } }
   else if (!tub){ // 파티션 없으면 일반 유리 샤워부스 고정판
     const g = P("glass"), len = Math.min(0.9, D * 0.55);
     g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.008, 1.95, len), glassMat), xp + 0.02, 0.985, back + len/2));
