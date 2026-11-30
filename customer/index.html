@@ -249,10 +249,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301245</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301255</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "11301245";
+(function(){ var VER = "11301255";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -275,7 +275,7 @@ const isBath = r => /욕실/.test(r), isKitchen = r => /주방/.test(r), isFloor
 const hasWork = r => isBath(r) || /베란다|세탁실/.test(r);
 const kindOf = r => isBath(r) ? (/내욕실/.test(r) ? "inBath" : "outBath") : /현관/.test(r) ? "entry" : /세탁실/.test(r) ? "laundry" : /거실베란다/.test(r) ? "livVer" : /베란다/.test(r) ? "bedVer" : "";
 const ZDIM_STD = {
-  outBath:{20:[1.6,2.0],30:[1.6,3.0],40:[1.6,4.0],50:[2.0,2.6]}, inBath:{20:[1.3,1.8],30:[1.5,2.1],40:[2.0,2.8],50:[2.3,3.2]},
+  outBath:{20:[1.6,2.0],30:[1.6,3.0],40:[1.6,4.0],50:[1.6,5.0]}, inBath:{20:[1.3,1.8],30:[1.5,2.1],40:[2.0,2.8],50:[2.3,3.2]},
   entry:{20:[1.2,1.0],30:[1.5,1.2],40:[2.0,1.5],50:[2.4,1.8]}, laundry:{20:[1.3,2.0],30:[1.5,2.5],40:[1.8,3.0],50:[2.0,3.2]},
   bedVer:{20:[1.2,3.0],30:[1.3,3.5],40:[1.5,4.0],50:[1.6,4.5]}, livVer:{20:[1.4,4.5],30:[1.5,5.5],40:[1.6,6.5],50:[1.7,7.5]}};
 const ZH = 2.3, PY = 3.3058;
@@ -530,7 +530,7 @@ function buildRoomShell(W, D, H, wallMat, floorMat, parts){
 // 실제 아파트 욕실 배치: 안쪽 긴 벽에 왼쪽부터 변기 → 세면대(가운데) → 샤워/욕조(오른쪽) · 앞(문 쪽)에서 보는 시점
 function buildBath(r, x){
   const parts = {}; const P = k => (parts[k] = parts[k] || new THREE.Group()); P("room");
-  const a = Math.min(4.4, Math.max(1.1, x.dim?.w || 1.6)), b = Math.min(4.4, Math.max(1.1, x.dim?.l || 2.3));
+  const a = Math.min(5.4, Math.max(1.1, x.dim?.w || 1.6)), b = Math.min(5.4, Math.max(1.1, x.dim?.l || 2.3));
   const W = Math.max(a, b), D = Math.min(a, b), H = ZH; // W = 안쪽 긴 벽, D = 깊이
   const wc = COLORS[x.color][1], fc = COLORS[x.fcolor][1], o = x.opts, pr = S.proc;
   const jolly = new Set(Array.isArray(o.졸리컷) ? o.졸리컷 : []), marbleTop = o.싯기 === "대리석 싯기";
