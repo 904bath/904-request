@@ -249,10 +249,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301225</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301235</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "11301225";
+(function(){ var VER = "11301235";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -903,6 +903,7 @@ function specHTML(){
   // 타일 크기 · 색
   h += q(isFloorZ(r) ? "바닥 타일 크기" : "벽 타일 크기", `<div class="opts">${SIZES(r).map(s => ob(`data-k="size" data-v="${s}"`, x.size === s, `<span class="big">${s}</span>`, SIZE_NOTE[s])).join("")}</div>`);
   h += q(isFloorZ(r) ? "바닥 타일 색" : isBath(r) ? "타일 색 (벽·바닥 같은 색)" : "벽 타일 색", `<div class="opts">${Object.entries(COLORS).map(([c, [n, hex]]) => `<button type="button" class="sw" data-k="color" data-v="${c}" aria-pressed="${x.color === c}" title="${n}" aria-label="${n}" style="background:${hex}"></button>`).join("")}</div>`, COLORS[x.color][0]);
+  h += q("타일 무늬", `<div class="opts">${TPAT.map(([v, n]) => ob(`data-tp="${v}"`, (x.tpat || "단색") === v, v, n)).join("")}</div>`, "색 바로 아래 · 3D에 바로 보여요");
   if (isBath(r)){
     h += q("바닥 타일 크기", `<div class="opts">${FLOOR_SIZES.map(s => ob(`data-k="fsize" data-v="${s}"`, x.fsize === s, `<span class="big">${s}</span>`, s === "모자이크" ? "미끄럼 방지" : SIZE_NOTE[s])).join("")}</div>`, FLOOR_AUTO[x.size] ? `벽 ${x.size === "300×600" ? "36" : x.size}이라 ${FLOOR_AUTO[x.size]} · 바꿀 수 있어요` : "");
   }
@@ -1011,7 +1012,6 @@ function prodHTML(){
   let h = `<h2><span class="n">3</span>${esc(r)} 제품 고르기</h2><p class="sub">${isBath(r) ? "타일 느낌부터 변기·세면대·수전·욕실장까지 골라 주세요. 모르는 건 그대로 두시면 904가 맞춰 드려요." : "타일 느낌을 골라 주세요."}</p>`;
   const on = S.rooms; if (on.length > 1) h += `<div class="ztabs">${on.map(z => `<button type="button" class="ztab" data-tab="${z}" aria-pressed="${z === r}">${z}</button>`).join("")}</div>`;
   h += q("타일 마감", `<div class="opts">${TFIN.map(([v, n]) => ob(`data-tf="${v}"`, x.tfin === v, v, n)).join("")}</div>`, "", true);
-  h += q("타일 무늬", `<div class="opts">${TPAT.map(([v, n]) => ob(`data-tp="${v}"`, x.tpat === v, v, n)).join("")}</div>`);
   if (!isBath(r)) return h;
   const P = x.prod;
   for (const [k, l, list] of PROD){
