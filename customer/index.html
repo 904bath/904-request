@@ -182,10 +182,10 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:12px;text-align:center;l
     </div>
   </div>
 </div>
-<footer>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301100</span></footer>
+<footer>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301112</span></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "11301100";
+(function(){ var VER = "11301112";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -438,7 +438,7 @@ function buildRoomShell(W, D, H, wallMat, floorMat, parts){
   const g = parts.room;
   const back = plane(W, H, wallMat(W, H)); back.position.set(0, H/2, -D/2); g.add(back);
   const lw = plane(D, H, wallMat(D, H, 0)); lw.rotation.y = Math.PI/2; lw.position.set(-W/2, H/2, 0); g.add(lw);
-  const rw = plane(D, H, wallMat(D, H, D)); // 오른쪽 벽은 시작점이 뒤쪽이라 D만큼 보정 rw.rotation.y = -Math.PI/2; rw.position.set(W/2, H/2, 0); g.add(rw);
+  const rw = plane(D, H, wallMat(D, H, D)); rw.rotation.y = -Math.PI/2; rw.position.set(W/2, H/2, 0); g.add(rw); // 오른쪽 벽은 시작점이 뒤쪽이라 D만큼 줄눈 보정
   const fl = plane(W, D, floorMat(W, D)); fl.rotation.x = -Math.PI/2; g.add(fl);
   const ce = plane(W, D, new THREE.MeshStandardMaterial({color:0xf5f5f3, roughness:0.85})); ce.rotation.x = Math.PI/2; ce.position.y = H; g.add(ce);
   floorAO(g, W, D); cornerAO(g, W, D, H);
@@ -581,7 +581,6 @@ function buildBath(r, x){
     if (!jolly.has("파티션")) beads(g, [[xp - 0.05, ph/2, z0 + len, ph, "y"], [xp + 0.05, ph/2, z0 + len, ph, "y"], ...(half ? [[xp - 0.05, ph, z0 + len/2, len, "z"], [xp + 0.05, ph, z0 + len/2, len, "z"]] : [])]);
     if (half){ const glassH = 0.95;
       g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.008, glassH, len - 0.02), glassMat), xp, ph + glassH/2, z0 + len/2));
-      g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.02, len), sMat), xp, ph + 0.01, z0 + len/2));
       g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.02, glassH, 0.015), sMat), xp, ph + glassH/2, z0 + len - 0.008)); }
     if (o["파티션 선반"]){ const sh = tiledBox(0.24, 0.03, len - 0.06, x.size, wc, ["front","top","left","right"], marbleTop);
       sh.position.set(half ? xp : xp + 0.17, half ? 1.2 : 1.2, z0 + len/2); P("파티션 선반").add(sh); } }
@@ -600,7 +599,7 @@ function buildBath(r, x){
     g.add(at(rbox(onRight ? 0.06 : 0.22, 0.08, onRight ? 0.22 : 0.06, 0.02, sMat), sx + (onRight ? -0.03 : 0), tub ? 0.78 : 1.0, sz + (onRight ? 0 : 0.03)));  // 수전
     const hand = rbox(0.045, 0.2, 0.045, 0.02, sMat); g.add(at(hand, sx + (onRight ? -0.05 : 0.12), 1.3, sz + (onRight ? 0.12 : 0.05)));
     const hose = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.02, -0.3, 0.05), new THREE.Vector3(0.05, -0.15, 0.08), new THREE.Vector3(0.1, 0.25, 0.04)]);
-    g.add(at(mesh(new THREE.TubeGeometry(hose, 30, 0.006, 8), sMat), sx + (onRight ? -0.05 : 0.02), tub ? 0.78 : 1.0, sz + (onRight ? 0.02 : 0.05))); }
+    g.add(at(mesh(new THREE.TubeGeometry(hose, 30, 0.006, 8), sMat), sx + (onRight ? -0.05 : 0.02), tub ? 0.78 : 1.0, sz + (onRight ? 0.02 : 0.05)));  g.traverse(o => { o.castShadow = false; }); } // 샤워 수전·샤워기는 벽에 그림자 안 지게
   // 배수구 (샤워 구역)
   if (!tub){ const dx = (xp + W/2) / 2, dz = back + 0.035 + 0.42; // 해바라기 바로 아래
     g0.add(at(rbox(0.13, 0.006, 0.13, 0.002, sMat, false), dx, 0.003, dz));
