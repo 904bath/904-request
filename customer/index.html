@@ -249,10 +249,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301215</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301225</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "11301215";
+(function(){ var VER = "11301225";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -711,14 +711,16 @@ function buildBath(r, x){
     blob(g0, xv, z0 + dep/2, vw + 0.1, dep + 0.2, 0.3); }
 
   // 파티션 (세면대와 샤워 사이, 안쪽 벽에서 앞으로)
-  if (o.파티션){ const g = P("파티션"), half = !/^풀/.test(o.파티션 === true ? "하프" : o.파티션), z0 = wallZ(xp), len = Math.min(0.95, (D - (z0 - back)) * 0.62), ph = half ? 1.2 : H;
-    const p = tiledBox(0.1, ph, len, x.size, wc, half ? ["left","right","top","front"] : ["left","right","front"], marbleTop, [xp, z0 + len/2]); p.position.set(xp, 0, z0 + len/2); g.add(p);
-    if (!jolly.has("파티션")) beads(g, [[xp - 0.05, ph/2, z0 + len, ph, "y"], [xp + 0.05, ph/2, z0 + len, ph, "y"], ...(half ? [[xp - 0.05, ph, z0 + len/2, len, "z"], [xp + 0.05, ph, z0 + len/2, len, "z"]] : [])]);
+  if (o.파티션){ const g = P("파티션"), half = !/^풀/.test(o.파티션 === true ? "하프" : o.파티션), len0 = Math.min(0.95, (D - (wallZ(xp) - back)) * 0.62), ph = half ? 1.2 : H;
+    // 욕조가 있으면 파티션이 욕조 테두리 위에 올라타 한 라인으로 이어짐 (욕조 치마 바깥면 = 파티션 바깥면)
+    const px = tub ? W/2 - TUBW + 0.035 : xp, pt = tub ? 0.07 : 0.1, py0 = tub ? 0.56 : 0, phh = ph - py0, z0 = wallZ(px), len = len0;
+    const p = tiledBox(pt, phh, len, x.size, wc, half ? ["left","right","top","front"] : ["left","right","front"], marbleTop, [px, z0 + len/2]); p.position.set(px, py0, z0 + len/2); g.add(p);
+    if (!jolly.has("파티션")) beads(g, [[px - pt/2, py0 + phh/2, z0 + len, phh, "y"], [px + pt/2, py0 + phh/2, z0 + len, phh, "y"], ...(half ? [[px - pt/2, ph, z0 + len/2, len, "z"], [px + pt/2, ph, z0 + len/2, len, "z"]] : [])]);
     if (half){ const glassH = 0.95;
-      g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.008, glassH, len - 0.02), glassMat), xp, ph + glassH/2, z0 + len/2));
-      g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.02, glassH, 0.015), sMat), xp, ph + glassH/2, z0 + len - 0.008)); }
+      g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.008, glassH, len - 0.02), glassMat), px, ph + glassH/2, z0 + len/2));
+      g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.02, glassH, 0.015), sMat), px, ph + glassH/2, z0 + len - 0.008)); }
     if (o["파티션 선반"]){ const sh = tiledBox(0.24, 0.03, len - 0.06, x.size, wc, ["front","top","left","right"], marbleTop);
-      sh.position.set(half ? xp : xp + 0.17, half ? 1.2 : 1.2, z0 + len/2); P("파티션 선반").add(sh); } }
+      sh.position.set(half ? px : px + 0.17, 1.2, z0 + len/2); P("파티션 선반").add(sh); } }
   else if (!tub){ // 파티션 없으면 일반 유리 샤워부스 고정판
     const g = P("glass"), len = Math.min(0.9, D * 0.55);
     g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.008, 1.95, len), glassMat), xp + 0.02, 0.985, back + len/2));
