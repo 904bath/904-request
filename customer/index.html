@@ -249,10 +249,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301235</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301245</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "11301235";
+(function(){ var VER = "11301245";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -263,7 +263,6 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { Reflector } from "three/addons/objects/Reflector.js";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -367,7 +366,7 @@ try { if (!USE3D) throw 0;
 } catch(e){ ok = false; }
 let keyLight;
 if (ok){
-  scene = new THREE.Scene(); scene.background = new THREE.Color(0xF4F5F7);
+  scene = new THREE.Scene();
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
   camera = new THREE.PerspectiveCamera(48, 1, 0.05, 60);
   controls = new OrbitControls(camera, renderer.domElement);
@@ -523,7 +522,6 @@ function buildRoomShell(W, D, H, wallMat, floorMat, parts){
   const back = plane(W, H, wallMat(W, H)); back.position.set(0, H/2, -D/2); g.add(back);
   const lw = plane(D, H, wallMat(D, H, 0)); lw.rotation.y = Math.PI/2; lw.position.set(-W/2, H/2, 0); g.add(lw);
   const rw = plane(D, H, wallMat(D, H, D)); rw.rotation.y = -Math.PI/2; rw.position.set(W/2, H/2, 0); g.add(rw); // 오른쪽 벽은 시작점이 뒤쪽이라 D만큼 줄눈 보정
-  const fw = plane(W, H, wallMat(W, H)); fw.rotation.y = Math.PI; fw.position.set(0, H/2, D/2); g.add(fw); // 앞벽: 한쪽 면만 그려서 앞에선 안 보이고 거울에만 비침
   const fl = plane(W, D, floorMat(W, D)); fl.rotation.x = -Math.PI/2; g.add(fl);
   const ce = plane(W, D, new THREE.MeshStandardMaterial({color:0xf5f5f3, roughness:0.85})); ce.rotation.x = Math.PI/2; ce.position.y = H; g.add(ce);
   floorAO(g, W, D); cornerAO(g, W, D, H);
@@ -674,7 +672,7 @@ function buildBath(r, x){
       g.add(at(mesh(new THREE.BoxGeometry(0.012, 0.012, 0.08), sMat), fx + 0.035, ftop + 0.16 * k, fz - 0.01)); }
     g.add(at(mesh(new THREE.CylinderGeometry(0.025, 0.022, 0.09, 20), new THREE.MeshStandardMaterial({color:0xd8d4cc, roughness:0.3})), xv - vw/2 + 0.08, ftop + 0.045, z0 + 0.12)); // 컵
     const mirMat = mirrorMat();
-    const refl = (w, h, rx, ry, rz, circle) => { if (!ok) return; const r = new Reflector(circle ? new THREE.CircleGeometry(w/2, 48) : new THREE.PlaneGeometry(w, h), {textureWidth:768, textureHeight:768, color:0xf2f6f8, clipBias:0.003}); r.position.set(rx, ry, rz); g.add(r); }; // 진짜 거울 반사
+    const refl = (w, h, rx, ry, rz, circle) => { const m = new THREE.Mesh(circle ? new THREE.CircleGeometry(w/2, 48) : new THREE.PlaneGeometry(w, h), mirMat); m.position.set(rx, ry, rz); g.add(m); }; // 흰빛 은색 유리 + 빛 줄기 (비치는 반사 없음)
     const my = jd && jx1 >= xv ? Math.max(1.55, JH + 0.5) : 1.5;
     // 거울과 수납장은 따로 · 슬라이드장은 거울 일체라 젠다이 위 벽을 거의 다 채움 (규격: 가로 1200~1500 · 높이 800 · 깊이 190)
     { const Pm = x.prod?.mirror || "사각 거울", Pc = x.prod?.cabinet || "없음", bead = !!o.비드벽,
@@ -830,13 +828,15 @@ let built = null, prevKey = "", prevSig = {}, anims = [];
 // 거울: 방을 한 번 찍어 반사로 씀 (바뀔 때만)
 let cubeRT = null, cubeCam = null, mirrors = [];
 let mirTex = null;
-function mirrorMat(){ // 거울: 회색 반사 대신 밝은 은빛 유리 + 비스듬한 빛 줄기
+function mirrorMat(){ // 거울: 흰빛 은색 유리 + 비스듬한 빛 줄기 (주변 타일이 비치지 않게 그림으로 표현)
   if (!mirTex){ const c = document.createElement("canvas"); c.width = 256; c.height = 512; const g = c.getContext("2d");
-    const gr = g.createLinearGradient(0, 0, 256, 512); gr.addColorStop(0, "#f7fafc"); gr.addColorStop(0.5, "#e6eef3"); gr.addColorStop(1, "#d3dee6"); g.fillStyle = gr; g.fillRect(0, 0, 256, 512);
-    g.fillStyle = "rgba(255,255,255,0.55)"; g.beginPath(); g.moveTo(40, 0); g.lineTo(110, 0); g.lineTo(-10, 512); g.lineTo(-80, 512); g.fill();
-    g.fillStyle = "rgba(255,255,255,0.35)"; g.beginPath(); g.moveTo(150, 0); g.lineTo(175, 0); g.lineTo(55, 512); g.lineTo(30, 512); g.fill();
+    const gr = g.createLinearGradient(0, 0, 256, 512); gr.addColorStop(0, "#ffffff"); gr.addColorStop(0.55, "#f3f8fb"); gr.addColorStop(1, "#e4edf3"); g.fillStyle = gr; g.fillRect(0, 0, 256, 512);
+    g.fillStyle = "rgba(160,190,210,0.22)"; g.beginPath(); g.moveTo(70, 0); g.lineTo(150, 0); g.lineTo(20, 512); g.lineTo(-60, 512); g.fill();   // 은은한 푸른 반사 띠
+    g.fillStyle = "rgba(160,190,210,0.16)"; g.beginPath(); g.moveTo(170, 0); g.lineTo(200, 0); g.lineTo(80, 512); g.lineTo(50, 512); g.fill();
+    g.fillStyle = "rgba(255,255,255,0.9)"; g.beginPath(); g.moveTo(0, 0); g.lineTo(60, 0); g.lineTo(-40, 512); g.lineTo(-100, 512); g.fill();   // 밝은 빛 줄기
+    g.strokeStyle = "rgba(120,150,170,0.45)"; g.lineWidth = 4; g.strokeRect(2, 2, 252, 508);
     mirTex = new THREE.CanvasTexture(c); mirTex.colorSpace = THREE.SRGBColorSpace; }
-  return new THREE.MeshBasicMaterial({map:mirTex}); }
+  return new THREE.MeshBasicMaterial({map:mirTex, toneMapped:false}); }
 function render3D(){
   if (!ok) return;
   const r = S.active, x = X();
