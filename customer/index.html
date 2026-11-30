@@ -249,10 +249,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301350</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301400</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "11301350";
+(function(){ var VER = "11301400";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -395,11 +395,11 @@ function sheet(size, hex, patIn){
   const cw = Math.round(tw * nx * ppm), ch = Math.round(th * ny * ppm);
   const c = document.createElement("canvas"); c.width = cw; c.height = ch; const g = c.getContext("2d");
   const base = new THREE.Color(hex), dark = base.getHSL({h:0,s:0,l:0}).l < 0.45;
-  g.fillStyle = "#" + base.clone().offsetHSL(0, -0.04, dark ? 0.12 : -0.13).getHexString(); g.fillRect(0, 0, cw, ch);
+  g.fillStyle = dark ? "#55565a" : "#a9a69f"; g.fillRect(0, 0, cw, ch);
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const pw = cw / nx, ph = ch / ny;
   for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++){
-    const col = base.clone().offsetHSL(0, 0, (rnd() - 0.5) * (size === "모자이크" ? 0.07 : 0.025));
+    const col = base.clone().offsetHSL(0, 0, (rnd() - 0.5) * (size === "모자이크" ? 0.09 : 0.055));
     const x0 = x * pw + grout / 2, y0 = y * ph + grout / 2;
     const grd = g.createLinearGradient(x0, y0, x0 + pw, y0 + ph);
     grd.addColorStop(0, "#" + col.clone().offsetHSL(0, 0, 0.015).getHexString()); grd.addColorStop(1, "#" + col.clone().offsetHSL(0, 0, -0.015).getHexString());
@@ -420,6 +420,13 @@ function sheet(size, hex, patIn){
       for (let i = 0; i < 3; i++){ g.beginPath(); g.moveTo(x0 + rnd() * pw, y0); g.bezierCurveTo(x0 + rnd() * pw, y0 + ph * .3, x0 + rnd() * pw, y0 + ph * .7, x0 + rnd() * pw, y0 + ph - grout); g.stroke(); }
       g.globalAlpha = 1; }
   }
+  { // 현실감: 줄눈 모래알 + 타일 표면 미세 얼룩 + 가장자리 광택 라인
+    for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++){ const x0 = x * pw + grout / 2, y0 = y * ph + grout / 2, w0 = pw - grout, h0 = ph - grout;
+      g.globalAlpha = 0.5; g.strokeStyle = dark ? "rgba(255,255,255,.10)" : "rgba(255,255,255,.55)"; g.lineWidth = Math.max(1, ppm / 400); g.strokeRect(x0 + 1, y0 + 1, w0 - 2, h0 - 2);
+      g.strokeStyle = "rgba(0,0,0,.10)"; g.strokeRect(x0 - 0.5, y0 - 0.5, w0 + 1, h0 + 1); g.globalAlpha = 1; }
+    const n2 = Math.round(cw * ch / 900); for (let i = 0; i < n2; i++){ g.globalAlpha = 0.07 + rnd() * 0.1; g.fillStyle = rnd() > 0.5 ? "#000" : "#fff"; g.fillRect(rnd() * cw, rnd() * ch, 1.5, 1.5); }
+    for (let i = 0; i < Math.round(cw * ch / 60000); i++){ g.globalAlpha = 0.03; g.fillStyle = rnd() > 0.5 ? "#000" : "#fff"; g.beginPath(); g.ellipse(rnd() * cw, rnd() * ch, 20 + rnd() * 90, 20 + rnd() * 90, 0, 0, 7); g.fill(); }
+    g.globalAlpha = 1; }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = ok ? renderer.capabilities.getMaxAnisotropy() : 1;
   const out = {tex:t, w:tw * nx, h:th * ny}; texCache.set(k, out); return out;
 }
@@ -456,7 +463,7 @@ function tileMaps(size){
 function tileMat(size, hex, w, h, rough = 0.5, ouRaw = 0){
   const s = sheet(size, hex, TCUR.pat), m = tileMaps(size), rep = [w / s.w, h / s.h], tw = (TILE[size] || TILE["기타"])[0], ou = ((ouRaw % tw) + tw) % tw;
   const cl = t => { const c = t.clone(); c.needsUpdate = true; c.repeat.set(...rep); c.offset.set(-ou / s.w, 0); return c; }; // 메지라인: 방 전체 격자에 맞춤
-  return new THREE.MeshStandardMaterial({map:cl(s.tex), normalMap:cl(m.n), normalScale:new THREE.Vector2(0.9, 0.9), roughnessMap:cl(m.r), roughness:Math.min(1, rough * ({"유광":0.8, "무광":1.7, "폴리싱":0.3}[size === "모자이크" ? "유광" : TCUR.fin] || 1)), envMapIntensity:({"유광":0.75, "무광":0.4, "폴리싱":1.15}[size === "모자이크" ? "유광" : TCUR.fin] || 0.75)});
+  return new THREE.MeshStandardMaterial({map:cl(s.tex), normalMap:cl(m.n), normalScale:new THREE.Vector2(1.6, 1.6), roughnessMap:cl(m.r), roughness:Math.min(1, rough * ({"유광":0.8, "무광":1.7, "폴리싱":0.3}[size === "모자이크" ? "유광" : TCUR.fin] || 1)), envMapIntensity:({"유광":0.75, "무광":0.4, "폴리싱":1.15}[size === "모자이크" ? "유광" : TCUR.fin] || 0.75)});
 }
 // 둥근 모서리 박스 (가운데 기준)
 function rbox(w, h, d, r, mat, cast = true){
