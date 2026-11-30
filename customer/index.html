@@ -182,10 +182,10 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:12px;text-align:center;l
     </div>
   </div>
 </div>
-<footer>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301110</span></footer>
+<footer>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301120</span></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "11301110";
+(function(){ var VER = "11301120";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -320,8 +320,9 @@ function resize(){ const r = view.getBoundingClientRect(); renderer.setSize(r.wi
 
 const TILE = {"300×600":[0.6,0.3,2,4], "600각":[0.6,0.6,2,2], "800각":[0.8,0.8,2,2], "600×1200":[0.6,1.2,2,1], "300각":[0.3,0.3,4,4], "모자이크":[0.048,0.048,8,8], "기타":[0.4,0.4,3,3]};
 const texCache = new Map();
-function sheet(size, hex){
-  const k = size + hex; if (texCache.has(k)) return texCache.get(k);
+let TCUR = {pat:"단색", fin:"유광"}; // 지금 보는 구역의 타일 무늬·마감 (render3D에서 채움)
+function sheet(size, hex, patIn){
+  const pat = size === "모자이크" ? "단색" : (patIn || "단색"), k = size + hex + pat; if (texCache.has(k)) return texCache.get(k);
   const [tw, th, nx, ny] = TILE[size] || TILE["기타"];
   const ppm = size === "모자이크" ? 1100 : 520, grout = Math.max(3, Math.round(0.003 * ppm));
   const cw = Math.round(tw * nx * ppm), ch = Math.round(th * ny * ppm);
@@ -336,7 +337,19 @@ function sheet(size, hex){
     const grd = g.createLinearGradient(x0, y0, x0 + pw, y0 + ph);
     grd.addColorStop(0, "#" + col.clone().offsetHSL(0, 0, 0.015).getHexString()); grd.addColorStop(1, "#" + col.clone().offsetHSL(0, 0, -0.015).getHexString());
     g.fillStyle = grd; g.fillRect(x0, y0, pw - grout, ph - grout);
-    if (size !== "모자이크"){ g.globalAlpha = 0.05; g.strokeStyle = dark ? "#fff" : "#000";
+    if (pat !== "단색" && size !== "모자이크"){ g.save(); g.beginPath(); g.rect(x0, y0, pw - grout, ph - grout); g.clip(); const tw0 = pw - grout, th0 = ph - grout, R = (a, b) => a + rnd() * (b - a);
+      const L = (a) => "#" + col.clone().offsetHSL(0, 0, a).getHexString();
+      if (pat === "대리석"){ for (let i = 0; i < 5; i++){ g.globalAlpha = R(0.2, 0.42); g.strokeStyle = dark ? "#ffffff" : "#6b6f75"; g.lineWidth = R(0.6, 2.4) * ppm / 520;
+          g.beginPath(); let vx = x0 + R(0, tw0), vy = y0; g.moveTo(vx, vy); for (let j = 0; j < 5; j++){ vx += R(-0.35, 0.35) * tw0; vy += th0 / 5; g.quadraticCurveTo(vx + R(-0.1, 0.1) * tw0, vy - th0 / 10, vx, vy); } g.stroke(); }
+        for (let i = 0; i < 4; i++){ g.globalAlpha = 0.07; g.fillStyle = L(R(-0.08, 0.06)); g.beginPath(); g.ellipse(x0 + R(0, tw0), y0 + R(0, th0), R(0.1, 0.35) * tw0, R(0.05, 0.2) * th0, R(0, 3), 0, 7); g.fill(); } }
+      else if (pat === "테라조"){ const cols = dark ? ["#ffffff", "#cfd3d8", "#8c8f94", "#e8d9c0"] : ["#ffffff", "#9aa0a6", "#6e7378", "#c9b89c", "#e8e2d6", "#b7a58b"]; const n = Math.round(90 * tw0 * th0 / (0.09 * ppm * ppm));
+        for (let i = 0; i < n; i++){ g.globalAlpha = R(0.55, 0.95); g.fillStyle = cols[Math.floor(rnd() * cols.length)]; const r = R(0.6, 3.6) * ppm / 520 * 2.2; g.beginPath(); const cx = x0 + R(0, tw0), cy = y0 + R(0, th0), a = R(0, 6); for (let j = 0; j < 6; j++){ const ang = a + j * Math.PI / 3, rr = r * R(0.6, 1.1); g.lineTo(cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr); } g.fill(); } }
+      else if (pat === "콘크리트"){ for (let i = 0; i < 40; i++){ g.globalAlpha = R(0.03, 0.08); g.fillStyle = L(R(-0.09, 0.07)); g.beginPath(); g.ellipse(x0 + R(0, tw0), y0 + R(0, th0), R(0.05, 0.3) * tw0, R(0.05, 0.3) * th0, R(0, 3), 0, 7); g.fill(); }
+        for (let i = 0; i < 260; i++){ g.globalAlpha = R(0.05, 0.22); g.fillStyle = rnd() > 0.5 ? "#000" : "#fff"; g.fillRect(x0 + R(0, tw0), y0 + R(0, th0), R(1, 2.4), R(1, 2.4)); } }
+      else if (pat === "우드"){ g.globalAlpha = 0.55; g.fillStyle = "#" + col.clone().lerp(new THREE.Color(dark ? 0x5a3d28 : 0xb98a5a), 0.7).getHexString(); g.fillRect(x0, y0, tw0, th0);
+        for (let i = 0; i < 46; i++){ g.globalAlpha = R(0.05, 0.2); g.strokeStyle = rnd() > 0.4 ? "#3a2412" : "#f1d9b5"; g.lineWidth = R(0.5, 1.8) * ppm / 520; const yy = y0 + R(0, th0); g.beginPath(); g.moveTo(x0, yy); g.bezierCurveTo(x0 + tw0 * .3, yy + R(-6, 6), x0 + tw0 * .7, yy + R(-6, 6), x0 + tw0, yy + R(-3, 3)); g.stroke(); } }
+      g.restore(); g.globalAlpha = 1; }
+    if (size !== "모자이크" && pat === "단색"){ g.globalAlpha = 0.05; g.strokeStyle = dark ? "#fff" : "#000";
       for (let i = 0; i < 3; i++){ g.beginPath(); g.moveTo(x0 + rnd() * pw, y0); g.bezierCurveTo(x0 + rnd() * pw, y0 + ph * .3, x0 + rnd() * pw, y0 + ph * .7, x0 + rnd() * pw, y0 + ph - grout); g.stroke(); }
       g.globalAlpha = 1; }
   }
@@ -374,9 +387,9 @@ function tileMaps(size){
   const out = {n: mk(nc), r: mk(rc)}; mapCache.set(size, out); return out;
 }
 function tileMat(size, hex, w, h, rough = 0.5, ouRaw = 0){
-  const s = sheet(size, hex), m = tileMaps(size), rep = [w / s.w, h / s.h], tw = (TILE[size] || TILE["기타"])[0], ou = ((ouRaw % tw) + tw) % tw;
+  const s = sheet(size, hex, TCUR.pat), m = tileMaps(size), rep = [w / s.w, h / s.h], tw = (TILE[size] || TILE["기타"])[0], ou = ((ouRaw % tw) + tw) % tw;
   const cl = t => { const c = t.clone(); c.needsUpdate = true; c.repeat.set(...rep); c.offset.set(-ou / s.w, 0); return c; }; // 메지라인: 방 전체 격자에 맞춤
-  return new THREE.MeshStandardMaterial({map:cl(s.tex), normalMap:cl(m.n), normalScale:new THREE.Vector2(0.9, 0.9), roughnessMap:cl(m.r), roughness:rough, envMapIntensity:0.75});
+  return new THREE.MeshStandardMaterial({map:cl(s.tex), normalMap:cl(m.n), normalScale:new THREE.Vector2(0.9, 0.9), roughnessMap:cl(m.r), roughness:Math.min(1, rough * ({"유광":0.8, "무광":1.7, "폴리싱":0.3}[size === "모자이크" ? "유광" : TCUR.fin] || 1)), envMapIntensity:({"유광":0.75, "무광":0.4, "폴리싱":1.15}[size === "모자이크" ? "유광" : TCUR.fin] || 0.75)});
 }
 // 둥근 모서리 박스 (가운데 기준)
 function rbox(w, h, d, r, mat, cast = true){
@@ -509,7 +522,8 @@ function buildBath(r, x){
     const tw = rbox(0.28, 0.08, 0.16, 0.03, new THREE.MeshStandardMaterial({color:0xE8E2D6, roughness:0.95})); g.add(at(tw, xt + 0.16, JH + 0.04, back + 0.1));
     g.add(at(rbox(0.26, 0.06, 0.15, 0.025, new THREE.MeshStandardMaterial({color:0xD9D1C2, roughness:0.95})), xt + 0.16, JH + 0.11, back + 0.1));
     if (jx1 > xv){ g.add(at(mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.1, 24), new THREE.MeshStandardMaterial({color:0xf0ede6, roughness:0.6})), xv + vw/2 - 0.06, JH + 0.05, back + 0.1));
-      g.add(at(mesh(new THREE.SphereGeometry(0.075, 20, 14), new THREE.MeshStandardMaterial({color:0x5e7d4f, roughness:0.85})), xv + vw/2 - 0.06, JH + 0.15, back + 0.1)); } }
+      g.add(at(mesh(new THREE.SphereGeometry(0.075, 20, 14), new THREE.MeshStandardMaterial({color:0x5e7d4f, roughness:0.85})), xv + vw/2 - 0.06, JH + 0.15, back + 0.1)); }
+    g.traverse(o => { o.castShadow = false; }); /* 젠다이·소품이 위 벽에 그림자 안 지게 */ }
 
   // 변기 (왼쪽): 원피스 · 투피스 · 비데 일체형 · 벽걸이
   { const g = P("toilet"), z0 = wallZ(xt), Pt = x.prod?.toilet || "원피스", wall = Pt === "벽걸이", bidet = Pt === "비데 일체형", two = Pt === "투피스";
@@ -749,6 +763,7 @@ function mirrorMat(){ if (!ok) return new THREE.MeshBasicMaterial({color:0xcfd6d
 function render3D(){
   if (!ok) return;
   const r = S.active, x = X();
+  TCUR = {pat:x.tpat || "단색", fin:x.tfin || "유광"};
   const nb = isBath(r) ? buildBath(r, x) : buildOther(r, x);
   const all = new THREE.Group(); for (const g of Object.values(nb.parts)) all.add(g);
   if (built) scene.remove(built.all);
