@@ -182,10 +182,10 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:12px;text-align:center;l
     </div>
   </div>
 </div>
-<footer>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301112</span></footer>
+<footer>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301145</span></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "11301112";
+(function(){ var VER = "11301145";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -229,7 +229,7 @@ const SUBL = {"하프 조적":"조적 (하프)","풀 조적":"조적 (풀)","하
 const SUBN = {"하프 조적":"허리 높이 · 벽돌","풀 조적":"천장까지 · 벽돌","세면대까지 조적@젠다이":"변기·세면대 뒤까지만","옆까지 풀 조적@젠다이":"샤워 쪽 옆벽까지 전부 채움","하프 폼@파티션":"허리 높이 + 유리 · 가벼운 판","하프 조적@파티션":"허리 높이 + 유리 · 벽돌","하프 폼":"허리 높이 · 가벼운 판","풀 폼":"천장까지 · 가벼운 판","기존 젠다이":"있는 것 살리기","치마 타일":"앞면 타일 마감","플라스틱":"일반 매립 욕조","타일 싯기":"타일로","대리석 싯기":"대리석으로","샤워 쪽 벽":"유리 안쪽 한 벽","거울장 쪽 벽":"젠다이 있는 안쪽 벽 전체"};
 const floorDemo = x => x.work === "철거 후 시공" && dmIt(x.demo).includes("바닥 철거");
 function optList(r, x){
-  if (isBath(r)) return OPT_BATH.filter(([n]) => (n !== "시다지" || floorDemo(x)) && (n !== "졸리컷" || (x.size !== "300×600" && x.size !== "모자이크" && JOLLY.some(j => x.opts?.[j]))) && (n !== "파티션 선반" || x.opts?.파티션) && (n !== "코너선반" || x.size === "600각" || x.size === "600×1200"));
+  if (isBath(r)) return OPT_BATH.filter(([n]) => (n !== "시다지" || floorDemo(x)) && (n !== "졸리컷" || (x.size !== "300×600" && x.size !== "모자이크" && JOLLY.some(j => x.opts?.[j]))) && (n !== "파티션 선반" || /^풀/.test(String(x.opts?.파티션 || ""))) && (n !== "코너선반" || x.size === "600각" || x.size === "600×1200"));
   if (/베란다|세탁실/.test(r)) return [["걸레받이", x.size === "300각" ? ["300각","300×600"] : [], "벽 아래 띠"],["단(시다지)",[],"턱·단차"],["샷시 아래",[],"창 아래 벽"]];
   if (/현관/.test(r)) return [["걸레받이",[],"벽 아래 띠"],["단(시다지)",[],"현관 턱"]];
   return [];
@@ -400,10 +400,10 @@ function ao(w, h, opacity, radial = false){
 function floorAO(g, W, D, wd = 0.28, op = 0.32){
   const b = ao(W, wd, op); b.rotation.x = -Math.PI/2; b.position.set(0, 0.003, -D/2 + wd/2); g.add(b);
   const l = ao(D, wd, op); l.rotation.set(-Math.PI/2, 0, Math.PI/2); l.position.set(-W/2 + wd/2, 0.003, 0); g.add(l);
-  const r = ao(D, wd, op); r.rotation.set(-Math.PI/2, 0, -Math.PI/2); r.position.set(W/2 - wd/2, 0.003, 0); g.add(r); }
+  /* 오른쪽 벽 쪽 바닥 그림자는 뺌 */ }
 function cornerAO(g, W, D, H){
   const a = ao(H, 0.22, 0.2); a.rotation.z = Math.PI/2; a.position.set(-W/2 + 0.11, H/2, -D/2 + 0.002); g.add(a);
-  const b = ao(H, 0.22, 0.2); b.rotation.z = -Math.PI/2; b.position.set(W/2 - 0.11, H/2, -D/2 + 0.002); g.add(b);
+  /* 오른쪽 안쪽 모서리 그림자는 뺌 */
   const c = ao(W, 0.18, 0.16); c.position.set(0, H - 0.09, -D/2 + 0.002); g.add(c); }
 function blob(g, x, z, w, d, op = 0.5){ const b = ao(w, d, op, true); b.rotation.x = -Math.PI/2; b.position.set(x, 0.004, z); g.add(b); }
 const marbleMat = (w, h) => { const t = marble().clone(); t.needsUpdate = true; t.repeat.set(w / 0.8, h / 0.8); return new THREE.MeshStandardMaterial({map:t, roughness:0.12, envMapIntensity:0.9}); };
@@ -591,7 +591,7 @@ function buildBath(r, x){
     }
 
   // 해바라기 샤워 (샤워 구역 안쪽 벽, 욕조면 오른쪽 벽)
-  { const g = P("shower"), onRight = tub, sx = onRight ? W/2 - 0.03 : (xp + W/2) / 2, sz = onRight ? back + 0.45 : back + 0.035; // 샤워 구역 한가운데, 배수구 바로 위
+  { const g = P("shower"), onRight = false /* 샤워 수전은 욕조가 있어도 젠다이 있는 안쪽 벽에 */, sx = onRight ? W/2 - 0.03 : (tub ? W/2 - TUBW/2 : (xp + W/2) / 2), sz = onRight ? back + 0.45 : back + 0.035; // 샤워 구역 한가운데, 배수구 바로 위
     const col = mesh(new THREE.CylinderGeometry(0.013, 0.013, 1.25, 14), sMat); g.add(at(col, sx, 1.4, sz));
     const arm = mesh(new THREE.CylinderGeometry(0.01, 0.01, onRight ? 0.32 : 0.42, 12), sMat); if (onRight) arm.rotation.z = Math.PI/2; else arm.rotation.x = Math.PI/2;
     g.add(at(arm, onRight ? sx - 0.16 : sx, 2.03, onRight ? sz : sz + 0.21));
