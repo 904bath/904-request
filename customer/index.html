@@ -253,7 +253,7 @@ const X = () => S.spec[S.active];
 // 고른 값 중 더는 안 맞는 것 정리 (업체용 zsNorm과 같은 규칙)
 function norm(r, x){
   x.tfin = x.tfin || "유광"; x.tpat = x.tpat || "단색"; if (isBath(r)) x.prod = Object.assign(blankProd(), x.prod || {});
-  if (isBath(r)){ if (x.size === "모자이크") x.size = "300×600"; if (!FLOOR_SIZES.includes(x.fsize)) x.fsize = FLOOR_AUTO[x.size] || "300각"; if (!x.mcolor) x.mcolor = "charcoal"; }
+  if (isBath(r)){ if (x.size === "모자이크") x.size = "300×600"; if (!FLOOR_SIZES.includes(x.fsize)) x.fsize = FLOOR_AUTO[x.size] || "300각"; if (!x.mcolor) x.mcolor = "charcoal"; x.fcolor = x.color; /* 바닥 색은 벽 색과 같게 */ }
   if (x.method && !methodsFor(r, x).includes(x.method)) x.method = "";
   const ok = new Set(optList(r, x).map(([n]) => n)), o = x.opts;
   for (const k of Object.keys(o)) if (!ok.has(k)) delete o[k];
@@ -704,10 +704,9 @@ function specHTML(){
   }
   // 타일 크기 · 색
   h += q(isFloorZ(r) ? "바닥 타일 크기" : "벽 타일 크기", `<div class="opts">${SIZES(r).map(s => ob(`data-k="size" data-v="${s}"`, x.size === s, `<span class="big">${s}</span>`, SIZE_NOTE[s])).join("")}</div>`);
-  h += q(isFloorZ(r) ? "바닥 타일 색" : "벽 타일 색", `<div class="opts">${Object.entries(COLORS).map(([c, [n, hex]]) => `<button type="button" class="sw" data-k="color" data-v="${c}" aria-pressed="${x.color === c}" title="${n}" aria-label="${n}" style="background:${hex}"></button>`).join("")}</div>`, COLORS[x.color][0]);
+  h += q(isFloorZ(r) ? "바닥 타일 색" : isBath(r) ? "타일 색 (벽·바닥 같은 색)" : "벽 타일 색", `<div class="opts">${Object.entries(COLORS).map(([c, [n, hex]]) => `<button type="button" class="sw" data-k="color" data-v="${c}" aria-pressed="${x.color === c}" title="${n}" aria-label="${n}" style="background:${hex}"></button>`).join("")}</div>`, COLORS[x.color][0]);
   if (isBath(r)){
     h += q("바닥 타일 크기", `<div class="opts">${FLOOR_SIZES.map(s => ob(`data-k="fsize" data-v="${s}"`, x.fsize === s, `<span class="big">${s}</span>`, s === "모자이크" ? "미끄럼 방지" : SIZE_NOTE[s])).join("")}</div>`, FLOOR_AUTO[x.size] ? `벽 ${x.size === "300×600" ? "36" : x.size}이라 ${FLOOR_AUTO[x.size]} · 바꿀 수 있어요` : "");
-    h += q("바닥 타일 색", `<div class="opts">${Object.entries(COLORS).map(([c, [n, hex]]) => `<button type="button" class="sw" data-k="fcolor" data-v="${c}" aria-pressed="${x.fcolor === c}" title="${n}" aria-label="${n}" style="background:${hex}"></button>`).join("")}</div>`, COLORS[x.fcolor][0]);
   }
   // 붙이는 방법 (벽 타일)
   if (!isFloorZ(r)){ const ms = methodsFor(r, x);
