@@ -266,7 +266,8 @@ function norm(r, x){
     if (P.cabinet === "여닫이 거울장") P.cabinet = "여닫이장"; /* 예전 저장값 변환 */
     if (P.cabinet === "원형 거울" || P.cabinet === "LED 거울"){ P.mirror = P.cabinet; P.cabinet = "없음"; }
     if (P.cabinet === "슬라이드장") P.mirror = "없음"; /* 슬라이드장은 거울 포함 */
-    if (P.shower === "매립 레인샤워") P.shower = "해바라기"; /* 시공 안 함 */ }
+    if (P.shower === "매립 레인샤워") P.shower = "해바라기"; /* 시공 안 함 */
+    if (P.toilet === "벽걸이") P.toilet = "원피스"; /* 시공 안 함 */ }
   if (isBath(r)){ if (x.size === "모자이크") x.size = "300×600"; if (!FLOOR_SIZES.includes(x.fsize)) x.fsize = FLOOR_AUTO[x.size] || "300각"; if (!x.mcolor) x.mcolor = "charcoal"; x.fcolor = x.color; /* 바닥 색은 벽 색과 같게 */ }
   if (x.method && !methodsFor(r, x).includes(x.method)) x.method = "";
   const ok = new Set(optList(r, x).map(([n]) => n)), o = x.opts;
@@ -885,7 +886,7 @@ const summary = () => S.rooms.map(zoneText).join("\n") + "\n\n[공정]\n" + proc
 
 /* ═══════════ 제품 고르기 (욕실마다) ═══════════ */
 const PROD = [
-  ["toilet","양변기",[["원피스","일체형 · 가장 많이 써요"],["투피스","물탱크 분리형"],["비데 일체형","전자식 비데"],["벽걸이","벽 매립 · 바닥이 깔끔"]]],
+  ["toilet","양변기",[["원피스","일체형 · 가장 많이 써요"],["투피스","물탱크 분리형"],["비데 일체형","전자식 비데"]]],
   ["basin","세면대",[["긴다리","젠다이에 붙는 다리형"],["반다리","짧은 다리"],["하부장 일체형","아래 수납장"],["탑볼","상판 위에 올리는 볼"]]],
   ["faucet","세면대 수전",[["원홀","기본형"],["높은 원홀","탑볼용 · 모던"],["벽부 매립","벽에서 나오는 수전"]]],
   ["valve","샤워 수전 (물 조절)",[["단일 레버","냉온 한 레버 · 기본"],["온도조절(써모)","다이얼 2개 · 온도 고정"],["매립 플레이트","벽에 납작하게 매립"]]],
@@ -900,9 +901,6 @@ const CATALOG = {
     ["아메리칸스탠다드","초이스 림리스 원피스 C210000C","https://yes365mall.com/product/%EC%95%84%EB%A9%94%EB%A6%AC%EC%B9%B8%EC%8A%A4%ED%83%A0%EB%8B%A4%EB%93%9C-%EC%B4%88%EC%9D%B4%EC%8A%A4-%EB%A6%BC%EB%A6%AC%EC%8A%A4-%EC%9B%90%ED%94%BC%EC%8A%A4-%EC%96%91%EB%B3%80%EA%B8%B0-c210000c/11228"]],
   "toilet|투피스": [["대림바스","투피스 양변기 CC-720","https://prod.danawa.com/info/?pcode=2874261"]],
   "toilet|비데 일체형": [["대림바스","스마트렛 비데일체형 DST-670","https://www.11st.co.kr/products/8394696497"],["대림바스","스마트렛 비데일체형 DST-4501 (림리스)","https://bathnmore.co.kr/product/%EB%8C%80%EB%A6%BC%EB%B0%94%EC%8A%A4-dst-4501-%EB%B9%84%EB%8D%B0%EC%9D%BC%EC%B2%B4%ED%98%95-%EC%96%91%EB%B3%80%EA%B8%B0-%EC%8A%A4%EB%A7%88%ED%8A%B8%EB%A0%9B-%EC%96%91%EB%B3%80%EA%B8%B0-%EC%88%98%EB%8F%99%EA%B0%9C%ED%8F%90-%EC%9E%90%EB%8F%99%EB%AC%BC%EB%82%B4%EB%A6%BC-%EB%B9%84%EB%8D%B0-%EC%9A%95%EC%8B%A4-%ED%99%94%EC%9E%A5%EC%8B%A4-%EB%8C%80%EB%A6%BC-dst4501/8441/"]],
-  "toilet|벽걸이": [["대림바스","벽걸이 치마형 CC-410P","https://bathnmore.co.kr/product/%EB%8C%80%EB%A6%BC%EB%B0%94%EC%8A%A4-cc-410p-%EB%B2%BD%EA%B1%B8%EC%9D%B4%ED%98%95-%EB%B2%BD%EB%B0%B0%EC%88%98-%EC%96%91%EB%B3%80%EA%B8%B0-%EC%B9%98%EB%A7%88%ED%98%95-%EC%96%91%EB%B3%80%EA%B8%B0-cc410p-%EB%A7%A4%EB%A6%BD%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B5%AC%EB%A7%A4-%EB%B3%84%EB%8F%84%EB%AC%B8%EC%9D%98-cc406p%EB%8C%80%EC%B2%B4%ED%92%88/459/"],
-    ["대림바스","벽걸이 치마형 CC-420P","https://bathnmore.co.kr/product/%EB%8C%80%EB%A6%BC%EB%B0%94%EC%8A%A4-cc-420p-%EB%B2%BD%EA%B1%B8%EC%9D%B4%ED%98%95-%EB%B2%BD%EB%B0%B0%EC%88%98-%EC%96%91%EB%B3%80%EA%B8%B0-%EC%B9%98%EB%A7%88%ED%98%95-cc420p-%EB%A7%A4%EB%A6%BD%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B5%AC%EB%A7%A4-%EB%B3%84%EB%8F%84%EB%AC%B8%EC%9D%98-406p%ED%9B%84%EC%86%8D%ED%92%88/7314/"],
-    ["아메리칸스탠다드","스탠리 탱크리스 벽걸이 C337000B","https://bathnmore.co.kr/product/%EC%8A%A4%ED%83%A0%EB%A6%AC%ED%83%B1%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%B2%BD%EA%B1%B8%EC%9D%B4%EC%96%91%EB%B3%80%EA%B8%B0c337000b-6dakjs50d%EC%95%84%EB%A9%94%EB%A6%AC%EC%B9%B8%EC%8A%A4%ED%83%A0%EB%8B%A4%EB%93%9C%EB%B2%BD%EB%B0%B0%EC%88%98%EC%96%91%EB%B3%80%EA%B8%B0%ED%83%B1%ED%81%AC%EB%A6%AC%EC%8A%A4%EC%96%91%EB%B3%80%EA%B8%B0%EC%9A%95%EC%8B%A4%EB%B3%80%EA%B8%B0%ED%99%94%EC%9E%A5%EC%8B%A4%EB%B3%80%EA%B8%B0%EC%8B%A0%EC%A0%9C%ED%92%88/7559/"]],
   "basin|반다리": [["아메리칸스탠다드","플랫 내추럴R 반다리 일체형 C1355","https://prod.danawa.com/info/?pcode=13751024"]],
   "faucet|원홀": [["대림바스","원홀 세면 수전 DL-YL6A10","https://www.navimro.com/g/351546/"],["대림바스","리델 원홀 수전 DSHL-9013 (브러쉬 골드)","https://prod.danawa.com/info/?pcode=10446183"],["대림바스","원홀 자동센서 수전 DL-L8410","https://prod.danawa.com/info/?pcode=16649303"]],
   "shower|해바라기": [["대림바스","선반형 해바라기 샤워기 DL-B7010","https://mall.housemo.co.kr/product/%EB%8C%80%EB%A6%BC%EB%B0%94%EC%8A%A4-%EC%84%A0%EB%B0%98%ED%98%95-%ED%95%B4%EB%B0%94%EB%9D%BC%EA%B8%B0-%EC%83%A4%EC%9B%8C%EA%B8%B0-dl-b7010/279/"]],
