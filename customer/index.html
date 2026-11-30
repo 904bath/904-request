@@ -249,10 +249,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301440</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301450</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "11301440";
+(function(){ var VER = "11301450";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -278,7 +278,7 @@ const ZDIM_STD = {
   outBath:{20:[1.6,2.0],30:[2.0,3.0],40:[3.0,4.0],50:[3.5,4.0]}, inBath:{20:[1.3,1.8],30:[1.5,2.1],40:[2.0,2.8],50:[2.3,3.2]},
   entry:{20:[1.2,1.0],30:[1.5,1.2],40:[2.0,1.5],50:[2.4,1.8]}, laundry:{20:[1.3,2.0],30:[1.5,2.5],40:[1.8,3.0],50:[2.0,3.2]},
   bedVer:{20:[1.2,3.0],30:[1.3,3.5],40:[1.5,4.0],50:[1.6,4.5]}, livVer:{20:[1.4,4.5],30:[1.5,5.5],40:[1.6,6.5],50:[1.7,7.5]}};
-const ZH = 2.3, PY = 3.3058;
+const ZH = 2.2, PY = 3.3058;
 const SIZES = r => isKitchen(r) ? ["300×600","600각","800각","600×1200","모자이크","기타"] : isBath(r) ? ["300×600","600각","600×1200","기타"] : ["300각","600각","600×1200","기타"];
 const SIZE_NOTE = {"300×600":"36 · 가장 많이 써요","600각":"600×600","800각":"800×800","600×1200":"대형 · 줄눈 최소","모자이크":"작은 조각","300각":"300×300","기타":"상담 때 정해요"};
 const FLOOR_SIZES = ["300각","600각","600×1200"];
@@ -544,10 +544,10 @@ function buildBath(r, x){
   GRID = [-W/2, D/2];
   buildRoomShell(W, D, H, (w, h, ou = 0) => tileMat(x.size, wc, w, h, 0.42, ou), (w, h) => tileMat(x.fsize || "300각", fc, w, h, 0.8), parts);
   const tub = !!o.욕조, TUBW = 0.75, SZ = tub ? TUBW : Math.min(1.0, Math.max(0.8, W * 0.36)); // 오른쪽 샤워·욕조 구역 폭
-  const back = -D/2, JD = 0.2, JH = 1.2, /* 1.2m = 300·600 줄눈에 딱 맞는 높이 */ jd = !!o.젠다이, jfull = o.젠다이 === "옆까지 풀 조적";
+  const back = -D/2, JD = 0.2, JH = 1.0, /* 젠다이 높이 1m */ jd = !!o.젠다이, jfull = o.젠다이 === "옆까지 풀 조적";
   const jx0 = -W/2, jx1 = jfull ? W/2 : W/2 - SZ - 0.1; /* 옆까지 풀 조적은 욕조가 있어도 샤워 수전(물 조절) 쪽 끝 벽까지 */
   const wallZ = xx => back + (jd && xx >= jx0 - 0.01 && xx <= jx1 + 0.01 ? JD : 0);
-  const xt = -W/2 + 0.42, vx0 = -W/2 + 0.84, vx1 = W/2 - SZ - (o.파티션 ? 0.16 : 0.08), xv = (vx0 + vx1) / 2, vw = Math.min(0.8, Math.max(0.5, vx1 - vx0 - 0.04));
+  const xt = -W/2 + 0.42, vx0 = -W/2 + 0.84, vx1 = W/2 - SZ - (o.파티션 ? 0.16 : 0.08), xv = (vx0 + vx1) / 2, vw = Math.min(/^(긴다리|반다리)$/.test(x.prod?.basin || "긴다리") ? 0.6 : 0.8, Math.max(0.5, vx1 - vx0 - 0.04)); // 세면대 실제 규격: 긴·반다리 가로 500~600
   const xp = W/2 - SZ - 0.05; // 파티션 자리
   const white = porcelain, sMat = new THREE.MeshStandardMaterial({color:0xf2f4f6, roughness:0.18, metalness:0.8, envMapIntensity:2.2});
   const g0 = P("room");
@@ -607,16 +607,16 @@ function buildBath(r, x){
     const seat = mesh(new THREE.TorusGeometry(0.15, 0.03, 14, 40), white); seat.rotation.x = Math.PI/2; seat.scale.set(1, 1.3, 0.6); g.add(at(seat, xt, 0.425, z0 + 0.43));
     if (Pt === "원피스"){ // 수조와 몸통이 한 덩어리로 이어짐 (이음선 없음)
       g.add(at(rbox(0.32, 0.42, 0.3, 0.07, white), xt, 0.21, z0 + 0.15));
-      g.add(at(rbox(0.38, 0.4, 0.19, 0.06, white), xt, 0.6, z0 + 0.095));
-      g.add(at(rbox(0.385, 0.03, 0.195, 0.012, white), xt, 0.8, z0 + 0.097));
-      g.add(at(mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.012, 20), sMat), xt, 0.82, z0 + 0.097)); }
+      g.add(at(rbox(0.38, 0.38, 0.19, 0.06, white), xt, 0.575, z0 + 0.095));
+      g.add(at(rbox(0.385, 0.03, 0.195, 0.012, white), xt, 0.76, z0 + 0.097));
+      g.add(at(mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.012, 20), sMat), xt, 0.78, z0 + 0.097)); }
     else if (two){ // 수조(위)를 변기 몸통(아래) 뒤에 따로 올림 — 이음선·볼트
       g.add(at(rbox(0.28, 0.4, 0.2, 0.05, white), xt, 0.2, z0 + 0.11));
-      g.add(at(rbox(0.42, 0.37, 0.18, 0.04, white), xt, 0.615, z0 + 0.095));
-      g.add(at(rbox(0.425, 0.03, 0.185, 0.012, white), xt, 0.8, z0 + 0.097));
+      g.add(at(rbox(0.4, 0.34, 0.18, 0.04, white), xt, 0.585, z0 + 0.095));
+      g.add(at(rbox(0.405, 0.03, 0.185, 0.012, white), xt, 0.74, z0 + 0.097));
       g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.012, 0.17), grey), xt, 0.428, z0 + 0.1));
       for (const sx of [-0.12, 0.12]) g.add(at(mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.012, 14), sMat), xt + sx, 0.425, z0 + 0.19));
-      g.add(at(mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.012, 20), sMat), xt, 0.82, z0 + 0.097)); }
+      g.add(at(mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.012, 20), sMat), xt, 0.76, z0 + 0.097)); }
     else if (bidet){ // 비데 일체형: 낮은 수조 + 좌변기 뒤 비데 본체 + 컨트롤 패널
       g.add(at(rbox(0.32, 0.42, 0.3, 0.07, white), xt, 0.21, z0 + 0.15));
       g.add(at(rbox(0.38, 0.3, 0.19, 0.06, white), xt, 0.57, z0 + 0.095));
@@ -637,7 +637,7 @@ function buildBath(r, x){
     if (!jolly.has("비드벽")) beads(g, [[bx - 0.07, h/2, z0 + len, h, "y"], [bx + 0.07, h/2, z0 + len, h, "y"]]); }
 
   // 세면대: 긴다리 세면대(가운데) · 거울 또는 거울장 · 간접등
-  { const g = P("vanity"), z0 = wallZ(xv), sani = pr.sani.on ? pr.sani.항목 : [], top = 0.86, dep = 0.46;
+  { const g = P("vanity"), z0 = wallZ(xv), sani = pr.sani.on ? pr.sani.항목 : [], top = 0.82, dep = 0.43; // 세면대 높이 약 800~850 · 깊이 약 430~450
     const Pb = x.prod?.basin || "긴다리", Pf = x.prod?.faucet || "원홀", tb = Pb === "탑볼", cab = Pb === "하부장 일체형", cabin = tb || cab;
     const cabMat = new THREE.MeshStandardMaterial({color: tb ? 0xC9AE8B : 0xe9e7e1, roughness:0.5}), dk2 = new THREE.MeshStandardMaterial({color:0x2c2c2e, roughness:0.5});
     const wet = new THREE.MeshStandardMaterial({color:0xf3f5f5, roughness:0.06, envMapIntensity:1.2}), bz = z0 + dep/2 + 0.03;
@@ -751,7 +751,7 @@ function buildBath(r, x){
 
   // 해바라기 샤워 (샤워 구역 안쪽 벽, 욕조면 오른쪽 벽)
   { const g = P("shower"), onRight = false /* 샤워 수전은 욕조가 있어도 젠다이 있는 안쪽 벽에 */, sx = onRight ? W/2 - 0.03 : (tub ? W/2 - TUBW/2 : (xp + W/2) / 2), sz = onRight ? back + 0.45 : wallZ(sx) + 0.035; // 샤워 구역 한가운데, 배수구 바로 위
-    const Ps = x.prod?.shower || "해바라기", Pv = x.prod?.valve || "단일 레버", vy = tub ? 0.9 : 1.05, vz = sz;
+    const Ps = x.prod?.shower || "해바라기", Pv = x.prod?.valve || "단일 레버", vy = tub ? 0.9 : (wallZ(sx) > back ? Math.min(1.05, JH - 0.1) : 1.05), vz = sz;
     const wdk = new THREE.MeshStandardMaterial({color:0x2c2c2e, roughness:0.4});
     // 샤워 수전(밸브) — 해바라기와 별개: 물 온도·양을 조절하는 몸통
     if (Pv === "온도조절(써모)"){ g.add(at(rbox(0.26, 0.09, 0.05, 0.02, sMat), sx, vy, vz + 0.025));
