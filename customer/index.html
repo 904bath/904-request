@@ -249,10 +249,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301460</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301470</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "11301460";
+(function(){ var VER = "11301470";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -727,7 +727,7 @@ function buildBath(r, x){
     g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.02, len), sMat), px, y0 + gh, z0 + len/2));
     g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.03, gh, 0.02), sMat), px, y0 + gh/2, z0 + len - 0.01));
     g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.02, len), sMat), px, y0 + 0.01, z0 + len/2)); }
-  else if (o.파티션){ const g = P("파티션"), half = !/^풀/.test(o.파티션 === true ? "하프" : o.파티션), len0 = Math.min(0.95, (D - (wallZ(xp) - back)) * 0.62), ph = half ? 1.2 : H;
+  else if (o.파티션){ const g = P("파티션"), half = !/^풀/.test(o.파티션 === true ? "하프" : o.파티션), len0 = Math.min(0.95, (D - (wallZ(xp) - back)) * 0.62), ph = half ? JH : H; // 하프 파티션 높이 = 젠다이 높이
     // 욕조가 있으면 파티션이 욕조 테두리 위에 올라타 한 라인으로 이어짐 (욕조 치마 바깥면 = 파티션 바깥면)
     const px = tub ? W/2 - TUBW + 0.035 : xp, pt = tub ? 0.07 : 0.1, py0 = tub ? 0.56 : 0, phh = ph - py0, z0 = wallZ(px), len = len0;
     const p = tiledBox(pt, phh, len, x.size, wc, half ? ["left","right","top","front"] : ["left","right","front"], marbleTop, [px, z0 + len/2]); p.position.set(px, py0, z0 + len/2); g.add(p);
