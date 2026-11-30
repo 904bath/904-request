@@ -188,16 +188,14 @@ body{background:var(--bg)}
 footer{margin-top:8px;padding:22px 0 44px;border-top:1.5px dashed var(--ink);font-family:var(--fx);letter-spacing:.14em;font-size:10.5px;font-weight:700;color:var(--muted)}
 .toast{border-radius:8px}
 
-/* ---- 체크(타일 줄눈) 무늬: 견적서 머리와 같은 배경 ---- */
-.topband{background:#fff url(check.png) repeat;background-size:130px 130px;border-bottom:4px solid var(--ink)}
+/* ---- 체크(타일 줄눈) 무늬: 견적서 머리와 같은 무늬를 페이지 전체 배경으로 ---- */
+html{background:#F6F7F8} body{background:transparent!important;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(check.png) repeat;background-size:130px 130px;opacity:.22;pointer-events:none}
+.topband{background:#fff;border-bottom:4px solid var(--ink)}
 .topband .top{border-bottom:0;padding:14px 0}
-.topband .top img,:root:not([data-theme="light"]) .topband .top img{height:84px;width:auto}
-.hero{position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:0;top:0;bottom:0;width:42%;opacity:.6;background:url(check.png) repeat;background-size:130px 130px;-webkit-mask-image:linear-gradient(to left,#000 10%,transparent);mask-image:linear-gradient(to left,#000 10%,transparent);pointer-events:none;z-index:0}
-.hero>*{position:relative;z-index:1}
-@media (max-width:700px){ .hero::after{width:60%;opacity:.7} .topband .top img{height:68px} }
-footer{background:#fff url(check.png) repeat;background-size:130px 130px;border-top:4px solid var(--ink);margin-top:20px;padding:26px 16px 44px}
-footer span#ver{background:#fff;padding:1px 6px;border-radius:4px}
+.topband .top img,:root:not([data-theme="light"]) .topband .top img{height:76px;width:auto}
+@media (max-width:700px){ .topband .top img{height:62px} }
+footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;padding:22px 16px 44px}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -251,10 +249,10 @@ footer span#ver{background:#fff;padding:1px 6px;border-radius:4px}
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301150</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301200</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "11301150";
+(function(){ var VER = "11301200";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -265,6 +263,7 @@ footer span#ver{background:#fff;padding:1px 6px;border-radius:4px}
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { Reflector } from "three/addons/objects/Reflector.js";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -363,12 +362,12 @@ try { if (!USE3D) throw 0;
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1.25;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = false; /* 그림자는 전부 끔 */ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   view.prepend(renderer.domElement);
 } catch(e){ ok = false; }
 let keyLight;
 if (ok){
-  scene = new THREE.Scene();
+  scene = new THREE.Scene(); scene.background = new THREE.Color(0xF4F5F7);
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
   camera = new THREE.PerspectiveCamera(48, 1, 0.05, 60);
   controls = new OrbitControls(camera, renderer.domElement);
@@ -482,15 +481,15 @@ function ao(w, h, opacity, radial = false){
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map:aoTex(radial), transparent:true, opacity, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-2}));
   m.renderOrder = 2; return m; }
 // 바닥 위, 벽에 붙은 쪽이 진하게
-function floorAO(g, W, D, wd = 0.28, op = 0.32){
+function floorAO(g, W, D, wd = 0.28, op = 0.32){ return; /* 그림자 없음 */
   const b = ao(W, wd, op); b.rotation.x = -Math.PI/2; b.position.set(0, 0.003, -D/2 + wd/2); g.add(b);
   /* 왼쪽·오른쪽 벽 쪽 바닥 그림자는 뺌 */
   /* 오른쪽 벽 쪽 바닥 그림자는 뺌 */ }
-function cornerAO(g, W, D, H){
+function cornerAO(g, W, D, H){ return; /* 그림자 없음 */
   const a = ao(H, 0.22, 0.2); a.rotation.z = Math.PI/2; a.position.set(-W/2 + 0.11, H/2, -D/2 + 0.002); g.add(a);
   /* 오른쪽 안쪽 모서리 그림자는 뺌 */
   const c = ao(W, 0.18, 0.16); c.position.set(0, H - 0.09, -D/2 + 0.002); g.add(c); }
-function blob(g, x, z, w, d, op = 0.5){ const b = ao(w, d, op, true); b.rotation.x = -Math.PI/2; b.position.set(x, 0.004, z); g.add(b); }
+function blob(g, x, z, w, d, op = 0.5){ return; /* 바닥 그림자 없음 */ const b = ao(w, d, op, true); b.rotation.x = -Math.PI/2; b.position.set(x, 0.004, z); g.add(b); }
 const marbleMat = (w, h) => { const t = marble().clone(); t.needsUpdate = true; t.repeat.set(w / 0.8, h / 0.8); return new THREE.MeshStandardMaterial({map:t, roughness:0.12, envMapIntensity:0.9}); };
 const paint = new THREE.MeshStandardMaterial({color:0xf2f0eb, roughness:0.92});
 const plane = (w, h, mat) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.receiveShadow = true; return m; };
@@ -524,6 +523,7 @@ function buildRoomShell(W, D, H, wallMat, floorMat, parts){
   const back = plane(W, H, wallMat(W, H)); back.position.set(0, H/2, -D/2); g.add(back);
   const lw = plane(D, H, wallMat(D, H, 0)); lw.rotation.y = Math.PI/2; lw.position.set(-W/2, H/2, 0); g.add(lw);
   const rw = plane(D, H, wallMat(D, H, D)); rw.rotation.y = -Math.PI/2; rw.position.set(W/2, H/2, 0); g.add(rw); // 오른쪽 벽은 시작점이 뒤쪽이라 D만큼 줄눈 보정
+  const fw = plane(W, H, wallMat(W, H)); fw.rotation.y = Math.PI; fw.position.set(0, H/2, D/2); g.add(fw); // 앞벽: 한쪽 면만 그려서 앞에선 안 보이고 거울에만 비침
   const fl = plane(W, D, floorMat(W, D)); fl.rotation.x = -Math.PI/2; g.add(fl);
   const ce = plane(W, D, new THREE.MeshStandardMaterial({color:0xf5f5f3, roughness:0.85})); ce.rotation.x = Math.PI/2; ce.position.y = H; g.add(ce);
   floorAO(g, W, D); cornerAO(g, W, D, H);
@@ -674,6 +674,7 @@ function buildBath(r, x){
       g.add(at(mesh(new THREE.BoxGeometry(0.012, 0.012, 0.08), sMat), fx + 0.035, ftop + 0.16 * k, fz - 0.01)); }
     g.add(at(mesh(new THREE.CylinderGeometry(0.025, 0.022, 0.09, 20), new THREE.MeshStandardMaterial({color:0xd8d4cc, roughness:0.3})), xv - vw/2 + 0.08, ftop + 0.045, z0 + 0.12)); // 컵
     const mirMat = mirrorMat();
+    const refl = (w, h, rx, ry, rz, circle) => { if (!ok) return; const r = new Reflector(circle ? new THREE.CircleGeometry(w/2, 48) : new THREE.PlaneGeometry(w, h), {textureWidth:768, textureHeight:768, color:0xf2f6f8, clipBias:0.003}); r.position.set(rx, ry, rz); g.add(r); }; // 진짜 거울 반사
     const my = jd && jx1 >= xv ? Math.max(1.55, JH + 0.5) : 1.5;
     // 거울과 수납장은 따로 · 슬라이드장은 거울 일체라 젠다이 위 벽을 거의 다 채움 (규격: 가로 1200~1500 · 높이 800 · 깊이 190)
     { const Pm = x.prod?.mirror || "사각 거울", Pc = x.prod?.cabinet || "없음", bead = !!o.비드벽,
@@ -683,18 +684,18 @@ function buildBath(r, x){
         const x0 = -W/2 + (bead ? 0.19 : 0.1), x1 = xp - 0.08, cw = Math.min(1.5, Math.max(0.7, x1 - x0)), cx = x0 + cw/2, ch = 0.8, dp = 0.19;
         const bot = Math.min((jd ? JH : top) + 0.25, H - 0.08 - ch), cy = bot + ch/2, fz = back + dp, dw = cw * 0.54;
         g.add(at(rbox(cw, ch, dp, 0.012, body), cx, cy, back + dp/2));
-        box(dw, ch - 0.03, 0.005, mirMat, cx - cw * 0.23, cy, fz + 0.004); box(dw, ch - 0.03, 0.005, mirMat, cx + cw * 0.23, cy, fz + 0.016);
+        refl(dw, ch - 0.03, cx - cw * 0.23, cy, fz + 0.007); refl(dw, ch - 0.03, cx + cw * 0.23, cy, fz + 0.019);
         box(cw - 0.01, 0.02, 0.045, dark, cx, cy + ch/2 - 0.012, fz + 0.012); box(cw - 0.01, 0.02, 0.045, dark, cx, cy - ch/2 + 0.012, fz + 0.012);
         box(0.012, 0.2, 0.012, sMat, cx + cw * 0.23 - dw/2 + 0.02, cy, fz + 0.026); }
       else {
         if (Pm === "원형 거울"){ const rr = Math.min(0.34, vw * 0.5 + 0.04);
-          const disc = new THREE.Mesh(new THREE.CylinderGeometry(rr, rr, 0.004, 48), mirMat); disc.rotation.x = Math.PI/2; g.add(at(disc, xv, my, back + 0.03));
+          refl(rr * 2, rr * 2, xv, my, back + 0.03, true);
           g.add(at(new THREE.Mesh(new THREE.TorusGeometry(rr + 0.006, 0.008, 10, 48), dark), xv, my, back + 0.026)); }
         else if (Pm === "LED 거울"){ const lw = Math.min(vw + 0.06, 0.8), lh = 0.8;
-          box(lw + 0.04, lh + 0.04, 0.02, body, xv, my, back + 0.01); box(lw, lh, 0.004, mirMat, xv, my, back + 0.022);
+          box(lw + 0.04, lh + 0.04, 0.02, body, xv, my, back + 0.01); refl(lw, lh, xv, my, back + 0.025);
           for (const [w, h, px, py] of [[lw + 0.04, 0.012, 0, lh/2 + 0.008], [lw + 0.04, 0.012, 0, -lh/2 - 0.008], [0.012, lh + 0.04, lw/2 + 0.008, 0], [0.012, lh + 0.04, -lw/2 - 0.008, 0]]) box(w, h, 0.006, glow, xv + px, my + py, back + 0.024); }
         else if (Pm === "사각 거울"){ const mw = Math.min(vw, 0.7);
-          g.add(at(rbox(mw + 0.02, 0.82, 0.025, 0.01, dark), xv, my, back + 0.013)); box(mw, 0.8, 0.004, mirMat, xv, my, back + 0.028); }
+          g.add(at(rbox(mw + 0.02, 0.82, 0.025, 0.01, dark), xv, my, back + 0.013)); refl(mw, 0.8, xv, my, back + 0.031); }
         if (Pc === "플랩장" || Pc === "여닫이장"){ // 변기 위 벽 수납장 (거울과 따로)
           const cw = 0.55, ch = Pc === "플랩장" ? 0.5 : 0.8, cx = xt + (bead ? 0.08 : 0), cy = (my + 0.41) - ch/2, /* 거울 윗선에 맞춤 */ dp = Pc === "플랩장" ? 0.18 : 0.15, fz = back + dp;
           g.add(at(rbox(cw, ch, dp, 0.01, body), cx, cy, back + dp/2));
