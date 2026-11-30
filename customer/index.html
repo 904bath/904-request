@@ -182,10 +182,10 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:12px;text-align:center;l
     </div>
   </div>
 </div>
-<footer>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301012</span></footer>
+<footer>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301030</span></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "11301012";
+(function(){ var VER = "11301030";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -534,10 +534,28 @@ function buildBath(r, x){
     g.add(at(mesh(new THREE.CylinderGeometry(0.025, 0.022, 0.09, 20), new THREE.MeshStandardMaterial({color:0xd8d4cc, roughness:0.3})), xv - vw/2 + 0.08, top + 0.045, z0 + 0.12)); // 컵
     const mirMat = mirrorMat();
     const my = jd && jx1 >= xv ? Math.max(1.55, JH + 0.5) : 1.5;
-    if (sani.includes("거울장·수납장")){ const mw = Math.min(vw + 0.1, 0.9), cab = rbox(mw, 0.7, 0.14, 0.01, new THREE.MeshStandardMaterial({color:0xf3f2ee, roughness:0.35}));
-      g.add(at(cab, xv, my, back + 0.07)); g.add(at(new THREE.Mesh(new THREE.BoxGeometry(mw/2 - 0.012, 0.68, 0.004), mirMat), xv - mw/4, my, back + 0.142)); g.add(at(new THREE.Mesh(new THREE.BoxGeometry(mw/2 - 0.012, 0.68, 0.004), mirMat), xv + mw/4, my, back + 0.142)); }
-    else { const mw = Math.min(vw, 0.7); g.add(at(rbox(mw + 0.02, 0.82, 0.025, 0.01, new THREE.MeshStandardMaterial({color:0x2c2c2e, roughness:0.4})), xv, my, back + 0.013));
-      g.add(at(new THREE.Mesh(new THREE.BoxGeometry(mw, 0.8, 0.004), mirMat), xv, my, back + 0.028)); }
+    // 거울장: 고른 종류(여닫이·슬라이드·플랩·원형·LED)대로 보여줌
+    { const ct = x.prod?.cabinet || "여닫이 거울장", mw = Math.min(vw + 0.1, 0.9), ch = 0.7, body = new THREE.MeshStandardMaterial({color:0xf3f2ee, roughness:0.35}), dark = new THREE.MeshStandardMaterial({color:0x2c2c2e, roughness:0.4}), fz = back + 0.142;
+      const box = (w, h, d, mat, px, py, pz) => g.add(at(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat), px, py, pz));
+      if (ct === "원형 거울"){ const rr = Math.min(0.34, vw * 0.5 + 0.04);
+        const disc = new THREE.Mesh(new THREE.CylinderGeometry(rr, rr, 0.004, 48), mirMat); disc.rotation.x = Math.PI/2; g.add(at(disc, xv, my, back + 0.03));
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(rr + 0.006, 0.008, 10, 48), dark); g.add(at(ring, xv, my, back + 0.026)); }
+      else if (ct === "LED 거울"){ const lw = Math.min(vw + 0.06, 0.8), lh = 0.8;
+        box(lw + 0.04, lh + 0.04, 0.02, body, xv, my, back + 0.01);
+        box(lw, lh, 0.004, mirMat, xv, my, back + 0.022);
+        for (const [w, h, px, py] of [[lw + 0.04, 0.012, 0, lh/2 + 0.008], [lw + 0.04, 0.012, 0, -lh/2 - 0.008], [0.012, lh + 0.04, lw/2 + 0.008, 0], [0.012, lh + 0.04, -lw/2 - 0.008, 0]]) box(w, h, 0.006, glow, xv + px, my + py, back + 0.024); }
+      else { g.add(at(rbox(mw, ch, 0.14, 0.01, body), xv, my, back + 0.07));
+        for (const [w, h, px, py] of [[mw, 0.014, 0, ch/2 - 0.007], [mw, 0.014, 0, -ch/2 + 0.007], [0.014, ch, mw/2 - 0.007, 0], [0.014, ch, -mw/2 + 0.007, 0]]) box(w, h, 0.01, sMat, xv + px, my + py, back + 0.14);
+        if (ct === "슬라이드장"){ const dw = mw * 0.56;
+          box(dw, ch - 0.02, 0.004, mirMat, xv - (mw - dw)/2 + 0.005, my, fz + 0.002); box(dw, ch - 0.02, 0.004, mirMat, xv + (mw - dw)/2 - 0.005, my, fz + 0.022);
+          box(mw - 0.01, 0.02, 0.04, dark, xv, my + ch/2 - 0.012, fz + 0.012); box(mw - 0.01, 0.02, 0.04, dark, xv, my - ch/2 + 0.012, fz + 0.012);
+          box(0.01, 0.16, 0.012, sMat, xv + 0.005, my, fz + 0.02); }
+        else if (ct === "플랩장"){ const fg = new THREE.Group(); fg.position.set(xv, my + ch/2, fz); fg.rotation.x = -0.32;
+          const door = new THREE.Mesh(new THREE.BoxGeometry(mw - 0.02, ch - 0.02, 0.004), mirMat); door.position.set(0, -ch/2, 0.002); fg.add(door);
+          const lip = new THREE.Mesh(new THREE.BoxGeometry(mw * 0.5, 0.012, 0.012), sMat); lip.position.set(0, -ch + 0.016, 0.01); fg.add(lip); g.add(fg);
+          box(mw - 0.04, ch - 0.06, 0.004, dark, xv, my, fz - 0.004); box(mw - 0.02, 0.016, 0.016, sMat, xv, my + ch/2 - 0.006, fz); }
+        else { box(mw/2 - 0.012, ch - 0.02, 0.004, mirMat, xv - mw/4, my, fz); box(mw/2 - 0.012, ch - 0.02, 0.004, mirMat, xv + mw/4, my, fz);
+          box(0.006, ch - 0.02, 0.006, dark, xv, my, fz); box(0.008, 0.12, 0.012, sMat, xv - 0.02, my, fz + 0.008); box(0.008, 0.12, 0.012, sMat, xv + 0.02, my, fz + 0.008); } } }
     if (sani.includes("간접등")){ g.add(at(new THREE.Mesh(new THREE.BoxGeometry(vw - 0.1, 0.008, 0.02), glow), xv, top - 0.145, z0 + dep - 0.1));
       const gl = new THREE.PointLight(0xffe2b8, 1.4, 1.6); gl.position.set(xv, top - 0.2, z0 + dep/2); g.add(gl);
       g.add(at(new THREE.Mesh(new THREE.BoxGeometry(Math.min(vw, 0.7), 0.008, 0.008), glow), xv, my - 0.43, back + 0.02)); }
@@ -753,7 +771,7 @@ function procHTML(){
   h += card("wp", "방수", P.wp.on ? "철거 내용에 맞춰" : "욕실 바닥 방수", `<div class="auto">${wpLines.length ? wpLines.join("<br>") : "욕실을 고르면 철거 내용에 맞춰 정해져요."}</div>`);
   h += `<div class="proc on"><button type="button" disabled style="cursor:default"><i>✓</i><b>타일</b><span>${P.tile.메지}</span></button><div class="pin">${q("메지(줄눈)", `<div class="opts">${ob(`data-pv="tile|메지|일반 메지"`, P.tile.메지 === "일반 메지", "일반 메지", "기본")}${ob(`data-pv="tile|메지|케라폭시"`, P.tile.메지 === "케라폭시", "케라폭시", "곰팡이·오염에 강함")}</div>`, "", true)}</div></div>`;
   h += card("sani", "도기 세팅", P.sani.on ? (P.sani.항목.join("·") || "고르기") : "변기·세면대·수전 달기",
-    q("항목", `<div class="opts">${SANI.map(v => ob(`data-sani="${v}"`, P.sani.항목.includes(v), v, v === "거울장·수납장" || v === "간접등" ? "3D에 보여요" : "")).join("")}</div>`, "여러 개", true));
+    q("항목", `<div class="opts">${SANI.map(v => ob(`data-sani="${v}"`, P.sani.항목.includes(v), v, v === "간접등" ? "3D에 보여요" : "")).join("")}</div>`, "여러 개", true));
   h += card("dome", "돔천장", P.dome.on ? `${P.dome.천장} · 매립등 ${P.dome.매립등}` : "천장·조명·환풍기",
     q("천장", sel("dome", "천장", ["SMC 돔","일반 천장재"]), "", true) + q("매립등", sel("dome", "매립등", ["2인치","6인치","없음"])) + q("추가", ob(`data-pv="dome|환풍기|t"`, P.dome.환풍기, "환풍기(휴젠트)", "", false, "opt add")));
   h += card("etc", "기타", P.etc.on ? (P.etc.note ? "적음" : "적어 주세요") : "그 밖에 필요한 것",
