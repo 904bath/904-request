@@ -240,10 +240,10 @@ footer{margin-top:8px;padding:22px 0 44px;border-top:1.5px dashed var(--ink);fon
     </div>
   </div>
 </div>
-<footer>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301130</span></footer>
+<footer>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301140</span></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "11301130";
+(function(){ var VER = "11301140";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -815,9 +815,14 @@ function buildOther(r, x){
 let built = null, prevKey = "", prevSig = {}, anims = [];
 // 거울: 방을 한 번 찍어 반사로 씀 (바뀔 때만)
 let cubeRT = null, cubeCam = null, mirrors = [];
-function mirrorMat(){ if (!ok) return new THREE.MeshBasicMaterial({color:0xcfd6dc});
-  if (!cubeRT){ cubeRT = new THREE.WebGLCubeRenderTarget(256); cubeRT.texture.colorSpace = THREE.SRGBColorSpace; cubeCam = new THREE.CubeCamera(0.05, 20, cubeRT); scene.add(cubeCam); }
-  const m = new THREE.MeshBasicMaterial({envMap:cubeRT.texture, color:0xe9eef1}); mirrors.push(m); return m; }
+let mirTex = null;
+function mirrorMat(){ // 거울: 회색 반사 대신 밝은 은빛 유리 + 비스듬한 빛 줄기
+  if (!mirTex){ const c = document.createElement("canvas"); c.width = 256; c.height = 512; const g = c.getContext("2d");
+    const gr = g.createLinearGradient(0, 0, 256, 512); gr.addColorStop(0, "#f7fafc"); gr.addColorStop(0.5, "#e6eef3"); gr.addColorStop(1, "#d3dee6"); g.fillStyle = gr; g.fillRect(0, 0, 256, 512);
+    g.fillStyle = "rgba(255,255,255,0.55)"; g.beginPath(); g.moveTo(40, 0); g.lineTo(110, 0); g.lineTo(-10, 512); g.lineTo(-80, 512); g.fill();
+    g.fillStyle = "rgba(255,255,255,0.35)"; g.beginPath(); g.moveTo(150, 0); g.lineTo(175, 0); g.lineTo(55, 512); g.lineTo(30, 512); g.fill();
+    mirTex = new THREE.CanvasTexture(c); mirTex.colorSpace = THREE.SRGBColorSpace; }
+  return new THREE.MeshBasicMaterial({map:mirTex}); }
 function render3D(){
   if (!ok) return;
   const r = S.active, x = X();
