@@ -136,22 +136,22 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:12px;text-align:center;l
 <div class="wrap">
   <div class="top"><img src="../logo-t.png" alt="90.4 BATH INTERIOR DESIGN"><a href="#form">견적 요청 ↓</a></div>
   <section class="hero">
-    <span class="tag">REAL BATH PHOTOS</span>
-    <h1>우리 집 욕실,<br><em>미리 보고</em> 견적 받기</h1>
-    <p>시공할 곳을 고르고 타일, 젠다이, 욕조, 파티션부터 변기·세면대·수전·욕실장까지 골라 보세요. 고르는 대로 비슷한 실제 욕실 사진을 보여드려요.</p>
+    <span class="tag">3D BATH PREVIEW</span>
+    <h1>우리 집 욕실,<br><em>3D로 미리 보고</em> 견적 받기</h1>
+    <p>시공할 곳을 고르고 타일, 젠다이, 욕조, 파티션부터 변기·세면대·수전·욕실장까지 골라 보세요. 고르는 대로 3D 욕실이 바로 바뀌어요. 손가락으로 돌려서 볼 수 있어요.</p>
   </section>
 
   <div class="grid">
     <div class="stage">
       <div class="view" id="view">
         <div class="vtabs" id="vtabs"></div>
-        <div class="vbtns" hidden><button type="button" class="ibtn" id="reset">정면으로</button></div>
+        <div class="vbtns"><button type="button" class="ibtn" id="reset">정면으로</button></div>
         <div class="case" id="case"></div>
         <div class="pop" id="pop"></div>
-        <div class="hint" id="hint" hidden></div>
+        <div class="hint" id="hint">끌어서 돌려 보세요</div>
         <div class="chips" id="chips"></div>
       </div>
-      <p class="note" id="caseNote">고른 내용과 가장 비슷한 욕실 사진을 보여드려요.</p>
+      <p class="note" id="caseNote">3D는 이해를 돕는 그림이에요. 실제 시공은 상담 후 정해져요.</p>
     </div>
 
     <div class="panel">
@@ -270,7 +270,7 @@ function wpFor(r){ const x = S.spec[r]; if (!x || !isBath(r)) return null;
 
 /* ═══════════ 3D ═══════════ */
 const view = $("#view");
-const USE3D = false; // 실제 사진 방식 · 3D 다시 쓰려면 true
+const USE3D = true; // 3D 미리보기 · 3D가 안 열리는 기기에서만 비슷한 실제 사진으로 대신 보여줌
 let renderer, scene, camera, controls, ok = true;
 try { if (!USE3D) throw 0;
   renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
@@ -280,7 +280,7 @@ try { if (!USE3D) throw 0;
   renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1.25;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   view.prepend(renderer.domElement);
-} catch(e){ ok = false; if (USE3D) view.insertAdjacentHTML("beforeend", `<div class="nogl">이 기기에선 3D 미리보기가 안 열려요.<br>선택은 그대로 하실 수 있어요.</div>`); }
+} catch(e){ ok = false; }
 let keyLight;
 if (ok){
   scene = new THREE.Scene();
@@ -848,7 +848,7 @@ function matches(r){ const w = want(r), k = zoneKind(r);
     for (const [t, wt] of Object.entries(W8)){ if (!(t in (c.tags || {}))) continue; const a = c.tags[t] ?? null, b = w[t] ?? null; if (a === b) sc += wt; else if (wt >= 2) diff.push(TAGL[t](a)); }
     return {c, sc: sc + (c.ref ? 0 : 0.5), diff}; }).sort((a, b) => b.sc - a.sc); }
 function renderCase(){
-  const el = $("#case"); if (!el) return; const r = S.active, m = matches(r);
+  const el = $("#case"); if (!el || ok) return; const r = S.active, m = matches(r);
   const key = r + JSON.stringify(want(r)); if (key !== caseKey){ caseKey = key; caseIdx = 0; }
   if (!m.length){ el.innerHTML = `<div class="empty"><div><b>비슷한 시공 사례 준비 중</b>${esc(r)} 사진을 모으고 있어요.<br>고르신 내용 그대로 견적을 보내 주시면<br>904가 비슷한 사례를 따로 보내 드려요.</div></div>`; $("#caseNote").textContent = "고른 내용과 가장 비슷한 904 실제 시공 사진을 보여드려요."; return; }
   const i = Math.min(caseIdx, m.length - 1), it = m[i];
