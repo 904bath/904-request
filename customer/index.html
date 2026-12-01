@@ -271,10 +271,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011127</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011140</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12011127";
+(function(){ var VER = "12011140";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -311,13 +311,13 @@ const isPart = r => isBath(r) && (((S.spec[r]?.scope || []).length > 0) || !!S.s
 const PRESETS = {
   "기본형":{work:"덧방", note:"덧방 · 36 화이트 · 젠다이 · 유리 부스", size:"300×600", tile:"wgl", opts:{젠다이:"세면대까지 조적"},
     prod:{toilet:"원피스", basin:"긴다리", faucet:"원홀", valve:"단일 레버", shower:"해바라기", mirror:"사각 거울", cabinet:"플랩장", finish:"크롬"}, 메지:"일반 메지", 간접등:false, 등:"6인치"},
-  "고급형":{note:"600각 스톤 · 하프 파티션 · 케라폭시", size:"600각", tile:"lgstone", opts:{젠다이:"세면대까지 조적", 파티션:"하프 조적", 코너선반:"타일 수제", 졸리컷:["젠다이","파티션"]},
+  "고급형":{work:"덧방", note:"덧방 · 600각 스톤 · 하프 파티션 · 케라폭시", size:"600각", tile:"lgstone", opts:{젠다이:"세면대까지 조적", 파티션:"하프 조적", 코너선반:"타일 수제", 졸리컷:["젠다이","파티션"]},
     prod:{toilet:"원피스", basin:"하부장 일체형", faucet:"원홀", valve:"온도조절(써모)", shower:"해바라기", mirror:"LED 거울", cabinet:"플랩장", finish:"건메탈"}, 메지:"케라폭시", 간접등:true, 등:"2인치"},
-  "하이엔드형":{note:"600×1200 대리석 · 풀 젠다이 · 니치", size:"600×1200", tile:"calacatta", opts:{젠다이:"옆까지 풀 조적", 파티션:"풀 조적", "파티션 선반":true, 코너선반:"타일 수제", 졸리컷:["젠다이","파티션"]},
+  "하이엔드형":{work:"덧방", note:"덧방 · 600×1200 대리석 · 풀 젠다이 · 니치", size:"600×1200", tile:"calacatta", opts:{젠다이:"옆까지 풀 조적", 파티션:"풀 조적", "파티션 선반":true, 코너선반:"타일 수제", 졸리컷:["젠다이","파티션"]},
     prod:{toilet:"비데 일체형", basin:"타일 세면대", faucet:"벽부 매립", valve:"매립 플레이트", shower:"해바라기", mirror:"없음", cabinet:"와이드 플랩장", finish:"무광 블랙"}, 메지:"케라폭시", 간접등:true, 등:"2인치"}
 };
 function applyPreset(r, name){ const pz = PRESETS[name], x = S.spec[r]; if (!pz || !x) return;
-  x.work = pz.work || "철거 후 시공"; x.demo = x.work === "철거 후 시공" ? [DM_ALL] : []; S.proc.demo.on = S.proc.wp.on = x.work === "철거 후 시공"; x.scope = []; x.scopeNote = ""; x.size = pz.size; x.fsize = FLOOR_AUTO[pz.size] || "300각";
+  x.work = pz.work || "덧방"; x.demo = x.work === "철거 후 시공" ? [DM_ALL] : []; S.proc.demo.on = S.proc.wp.on = x.work === "철거 후 시공"; x.scope = []; x.scopeNote = ""; x.size = pz.size; x.fsize = FLOOR_AUTO[pz.size] || "300각";
   const t = TILES.find(v => v[0] === pz.tile); if (t){ x.tile = t[0]; x.color = t[3]; x.tpat = t[4]; x.tfin = t[5]; }
   x.opts = JSON.parse(JSON.stringify(pz.opts)); x.prod = Object.assign(blankProd(), x.prod || {}, pz.prod, {model:{}}); x.preset = name; x.fix = "새로 사요";
   S.proc.tile.메지 = pz.메지; S.proc.sani.on = true; S.proc.dome.on = true; S.proc.dome.매립등 = pz.등 || "6인치"; const a = S.proc.sani.항목.filter(v => v !== "간접등"); S.proc.sani.항목 = pz.간접등 ? [...new Set([...a, "간접등"])] : a; }
