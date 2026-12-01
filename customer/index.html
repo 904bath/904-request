@@ -270,10 +270,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011223</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011228</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12011223";
+(function(){ var VER = "12011228";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -1270,7 +1270,7 @@ let PRICE = null;
 fetch("prices.json?" + Date.now(), {cache:"no-store"}).then(r => r.json()).then(j => { PRICE = j; renderEst(); }).catch(() => {});
 function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add = (a, b) => [a[0] + b[0], a[1] + b[1]], Z = [0, 0];
   const bt = PRICE["욕실 기본"] || {}, tt = PRICE["욕실 타일 추가"] || {}, ot = PRICE["욕실 추가 항목"] || {}, pt = PRICE["함께 할 공사 추가"] || {}, zt = PRICE["다른 구역"] || {};
-  let tot = [0, 0];
+  let tot = [0, 0]; const NEGO = new Set();
   for (const r of S.rooms){ const x = S.spec[r]; if (!x || isPart(r)) continue; let sum = [0, 0]; const items = [];
     const put = (label, v) => { if (!v) return; sum = add(sum, v); if (v[0] || v[1]) items.push([label, v]); };
     if (isBath(r)){ const w = x.work || "잘 모르겠어요", dt = PRICE["철거 후 시공 추가"] || {}, dj = x.preset === "직접" && !!x.picked, pk = x.picked || {}; /* 직접 고르기: 손님이 고른 것만 금액에 넣음 (아무것도 안 고르면 0원) */
@@ -1281,10 +1281,9 @@ function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add 
       else if (w === "잘 모르겠어요"){ const a1 = dt["철거 (폐기물 포함)"], a2 = dt["방수 (액방·도막 1차·2차)"]; if (a1 && a2) put("철거·방수 (상담)", [0, a1[1] + a2[1]]); }
       for (const [n, v] of Object.entries(x.opts || {})){ if (Array.isArray(v) && !v.length) continue; const k = typeof v === "string" ? `${n}|${v}` : n; put(typeof v === "string" ? `${n} (${v})` : n, ot[k] || ot[n]); }
       if (P.tile.메지 === "케라폭시") put("케라폭시", pt["케라폭시 (욕실 칸마다)"]);
-      if (P.sani.on) put("도기 세팅", pt["도기 세팅 (칸마다)"]);
-      if (P.sani.on && x.fix !== "있던 거 다시 달아요" && !(x.preset === "직접" && !x.fix) && x.prod){ const ft = PRICE["도기·수전 새로 살 때 (고른 제품별)"] || {}, X2 = x.prod; // 새로 사면 고른 제품값
-        for (const [k, l] of [["toilet","양변기"],["basin","세면대"],["faucet","세면대 수전"],["valve","샤워 수전"],["shower","샤워기"],["mirror","거울"],["cabinet","수납장"]]) if (!dj || pk["prod:" + k]) put(`${l} ${X2[k]}`, ft[`${l}|${X2[k]}`]);
-        if ((X2.acc || []).length) put("악세사리", ft["악세사리 (한 세트)"]); }
+      { const ft = PRICE["도기 바꿀 때 추가 (기본 도기·악세사리는 기본 금액에 포함)"] || {}, X2 = x.prod || {}; // 기본 도기는 기본 금액에 포함 · 바꾼 것만 추가
+        if (x.fix !== "있던 거 다시 달아요") for (const [k, l] of [["toilet","양변기"],["basin","세면대"]]) if (!dj || pk["prod:" + k]) put(`${l} ${X2[k]}`, ft[`${l}|${X2[k]}`]);
+        if (X2.faucet === "벽부 매립" || X2.valve === "매립 플레이트" || X2.basin === "타일 세면대") NEGO.add(r); }
       if (P.dome.on) put("돔천장", pt["돔천장 (칸마다)"]); }
     else { put(`${r} ${x.size === "300×600" ? "36" : x.size}`, zt[`${r}|${x.size}`] || zt[r]); /* 구역 × 타일 크기 */ const xt2 = PRICE["다른 구역 추가 항목"] || {}; for (const n of Object.keys(x.opts || {})) put(n, xt2[n]); }
     zones.push([r, sum, items]); tot = add(tot, sum); }
@@ -1292,10 +1291,10 @@ function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add 
   { const lv = pt["사람이 살고 있는 집 (보양 등)"]; if (S.live === "살고 있어요" && lv && S.rooms.some(r => !isPart(r))){ extra.push(["사람이 살고 있는 집", lv]); tot = add(tot, lv); } }
   if (P.plumb.on && pt["설비 (고르면)"]){ extra.push(["설비", pt["설비 (고르면)"]]); tot = add(tot, pt["설비 (고르면)"]); }
   if (P.dome.on && P.dome.환풍기 && pt["환풍기(휴젠트)"]){ extra.push(["환풍기(휴젠트)", pt["환풍기(휴젠트)"]]); tot = add(tot, pt["환풍기(휴젠트)"]); }
-  return {zones, extra, tot:[Math.floor(tot[0] / 10) * 10, Math.ceil(tot[1] / 10) * 10]}; }
+  return {zones, extra, nego:[...NEGO], tot:[Math.floor(tot[0] / 10) * 10, Math.ceil(tot[1] / 10) * 10]}; }
 function renderEst(){ const el = $("#estBox"); if (!el) return; const e = estimate(); const zero = e && !e.tot[1] && S.rooms.some(r => S.spec[r]?.preset === "직접"); if (!e || (!e.tot[1] && !zero)){ el.hidden = true; return; } el.hidden = false;
   const rng = ([a, b]) => a === b ? `${a}` : `${a}~${b}`, won = v => `${rng(v)}만`;
-  el.innerHTML = `<div class="eh"><span class="el">고른 내용 기준 예상 금액 <small style="font-weight:600;color:#5B6068">부가세 별도</small></span><span class="ev">${zero ? "0<small>원</small>" : `약 ${e.tot[0]} ~<small>만원</small>`}</span></div>`; }
+  el.innerHTML = `<div class="eh"><span class="el">고른 내용 기준 예상 금액 <small style="font-weight:600;color:#5B6068">부가세 별도</small></span><span class="ev">${zero ? "0<small>원</small>" : `약 ${e.tot[0]} ~<small>만원</small>`}</span></div>${e.nego.length ? `<div class="en" style="margin-top:4px">벽부 매립 수전·타일 세면대는 금액 별도 협의예요.</div>` : ""}`; }
 // 자동 체크: 바뀌는 순간에만 켬 (손님이 끄면 그대로 둠)
 function autoProc(){ const P = S.proc, B = S.rooms.filter(isBath), was = S.autoWas || {};
   const tear = B.some(r => S.spec[r]?.work === "철거 후 시공"), now = {prot:S.live === "살고 있어요", demo:tear, sani:tear, dome:false /* 철거 후 시공이어도 돔천장은 자동으로 안 붙음 (손님이 고르면) */, wp:B.some(r => wpFor(r)?.v.length), plumb:B.some(r => S.spec[r]?.opts?.젠다이)};
