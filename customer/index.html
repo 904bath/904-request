@@ -271,10 +271,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011200</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011205</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12011200";
+(function(){ var VER = "12011205";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -1075,6 +1075,16 @@ function renderZones(){
   const on = S.rooms;
   $("#vtabs").innerHTML = on.length > 1 ? on.map(z => `<button type="button" class="vtab" data-tab="${z}" aria-pressed="${S.active === z}">${z}</button>`).join("") : "";
 }
+/* 직접 고르기: 손님이 아직 안 누른 기본값은 눌린 표시를 끔 */
+function pickGate(h, x, kind){ if (!x || x.preset !== "직접") return h;
+  const pk = x.picked || {}, pp = S.pPicked || {};
+  return h.replace(/<button type="button" class="([^"]*)" ([^>]*?)aria-pressed="true"/g, (m, cls, attrs) => {
+    let key = null, mm;
+    if ((mm = attrs.match(/data-k="([^"]*)"/))) key = mm[1];
+    else if (/data-dimp=/.test(attrs)) key = "dim"; else if (/data-scope=/.test(attrs)) key = "scope"; else if (/data-tile=/.test(attrs)) key = "tile"; else if (/data-dm=/.test(attrs)) key = "demo";
+    else if ((mm = attrs.match(/data-pv="[^|"]*\|([^|"]*)/))) return pp[mm[1]] ? m : m.replace('aria-pressed="true"', 'aria-pressed="false"');
+    if (key === null || pk[key]) return m;
+    return m.replace('aria-pressed="true"', 'aria-pressed="false"'); }); }
 function specHTML(){
   const r = S.active, x = X(), on = S.rooms;
   let h = `<h2 class="hrow"><span><span class="n">2</span>${esc(r)} 꾸미기</span><button type="button" class="resetbtn sm" data-reset="1" data-lbl="↺ 처음부터 다시">↺ 처음부터 다시</button></h2><p class="sub">누르면 위 3D에 바로 보여요.</p>`;
@@ -1120,7 +1130,7 @@ function specHTML(){
     if (isBath(r) && !list.some(([n]) => n === "졸리컷")) b += `<div class="dis">졸리컷은 큰 타일에 젠다이·파티션·비드벽·창틀이 있을 때 고를 수 있어요.</div>`;
     h += q("추가", b, isBath(r) ? "누르면 3D에 생겨요" : "");
   }
-  return h;
+  return pickGate(h, x);
 }
 function procHTML(){
   const P = S.proc;
@@ -1130,10 +1140,15 @@ function procHTML(){
   h += q("메지(줄눈)", `<div class="opts">${ob(`data-pv="tile|메지|일반 메지"`, P.tile.메지 === "일반 메지", "일반 메지", "기본")}${ob(`data-pv="tile|메지|케라폭시"`, P.tile.메지 === "케라폭시", "케라폭시", "곰팡이·오염에 강함")}</div>`, "", true);
   if (P.dome.on) h += q("매립등", `<div class="opts">${[["6인치","기본"],["2인치","고급 · 여러 개 작게"],["없음",""]].map(([v, n]) => ob(`data-pv="dome|매립등|${v}"`, P.dome.매립등 === v, v, n)).join("")}${ob(`data-pv="dome|환풍기|t"`, P.dome.환풍기, "환풍기(휴젠트)", "", false, "opt add")}</div>`);
   h += q("그 밖에 필요한 것", `<label class="f" style="margin:0"><textarea data-pnote="etc" placeholder="예: 욕실 문틀 교체, 수전 위치 옮기기, 실리콘 재시공">${esc(P.etc.note)}</textarea></label>`);
-  return h;
+  return pickGate(h, X(), "proc");
 }
 function chips(){
   const r = S.active, x = X(), c = [];
+  if (x.preset === "직접"){ const pk = x.picked || {}; /* 직접 고르기: 누른 것만 */
+    if (pk.dim && x.dim?.w) c.push(`${x.dim.w}×${x.dim.l}m`); if (pk.work && x.work) c.push(x.work === "철거 후 시공" && isBath(r) ? dmTxt(x.demo) : x.work);
+    if (pk.size) c.push(`${isFloorZ(r) ? "바닥" : "벽"} ${x.size === "300×600" ? "36" : x.size}`); if (isBath(r) && pk.fsize) c.push(`바닥 ${x.fsize}`);
+    for (const [n, v] of Object.entries(x.opts)) c.push(optTxt(n, v)); if (isBath(r) && S.proc.dome.on) c.push("돔천장");
+    $("#chips").innerHTML = c.map(t => `<span class="chip">${esc(t)}</span>`).join(""); return; }
   if (x.dim?.w) c.push(`${x.dim.w}×${x.dim.l}m`);
   if (x.work) c.push(x.work === "철거 후 시공" && isBath(r) ? dmTxt(x.demo) : x.work);
   c.push(`${isFloorZ(r) ? "바닥" : "벽"} ${x.size === "300×600" ? "36" : x.size}`);
@@ -1289,6 +1304,7 @@ function renderAll(three = true){
 
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t || t.disabled) return; const d = t.dataset, x = X(), r = S.active; let msg = "";
+  if (x && x.preset === "직접"){ const pk = d.k || (d.dimp && "dim") || (d.scope && "scope") || (d.tile && "tile") || (d.dm && "demo"); if (pk){ x.picked = x.picked || {}; x.picked[pk] = true; if (pk === "size") x.picked.fsize = true; if (pk === "tile") x.picked.color = true; } if (d.pv){ S.pPicked = S.pPicked || {}; S.pPicked[d.pv.split("|")[1]] = true; } } /* 직접 고르기: 손님이 누른 것만 눌린 표시 */
   if (x && !d.preset && !d.custom && ((d.k && d.k !== "work") || d.opt || d.sub || d.tile || d.prod || d.acc) && PRESETS[x.preset]) x.preset = "직접"; // 하나씩 바꾸면 "직접 고르기"로
   if (d.zone){ const z = d.zone;
     if (S.rooms.includes(z)){ if (S.rooms.length === 1) return toast("시공할 곳을 하나 이상 골라 주세요"); S.rooms = S.rooms.filter(v => v !== z); if (S.active === z) S.active = S.rooms[0]; }
@@ -1324,7 +1340,7 @@ document.addEventListener("click", e => {
     try { localStorage.removeItem(KEY); } catch(_){}
     S = START(); applyPreset("외욕실", "기본형"); renderAll(); window.scrollTo({top:0, behavior:"smooth"}); pop("처음으로 돌렸어요"); return; }
   else if (d.fix){ x.fix = d.fix; msg = d.fix; }
-  else if (d.custom){ if (x.preset !== "직접"){ x.opts = {}; x.jSig = ""; x.fix = ""; if (x.prod) x.prod.acc = []; S.proc.sani.on = false; S.proc.dome.on = false; S.proc.dome.환풍기 = false; S.proc.tile.메지 = "일반 메지"; } x.preset = "직접"; msg = "옵션 없이 시작해요 · 하나씩 골라 보세요"; } // 직접 고르기는 추가 항목 다 빼고 시작
+  else if (d.custom){ { const dim = x.dim; Object.assign(x, blank(r)); x.dim = dim; } x.opts = {}; x.jSig = ""; x.fix = ""; x.picked = {}; if (isBath(r)){ x.work = "덧방"; x.demo = []; x.size = "300×600"; x.fsize = "300각"; } if (x.prod) x.prod.acc = []; S.proc.sani.on = false; S.proc.dome.on = false; S.proc.dome.환풍기 = false; S.proc.tile.메지 = "일반 메지"; S.proc.prot.on = false; S.proc.plumb.on = false; S.proc.demo.on = false; S.proc.wp.on = false; S.pPicked = {}; x.preset = "직접"; msg = "옵션 없이 시작해요 · 하나씩 골라 보세요"; } // 직접 고르기는 추가 항목 다 빼고 시작
   else if (d.preset){ applyPreset(r, d.preset); msg = `${d.preset}으로 채웠어요`; }
   else if (d.tile){ const t = TILES.find(v => v[0] === d.tile); if (t){ x.tile = t[0]; x.color = t[3]; x.tpat = t[4]; x.tfin = t[5]; msg = t[1]; } }
   else if (d.tf){ x.tfin = d.tf; msg = `타일 ${d.tf}`; }
