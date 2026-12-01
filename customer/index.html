@@ -305,10 +305,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer style="padding-bottom:80px"><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12020100</span></div></footer>
+<footer style="padding-bottom:80px"><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12020117</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12020100";
+(function(){ var VER = "12020117";
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -1135,7 +1135,8 @@ function specHTML(){
   let h = `<h2 class="hrow"><span><span class="n">2</span>${esc(r)} 꾸미기</span><button type="button" class="resetbtn sm" data-reset="1" data-lbl="↺ ${esc(r)}만 처음부터">↺ ${esc(r)}만 처음부터</button></h2><p class="sub">누르면 위 3D에 바로 보여요.</p>`;
   if (on.length > 1) h += `<div class="ztabs">${on.map(z => `<button type="button" class="ztab" data-tab="${z}" aria-pressed="${z === r}">${z}</button>`).join("")}</div><button type="button" class="zdel" data-zone="${r}">✕ ${esc(r)} 빼기</button>`;
   const same = on.filter(z => z !== r && kindOf(z) === kindOf(r) || (z !== r && isBath(z) && isBath(r)));
-  if (same.length) h += `<div class="opts" style="margin:4px 0 6px">${same.map(z => ob(`data-copy="${z}"`, false, `${z}이랑 똑같이`, "", false)).join("")}</div>`;
+  const specKey = v => { if (!v) return ""; const c = structuredClone(v); delete c.dim; delete c.picked; delete c.scopeNote; return JSON.stringify(c); };
+  if (same.length) h += `<div class="opts" style="margin:4px 0 6px">${same.map(z => { const on = specKey(S.spec[z]) === specKey(x); return ob(`data-copy="${z}"`, on, `${on ? "✓ " : ""}${z}이랑 똑같이`, on ? "같게 맞춰져 있어요" : "", false); }).join("")}</div>`;
   if (isBath(r)) h += q("한 번에 고르기", `<div class="pset">${Object.entries(PRESETS).map(([n, v]) => `<button type="button" class="pbtn2" data-preset="${n}" aria-pressed="${x.preset === n}"><b>${n}</b><small>${v.note}</small></button>`).join("")}</div><button type="button" class="pcustom" data-custom="1" aria-pressed="${x.preset === "직접" || !x.preset}"><b>✎ 직접 고르기</b><small>타일·젠다이·제품까지 하나씩 내 맘대로</small></button>`, PRESETS[x.preset] ? "골라 둔 구성 그대로 견적 받을 수 있어요" : "하나씩 고르는 중이에요", true);
   if (isBath(r) && PRESETS[x.preset]) h += `<a class="quickgo" href="#form">이 구성으로 바로 견적 받기 ↓</a>`;
   // 크기 · 양
