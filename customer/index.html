@@ -270,10 +270,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011105</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011116</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12011105";
+(function(){ var VER = "12011116";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -375,16 +375,17 @@ const SANI = ["양변기","세면대","수전","샤워기","악세사리","욕�
 function blank(r){
   const k = kindOf(r), std = ZDIM_STD[k], d = std ? {pk:"30", w:std[30][0], l:std[30][1]} : null;
   const x = {dim:d, size: isBath(r) ? "600각" : isKitchen(r) ? "300×600" : "300각", method:"", opts:{}, color: isFloorZ(r) ? "gray" : "white", fcolor:"gray"};
-  if (hasWork(r)){ x.work = "철거 후 시공"; if (isBath(r)) x.demo = [DM_ALL]; }
+  if (hasWork(r)){ x.work = ""; if (isBath(r)) x.demo = []; } /* 처음엔 아무것도 안 고른 상태 */
   if (isBath(r)){ x.fsize = "600각"; x.heat = ""; x.scope = []; x.scopeNote = ""; }
   if (isKitchen(r)) x.qty = "";
   x.tfin = "유광"; x.tpat = "단색"; if (isBath(r)) x.prod = blankProd();
   return x;
 }
 const blankProc = () => ({prot:{on:false, 범위:"욕실만"}, demo:{on:false, done:false, 폐기물:"904에 맡김", note:""}, plumb:{on:false, by:{}, note:""}, wp:{on:false}, tile:{on:true, 메지:"일반 메지"}, sani:{on:false, 항목:[]}, dome:{on:false, 천장:"SMC 돔", 매립등:"6인치", 환풍기:false}, etc:{on:false, note:""}});
-const KEY = "904-customer-v2";
-let S = {rooms:["외욕실"], active:"외욕실", spec:{외욕실:blank("외욕실")}, proc:blankProc(), mat:"904", open:null};
-try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.spec && s.rooms?.length) S = Object.assign(S, s, {proc:Object.assign(blankProc(), s.proc || {})}); } catch(_){}
+const KEY = "904-customer-v3"; /* v3: 빈 상태에서 시작 */
+const EMPTY = () => ({rooms:[], active:null, spec:{}, proc:blankProc(), mat:"904", open:null});
+let S = EMPTY();
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.spec && s.rooms?.length && s.spec[s.active]) S = Object.assign(S, s, {proc:Object.assign(blankProc(), s.proc || {})}); } catch(_){}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(_){} };
 const X = () => S.spec[S.active];
 // 고른 값 중 더는 안 맞는 것 정리 (업체용 zsNorm과 같은 규칙)
@@ -1032,7 +1033,7 @@ function mirrorMat(){ // 거울: 흰빛 은색 유리 + 비스듬한 빛 줄기 
   return new THREE.MeshBasicMaterial({map:mirTex, toneMapped:false}); }
 function render3D(){
   if (!ok) return;
-  const r = S.active, x = X();
+  const r = S.active || "외욕실", x = X() || blank("외욕실");
   TCUR = {pat:x.tpat || "단색", fin:x.tfin || "유광"}; GRIDY = 0; WALLACC = null;
   const nb = isBath(r) ? buildBath(r, x) : buildOther(r, x);
   const all = new THREE.Group(); for (const g of Object.values(nb.parts)) all.add(g);
@@ -1270,6 +1271,8 @@ function autoProc(){ const P = S.proc, B = S.rooms.filter(isBath), was = S.autoW
   for (const k of Object.keys(now)) if (now[k] && !was[k]){ P[k].on = true; if (k === "sani" && !P.sani.항목.length) P.sani.항목 = ["양변기","세면대","수전","샤워기","악세사리"]; }
   S.autoWas = now; }
 function renderAll(three = true){
+  if (!S.rooms.length){ renderZones(); for (const id of ["#specCard","#prodCard","#procCard"]) { $(id).innerHTML = ""; $(id).hidden = true; } $("#specCard").hidden = false; $("#specCard").innerHTML = `<h2><span class="n">2</span>꾸미기</h2><p class="sub">위에서 시공할 곳을 먼저 골라 주세요. 고르면 3D와 예상 금액이 바로 나와요.</p>`; renderMat(); { const e = $("#estBox"); if (e) e.hidden = true; } $("#sum").textContent = ""; { const ch = $("#chips"); if (ch) ch.innerHTML = ""; } { const c = $("#case"); if (c) c.hidden = true; } if (three) render3D(); save(); return; }
+  $("#specCard").hidden = false;
   for (const r of S.rooms) norm(r, S.spec[r]);
   autoProc();
   renderZones(); $("#specCard").innerHTML = specHTML(); { const allPart = S.rooms.length > 0 && S.rooms.every(isPart), ph = allPart ? "" : prodHTML(); $("#prodCard").innerHTML = ph; $("#prodCard").hidden = !ph; $("#procCard").hidden = allPart; } $("#procCard").innerHTML = procHTML(); renderCase(); renderMat(); chips(); renderEst(); $("#sum").textContent = summary();
@@ -1292,7 +1295,7 @@ document.addEventListener("click", e => {
     else a = a.includes(o) ? a.filter(v => v !== o) : [...a, o];
     if (DM_ITEMS.every(v => a.includes(v))) a = [DM_ALL];
     x.demo = a; }
-  else if (d.k){ x[d.k] = d.v;
+  else if (d.k){ x[d.k] = d.v; if (d.k === "work" && d.v === "철거 후 시공" && isBath(r) && !(x.demo || []).length) x.demo = [DM_ALL];
     if (d.k === "size" && isBath(r) && FLOOR_AUTO[d.v]) x.fsize = FLOOR_AUTO[d.v]; // 벽 36 → 바닥 300각 · 벽 600각 → 바닥 600각
     msg = {size:`${isFloorZ(r) ? "바닥" : "벽"} ${d.v === "300×600" ? "300×600 (36)" : d.v}${isBath(r) && FLOOR_AUTO[d.v] ? ` · 바닥 ${FLOOR_AUTO[d.v]}` : ""}`, fsize:`바닥 ${d.v}`, color:COLORS[d.v]?.[0], fcolor:`바닥 ${COLORS[d.v]?.[0]}`, mcolor:`모자이크 ${MCOLORS[d.v]?.[0]}`}[d.k] || ""; }
   else if (d.opt){ const n = d.opt, o = x.opts;
@@ -1311,7 +1314,7 @@ document.addEventListener("click", e => {
   else if (d.live){ S.live = d.live; msg = d.live === "살고 있어요" ? "보양 추가" : ""; }
   else if (d.reset){ if (!t.classList.contains("arm")){ t.classList.add("arm"); t.textContent = "한 번 더 누르면 초기화"; setTimeout(() => { t.classList.remove("arm"); t.textContent = t.dataset.lbl || "↺ 처음부터 다시"; }, 3000); return; }
     try { localStorage.removeItem(KEY); } catch(_){}
-    S = {rooms:["외욕실"], active:"외욕실", spec:{외욕실:blank("외욕실")}, proc:blankProc(), mat:"904", open:null}; renderAll(); window.scrollTo({top:0, behavior:"smooth"}); pop("처음으로 돌렸어요"); return; }
+    S = EMPTY(); renderAll(); window.scrollTo({top:0, behavior:"smooth"}); pop("처음으로 돌렸어요"); return; }
   else if (d.fix){ x.fix = d.fix; msg = d.fix; }
   else if (d.preset){ applyPreset(r, d.preset); msg = `${d.preset}으로 채웠어요`; }
   else if (d.tile){ const t = TILES.find(v => v[0] === d.tile); if (t){ x.tile = t[0]; x.color = t[3]; x.tpat = t[4]; x.tfin = t[5]; msg = t[1]; } }
@@ -1337,7 +1340,7 @@ let sending = false;
 $("#send").addEventListener("click", async () => {
   if (sending) return;
   const name = $("#fName").value.trim(), phone = $("#fPhone").value.trim(), addr = $("#fAddr").value.trim();
-  const err = !name ? "이름을 적어 주세요" : !/\d{3,}.*\d{3,}/.test(phone) ? "연락처를 확인해 주세요" : !addr ? "현장 주소를 적어 주세요" : !$("#fAgree").checked ? "개인정보 수집에 동의해 주세요" : "";
+  const err = !S.rooms.length ? "시공할 곳을 먼저 골라 주세요" : !name ? "이름을 적어 주세요" : !/\d{3,}.*\d{3,}/.test(phone) ? "연락처를 확인해 주세요" : !addr ? "현장 주소를 적어 주세요" : !$("#fAgree").checked ? "개인정보 수집에 동의해 주세요" : "";
   $("#err").textContent = err; if (err) return;
   sending = true; const b = $("#send"); b.disabled = true; b.textContent = "보내는 중…";
   const matNote = $("#fMatNote").value.trim(), memo = $("#fMemo").value.trim(), when = $("#fWhen").value;
