@@ -254,10 +254,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12010955</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12010960</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12010955";
+(function(){ var VER = "12010960";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -581,11 +581,11 @@ function buildBath(r, x){
   const wc = COLORS[x.color][1], fc = COLORS[x.fcolor][1], o = x.opts, pr = S.proc;
   const jolly = new Set(Array.isArray(o.졸리컷) ? o.졸리컷 : []), marbleTop = o.싯기 === "대리석 싯기";
   GRID = [-W/2, D/2];
+  GRIDY = o.젠다이 || (o.파티션 && o.파티션 !== "유리" && !/^풀/.test(String(o.파티션))) ? 1.0 : 0; // 젠다이(1m) 윗면 마감 라인에서 위아래로 타일을 나눠 붙임 → 가로 메지 기준 (벽을 만들기 전에 정해야 함)
   buildRoomShell(W, D, H, (w, h, ou = 0) => tileMat(x.size, wc, w, h, 0.42, ou, 0), (w, h) => tileMat(x.fsize || "300각", fc, w, h, 0.8), parts);
   const tub = !!o.욕조, TUBW = 0.75, SZ = tub ? TUBW : Math.min(1.0, Math.max(0.8, W * 0.36)); // 오른쪽 샤워·욕조 구역 폭
   const back = -D/2, JD = 0.2, JH = 1.0, /* 젠다이 높이 1m */ jd = !!o.젠다이, jfull = o.젠다이 === "옆까지 풀 조적";
   const jx0 = -W/2, jx1 = jfull ? W/2 : tub ? W/2 - TUBW : W/2 - SZ - 0.1; /* 욕조가 있으면 젠다이 끝이 욕조 끝에 맞닿음 */ /* 옆까지 풀 조적은 욕조가 있어도 샤워 수전(물 조절) 쪽 끝 벽까지 */
-  GRIDY = jd || (o.파티션 && o.파티션 !== "유리" && !/^풀/.test(String(o.파티션))) ? JH : 0; // 젠다이·하프 파티션 윗면에 가로 메지 맞춤
   const wallZ = xx => back + (jd && xx >= jx0 - 0.01 && xx <= jx1 + 0.01 ? JD : 0);
   const xt = -W/2 + 0.42, vx0 = -W/2 + 0.84, vx1 = W/2 - SZ - (o.파티션 ? 0.16 : 0.08), xv = (vx0 + vx1) / 2, vw = Math.min(/^(긴다리|반다리)$/.test(x.prod?.basin || "긴다리") ? 0.6 : 0.8, Math.max(0.5, vx1 - vx0 - 0.04)); // 세면대 실제 규격: 긴·반다리 가로 500~600
   const xp = W/2 - SZ - 0.05; // 파티션 자리
