@@ -91,6 +91,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .opt.add[aria-pressed="true"]::before{content:"✓ ";color:var(--accent)}
 .sw{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);cursor:pointer;padding:0}
 .sw[aria-pressed="true"]{outline:2.5px solid var(--accent);outline-offset:2px}
+.partbox{margin-top:12px;border:2px solid #111214;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:6px}.partbox b{font-size:15px}.partbox span{font-size:13px;color:#5B6068;line-height:1.6}.partbox .pbtn{align-self:flex-start;margin-top:4px;background:#111214;color:#fff;font-weight:800;padding:10px 16px;border-radius:99px;text-decoration:none;font-size:13.5px}
 .est{margin:10px 0 0;border:2px solid #111214;border-radius:14px;background:#fff;padding:12px 14px}
 .est .eh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .est .el{font-size:12.5px;font-weight:800;color:#111214}
@@ -265,10 +266,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011015</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011020</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12011015";
+(function(){ var VER = "12011020";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -300,6 +301,7 @@ const SIZE_NOTE = {"300×600":"36 · 가장 많이 써요","600각":"600×600","
 const FLOOR_SIZES = ["300각","600각","600×1200"];
 const FLOOR_AUTO = {"300×600":"300각", "600각":"600각", "600×1200":"600×1200"}; // 벽 타일 고르면 바닥 자동
 const MIRCAB = ["슬라이드장","와이드 플랩장"]; // 거울이 달린 수납장 → 거울 따로 안 담
+const isPart = r => isBath(r) && (((S.spec[r]?.scope || []).length > 0) || !!S.spec[r]?.scopeNote); // 부분 보수 → 전화 상담
 const ACC_DEF = ["수건걸이","휴지걸이","칫솔꽂이","비누대","로브 후크"]; // 기본: 샤워 선반 빼고 다 · 휴지걸이는 벽 밖으로
 const METHODS = ["에폭시","본드","드라이"];
 const METHOD_NOTE = {에폭시:"접착력 가장 강함", 본드:"가벼운 타일", 드라이:"드라이픽스"};
@@ -1042,6 +1044,7 @@ function specHTML(){
     const sc = x.scope || [], all = !sc.length && !x.scopeNote;
     const part = (x.scope || []).length > 0 || !!x.scopeNote;
     h += q("시공 범위", `<div class="opts">${ob(`data-scope="전체"`, !part, "전체", "욕실 전체 시공")}${ob(`data-scope="부분 보수"`, part, "부분 보수", "일부만 손보기")}</div>${part ? `<div class="dim" style="margin-top:8px"><input data-scopenote="1" value="${esc(x.scopeNote || "")}" placeholder="어디를 할지 적어 주세요 (예: 욕조 자리, 수전 벽 한 면)" style="width:100%;text-align:left;font-family:var(--font)"></div>` : ""}`, "");
+    if (part) return h + `<div class="partbox"><b>부분 보수는 전화로 상담해요</b><span>현장마다 손볼 곳이 달라서 직접 보고 말씀드려야 해요. 아래에 연락처만 남겨 주시면 904가 바로 전화드릴게요.</span><a class="pbtn" href="#form">연락처 남기기 ↓</a></div>`;
     h += q("욕실 난방", `<div class="opts">${["들어감","안 들어감"].map(v => ob(`data-k="heat" data-v="${v}"`, x.heat === v, v)).join("")}${ob(`data-k="heat" data-v=""`, !x.heat, "잘 모르겠어요")}</div>`, "바닥 난방 배관");
   }
   // 공사 · 철거
@@ -1102,7 +1105,7 @@ function chips(){
   if (isBath(r) && S.proc.dome.on) c.push(S.proc.dome.천장 === "SMC 돔" ? "돔천장" : "천장재");
   $("#chips").innerHTML = c.map(t => `<span class="chip">${esc(t)}</span>`).join("");
 }
-function zoneText(r){ const x = S.spec[r];
+function zoneText(r){ const x = S.spec[r]; if (isPart(r)) return `■ ${r}: 부분 보수${x.scopeNote ? ` · ${x.scopeNote}` : ""} (전화 상담)`;
   const head = [x.dim?.w ? `${x.dim.w}×${x.dim.l}m` : "", x.qty || "", isBath(r) && (x.scope?.length || x.scopeNote) ? `범위 ${[...(x.scope || []), x.scopeNote].filter(Boolean).join("·")}` : "",
     hasWork(r) ? (x.work === "철거 후 시공" ? (isBath(r) ? dmTxt(x.demo) : "철거 후 시공") : x.work || "공사 방식 상담") : "",
     `${isFloorZ(r) ? "" : "벽 "}${x.size}(${COLORS[x.color][0]})`, isBath(r) ? `바닥 ${x.fsize}(${COLORS[x.fcolor][0]})` : "",
@@ -1120,7 +1123,7 @@ function procText(){ const P = S.proc, L = [];
   if (P.dome.on) L.push(`돔천장: ${P.dome.천장} · 매립등 ${P.dome.매립등}${P.dome.환풍기 ? " · 환풍기(휴젠트)" : ""}`);
   if (P.etc.on && P.etc.note) L.push(`기타: ${P.etc.note}`);
   return L.map(l => "· " + l).join("\n"); }
-const summary = () => S.rooms.map(zoneText).join("\n") + "\n\n[공정]\n" + procText() + `\n· 자재: ${S.mat === "904" ? "904가 준비" : "직접 준비"}`;
+const summary = () => S.rooms.map(zoneText).join("\n") + (S.rooms.length && S.rooms.every(isPart) ? "\n\n부분 보수 — 전화로 상담 부탁드려요" : "\n\n[공정]\n" + procText() + `\n· 자재: ${S.mat === "904" ? "904가 준비" : "직접 준비"}`);
 
 /* ═══════════ 제품 고르기 (욕실마다) ═══════════ */
 const PROD = [
@@ -1206,7 +1209,7 @@ fetch("prices.json?" + Date.now(), {cache:"no-store"}).then(r => r.json()).then(
 function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add = (a, b) => [a[0] + b[0], a[1] + b[1]], Z = [0, 0];
   const bt = PRICE["욕실 기본"] || {}, tt = PRICE["욕실 타일 추가"] || {}, ot = PRICE["욕실 추가 항목"] || {}, pt = PRICE["함께 할 공사 추가"] || {}, zt = PRICE["다른 구역"] || {};
   let tot = [0, 0];
-  for (const r of S.rooms){ const x = S.spec[r]; if (!x) continue; let sum = [0, 0]; const items = [];
+  for (const r of S.rooms){ const x = S.spec[r]; if (!x || isPart(r)) continue; let sum = [0, 0]; const items = [];
     const put = (label, v) => { if (!v) return; sum = add(sum, v); if (v[0] || v[1]) items.push([label, v]); };
     if (isBath(r)){ const w = x.work || "잘 모르겠어요"; put(w === "잘 모르겠어요" ? "공사 방식 상담" : w, bt[w]);
       put(`타일 ${x.size === "300×600" ? "36" : x.size}`, tt[x.size]);
@@ -1231,7 +1234,7 @@ function autoProc(){ const P = S.proc, B = S.rooms.filter(isBath), was = S.autoW
 function renderAll(three = true){
   for (const r of S.rooms) norm(r, S.spec[r]);
   autoProc();
-  renderZones(); $("#specCard").innerHTML = specHTML(); { const ph = prodHTML(); $("#prodCard").innerHTML = ph; $("#prodCard").hidden = !ph; } $("#procCard").innerHTML = procHTML(); renderCase(); renderMat(); chips(); renderEst(); $("#sum").textContent = summary();
+  renderZones(); $("#specCard").innerHTML = specHTML(); { const allPart = S.rooms.length > 0 && S.rooms.every(isPart), ph = allPart ? "" : prodHTML(); $("#prodCard").innerHTML = ph; $("#prodCard").hidden = !ph; $("#procCard").hidden = allPart; } $("#procCard").innerHTML = procHTML(); renderCase(); renderMat(); chips(); renderEst(); $("#sum").textContent = summary();
   if (three) render3D(); save();
 }
 
@@ -1243,7 +1246,7 @@ document.addEventListener("click", e => {
   else if (d.tab){ S.active = d.tab; }
   else if (d.copy){ const src = S.spec[d.copy]; S.spec[r] = Object.assign(structuredClone(src), isBath(r) === isBath(d.copy) && kindOf(r) !== kindOf(d.copy) ? {dim:x.dim} : {}); msg = `${d.copy}이랑 똑같이`; }
   else if (d.dimp){ const std = ZDIM_STD[kindOf(r)]; x.dim = d.dimp === "custom" ? {...(x.dim || {}), pk:"custom"} : {pk:d.dimp, w:std[d.dimp][0], l:std[d.dimp][1]}; if (d.dimp !== "custom") msg = `${d.dimp}평대 크기`; }
-  else if (d.scope){ if (d.scope === "전체"){ x.scope = []; x.scopeNote = ""; } else x.scope = ["부분 보수"]; }
+  else if (d.scope){ if (d.scope === "전체"){ x.scope = []; x.scopeNote = ""; } else { x.scope = ["부분 보수"]; setTimeout(() => $("#form")?.scrollIntoView({behavior:"smooth", block:"start"}), 250); } }
   else if (d.dm){ let a = [...(x.demo || [])], o = d.dm;
     if (o === DM_ALL) a = a.includes(o) ? [] : [o];
     else if (a.includes(DM_ALL)) a = DM_ITEMS.filter(v => v !== o);
