@@ -269,10 +269,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011080</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011085</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12011080";
+(function(){ var VER = "12011085";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -970,7 +970,7 @@ function buildOther(r, x){
   const W = kc ? 2.6 : Math.max(da, db), D = kc ? 2.0 : Math.min(da, db), H = ZH; // 긴 쪽이 안쪽 벽(창 쪽)
   const ver = /베란다/.test(r), laundry = /세탁실/.test(r), entry = /현관/.test(r);
   if (kc){
-    buildRoomShell(W, D, H, () => paint, (w, h) => tileMat("600각", "#CFC8BC", w, h, 0.4), parts);
+    buildRoomShell(W, D, H, () => paint, () => new THREE.MeshStandardMaterial({color:0xD9CBB5, roughness:0.55}), parts); // 주방은 벽만 시공 — 바닥은 고른 타일과 상관없는 마루(안 바뀜)
     const g = P("kitchen"), cab = new THREE.MeshStandardMaterial({color:0xEDEBE6, roughness:0.5}), top = new THREE.MeshStandardMaterial({color:0x3a3b3f, roughness:0.25});
     g.add(at(box(W, 0.85, 0.6, cab), 0, 0.425, -D/2 + 0.3));
     g.add(at(box(W, 0.04, 0.62, top), 0, 0.87, -D/2 + 0.31));
