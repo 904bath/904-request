@@ -268,10 +268,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011050</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011055</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12011050";
+(function(){ var VER = "12011055";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -394,7 +394,7 @@ function norm(r, x){
     if (P.cabinet === "슬라이드장" || P.cabinet === "와이드 플랩장") P.mirror = "없음"; /* 슬라이드장·와이드 플랩장은 거울 포함 */
     if (P.shower === "매립 레인샤워") P.shower = "해바라기"; /* 시공 안 함 */
     if (P.toilet === "벽걸이") P.toilet = "원피스"; /* 시공 안 함 */
-    P.model = {}; /* 모델 고르기 없앰 */
+    P.model = {}; /* 모델 고르기 없앰 */ P.brand = "상관없음"; /* 브랜드 고르기 없앰 */
     if (!P.accV){ P.acc = [...new Set([...ACC_DEF, ...(P.acc || []).filter(v => v !== "휴지걸이" || !(P.acc || []).includes("매립 휴지걸이"))])].filter(v => !(v === "휴지걸이" && (P.acc || []).includes("매립 휴지걸이"))); P.accV = 1; } /* 예전 저장값도 기본 악세사리 채움 */ }
   if (isBath(r)){ if (x.size === "모자이크") x.size = "300×600"; x.fsize = x.size === "600×1200" ? (["600각","600×1200"].includes(x.fsize) ? x.fsize : "600×1200") : (FLOOR_AUTO[x.size] || "300각"); /* 바닥은 벽 타일 따라감 · 600×1200만 바닥 600각/600×1200 고르기 */ if (!x.mcolor) x.mcolor = "charcoal"; x.fcolor = x.color; /* 바닥 색은 벽 색과 같게 */ }
   if (x.method && !methodsFor(r, x).includes(x.method)) x.method = "";
@@ -1188,7 +1188,7 @@ function prodHTML(){
     h += (first ? (first = false, qf) : q)(l, `<div class="pcard">${list.map(([v, n]) => ob(`data-prod="${k}|${v}"`, P[k] === v, v, n, k === "mirror" && MIRCAB.includes(P.cabinet))).join("")}</div>${k === "mirror" && MIRCAB.includes(P.cabinet) ? `<div class="dis">${P.cabinet}에 거울이 달려 있어서 따로 안 달아요.</div>` : ""}${mod}`); }
   h += q("수전·악세사리 색", `<div class="opts">${FINISH.map(([v, c]) => ob(`data-prod="finish|${v}"`, P.finish === v, `<span class="fin" style="background:${c}"></span>${v}`)).join("")}</div>`, "수전·샤워기·악세사리 다 같이");
   h += q("악세사리", `<div class="opts">${ACC.map(v => ob(`data-acc="${v}"`, P.acc.includes(v), v, ACCN[v] || "", false, "opt add")).join("")}</div>`, "여러 개");
-  h += q("원하는 브랜드", `<div class="opts">${BRANDS.map(v => ob(`data-prod="brand|${v}"`, P.brand === v, v)).join("")}</div>`, "도기·수전");
+  /* 원하는 브랜드는 나중에 정함 — 질문 뺌 */
   return h;
 }
 const prodText = x => { const P = x.prod; if (!P) return ""; return [PROD.map(([k, l]) => `${l} ${P[k]}${P.model?.[k] ? `(${P.model[k]})` : ""}`).join(" · "), `${P.finish}`, P.acc.length ? `악세사리 ${P.acc.join("·")}` : "", P.brand !== "상관없음" ? `브랜드 ${P.brand}` : ""].filter(Boolean).join(" · "); };
