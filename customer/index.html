@@ -254,10 +254,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12010925</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12010930</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12010925";
+(function(){ var VER = "12010930";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -705,9 +705,12 @@ function buildBath(r, x){
       const vb = mesh(new THREE.LatheGeometry(bp, 40), white); vb.scale.set(1, 1, 0.8); g.add(at(vb, xv, ct, z0 + dep/2 + 0.06));
       for (const sx of [-1, 1]) g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.08, 0.012), sMat), xv + sx * vw/4, 0.5, z0 + dep + 0.006)); }
     // 수전: 원홀 · 높은 원홀(탑볼은 항상 높게) · 벽부 매립
-    if (Pf === "벽부 매립" && !tb){ const sp = mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.24, 14), sMat); sp.rotation.x = Math.PI/2; g.add(at(sp, xv, top + 0.22, z0 + 0.12 + 0.0));
-      g.add(at(mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.012, 24), sMat), xv, top + 0.22, z0 + 0.006).rotateX(Math.PI/2));
-      g.add(at(rbox(0.1, 0.045, 0.014, 0.006, sMat), xv, top + 0.34, z0 + 0.008)); }
+    if (Pf === "벽부 매립" && !tb){ // 젠다이가 세면대 뒤에 있으면 수전은 젠다이 앞면에 매립 (젠다이 윗면보다 아래) · 손잡이는 옆에
+      const onJ = jd && xv >= jx0 - 0.01 && xv <= jx1 + 0.01, sy = onJ ? Math.min(top + 0.22, JH - 0.08) : top + 0.22;
+      const sp = mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.24, 14), sMat); sp.rotation.x = Math.PI/2; g.add(at(sp, xv, sy, z0 + 0.12));
+      g.add(at(mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.012, 24), sMat), xv, sy, z0 + 0.006).rotateX(Math.PI/2));
+      if (onJ){ g.add(at(mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.012, 24), sMat), xv + 0.13, sy, z0 + 0.006).rotateX(Math.PI/2)); g.add(at(rbox(0.016, 0.07, 0.03, 0.006, sMat), xv + 0.13, sy + 0.02, z0 + 0.02)); }
+      else g.add(at(rbox(0.1, 0.045, 0.014, 0.006, sMat), xv, top + 0.34, z0 + 0.008)); }
     else { const k = tb ? 1.25 : Pf === "높은 원홀" ? 1 : 0.55, fx = xv, fz = z0 + (tb ? 0.08 : 0.07);
       const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0.2 * k, 0), new THREE.Vector3(0, 0.26 * k, 0.04), new THREE.Vector3(0, 0.24 * k, tb ? 0.2 : 0.13)]);
       g.add(at(mesh(new THREE.TubeGeometry(curve, 30, 0.013, 12), sMat), fx, ftop, fz));
