@@ -254,10 +254,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12010930</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12010940</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12010930";
+(function(){ var VER = "12010940";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -496,9 +496,10 @@ function tileMaps(size){
   const mk = cv => { const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = ok ? renderer.capabilities.getMaxAnisotropy() : 1; return t; };
   const out = {n: mk(nc), r: mk(rc)}; mapCache.set(size, out); return out;
 }
-function tileMat(size, hex, w, h, rough = 0.5, ouRaw = 0){
-  const s = sheet(size, hex, TCUR.pat), m = tileMaps(size), rep = [w / s.w, h / s.h], tw = (TILE[size] || TILE["기타"])[0], ou = ((ouRaw % tw) + tw) % tw;
-  const cl = t => { const c = t.clone(); c.needsUpdate = true; c.repeat.set(...rep); c.offset.set(-ou / s.w, 0); return c; }; // 메지라인: 방 전체 격자에 맞춤
+function tileMat(size, hex, w, h, rough = 0.5, ouRaw = 0, yb = null){
+  const s = sheet(size, hex, TCUR.pat), m = tileMaps(size), rep = [w / s.w, h / s.h], [tw, th] = TILE[size] || TILE["기타"], ou = ((ouRaw % tw) + tw) % tw;
+  const ov = yb === null ? 0 : (((yb - GRIDY) % th) + th) % th; // 세로 줄눈: 젠다이 윗면(마감 라인)에 가로 메지가 오게
+  const cl = t => { const c = t.clone(); c.needsUpdate = true; c.repeat.set(...rep); c.offset.set(-ou / s.w, ov / s.h); return c; }; // 메지라인: 방 전체 격자에 맞춤
   return new THREE.MeshStandardMaterial({map:cl(s.tex), normalMap:cl(m.n), normalScale:new THREE.Vector2(1.6, 1.6), roughnessMap:cl(m.r), roughness:Math.min(1, rough * ({"유광":0.8, "무광":1.7, "폴리싱":0.3}[size === "모자이크" ? "유광" : TCUR.fin] || 1)), envMapIntensity:({"유광":0.75, "무광":0.4, "폴리싱":1.15}[size === "모자이크" ? "유광" : TCUR.fin] || 0.75)});
 }
 // 둥근 모서리 박스 (가운데 기준)
@@ -536,12 +537,13 @@ const marbleMat = (w, h) => { const t = marble().clone(); t.needsUpdate = true; 
 const paint = new THREE.MeshStandardMaterial({color:0xf2f0eb, roughness:0.92});
 const plane = (w, h, mat) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.receiveShadow = true; return m; };
 // 타일 박스 (아래 중심) · top은 싯기(대리석)로 바꿀 수 있음
+let GRIDY = 0; // 가로 메지 기준 높이 (젠다이가 있으면 젠다이 윗면)
 let GRID = null; // 방 타일 격자 기준: [x 시작(왼쪽 벽), z 시작(문 쪽)] — 바닥·벽·젠다이 줄눈이 한 줄로 이어지게
-function tiledBox(w, h, d, size, hex, faces = ["front","top","left","right","back"], topMarble = false, atXZ = null){
+function tiledBox(w, h, d, size, hex, faces = ["front","top","left","right","back"], topMarble = false, atXZ = null, yb = 0){
   const g = new THREE.Group();
   const ou = f => { if (!atXZ || !GRID) return 0; const [cx, cz] = atXZ, [X0, Z0] = GRID;
     return f === "front" ? X0 - (cx - w/2) : f === "back" ? (cx + w/2) - X0 : f === "right" ? (cz + d/2) - Z0 : Z0 - (cz - d/2); };
-  const add = (pw, ph, pos, rot, mat, f) => { const m = plane(pw, ph, mat || tileMat(size, hex, pw, ph, 0.5, f ? ou(f) : 0)); m.position.set(...pos); m.rotation.set(...rot); m.castShadow = true; g.add(m); };
+  const add = (pw, ph, pos, rot, mat, f) => { const m = plane(pw, ph, mat || tileMat(size, hex, pw, ph, 0.5, f ? ou(f) : 0, f ? yb : null)); m.position.set(...pos); m.rotation.set(...rot); m.castShadow = true; g.add(m); };
   if (faces.includes("front")) add(w, h, [0, h/2, d/2], [0, 0, 0], null, "front");
   if (faces.includes("back")) add(w, h, [0, h/2, -d/2], [0, Math.PI, 0], null, "back");
   if (faces.includes("right")) add(d, h, [w/2, h/2, 0], [0, Math.PI/2, 0], null, "right");
@@ -578,10 +580,11 @@ function buildBath(r, x){
   const wc = COLORS[x.color][1], fc = COLORS[x.fcolor][1], o = x.opts, pr = S.proc;
   const jolly = new Set(Array.isArray(o.졸리컷) ? o.졸리컷 : []), marbleTop = o.싯기 === "대리석 싯기";
   GRID = [-W/2, D/2];
-  buildRoomShell(W, D, H, (w, h, ou = 0) => tileMat(x.size, wc, w, h, 0.42, ou), (w, h) => tileMat(x.fsize || "300각", fc, w, h, 0.8), parts);
+  buildRoomShell(W, D, H, (w, h, ou = 0) => tileMat(x.size, wc, w, h, 0.42, ou, 0), (w, h) => tileMat(x.fsize || "300각", fc, w, h, 0.8), parts);
   const tub = !!o.욕조, TUBW = 0.75, SZ = tub ? TUBW : Math.min(1.0, Math.max(0.8, W * 0.36)); // 오른쪽 샤워·욕조 구역 폭
   const back = -D/2, JD = 0.2, JH = 1.0, /* 젠다이 높이 1m */ jd = !!o.젠다이, jfull = o.젠다이 === "옆까지 풀 조적";
-  const jx0 = -W/2, jx1 = jfull ? W/2 : W/2 - SZ - 0.1; /* 옆까지 풀 조적은 욕조가 있어도 샤워 수전(물 조절) 쪽 끝 벽까지 */
+  const jx0 = -W/2, jx1 = jfull ? W/2 : tub ? W/2 - TUBW : W/2 - SZ - 0.1; /* 욕조가 있으면 젠다이 끝이 욕조 끝에 맞닿음 */ /* 옆까지 풀 조적은 욕조가 있어도 샤워 수전(물 조절) 쪽 끝 벽까지 */
+  GRIDY = jd || (o.파티션 && o.파티션 !== "유리" && !/^풀/.test(String(o.파티션))) ? JH : 0; // 젠다이·하프 파티션 윗면에 가로 메지 맞춤
   const wallZ = xx => back + (jd && xx >= jx0 - 0.01 && xx <= jx1 + 0.01 ? JD : 0);
   const xt = -W/2 + 0.42, vx0 = -W/2 + 0.84, vx1 = W/2 - SZ - (o.파티션 ? 0.16 : 0.08), xv = (vx0 + vx1) / 2, vw = Math.min(/^(긴다리|반다리)$/.test(x.prod?.basin || "긴다리") ? 0.6 : 0.8, Math.max(0.5, vx1 - vx0 - 0.04)); // 세면대 실제 규격: 긴·반다리 가로 500~600
   const xp = W/2 - SZ - 0.05; // 파티션 자리
@@ -607,11 +610,13 @@ function buildBath(r, x){
       for (let i = -4; i <= 4; i++) g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.003, 0.009), new THREE.MeshStandardMaterial({color:0x9a9a9a})), fx, cy - 0.013, fz + i * 0.022)); }
     keyLight.position.set(xv * 0.5, H - 0.25, 0.1); keyLight.intensity = 4; }
 
+  let TUBZ = null;
   // 욕조 (오른쪽 벽 따라, 깊이 전체)
   if (tub){ const g = P("욕조"), th = 0.56, tx = W/2 - TUBW/2, tj = jd && jfull ? JD : 0, tl = Math.min(tj ? 1.5 : 1.6, D - tj), tz = back + tj + tl/2; // 욕조 규격 1600×750(풀 젠다이면 1500) · 안쪽 벽(젠다이가 있으면 젠다이 앞)에 붙여 시작
     if (o.욕조 === "플라스틱"){ g.add(at(rbox(TUBW, th, tl, 0.03, white), tx, th/2, tz)); }
     else { const sk = tiledBox(TUBW, th, tl, x.size, wc, ["left","top","front"], marbleTop, [tx, tz]); sk.position.set(tx, 0, tz); g.add(sk);
-      if (!jolly.size) beads(g, [[tx - TUBW/2, th, tz, tl, "z"]]); }
+      const onP = o.파티션 && o.파티션 !== "유리"; TUBZ = [tz - tl/2, tz + tl/2];
+      if (!jolly.size && !onP) beads(g, [[tx - TUBW/2, th, tz, tl, "z"]]); }
     // 안쪽 오목한 욕조 몸체
     const iw = TUBW - 0.14, il = tl - 0.16, inner = new THREE.Group();
     inner.add(at(rbox(iw, 0.02, il, 0.008, white), 0, 0.12, 0));
@@ -769,7 +774,8 @@ function buildBath(r, x){
   else if (o.파티션){ const g = P("파티션"), half = !/^풀/.test(o.파티션 === true ? "하프" : o.파티션), len0 = Math.min(0.95, (D - (wallZ(xp) - back)) * 0.62), ph = half ? JH : H; // 하프 파티션 높이 = 젠다이 높이
     // 욕조가 있으면 파티션이 욕조 테두리 위에 올라타 한 라인으로 이어짐 (욕조 치마 바깥면 = 파티션 바깥면)
     const px = tub ? W/2 - TUBW + 0.035 : xp, pt = tub ? 0.07 : 0.1, py0 = tub ? 0.56 : 0, phh = ph - py0, z0 = wallZ(px), len = len0;
-    const p = tiledBox(pt, phh, len, x.size, wc, half ? ["left","right","top","front"] : ["left","right","front"], marbleTop, [px, z0 + len/2]); p.position.set(px, py0, z0 + len/2); g.add(p);
+    const p = tiledBox(pt, phh, len, x.size, wc, half ? ["left","right","top","front"] : ["left","right","front"], marbleTop, [px, z0 + len/2], py0); p.position.set(px, py0, z0 + len/2); g.add(p); // 욕조 위 파티션도 욕조 치마와 메지가 이어지게
+    if (tub && TUBZ && !jolly.size && TUBZ[1] > z0 + len + 0.01) beads(g, [[W/2 - TUBW, 0.56, (z0 + len + TUBZ[1]) / 2, TUBZ[1] - (z0 + len), "z"]]); // 욕조 테두리 비드는 파티션 끝부터
     if (!jolly.has("파티션")) beads(g, [[px - pt/2, py0 + phh/2, z0 + len, phh, "y"], [px + pt/2, py0 + phh/2, z0 + len, phh, "y"], ...(half ? [[px - pt/2, ph, z0 + len/2, len, "z"], [px + pt/2, ph, z0 + len/2, len, "z"]] : [])]);
     if (half){ const glassH = 0.95;
       g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.008, glassH, len - 0.02), glassMat), px, ph + glassH/2, z0 + len/2));
@@ -901,7 +907,7 @@ function mirrorMat(){ // 거울: 흰빛 은색 유리 + 비스듬한 빛 줄기 
 function render3D(){
   if (!ok) return;
   const r = S.active, x = X();
-  TCUR = {pat:x.tpat || "단색", fin:x.tfin || "유광"};
+  TCUR = {pat:x.tpat || "단색", fin:x.tfin || "유광"}; GRIDY = 0;
   const nb = isBath(r) ? buildBath(r, x) : buildOther(r, x);
   const all = new THREE.Group(); for (const g of Object.values(nb.parts)) all.add(g);
   if (built) scene.remove(built.all);
