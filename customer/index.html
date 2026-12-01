@@ -271,10 +271,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011126</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011127</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12011126";
+(function(){ var VER = "12011127";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -1096,7 +1096,7 @@ function specHTML(){
   }
   // 공사 · 철거
   if (hasWork(r)){
-    h += q("공사 방식", `<div class="opts">${ob(`data-k="work" data-v="철거 후 시공"`, x.work === "철거 후 시공", "철거 후 시공", "기존 타일 뜯고 새로")}${ob(`data-k="work" data-v="덧방"`, x.work === "덧방", "덧방", "기존 타일 위에 붙이기")}${ob(`data-k="work" data-v=""`, !x.work, "잘 모르겠어요", "보고 정해 드려요")}</div>
+    h += q("공사 방식", `<div class="opts">${ob(`data-k="work" data-v="덧방"`, x.work === "덧방", "덧방", "기존 타일 위에 붙이기")}${ob(`data-k="work" data-v="철거 후 시공"`, x.work === "철거 후 시공", "철거 후 시공", "기존 타일 뜯고 새로")}${ob(`data-k="work" data-v=""`, !x.work, "잘 모르겠어요", "보고 정해 드려요")}</div>
       ${isBath(r) && x.work === "철거 후 시공" ? `<div class="qs"><div class="ql">철거 범위<small>여러 개 골라도 돼요</small></div><div class="opts">${[DM_ALL, ...DM_ITEMS].map(v => ob(`data-dm="${v}"`, (x.demo || []).includes(v) || (v !== DM_ALL && (x.demo || []).includes(DM_ALL)), v)).join("")}</div></div>` : ""}`);
   }
   // 타일 크기 · 색
@@ -1264,7 +1264,7 @@ function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add 
   return {zones, extra, tot:[Math.floor(tot[0] / 10) * 10, Math.ceil(tot[1] / 10) * 10]}; }
 function renderEst(){ const el = $("#estBox"); if (!el) return; const e = estimate(); if (!e || !e.tot[1]){ el.hidden = true; return; } el.hidden = false;
   const rng = ([a, b]) => a === b ? `${a}` : `${a}~${b}`, won = v => `${rng(v)}만`;
-  el.innerHTML = `<div class="eh"><span class="el">고른 내용 기준 예상 금액 <small style="font-weight:600;color:#5B6068">부가세 별도</small></span><span class="ev">약 ${rng(e.tot)}<small>만원</small></span></div>`; }
+  el.innerHTML = `<div class="eh"><span class="el">고른 내용 기준 예상 금액 <small style="font-weight:600;color:#5B6068">부가세 별도</small></span><span class="ev">약 ${e.tot[0]} ~<small>만원</small></span></div>`; }
 // 자동 체크: 바뀌는 순간에만 켬 (손님이 끄면 그대로 둠)
 function autoProc(){ const P = S.proc, B = S.rooms.filter(isBath), was = S.autoWas || {};
   const tear = B.some(r => S.spec[r]?.work === "철거 후 시공"), now = {prot:S.live === "살고 있어요", demo:tear, sani:tear, dome:tear, wp:B.some(r => wpFor(r)?.v.length), plumb:B.some(r => S.spec[r]?.opts?.젠다이)};
