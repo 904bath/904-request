@@ -254,10 +254,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12010995</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011000</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12010995";
+(function(){ var VER = "12011000";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -288,6 +288,7 @@ const SIZES = r => isKitchen(r) ? ["300×600","600각","800각","600×1200","모
 const SIZE_NOTE = {"300×600":"36 · 가장 많이 써요","600각":"600×600","800각":"800×800","600×1200":"대형 · 줄눈 최소","모자이크":"작은 조각","300각":"300×300","기타":"상담 때 정해요"};
 const FLOOR_SIZES = ["300각","600각","600×1200"];
 const FLOOR_AUTO = {"300×600":"300각", "600각":"600각", "600×1200":"600×1200"}; // 벽 타일 고르면 바닥 자동
+const MIRCAB = ["슬라이드장","와이드 플랩장"]; // 거울이 달린 수납장 → 거울 따로 안 담
 const ACC_DEF = ["수건걸이","휴지걸이","칫솔꽂이","비누대","로브 후크"]; // 기본: 샤워 선반 빼고 다 · 휴지걸이는 벽 밖으로
 const METHODS = ["에폭시","본드","드라이"];
 const METHOD_NOTE = {에폭시:"접착력 가장 강함", 본드:"가벼운 타일", 드라이:"드라이픽스"};
@@ -361,7 +362,7 @@ function norm(r, x){
   x.tfin = x.tfin || "유광"; x.tpat = x.tpat || "단색"; if (isBath(r)){ const accV0 = x.prod ? x.prod.accV : 1; x.prod = Object.assign(blankProd(), x.prod || {}); const P = x.prod; if (!accV0) P.accV = 0;
     if (P.cabinet === "여닫이 거울장") P.cabinet = "여닫이장"; /* 예전 저장값 변환 */
     if (P.cabinet === "원형 거울" || P.cabinet === "LED 거울"){ P.mirror = P.cabinet; P.cabinet = "없음"; }
-    if (P.cabinet === "슬라이드장") P.mirror = "없음"; /* 슬라이드장은 거울 포함 */
+    if (P.cabinet === "슬라이드장" || P.cabinet === "와이드 플랩장") P.mirror = "없음"; /* 슬라이드장·와이드 플랩장은 거울 포함 */
     if (P.shower === "매립 레인샤워") P.shower = "해바라기"; /* 시공 안 함 */
     if (P.toilet === "벽걸이") P.toilet = "원피스"; /* 시공 안 함 */
     P.model = {}; /* 모델 고르기 없앰 */
@@ -740,7 +741,7 @@ function buildBath(r, x){
       const half = Math.min(xv - mL, Rx - xv), mCap = Pm === "사각 거울" ? 1.0 : 0.9;
       const mwF = half >= 0.25 ? Math.min(mCap, 2 * half) : Math.max(0.35, Rx - mL), mcx = half >= 0.25 ? xv : (mL + Rx) / 2;
       // 와이드 플랩장(약 1200×500×180): 세면대·변기 위 가로로 길게, 천장 가까이 · 거울은 그 아래
-      const wcW = Math.min(1.2, total), wcH = 0.5, wcTop = H - 0.08, wcBot = wcTop - wcH, low = (jd ? JH : top) + 0.12;
+      const wcW = Math.min(1.2, total), wcH = 0.5, wcBot = Math.min((jd ? JH : top) + 0.45, H - 0.15 - wcH), wcTop = wcBot + wcH, /* 거울 달린 장이라 눈높이로 */ low = (jd ? JH : top) + 0.12;
       const mh = wide ? Math.max(0.35, Math.min(0.8, wcBot - 0.05 - low)) : 0.8, myy = wide ? wcBot - 0.05 - mh/2 : my;
       if (Pc === "슬라이드장"){
         const x0 = -W/2 + (bead ? 0.19 : 0.1), x1 = xp - 0.08, cw = Math.min(1.8, Math.max(0.7, x1 - x0)), cx = Math.min(x1 - cw/2, Math.max(x0 + cw/2, xv)), ch = 0.8, dp = 0.19; /* 방이 크면 세면대 위 가운데로 */
@@ -763,7 +764,7 @@ function buildBath(r, x){
           const lip = new THREE.Mesh(new THREE.BoxGeometry(Math.min(0.3, cw * 0.4), 0.012, 0.014), sMat); lip.position.set(0, -ch + 0.018, 0.02); fg.add(lip); g.add(fg);
           if (ang) box(cw - 0.04, ch - 0.04, 0.004, dark, cx, cy, fz - 0.004); };
         if (wide){ const cx = (Lx + Rx) / 2, dp = 0.18, fz = back + dp, cy = wcBot + wcH/2;
-          g.add(at(rbox(wcW, wcH, dp, 0.01, body), cx, cy, back + dp/2)); flap(cx, wcBot, wcW, wcH, fz, -0.28);
+          g.add(at(rbox(wcW, wcH, dp, 0.01, body), cx, cy, back + dp/2)); flap(cx, wcBot, wcW, wcH, fz, 0); refl(wcW - 0.04, wcH - 0.04, cx, cy, fz + 0.018); /* 문 앞면이 거울 */
           for (const sx of [-1, 1]) box(0.006, wcH - 0.04, 0.006, dark, cx + sx * (wcW/2 - 0.012), cy, fz + 0.002); }
         if (Pc === "플랩장" || Pc === "여닫이장"){ // 변기 위 벽 수납장 (거울과 따로)
           const cw = cwF, ch = Pc === "플랩장" ? 0.7 : 0.8, cx = ccx, cy = (my + 0.41) - ch/2, /* 거울 윗선에 맞춤 */ dp = 0.15, fz = back + dp;
@@ -1118,7 +1119,7 @@ const PROD = [
   ["faucet","세면대 수전",[["원홀","기본형"],["높은 원홀","탑볼용 · 모던"],["벽부 매립","벽에서 나오는 수전"]]],
   ["valve","샤워 수전 (물 조절)",[["단일 레버","냉온 한 레버 · 기본"],["온도조절(써모)","다이얼 2개 · 온도 고정"],["매립 플레이트","벽에 납작하게 매립"]]],
   ["shower","해바라기 (샤워기)",[["해바라기","머리 위 레인샤워 + 핸드샤워"],["슬라이드바","핸드샤워만 · 높이 조절"]]],
-  ["mirror","거울",[["사각 거울","세면대 위 기본"],["원형 거울","동그란 거울"],["LED 거울","조명 달린 거울"],["없음","슬라이드장은 거울 포함"]]],
+  ["mirror","거울",[["사각 거울","세면대 위 기본"],["원형 거울","동그란 거울"],["LED 거울","조명 달린 거울"],["없음","슬라이드장·와이드 플랩장은 거울 포함"]]],
   ["cabinet","수납장",[["슬라이드장","거울+수납 일체 · 벽 크게"],["여닫이장","열고 닫는 문 수납"],["플랩장","변기 위 · 아래위 2단 (약 600×700)"],["와이드 플랩장","가로로 길게 (약 1200×500)"],["없음","수납장 안 함"]]],
 ];
 // 실제 판매 중인 모델 (검색해서 확인) · [브랜드, 모델, 링크] · 사진은 링크에서
@@ -1151,7 +1152,7 @@ function prodHTML(){
   for (const [k, l, list] of PROD){
     const cat = (CATALOG[k + "|" + P[k]] || []).filter(([b]) => P.brand === "상관없음" || b.startsWith(P.brand) || (P.brand === "로얄앤컴퍼니" && b.includes("로얄"))), cur = (P.model || {})[k] || "";
     const mod = false /* 모델 고르기는 없앰 */ && cat.length ? `<div class="qs"><div class="ql">모델<small>누르면 고르고, ↗는 사진·상세 보기</small></div><div class="mlist">${ob(`data-model="${k}|"`, !cur, "904 추천", "현장에 맞춰 골라 드려요")}${cat.map(([b, n, u]) => `<div class="mrow">${ob(`data-model="${k}|${esc(b + " " + n)}"`, cur === b + " " + n, esc(n), esc(b))}<a class="mlink" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(n)} 상세 보기">↗</a></div>`).join("")}</div></div>` : "";
-    h += (first ? (first = false, qf) : q)(l, `<div class="pcard">${list.map(([v, n]) => ob(`data-prod="${k}|${v}"`, P[k] === v, v, n, k === "mirror" && P.cabinet === "슬라이드장")).join("")}</div>${k === "mirror" && P.cabinet === "슬라이드장" ? `<div class="dis">슬라이드장에 거울이 들어 있어서 따로 안 골라도 돼요.</div>` : ""}${mod}`); }
+    h += (first ? (first = false, qf) : q)(l, `<div class="pcard">${list.map(([v, n]) => ob(`data-prod="${k}|${v}"`, P[k] === v, v, n, k === "mirror" && MIRCAB.includes(P.cabinet))).join("")}</div>${k === "mirror" && MIRCAB.includes(P.cabinet) ? `<div class="dis">${P.cabinet}에 거울이 달려 있어서 따로 안 달아요.</div>` : ""}${mod}`); }
   h += q("수전·악세사리 색", `<div class="opts">${FINISH.map(([v, c]) => ob(`data-prod="finish|${v}"`, P.finish === v, `<span class="fin" style="background:${c}"></span>${v}`)).join("")}</div>`, "수전·샤워기·악세사리 다 같이");
   h += q("악세사리", `<div class="opts">${ACC.map(v => ob(`data-acc="${v}"`, P.acc.includes(v), v, ACCN[v] || "", false, "opt add")).join("")}</div>`, "여러 개");
   h += q("원하는 브랜드", `<div class="opts">${BRANDS.map(v => ob(`data-prod="brand|${v}"`, P.brand === v, v)).join("")}</div>`, "도기·수전");
@@ -1229,7 +1230,7 @@ document.addEventListener("click", e => {
   else if (d.pv){ const [k, f, v] = d.pv.split("|"), p = S.proc[k]; if (f === "done") p.done = v === "1"; else if (f === "환풍기") p.환풍기 = !p.환풍기; else p[f] = v; }
   else if (d.plumb){ const [rr, v] = d.plumb.split("|"), a = S.proc.plumb.by[rr] || []; S.proc.plumb.by[rr] = a.includes(v) ? a.filter(z => z !== v) : [...a, v]; }
   else if (d.sani){ const a = S.proc.sani.항목; S.proc.sani.항목 = a.includes(d.sani) ? a.filter(v => v !== d.sani) : [...a, d.sani]; }
-  else if (d.prod){ const [k, v] = d.prod.split("|"); if (k === "cabinet" && v !== "슬라이드장" && x.prod.mirror === "없음" && x.prod.cabinet === "슬라이드장") x.prod.mirror = "사각 거울"; if (x.prod[k] !== v && x.prod.model) delete x.prod.model[k]; x.prod[k] = v; if (k === "brand") x.prod.model = {}; msg = v; }
+  else if (d.prod){ const [k, v] = d.prod.split("|"); if (k === "cabinet" && !MIRCAB.includes(v) && x.prod.mirror === "없음" && MIRCAB.includes(x.prod.cabinet)) x.prod.mirror = "사각 거울"; if (x.prod[k] !== v && x.prod.model) delete x.prod.model[k]; x.prod[k] = v; if (k === "brand") x.prod.model = {}; msg = v; }
   else if (d.model !== undefined){ const i = d.model.indexOf("|"), k = d.model.slice(0, i), v = d.model.slice(i + 1); x.prod.model = x.prod.model || {}; if (v) x.prod.model[k] = v; else delete x.prod.model[k]; msg = v || "904 추천"; }
   else if (d.acc){ const a = x.prod.acc, other = {"휴지걸이":"매립 휴지걸이","매립 휴지걸이":"휴지걸이"}[d.acc]; x.prod.acc = a.includes(d.acc) ? a.filter(v => v !== d.acc) : [...a.filter(v => v !== other), d.acc]; msg = d.acc; }
   else if (d.tile){ const t = TILES.find(v => v[0] === d.tile); if (t){ x.tile = t[0]; x.color = t[3]; x.tpat = t[4]; x.tfin = t[5]; msg = t[1]; } }
