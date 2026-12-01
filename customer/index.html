@@ -98,6 +98,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .view:has(.vtabs:not(:empty)) .vbtns{top:52px} /* 구역 탭이 있으면 버튼은 그 아래로 (겹쳐서 안 보이던 것) */
 .resetbtn{margin-top:10px;background:none;border:1.5px dashed #8A8F96;border-radius:99px;padding:7px 14px;font:inherit;font-size:12.5px;font-weight:800;color:#5B6068;cursor:pointer}.resetbtn.arm{border-style:solid;border-color:#C0392B;color:#C0392B}
 .quickgo{display:block;margin-top:10px;text-align:center;background:#111214;color:#fff;font-weight:900;font-size:14.5px;padding:13px;border-radius:12px;text-decoration:none}.pbtn3{width:100%;padding:12px;border:2px dashed #111214;border-radius:12px;background:#fff;color:#111214;font:inherit;font-weight:900;cursor:pointer}.steps ol{list-style:none;margin:10px 0 0;padding:0;counter-reset:st}.steps li{counter-increment:st;position:relative;padding:0 0 14px 40px}.steps li:last-child{padding-bottom:0}.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border:2px solid #111214;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;background:#fff}.steps li:not(:last-child)::after{content:"";position:absolute;left:14px;top:30px;bottom:2px;border-left:2px dashed #CDD1D6}.steps li b{display:block;font-size:14.5px;line-height:28px}.steps li span{display:block;font-size:13px;color:#3A3E45;line-height:1.6}
+.sumbox{margin:12px 0 4px;border:1.5px dashed #CDD1D6;border-radius:12px;padding:10px 12px}.sumbox summary{font-weight:800;font-size:13.5px;cursor:pointer}.sumbox .sum{margin-top:8px}
 .faq h2{margin-bottom:6px}.faq details{border-top:1.5px dashed #CDD1D6;padding:11px 0}.faq details:first-of-type{border-top:0}.faq summary{font-weight:800;font-size:14px;cursor:pointer;line-height:1.5}.faq details p{margin:8px 0 0;font-size:13px;line-height:1.7;color:#3A3E45}
 .est{margin:10px 0 0;border:2px solid #111214;border-radius:14px;background:#fff;padding:12px 14px}
 .est .eh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -279,8 +280,8 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
         <details><summary>대구 말고 다른 지역도 되나요?</summary><p>가능해요. 거리가 먼 곳은 출장비가 따로 들어요.</p></details>
       </div>
       <div class="card" id="form">
-        <h2><span class="n">5</span>견적 받을 연락처</h2>
-        <p class="sub">확인하고 904에서 직접 연락드려요.</p>
+        <h2><span class="n" id="formN">5</span>견적 받을 연락처</h2>
+        <p class="sub">확인하고 904가 1차 견적서를 보내 드려요.</p>
         <label class="f"><span>이름 <i>*</i></span><input id="fName" autocomplete="name" placeholder="홍길동"></label>
         <label class="f"><span>연락처 <i>*</i></span><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
         <label class="f"><span>아파트 이름 또는 동네 <i>*</i></span><input id="fAddr" autocomplete="address-level3" placeholder="예) 범물하이츠, 수성구 범어동"></label>
@@ -288,8 +289,7 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
         <label class="f"><span>희망 시기</span><select id="fWhen"><option>아직 미정</option><option>1개월 안</option><option>1~3개월 안</option><option>3개월 이후</option></select></label>
         <div class="f"><span>자재</span><div class="opts" id="matOpts"></div></div>
         <label class="f"><span>더 알려주실 것</span><textarea id="fMemo" placeholder="원하는 분위기, 지금 상태(누수·곰팡이 등)를 편하게 적어 주세요"></textarea></label>
-        <div class="ql">요청 내용</div>
-        <div class="sum" id="sum"></div>
+        <details class="sumbox"><summary>보내는 내용 확인하기</summary><div class="sum" id="sum"></div></details>
         <label class="agree"><input type="checkbox" id="fAgree"><span>견적 상담을 위해 이름·연락처·주소를 받는 데 동의해요. 상담 외 용도로 쓰지 않아요.</span></label>
         <div class="err" id="err"></div>
         <button type="button" class="send" id="send">견적 요청 보내기</button>
@@ -298,7 +298,7 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12012342</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12012350</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
 (function(){ var VER = "12011238";
@@ -1219,7 +1219,7 @@ const PROD = [
   ["basin","세면대",[["긴다리","젠다이에 붙는 다리형"],["반다리","짧은 다리"],["하부장 일체형","아래 수납장"],["탑볼","상판 위에 올리는 볼"],["언더볼","상판 아래 붙인 도기 볼"],["타일 세면대","볼까지 타일로 만든 세면대"]]],
   ["faucet","세면대 수전",[["원홀","기본형"],["높은 원홀","탑볼용 · 모던"],["벽부 매립","벽에서 나오는 수전"]]],
   ["valve","샤워 수전 (물 조절)",[["단일 레버","냉온 한 레버 · 기본"],["온도조절(써모)","다이얼 2개 · 온도 고정"],["매립 플레이트","벽에 납작하게 매립"]]],
-  ["shower","해바라기 (샤워기)",[["슬라이드바","핸드샤워만 · 높이 조절 · 기본"],["해바라기","머리 위 레인샤워 + 핸드샤워"]]],
+  ["shower","샤워기",[["슬라이드바","핸드샤워만 · 높이 조절 · 기본"],["해바라기","머리 위 레인샤워 + 핸드샤워"]]],
   ["mirror","거울",[["사각 거울","세면대 위 기본"],["원형 거울","동그란 거울"],["LED 거울","조명 달린 거울"],["없음","슬라이드장·와이드 플랩장은 거울 포함"]]],
   ["cabinet","수납장",[["슬라이드장","거울+수납 일체 · 벽 크게"],["여닫이장","열고 닫는 문 수납"],["플랩장","변기 위 · 아래위 2단 (약 600×700)"],["와이드 플랩장","가로로 길게 (약 1200×500)"],["없음","수납장 안 함"]]],
 ];
@@ -1330,7 +1330,7 @@ function days(){ const P = S.proc, B = S.rooms.filter(r => isBath(r) && S.spec[r
 function renderEst(){ const el = $("#estBox"); if (!el) return; const e = estimate(); const zero = e && !e.tot[1] && S.rooms.some(r => S.spec[r]?.preset === "직접"); if (!e || (!e.tot[1] && !zero)){ el.hidden = true; return; } el.hidden = false;
   const rng = ([a, b]) => a === b ? `${a}` : `${a}~${b}`, won = v => `${rng(v)}만`;
   const pit = S.rooms.some(r => isBath(r) && (S.spec[r]?.prod?.acc || []).includes("매립 휴지걸이"));
-  el.innerHTML = `<div class="eh"><span class="el">고른 내용 기준 예상 금액 <small style="font-weight:600;color:#5B6068">부가세 별도</small></span><span class="ev">${zero ? "0<small>원</small>" : `약 ${e.tot[0]} ~<small>만원</small>`}</span></div><div class="en">타일·도기·악세사리 자재값과 시공비, 철거·폐기물까지 다 들어간 금액이에요. 더 비싼 자재로 바꾸면 올라갈 수 있어요.</div>${e.nego.length ? `<div class="en" style="margin-top:2px">벽부 매립 수전·타일 세면대는 금액 별도 협의예요.</div>` : ""}${pit ? `<div class="en" style="margin-top:2px">매립 휴지걸이는 비용이 따로 추가돼요.</div>` : ""}${(() => { const d = days(); return d ? `<div class="eh" style="margin-top:8px;padding-top:6px;border-top:1.5px dashed #CDD1D6"><span class="el">예상 공사 기간</span><span class="ev" style="font-size:19px">약 ${d[0] === d[1] ? d[0] : `${d[0]}~${d[1]}`}<small>일</small></span></div><div class="en">실제 기간은 현장을 봐야 정확히 알 수 있어요.</div>` : ""; })()}<div class="en" style="margin-top:6px"><a href="#steps" style="color:inherit">견적은 이렇게 정해져요 ↓</a> · <a href="#faq" style="color:inherit">자주 묻는 질문 ↓</a></div>`; }
+  el.innerHTML = `<div class="eh"><span class="el">고른 내용 기준 예상 금액 <small style="font-weight:600;color:#5B6068">부가세 별도</small></span><span class="ev">${zero ? "0<small>원</small>" : `약 ${e.tot[0]} ~<small>만원</small>`}</span></div><div class="en">타일·도기·악세사리 자재값과 시공비, 철거·폐기물까지 다 들어간 금액이에요. 더 비싼 자재로 바꾸면 올라갈 수 있어요.</div>${e.nego.length ? `<div class="en" style="margin-top:2px">벽부 매립 수전·타일 세면대는 금액 별도 협의예요.</div>` : ""}${pit ? `<div class="en" style="margin-top:2px">매립 휴지걸이는 비용이 따로 추가돼요.</div>` : ""}${(() => { const d = days(); return d ? `<div class="eh" style="margin-top:8px;padding-top:6px;border-top:1.5px dashed #CDD1D6"><span class="el">예상 공사 기간</span><span class="ev" style="font-size:19px">약 ${d[0] === d[1] ? d[0] : `${d[0]}~${d[1]}`}<small>일</small></span></div><div class="en">실제 기간은 현장을 봐야 정확히 알 수 있어요.</div>` : ""; })()}${zero ? "" : `<details><summary>금액 내역 보기</summary>${e.zones.map(([z, v, it]) => `<div class="row" style="font-weight:800"><span>${esc(z)}</span><span>약 ${v[0]}만</span></div>${it.filter(([, w]) => w[0]).map(([l, w]) => `<div class="row" style="color:#5B6068;padding-left:10px"><span>${esc(l)}</span><span>${w[0]}만</span></div>`).join("")}`).join("")}${e.extra.filter(([, w]) => w[0]).map(([l, w]) => `<div class="row" style="font-weight:800"><span>${esc(l)}</span><span>약 ${w[0]}만</span></div>`).join("")}</details>`}<div class="en" style="margin-top:6px"><a href="#steps" style="color:inherit">견적은 이렇게 정해져요 ↓</a> · <a href="#faq" style="color:inherit">자주 묻는 질문 ↓</a></div>`; }
 // 자동 체크: 바뀌는 순간에만 켬 (손님이 끄면 그대로 둠)
 function autoProc(){ const P = S.proc, B = S.rooms.filter(isBath), was = S.autoWas || {};
   const tear = B.some(r => S.spec[r]?.work === "철거 후 시공"), now = {prot:S.live === "살고 있어요", demo:tear, sani:tear, dome:false /* 철거 후 시공이어도 돔천장은 자동으로 안 붙음 (손님이 고르면) */, wp:B.some(r => wpFor(r)?.v.length), plumb:B.some(r => S.spec[r]?.opts?.젠다이)};
@@ -1341,7 +1341,7 @@ function renderAll(three = true){
 
   for (const r of S.rooms) norm(r, S.spec[r]);
   autoProc();
-  renderZones(); $("#specCard").innerHTML = specHTML(); { const allPart = S.rooms.length > 0 && S.rooms.every(isPart), ph = allPart ? "" : prodHTML(); $("#prodCard").innerHTML = ph; $("#prodCard").hidden = !ph; $("#procCard").hidden = allPart; } $("#procCard").innerHTML = procHTML(); { const B = S.rooms.filter(isBath), quick = !S.more && B.length > 0 && B.every(z => PRESETS[S.spec[z]?.preset]); $("#moreBar").hidden = !quick; if (quick){ $("#prodCard").hidden = true; $("#procCard").hidden = true; } } renderCase(); renderMat(); chips(); renderEst(); $("#sum").textContent = summary();
+  renderZones(); $("#specCard").innerHTML = specHTML(); { const allPart = S.rooms.length > 0 && S.rooms.every(isPart), ph = allPart ? "" : prodHTML(); $("#prodCard").innerHTML = ph; $("#prodCard").hidden = !ph; $("#procCard").hidden = allPart; } $("#procCard").innerHTML = procHTML(); { const B = S.rooms.filter(isBath), quick = !S.more && B.length > 0 && B.every(z => PRESETS[S.spec[z]?.preset]); $("#moreBar").hidden = !quick; if (quick){ $("#prodCard").hidden = true; $("#procCard").hidden = true; } $("#formN").textContent = quick ? "3" : "5"; } renderCase(); renderMat(); chips(); renderEst(); $("#sum").textContent = summary();
   if (three) render3D(); save();
 }
 
