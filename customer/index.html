@@ -254,10 +254,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12010975</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12010980</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12010975";
+(function(){ var VER = "12010980";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -364,7 +364,7 @@ function norm(r, x){
     if (P.shower === "매립 레인샤워") P.shower = "해바라기"; /* 시공 안 함 */
     if (P.toilet === "벽걸이") P.toilet = "원피스"; /* 시공 안 함 */
     P.model = {}; /* 모델 고르기 없앰 */ }
-  if (isBath(r)){ if (x.size === "모자이크") x.size = "300×600"; if (!FLOOR_SIZES.includes(x.fsize)) x.fsize = FLOOR_AUTO[x.size] || "300각"; if (!x.mcolor) x.mcolor = "charcoal"; x.fcolor = x.color; /* 바닥 색은 벽 색과 같게 */ }
+  if (isBath(r)){ if (x.size === "모자이크") x.size = "300×600"; x.fsize = x.size === "600×1200" ? (["600각","600×1200"].includes(x.fsize) ? x.fsize : "600×1200") : (FLOOR_AUTO[x.size] || "300각"); /* 바닥은 벽 타일 따라감 · 600×1200만 바닥 600각/600×1200 고르기 */ if (!x.mcolor) x.mcolor = "charcoal"; x.fcolor = x.color; /* 바닥 색은 벽 색과 같게 */ }
   if (x.method && !methodsFor(r, x).includes(x.method)) x.method = "";
   const ok = new Set(optList(r, x).map(([n]) => n)), o = x.opts;
   for (const k of Object.keys(o)) if (!ok.has(k)) delete o[k];
@@ -1025,12 +1025,9 @@ function specHTML(){
       ${isBath(r) && x.work === "철거 후 시공" ? `<div class="qs"><div class="ql">철거 범위<small>여러 개 골라도 돼요</small></div><div class="opts">${[DM_ALL, ...DM_ITEMS].map(v => ob(`data-dm="${v}"`, (x.demo || []).includes(v) || (v !== DM_ALL && (x.demo || []).includes(DM_ALL)), v)).join("")}</div></div>` : ""}`);
   }
   // 타일 크기 · 색
-  h += q(isFloorZ(r) ? "바닥 타일 크기" : "벽 타일 크기", `<div class="opts">${SIZES(r).map(s => ob(`data-k="size" data-v="${s}"`, x.size === s, `<span class="big">${s}</span>`, SIZE_NOTE[s])).join("")}</div>`);
+  h += q(isFloorZ(r) ? "바닥 타일 크기" : "벽 타일 크기", `<div class="opts">${SIZES(r).map(s => ob(`data-k="size" data-v="${s}"`, x.size === s, `<span class="big">${s}</span>`, SIZE_NOTE[s])).join("")}</div>${isBath(r) && x.size === "600×1200" ? `<div class="qs"><div class="ql">바닥 타일<small>600×1200일 때만 골라요</small></div><div class="opts">${["600각","600×1200"].map(v => ob(`data-k="fsize" data-v="${v}"`, x.fsize === v, `<span class="big">바닥 ${v}</span>`)).join("")}</div></div>` : ""}`, isBath(r) ? `바닥은 벽 따라 자동 · 지금 바닥 ${x.fsize}` : "");
   { const cur = tileOf(x), sz = x.size || "300×600";
     h += q("타일 고르기", `<div class="tgrid">${TILES.map(t => `<button type="button" class="tpick" data-tile="${t[0]}" aria-pressed="${cur && cur[0] === t[0]}"><span class="tim" style="background-image:url(${tileSw(sz, t)});background-color:${COLORS[t[3]][1]}"></span><b>${t[1]}</b><small>${t[2]}</small></button>`).join("")}</div>`, cur ? `${cur[1]}${isBath(r) ? " · 벽·바닥 같은 타일" : ""}` : "904가 자주 쓰는 타일이에요"); }
-  if (isBath(r)){
-    h += q("바닥 타일 크기", `<div class="opts">${FLOOR_SIZES.map(s => ob(`data-k="fsize" data-v="${s}"`, x.fsize === s, `<span class="big">${s}</span>`, s === "모자이크" ? "미끄럼 방지" : SIZE_NOTE[s])).join("")}</div>`, FLOOR_AUTO[x.size] ? `벽 ${x.size === "300×600" ? "36" : x.size}이라 ${FLOOR_AUTO[x.size]} · 바꿀 수 있어요` : "");
-  }
   // 붙이는 방법 (벽 타일)
   if (!isFloorZ(r)){ const ms = methodsFor(r, x);
     h += q("붙이는 방법", `<div class="opts">${METHODS.map(m => ob(`data-k="method" data-v="${m}"`, x.method === m, m, ms.includes(m) ? METHOD_NOTE[m] : "이 타일엔 안 돼요", !ms.includes(m))).join("")}${ob(`data-k="method" data-v=""`, !x.method, "잘 모르겠어요", "맞춰서 해 드려요")}</div>`, heavy(r, x.size) ? "600각 이상은 본드·드라이 안 돼요" : x.size === "600×1200" ? "" : ""); }
