@@ -92,6 +92,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .sw{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);cursor:pointer;padding:0}
 .sw[aria-pressed="true"]{outline:2.5px solid var(--accent);outline-offset:2px}
 .partbox{margin-top:12px;border:2px solid #111214;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:6px}.partbox b{font-size:15px}.partbox span{font-size:13px;color:#5B6068;line-height:1.6}.partbox .pbtn{align-self:flex-start;margin-top:4px;background:#111214;color:#fff;font-weight:800;padding:10px 16px;border-radius:99px;text-decoration:none;font-size:13.5px}
+.pset{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pbtn2{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;padding:10px;border:2px solid #111214;border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:#111214}.pbtn2 b{font-size:14.5px;font-weight:900}.pbtn2 small{font-size:11px;color:#5B6068;line-height:1.35}.pbtn2[aria-pressed="true"]{background:#111214;color:#fff}.pbtn2[aria-pressed="true"] small{color:#D5D8DD}
 .est{margin:10px 0 0;border:2px solid #111214;border-radius:14px;background:#fff;padding:12px 14px}
 .est .eh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .est .el{font-size:12.5px;font-weight:800;color:#111214}
@@ -266,10 +267,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011025</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011030</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12011025";
+(function(){ var VER = "12011030";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -302,6 +303,20 @@ const FLOOR_SIZES = ["300각","600각","600×1200"];
 const FLOOR_AUTO = {"300×600":"300각", "600각":"600각", "600×1200":"600×1200"}; // 벽 타일 고르면 바닥 자동
 const MIRCAB = ["슬라이드장","와이드 플랩장"]; // 거울이 달린 수납장 → 거울 따로 안 담
 const isPart = r => isBath(r) && (((S.spec[r]?.scope || []).length > 0) || !!S.spec[r]?.scopeNote); // 부분 보수 → 전화 상담
+// 한 번에 고르기: 기본형·고급형·하이엔드형 (고른 뒤 하나씩 바꿔도 됨)
+const PRESETS = {
+  "기본형":{note:"36 화이트 · 젠다이 · 유리 부스", size:"300×600", tile:"wgl", opts:{젠다이:"세면대까지 조적"},
+    prod:{toilet:"원피스", basin:"긴다리", faucet:"원홀", valve:"단일 레버", shower:"해바라기", mirror:"사각 거울", cabinet:"플랩장", finish:"크롬"}, 메지:"일반 메지", 간접등:false},
+  "고급형":{note:"600각 스톤 · 하프 파티션 · 케라폭시", size:"600각", tile:"lgstone", opts:{젠다이:"세면대까지 조적", 파티션:"하프 조적", 코너선반:"타일 수제", 졸리컷:["젠다이","파티션"]},
+    prod:{toilet:"원피스", basin:"하부장 일체형", faucet:"원홀", valve:"온도조절(써모)", shower:"해바라기", mirror:"LED 거울", cabinet:"플랩장", finish:"건메탈"}, 메지:"케라폭시", 간접등:true},
+  "하이엔드형":{note:"600×1200 대리석 · 풀 젠다이 · 니치", size:"600×1200", tile:"calacatta", opts:{젠다이:"옆까지 풀 조적", 파티션:"풀 조적", "파티션 선반":true, 코너선반:"타일 수제", 졸리컷:["젠다이","파티션"]},
+    prod:{toilet:"비데 일체형", basin:"타일 세면대", faucet:"벽부 매립", valve:"매립 플레이트", shower:"해바라기", mirror:"없음", cabinet:"와이드 플랩장", finish:"무광 블랙"}, 메지:"케라폭시", 간접등:true}
+};
+function applyPreset(r, name){ const pz = PRESETS[name], x = S.spec[r]; if (!pz || !x) return;
+  x.work = "철거 후 시공"; x.demo = [DM_ALL]; x.scope = []; x.scopeNote = ""; x.size = pz.size; x.fsize = FLOOR_AUTO[pz.size] || "300각";
+  const t = TILES.find(v => v[0] === pz.tile); if (t){ x.tile = t[0]; x.color = t[3]; x.tpat = t[4]; x.tfin = t[5]; }
+  x.opts = JSON.parse(JSON.stringify(pz.opts)); x.prod = Object.assign(blankProd(), x.prod || {}, pz.prod, {model:{}}); x.preset = name;
+  S.proc.tile.메지 = pz.메지; S.proc.sani.on = true; const a = S.proc.sani.항목.filter(v => v !== "간접등"); S.proc.sani.항목 = pz.간접등 ? [...new Set([...a, "간접등"])] : a; }
 const ACC_DEF = ["수건걸이","휴지걸이","칫솔꽂이","비누대","로브 후크"]; // 기본: 샤워 선반 빼고 다 · 휴지걸이는 벽 밖으로
 const METHODS = ["에폭시","본드","드라이"];
 const METHOD_NOTE = {에폭시:"접착력 가장 강함", 본드:"가벼운 타일", 드라이:"드라이픽스"};
@@ -1043,6 +1058,7 @@ function specHTML(){
   if (on.length > 1) h += `<div class="ztabs">${on.map(z => `<button type="button" class="ztab" data-tab="${z}" aria-pressed="${z === r}">${z}</button>`).join("")}</div>`;
   const same = on.filter(z => z !== r && kindOf(z) === kindOf(r) || (z !== r && isBath(z) && isBath(r)));
   if (same.length) h += `<div class="opts" style="margin:4px 0 6px">${same.map(z => ob(`data-copy="${z}"`, false, `${z}이랑 똑같이`, "", false)).join("")}</div>`;
+  if (isBath(r)) h += q("한 번에 고르기", `<div class="pset">${Object.entries(PRESETS).map(([n, v]) => `<button type="button" class="pbtn2" data-preset="${n}" aria-pressed="${x.preset === n}"><b>${n}</b><small>${v.note}</small></button>`).join("")}</div>`, "누르면 아래가 다 채워져요 · 그다음 하나씩 바꿔도 돼요", true);
   // 크기 · 양
   if (isKitchen(r)) h += q("타일 양", `<div class="opts">${KQTY.map(v => ob(`data-k="qty" data-v="${v}"`, x.qty === v, v)).join("")}${ob(`data-k="qty" data-v=""`, !x.qty, "잘 모르겠어요")}</div>`, "주방 벽 타일 장수", true);
   else { const std = ZDIM_STD[kindOf(r)], d = x.dim || {};
@@ -1249,6 +1265,7 @@ function renderAll(three = true){
 
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t || t.disabled) return; const d = t.dataset, x = X(), r = S.active; let msg = "";
+  if (x && !d.preset && (d.k || d.opt || d.sub || d.tile || d.prod || d.dm || d.scope || d.acc)) x.preset = ""; // 하나씩 바꾸면 "○○형" 표시만 풀림
   if (d.zone){ const z = d.zone;
     if (S.rooms.includes(z)){ if (S.rooms.length === 1) return toast("시공할 곳을 하나 이상 골라 주세요"); S.rooms = S.rooms.filter(v => v !== z); if (S.active === z) S.active = S.rooms[0]; }
     else { S.rooms = ZONES.filter(v => v === z || S.rooms.includes(v)); S.spec[z] = S.spec[z] || blank(z); S.active = z; msg = `${z} 추가`; } }
@@ -1278,6 +1295,7 @@ document.addEventListener("click", e => {
   else if (d.prod){ const [k, v] = d.prod.split("|"); if (k === "cabinet" && !MIRCAB.includes(v) && x.prod.mirror === "없음" && MIRCAB.includes(x.prod.cabinet)) x.prod.mirror = "사각 거울"; if (x.prod[k] !== v && x.prod.model) delete x.prod.model[k]; x.prod[k] = v; if (k === "brand") x.prod.model = {}; msg = v; }
   else if (d.model !== undefined){ const i = d.model.indexOf("|"), k = d.model.slice(0, i), v = d.model.slice(i + 1); x.prod.model = x.prod.model || {}; if (v) x.prod.model[k] = v; else delete x.prod.model[k]; msg = v || "904 추천"; }
   else if (d.acc){ const a = x.prod.acc, other = {"휴지걸이":"매립 휴지걸이","매립 휴지걸이":"휴지걸이"}[d.acc]; x.prod.acc = a.includes(d.acc) ? a.filter(v => v !== d.acc) : [...a.filter(v => v !== other), d.acc]; msg = d.acc; }
+  else if (d.preset){ applyPreset(r, d.preset); msg = `${d.preset}으로 채웠어요`; }
   else if (d.tile){ const t = TILES.find(v => v[0] === d.tile); if (t){ x.tile = t[0]; x.color = t[3]; x.tpat = t[4]; x.tfin = t[5]; msg = t[1]; } }
   else if (d.tf){ x.tfin = d.tf; msg = `타일 ${d.tf}`; }
   else if (d.tp){ x.tpat = d.tp; msg = `타일 ${d.tp}`; }
