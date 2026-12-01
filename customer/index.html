@@ -260,7 +260,6 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
         <label class="f"><span>현장 주소 <i>*</i></span><input id="fAddr" autocomplete="street-address" placeholder="예) 수성구 범어동 ○○아파트 101동"></label>
         <label class="f"><span>희망 시기</span><select id="fWhen"><option>아직 미정</option><option>1개월 안</option><option>1~3개월 안</option><option>3개월 이후</option></select></label>
         <div class="f"><span>자재</span><div class="opts" id="matOpts"></div></div>
-        <label class="f" id="matNoteWrap" hidden><span>원하시는 자재</span><input id="fMatNote" placeholder="예) 300×600 무광 화이트, 대림 양변기"></label>
         <label class="f"><span>더 알려주실 것</span><textarea id="fMemo" placeholder="원하는 분위기, 지금 상태(누수·곰팡이 등)를 편하게 적어 주세요"></textarea></label>
         <div class="ql">요청 내용</div>
         <div class="sum" id="sum"></div>
@@ -271,10 +270,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011213</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011218</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12011213";
+(function(){ var VER = "12011218";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -1182,7 +1181,7 @@ function procText(){ const P = S.proc, L = [];
   if (P.dome.on) L.push(`돔천장: ${P.dome.천장} · 매립등 ${P.dome.매립등}${P.dome.환풍기 ? " · 환풍기(휴젠트)" : ""}`);
   if (P.etc.on && P.etc.note) L.push(`기타: ${P.etc.note}`);
   return L.map(l => "· " + l).join("\n"); }
-const summary = () => S.rooms.map(zoneText).join("\n") + (S.live ? `\n· 거주: ${S.live}` : "") + (S.rooms.length && S.rooms.every(isPart) ? "\n\n부분 보수 — 전화로 상담 부탁드려요" : "\n\n[공정]\n" + procText() + `\n· 자재: ${S.mat === "904" ? "904가 준비" : "직접 준비"}`);
+const summary = () => S.rooms.map(zoneText).join("\n") + (S.live ? `\n· 거주: ${S.live}` : "") + (S.rooms.length && S.rooms.every(isPart) ? "\n\n부분 보수 — 전화로 상담 부탁드려요" : "\n\n[공정]\n" + procText() + `\n· 자재: ${MAT_TXT[S.mat] || "904가 준비"}`);
 
 /* ═══════════ 제품 고르기 (욕실마다) ═══════════ */
 const PROD = [
@@ -1263,7 +1262,8 @@ function renderCase(){
   $("#caseNote").innerHTML = it.c.ref ? `참고 사진 · 고른 내용과 비슷한 욕실이에요 · 사진 <a href="${esc(it.c.credit || "https://unsplash.com")}" target="_blank" rel="noopener" style="color:inherit">Unsplash</a>` : esc(it.c.title ? `904 시공 사례 · ${it.c.title}` : "904가 실제로 시공한 사진이에요.");
 }
 
-function renderMat(){ $("#matOpts").innerHTML = ob(`data-mat="904"`, S.mat === "904", "904가 골라서 준비", "추천해 드려요") + ob(`data-mat="own"`, S.mat === "own", "직접 고른 자재 있음", "적어 주세요"); $("#matNoteWrap").hidden = S.mat !== "own"; }
+const MAT_TXT = {"904":"904가 준비", own:"직접 고른 자재 있음", shop:"타일가게 방문 (대구 중구)"};
+function renderMat(){ $("#matOpts").innerHTML = ob(`data-mat="904"`, S.mat === "904", "904가 골라서 준비", "추천해 드려요") + ob(`data-mat="shop"`, S.mat === "shop", "타일가게 방문", "대구 중구 · 같이 보고 골라요") + ob(`data-mat="own"`, S.mat === "own", "직접 고른 자재 있음", "상담 때 말씀해 주세요"); }
 // 예상 금액: prices.json(만원, [최소,최대])을 읽어 고른 내용대로 더함 — 금액표는 904가 따로 정함
 let PRICE = null;
 fetch("prices.json?" + Date.now(), {cache:"no-store"}).then(r => r.json()).then(j => { PRICE = j; renderEst(); }).catch(() => {});
@@ -1375,7 +1375,7 @@ $("#send").addEventListener("click", async () => {
   const err = !name ? "이름을 적어 주세요" : !/\d{3,}.*\d{3,}/.test(phone) ? "연락처를 확인해 주세요" : !addr ? "현장 주소를 적어 주세요" : !$("#fAgree").checked ? "개인정보 수집에 동의해 주세요" : "";
   $("#err").textContent = err; if (err) return;
   sending = true; const b = $("#send"); b.disabled = true; b.textContent = "보내는 중…";
-  const matNote = $("#fMatNote").value.trim(), memo = $("#fMemo").value.trim(), when = $("#fWhen").value;
+  const matNote = "", memo = $("#fMemo").value.trim(), when = $("#fWhen").value;
   // 캘린더 받은요청과 같은 모양 (rooms · zoneSpec · proc)
   const zoneSpec = Object.fromEntries(S.rooms.map(r => { const x = S.spec[r], o = {};
     if (x.dim?.w) o.dim = x.dim; if (x.qty) o.qty = x.qty;
@@ -1387,7 +1387,7 @@ $("#send").addEventListener("click", async () => {
     const res = await fetch(SEND_TO, {method:"POST", headers:{"Content-Type":"application/json", "Accept":"application/json"},
       body: JSON.stringify({_subject:`[소비자 견적요청] ${name} · ${addr}`, _template:"box", _captcha:"false",
         구분:"소비자(3D 견적요청)", 이름:name, 연락처:phone, 주소:addr, 희망시기:when, 요청서:summary() + (matNote ? `\n· 원하는 자재: ${matNote}` : ""), 메모:memo,
-        data: JSON.stringify({type:"customer", name, phone, addr, when, memo, mat:{by:S.mat === "904" ? "ours" : "client", note:matNote}, rooms:S.rooms, zoneSpec, proc:S.proc, wp:Object.fromEntries(S.rooms.filter(isBath).map(r => [r, wpFor(r).v]))})})});
+        data: JSON.stringify({type:"customer", name, phone, addr, when, memo, mat:{by:S.mat === "904" ? "ours" : S.mat === "shop" ? "shop" : "client", note:MAT_TXT[S.mat] || ""}, rooms:S.rooms, zoneSpec, proc:S.proc, wp:Object.fromEntries(S.rooms.filter(isBath).map(r => [r, wpFor(r).v]))})})});
     const j = await res.json().catch(() => ({})); if (!res.ok || j.success === false || j.success === "false") throw new Error(j.message || res.status);
     $("#form").innerHTML = `<div class="done"><h2>견적 요청을 보냈어요 ✓</h2><p>${esc(name)}님, 확인하고 904에서 직접 연락드릴게요.<br>현장 사진이 있으면 연락드릴 때 같이 보내 주세요.</p></div>`;
     $("#form").scrollIntoView({behavior:"smooth", block:"center"});
