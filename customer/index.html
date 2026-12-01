@@ -298,7 +298,7 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12012333</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12012338</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
 (function(){ var VER = "12011238";
@@ -411,10 +411,11 @@ function blank(r){
 }
 const blankProc = () => ({prot:{on:false, 범위:"욕실만"}, demo:{on:false, done:false, 폐기물:"904에 맡김", note:""}, plumb:{on:false, by:{}, note:""}, wp:{on:false}, tile:{on:true, 메지:"일반 메지"}, sani:{on:false, 항목:[]}, dome:{on:false, 천장:"SMC 돔", 매립등:"6인치", 환풍기:false}, etc:{on:false, note:""}});
 const KEY = "904-customer-v4"; /* v4: 처음엔 외욕실 기본형 누른 상태 */
-const START = () => ({rooms:["외욕실"], active:"외욕실", spec:{외욕실:blank("외욕실")}, proc:blankProc(), mat:"904", open:null});
+const START = () => ({rooms:["외욕실"], active:"외욕실", spec:{외욕실:blank("외욕실")}, proc:blankProc(), mat:"904", open:null, live:"비어 있어요"}); /* 기본은 빈 집 기준 */
 let S = START(), loaded = false;
 try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.spec && s.rooms?.length){ S = Object.assign(S, s, {proc:Object.assign(blankProc(), s.proc || {})}); loaded = true; } } catch(_){}
 if (!loaded) applyPreset("외욕실", "기본형");
+if (!S.live) S.live = "비어 있어요";
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(_){} };
 const X = () => S.spec[S.active];
 // 고른 값 중 더는 안 맞는 것 정리 (업체용 zsNorm과 같은 규칙)
@@ -1137,7 +1138,7 @@ function specHTML(){
     const sc = x.scope || [], all = !sc.length && !x.scopeNote;
     const part = (x.scope || []).length > 0 || !!x.scopeNote;
     h += q("시공 범위", `<div class="opts">${ob(`data-scope="전체"`, !part, "전체", "욕실 전체 시공")}${ob(`data-scope="부분 보수"`, part, "부분 보수", "일부만 손보기")}</div>${part ? `<div class="dim" style="margin-top:8px"><input data-scopenote="1" value="${esc(x.scopeNote || "")}" placeholder="어디를 할지 적어 주세요 (예: 욕조 자리, 수전 벽 한 면)" style="width:100%;text-align:left;font-family:var(--font)"></div>` : ""}`, "");
-    h += q("지금 사람이 살고 있나요?", `<div class="opts">${[["살고 있어요","짐·가구 보호(보양) 들어가요"],["비어 있어요","입주 전·이사 나간 집"]].map(([v, n]) => ob(`data-live="${v}"`, S.live === v, v, n)).join("")}</div>`, "");
+    h += q("지금 사람이 살고 있나요?", `<div class="opts">${[["비어 있어요","입주 전·이사 나간 집"],["살고 있어요","짐·가구 보호(보양) 들어가요"]].map(([v, n]) => ob(`data-live="${v}"`, S.live === v, v, n)).join("")}</div>`, "");
     if (part) return h + `<div class="partbox"><b>부분 보수는 전화로 상담해요</b><span>현장마다 손볼 곳이 달라서 직접 보고 말씀드려야 해요. 아래에 연락처만 남겨 주시면 904가 바로 전화드릴게요.</span><a class="pbtn" href="#form">연락처 남기기 ↓</a></div>`;
   }
   // 공사 · 철거
