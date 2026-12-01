@@ -254,10 +254,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12010990</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12010995</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12010990";
+(function(){ var VER = "12010995";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -735,10 +735,13 @@ function buildBath(r, x){
         body = new THREE.MeshStandardMaterial({color:0xf3f2ee, roughness:0.35}), dark = new THREE.MeshStandardMaterial({color:0x2c2c2e, roughness:0.4});
       const box = (w, h, d, mat, px, py, pz) => g.add(at(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat), px, py, pz));
       // 거울·수납장은 방 크기에 맞춰 주문하는 것 — 변기 위 수납장과 세면대 위 거울이 안 겹치게 폭을 나눠 정함
-      const Lx = -W/2 + (bead ? 0.2 : 0.06), Rx = xp - 0.06, total = Rx - Lx, hasCab = Pc === "플랩장" || Pc === "여닫이장";
-      const cwF = Math.min(0.8, Math.max(0.4, total * 0.3)), ccx = Math.max(xt + (bead ? 0.08 : 0), Lx + cwF/2), cabR = ccx + cwF/2, mL = hasCab ? cabR + 0.06 : Lx;
+      const Lx = -W/2 + (bead ? 0.2 : 0.06), Rx = xp - 0.06, total = Rx - Lx, hasCab = Pc === "플랩장" || Pc === "여닫이장", wide = Pc === "와이드 플랩장";
+      const cwF = Math.min(Pc === "플랩장" ? 0.6 : 0.8, Math.max(0.4, total * 0.3)), ccx = Math.max(xt + (bead ? 0.08 : 0), Lx + cwF/2), cabR = ccx + cwF/2, mL = hasCab ? cabR + 0.06 : Lx;
       const half = Math.min(xv - mL, Rx - xv), mCap = Pm === "사각 거울" ? 1.0 : 0.9;
       const mwF = half >= 0.25 ? Math.min(mCap, 2 * half) : Math.max(0.35, Rx - mL), mcx = half >= 0.25 ? xv : (mL + Rx) / 2;
+      // 와이드 플랩장(약 1200×500×180): 세면대·변기 위 가로로 길게, 천장 가까이 · 거울은 그 아래
+      const wcW = Math.min(1.2, total), wcH = 0.5, wcTop = H - 0.08, wcBot = wcTop - wcH, low = (jd ? JH : top) + 0.12;
+      const mh = wide ? Math.max(0.35, Math.min(0.8, wcBot - 0.05 - low)) : 0.8, myy = wide ? wcBot - 0.05 - mh/2 : my;
       if (Pc === "슬라이드장"){
         const x0 = -W/2 + (bead ? 0.19 : 0.1), x1 = xp - 0.08, cw = Math.min(1.8, Math.max(0.7, x1 - x0)), cx = Math.min(x1 - cw/2, Math.max(x0 + cw/2, xv)), ch = 0.8, dp = 0.19; /* 방이 크면 세면대 위 가운데로 */
         const bot = Math.min((jd ? JH : top) + 0.25, H - 0.08 - ch), cy = bot + ch/2, fz = back + dp, dw = cw * 0.54;
@@ -747,21 +750,27 @@ function buildBath(r, x){
         box(cw - 0.01, 0.02, 0.045, dark, cx, cy + ch/2 - 0.012, fz + 0.012); box(cw - 0.01, 0.02, 0.045, dark, cx, cy - ch/2 + 0.012, fz + 0.012);
         box(0.012, 0.2, 0.012, sMat, cx + cw * 0.23 - dw/2 + 0.02, cy, fz + 0.026); }
       else {
-        if (Pm === "원형 거울"){ const rr = Math.min(0.4, mwF / 2);
-          refl(rr * 2, rr * 2, mcx, my, back + 0.03, true);
-          g.add(at(new THREE.Mesh(new THREE.TorusGeometry(rr + 0.006, 0.008, 10, 48), dark), mcx, my, back + 0.026)); }
-        else if (Pm === "LED 거울"){ const lw = Math.max(0.3, mwF - 0.04), lh = 0.8;
-          box(lw + 0.04, lh + 0.04, 0.02, body, mcx, my, back + 0.01); refl(lw, lh, mcx, my, back + 0.025);
-          for (const [w, h, px, py] of [[lw + 0.04, 0.012, 0, lh/2 + 0.008], [lw + 0.04, 0.012, 0, -lh/2 - 0.008], [0.012, lh + 0.04, lw/2 + 0.008, 0], [0.012, lh + 0.04, -lw/2 - 0.008, 0]]) box(w, h, 0.006, glow, mcx + px, my + py, back + 0.024); }
+        if (Pm === "원형 거울"){ const rr = Math.min(0.4, mwF / 2, mh / 2);
+          refl(rr * 2, rr * 2, mcx, myy, back + 0.03, true);
+          g.add(at(new THREE.Mesh(new THREE.TorusGeometry(rr + 0.006, 0.008, 10, 48), dark), mcx, myy, back + 0.026)); }
+        else if (Pm === "LED 거울"){ const lw = Math.max(0.3, mwF - 0.04), lh = mh;
+          box(lw + 0.04, lh + 0.04, 0.02, body, mcx, myy, back + 0.01); refl(lw, lh, mcx, myy, back + 0.025);
+          for (const [w, h, px, py] of [[lw + 0.04, 0.012, 0, lh/2 + 0.008], [lw + 0.04, 0.012, 0, -lh/2 - 0.008], [0.012, lh + 0.04, lw/2 + 0.008, 0], [0.012, lh + 0.04, -lw/2 - 0.008, 0]]) box(w, h, 0.006, glow, mcx + px, myy + py, back + 0.024); }
         else if (Pm === "사각 거울"){ const mw = mwF;
-          g.add(at(rbox(mw + 0.02, 0.82, 0.025, 0.01, dark), mcx, my, back + 0.013)); refl(mw, 0.8, mcx, my, back + 0.031); }
+          g.add(at(rbox(mw + 0.02, mh + 0.02, 0.025, 0.01, dark), mcx, myy, back + 0.013)); refl(mw, mh, mcx, myy, back + 0.031); }
+        const flap = (cx, cy, cw, ch, fz, ang) => { const fg = new THREE.Group(); fg.position.set(cx, cy + ch/2, fz); fg.rotation.x = ang; // 위 경첩으로 들어 올리는 문
+          const door = new THREE.Mesh(new THREE.BoxGeometry(cw - 0.02, ch - 0.012, 0.016), new THREE.MeshStandardMaterial({color:0xe9e7e1, roughness:0.45})); door.position.set(0, -ch/2, 0.008); fg.add(door);
+          const lip = new THREE.Mesh(new THREE.BoxGeometry(Math.min(0.3, cw * 0.4), 0.012, 0.014), sMat); lip.position.set(0, -ch + 0.018, 0.02); fg.add(lip); g.add(fg);
+          if (ang) box(cw - 0.04, ch - 0.04, 0.004, dark, cx, cy, fz - 0.004); };
+        if (wide){ const cx = (Lx + Rx) / 2, dp = 0.18, fz = back + dp, cy = wcBot + wcH/2;
+          g.add(at(rbox(wcW, wcH, dp, 0.01, body), cx, cy, back + dp/2)); flap(cx, wcBot, wcW, wcH, fz, -0.28);
+          for (const sx of [-1, 1]) box(0.006, wcH - 0.04, 0.006, dark, cx + sx * (wcW/2 - 0.012), cy, fz + 0.002); }
         if (Pc === "플랩장" || Pc === "여닫이장"){ // 변기 위 벽 수납장 (거울과 따로)
-          const cw = cwF, ch = Pc === "플랩장" ? 0.5 : 0.8, cx = ccx, cy = (my + 0.41) - ch/2, /* 거울 윗선에 맞춤 */ dp = Pc === "플랩장" ? 0.18 : 0.15, fz = back + dp;
+          const cw = cwF, ch = Pc === "플랩장" ? 0.7 : 0.8, cx = ccx, cy = (my + 0.41) - ch/2, /* 거울 윗선에 맞춤 */ dp = 0.15, fz = back + dp;
           g.add(at(rbox(cw, ch, dp, 0.01, body), cx, cy, back + dp/2));
-          if (Pc === "플랩장"){ const fg = new THREE.Group(); fg.position.set(cx, cy + ch/2, fz); fg.rotation.x = -0.32;
-            const door = new THREE.Mesh(new THREE.BoxGeometry(cw - 0.02, ch - 0.02, 0.012), new THREE.MeshStandardMaterial({color:0xe9e7e1, roughness:0.45})); door.position.set(0, -ch/2, 0.006); fg.add(door);
-            const lip = new THREE.Mesh(new THREE.BoxGeometry(cw * 0.5, 0.012, 0.014), sMat); lip.position.set(0, -ch + 0.016, 0.016); fg.add(lip); g.add(fg);
-            box(cw - 0.04, ch - 0.06, 0.004, dark, cx, cy, fz - 0.004); }
+          if (Pc === "플랩장"){ // 작은 플랩장: 아래위 두 칸 각각 위로 열림 (약 600×700×150) · 위 칸은 살짝 열어 보여줌
+            flap(cx, cy, cw, ch/2, fz, -0.3); flap(cx, cy - ch/2, cw, ch/2, fz, 0);
+            box(cw - 0.01, 0.006, 0.006, dark, cx, cy, fz + 0.002); }
           else { for (const sx of [-1, 1]) box(cw/2 - 0.012, ch - 0.02, 0.012, new THREE.MeshStandardMaterial({color:0xe9e7e1, roughness:0.45}), cx + sx * cw/4, cy, fz + 0.006);
             box(0.006, ch - 0.02, 0.008, dark, cx, cy, fz + 0.008); box(0.008, 0.12, 0.012, sMat, cx - 0.025, cy, fz + 0.018); box(0.008, 0.12, 0.012, sMat, cx + 0.025, cy, fz + 0.018); } } } }
     if (sani.includes("간접등")){ g.add(at(new THREE.Mesh(new THREE.BoxGeometry(vw - 0.1, 0.008, 0.02), glow), xv, cabin ? 0.115 : top - 0.145, z0 + dep - (cabin ? 0.05 : 0.1)));
@@ -1110,7 +1119,7 @@ const PROD = [
   ["valve","샤워 수전 (물 조절)",[["단일 레버","냉온 한 레버 · 기본"],["온도조절(써모)","다이얼 2개 · 온도 고정"],["매립 플레이트","벽에 납작하게 매립"]]],
   ["shower","해바라기 (샤워기)",[["해바라기","머리 위 레인샤워 + 핸드샤워"],["슬라이드바","핸드샤워만 · 높이 조절"]]],
   ["mirror","거울",[["사각 거울","세면대 위 기본"],["원형 거울","동그란 거울"],["LED 거울","조명 달린 거울"],["없음","슬라이드장은 거울 포함"]]],
-  ["cabinet","수납장",[["슬라이드장","거울+수납 일체 · 벽 크게"],["여닫이장","열고 닫는 문 수납"],["플랩장","위로 여는 수납"],["없음","수납장 안 함"]]],
+  ["cabinet","수납장",[["슬라이드장","거울+수납 일체 · 벽 크게"],["여닫이장","열고 닫는 문 수납"],["플랩장","변기 위 · 아래위 2단 (약 600×700)"],["와이드 플랩장","가로로 길게 (약 1200×500)"],["없음","수납장 안 함"]]],
 ];
 // 실제 판매 중인 모델 (검색해서 확인) · [브랜드, 모델, 링크] · 사진은 링크에서
 const CATALOG = {
