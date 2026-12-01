@@ -50,7 +50,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(22,23,27,.72);color:#fff;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:99px;pointer-events:none;transition:opacity .5s;z-index:2;white-space:nowrap}
 .pop{position:absolute;left:50%;top:52px;transform:translate(-50%,-8px);background:var(--lime);color:#16171B;font-weight:900;font-size:14px;padding:9px 15px;border-radius:99px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:3;white-space:nowrap}
 .pop.on{opacity:1;transform:translate(-50%,0)}
-.case{position:absolute;inset:0;display:flex;flex-direction:column}
+.case{position:absolute;inset:0;display:flex;flex-direction:column}.case[hidden]{display:none}
 .case img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .35s}
 .case .cap{position:absolute;left:10px;right:10px;top:52px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
 .case .cap span{background:rgba(255,255,255,.88);color:#16171B;font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:99px}
@@ -254,10 +254,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12010920</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12010925</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12010920";
+(function(){ var VER = "12010925";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -1102,7 +1102,7 @@ function matches(r){ const w = want(r), k = zoneKind(r);
     for (const [t, wt] of Object.entries(W8)){ if (!(t in (c.tags || {}))) continue; const a = c.tags[t] ?? null, b = w[t] ?? null; if (a === b) sc += wt; else if (wt >= 2) diff.push(TAGL[t](a)); }
     return {c, sc: sc + (c.ref ? 0 : 0.5), diff}; }).sort((a, b) => b.sc - a.sc); }
 function renderCase(){
-  const el = $("#case"); if (!el || ok) return; const r = S.active, m = matches(r);
+  const el = $("#case"); if (el) el.hidden = ok; if (!el || ok) return; /* 3D가 되면 사진 칸이 위를 덮어 끌기를 막지 않게 숨김 */ const r = S.active, m = matches(r);
   const key = r + JSON.stringify(want(r)); if (key !== caseKey){ caseKey = key; caseIdx = 0; }
   if (!m.length){ el.innerHTML = `<div class="empty"><div><b>비슷한 시공 사례 준비 중</b>${esc(r)} 사진을 모으고 있어요.<br>고르신 내용 그대로 견적을 보내 주시면<br>904가 비슷한 사례를 따로 보내 드려요.</div></div>`; $("#caseNote").textContent = "고른 내용과 가장 비슷한 904 실제 시공 사진을 보여드려요."; return; }
   const i = Math.min(caseIdx, m.length - 1), it = m[i];
