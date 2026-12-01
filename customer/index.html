@@ -93,6 +93,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .sw[aria-pressed="true"]{outline:2.5px solid var(--accent);outline-offset:2px}
 .partbox{margin-top:12px;border:2px solid #111214;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:6px}.partbox b{font-size:15px}.partbox span{font-size:13px;color:#5B6068;line-height:1.6}.partbox .pbtn{align-self:flex-start;margin-top:4px;background:#111214;color:#fff;font-weight:800;padding:10px 16px;border-radius:99px;text-decoration:none;font-size:13.5px}
 .pset{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pbtn2{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;padding:10px;border:2px solid #111214;border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:#111214}.pbtn2 b{font-size:14.5px;font-weight:900}.pbtn2 small{font-size:11px;color:#5B6068;line-height:1.35}.pbtn2[aria-pressed="true"]{background:#111214;color:#fff}.pbtn2[aria-pressed="true"] small{color:#D5D8DD}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.pchip{border:2px solid #111214;border-radius:99px;padding:7px 12px;font:inherit;font-size:13px;font-weight:800;background:#fff;color:#111214;cursor:pointer}.pchip[aria-pressed="true"],.pchip.on{background:#111214;color:#fff}.pchip[aria-pressed="false"]{color:#8A8F96;border-color:#CDD1D6;text-decoration:line-through}.pchip.on{cursor:default}
 .est{margin:10px 0 0;border:2px solid #111214;border-radius:14px;background:#fff;padding:12px 14px}
 .est .eh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .est .el{font-size:12.5px;font-weight:800;color:#111214}
@@ -267,10 +268,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011045</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011050</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12011045";
+(function(){ var VER = "12011050";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -1077,6 +1078,7 @@ function specHTML(){
     const sc = x.scope || [], all = !sc.length && !x.scopeNote;
     const part = (x.scope || []).length > 0 || !!x.scopeNote;
     h += q("시공 범위", `<div class="opts">${ob(`data-scope="전체"`, !part, "전체", "욕실 전체 시공")}${ob(`data-scope="부분 보수"`, part, "부분 보수", "일부만 손보기")}</div>${part ? `<div class="dim" style="margin-top:8px"><input data-scopenote="1" value="${esc(x.scopeNote || "")}" placeholder="어디를 할지 적어 주세요 (예: 욕조 자리, 수전 벽 한 면)" style="width:100%;text-align:left;font-family:var(--font)"></div>` : ""}`, "");
+    h += q("지금 사람이 살고 있나요?", `<div class="opts">${[["살고 있어요","짐·가구 보호(보양) 들어가요"],["비어 있어요","입주 전·이사 나간 집"]].map(([v, n]) => ob(`data-live="${v}"`, S.live === v, v, n)).join("")}</div>`, "");
     if (part) return h + `<div class="partbox"><b>부분 보수는 전화로 상담해요</b><span>현장마다 손볼 곳이 달라서 직접 보고 말씀드려야 해요. 아래에 연락처만 남겨 주시면 904가 바로 전화드릴게요.</span><a class="pbtn" href="#form">연락처 남기기 ↓</a></div>`;
     h += q("욕실 난방", `<div class="opts">${["들어감","안 들어감"].map(v => ob(`data-k="heat" data-v="${v}"`, x.heat === v, v)).join("")}${ob(`data-k="heat" data-v=""`, !x.heat, "잘 모르겠어요")}</div>`, "바닥 난방 배관");
   }
@@ -1104,28 +1106,13 @@ function specHTML(){
   return h;
 }
 function procHTML(){
-  const P = S.proc, B = S.rooms.filter(isBath);
-  const hdr = (k, l, sub) => `<button type="button" data-proc="${k}"><i>${P[k].on ? "✓" : ""}</i><b>${l}</b><span>${sub}</span></button>`;
-  const sel = (k, f, list) => `<div class="opts">${list.map(v => ob(`data-pv="${k}|${f}|${v}"`, P[k][f] === v, v)).join("")}</div>`;
-  let h = `<h2><span class="n">4</span>함께 할 공사</h2><p class="sub">타일 말고도 필요한 공사를 골라 주세요. 모르면 비워 두셔도 돼요.</p>`;
-  const card = (k, l, sub, body) => `<div class="proc${P[k].on ? " on" : ""}">${hdr(k, l, sub)}${P[k].on && body ? `<div class="pin">${body}</div>` : ""}</div>`;
-  h += card("prot", "보양", P.prot.on ? P.prot.범위 : "공사 중 바닥·벽 보호", q("범위", sel("prot", "범위", ["욕실만","복도·엘리베이터까지"]), "", true));
-  h += card("demo", "철거", P.demo.on ? (P.demo.done ? "철거 해 둔 상태" : `폐기물 ${P.demo.폐기물}`) : "기존 타일·도기 뜯기",
-    q("상태", `<div class="opts">${ob(`data-pv="demo|done|0"`, !P.demo.done, "철거해야 함")}${ob(`data-pv="demo|done|1"`, P.demo.done, "철거 해 둔 상태")}</div>`, "", true)
-    + (P.demo.done ? "" : q("폐기물", sel("demo", "폐기물", ["904에 맡김","직접 처리"])))
-    + q("철거 상세 내용", `<label class="f" style="margin:0"><textarea data-pnote="demo" placeholder="예: 외욕실 욕조 철거 후 샤워부스 자리 · 내욕실 세면대만">${esc(P.demo.note)}</textarea></label>`));
-  h += card("plumb", "설비", P.plumb.on ? `${Object.values(P.plumb.by).flat().length || ""}${Object.values(P.plumb.by).flat().length ? "개" : "고르기"}` : "배관·수전 위치",
-    (B.length ? B.map((r, i) => q(r, `<div class="opts">${PLUMB.map(v => ob(`data-plumb="${r}|${v}"`, (P.plumb.by[r] || []).includes(v), v)).join("")}</div>`, "", i === 0)).join("") : `<div class="dis">욕실을 고르면 욕실마다 고를 수 있어요.</div>`)
-    + q("설비 상세 내용", `<label class="f" style="margin:0"><textarea data-pnote="plumb" placeholder="예: 외욕실 변기 문쪽으로 30cm · 내욕실 수전 높이 올리기">${esc(P.plumb.note)}</textarea></label>`));
-  const wpLines = B.map(r => { const w = wpFor(r); return `<b>${r}</b> ${w.v.length ? w.v.join(" → ") : "안 함"} <span>· ${w.why}</span>`; });
-  h += card("wp", "방수", P.wp.on ? "철거 내용에 맞춰" : "욕실 바닥 방수", `<div class="auto">${wpLines.length ? wpLines.join("<br>") : "욕실을 고르면 철거 내용에 맞춰 정해져요."}</div>`);
-  h += `<div class="proc on"><button type="button" disabled style="cursor:default"><i>✓</i><b>타일</b><span>${P.tile.메지}</span></button><div class="pin">${q("메지(줄눈)", `<div class="opts">${ob(`data-pv="tile|메지|일반 메지"`, P.tile.메지 === "일반 메지", "일반 메지", "기본")}${ob(`data-pv="tile|메지|케라폭시"`, P.tile.메지 === "케라폭시", "케라폭시", "곰팡이·오염에 강함")}</div>`, "", true)}</div></div>`;
-  h += card("sani", "도기 세팅", P.sani.on ? (P.sani.항목.join("·") || "고르기") : "변기·세면대·수전 달기",
-    q("항목", `<div class="opts">${SANI.map(v => ob(`data-sani="${v}"`, P.sani.항목.includes(v), v, v === "간접등" ? "3D에 보여요" : "")).join("")}</div>`, "여러 개", true));
-  h += card("dome", "돔천장", P.dome.on ? `${P.dome.천장} · 매립등 ${P.dome.매립등}` : "천장·조명·환풍기",
-    q("천장", sel("dome", "천장", ["SMC 돔","일반 천장재"]), "", true) + q("매립등", `<div class="opts">${[["6인치","기본"],["2인치","고급 · 여러 개 작게"],["없음",""]].map(([v, n]) => ob(`data-pv="dome|매립등|${v}"`, P.dome.매립등 === v, v, n)).join("")}</div>`) + q("추가", ob(`data-pv="dome|환풍기|t"`, P.dome.환풍기, "환풍기(휴젠트)", "", false, "opt add")));
-  h += card("etc", "기타", P.etc.on ? (P.etc.note ? "적음" : "적어 주세요") : "그 밖에 필요한 것",
-    `<label class="f" style="margin:0"><textarea data-pnote="etc" placeholder="예: 욕실 문틀 교체, 실리콘 전체 재시공, 환풍기 위치 변경">${esc(P.etc.note)}</textarea></label>`);
+  const P = S.proc;
+  let h = `<h2><span class="n">4</span>함께 할 공사</h2><p class="sub">고른 내용에 맞춰 자동으로 들어가요. 빼고 싶은 것만 눌러서 꺼 주세요.</p>`;
+  const AUTO = [["prot","보양"],["demo","철거"],["plumb","설비"],["wp","방수"],["sani","도기 세팅"],["dome","돔천장"]];
+  h += `<div class="pchips">${AUTO.map(([k, l]) => `<button type="button" class="pchip" data-proc="${k}" aria-pressed="${P[k].on}">${P[k].on ? "✓ " : ""}${l}</button>`).join("")}<span class="pchip on" aria-disabled="true">✓ 타일</span></div>`;
+  h += q("메지(줄눈)", `<div class="opts">${ob(`data-pv="tile|메지|일반 메지"`, P.tile.메지 === "일반 메지", "일반 메지", "기본")}${ob(`data-pv="tile|메지|케라폭시"`, P.tile.메지 === "케라폭시", "케라폭시", "곰팡이·오염에 강함")}</div>`, "", true);
+  if (P.dome.on) h += q("매립등", `<div class="opts">${[["6인치","기본"],["2인치","고급 · 여러 개 작게"],["없음",""]].map(([v, n]) => ob(`data-pv="dome|매립등|${v}"`, P.dome.매립등 === v, v, n)).join("")}${ob(`data-pv="dome|환풍기|t"`, P.dome.환풍기, "환풍기(휴젠트)", "", false, "opt add")}</div>`);
+  h += q("그 밖에 필요한 것", `<label class="f" style="margin:0"><textarea data-pnote="etc" placeholder="예: 욕실 문틀 교체, 수전 위치 옮기기, 실리콘 재시공">${esc(P.etc.note)}</textarea></label>`);
   return h;
 }
 function chips(){
@@ -1156,7 +1143,7 @@ function procText(){ const P = S.proc, L = [];
   if (P.dome.on) L.push(`돔천장: ${P.dome.천장} · 매립등 ${P.dome.매립등}${P.dome.환풍기 ? " · 환풍기(휴젠트)" : ""}`);
   if (P.etc.on && P.etc.note) L.push(`기타: ${P.etc.note}`);
   return L.map(l => "· " + l).join("\n"); }
-const summary = () => S.rooms.map(zoneText).join("\n") + (S.rooms.length && S.rooms.every(isPart) ? "\n\n부분 보수 — 전화로 상담 부탁드려요" : "\n\n[공정]\n" + procText() + `\n· 자재: ${S.mat === "904" ? "904가 준비" : "직접 준비"}`);
+const summary = () => S.rooms.map(zoneText).join("\n") + (S.live ? `\n· 거주: ${S.live}` : "") + (S.rooms.length && S.rooms.every(isPart) ? "\n\n부분 보수 — 전화로 상담 부탁드려요" : "\n\n[공정]\n" + procText() + `\n· 자재: ${S.mat === "904" ? "904가 준비" : "직접 준비"}`);
 
 /* ═══════════ 제품 고르기 (욕실마다) ═══════════ */
 const PROD = [
@@ -1261,7 +1248,7 @@ function renderEst(){ const el = $("#estBox"); if (!el) return; const e = estima
   el.innerHTML = `<div class="eh"><span class="el">고른 내용 기준 예상 금액 <small style="font-weight:600;color:#5B6068">부가세 별도</small></span><span class="ev">약 ${rng(e.tot)}<small>만원</small></span></div>`; }
 // 자동 체크: 바뀌는 순간에만 켬 (손님이 끄면 그대로 둠)
 function autoProc(){ const P = S.proc, B = S.rooms.filter(isBath), was = S.autoWas || {};
-  const tear = B.some(r => S.spec[r]?.work === "철거 후 시공"), now = {demo:tear, sani:tear, dome:tear, wp:B.some(r => wpFor(r)?.v.length), plumb:B.some(r => S.spec[r]?.opts?.젠다이)};
+  const tear = B.some(r => S.spec[r]?.work === "철거 후 시공"), now = {prot:S.live === "살고 있어요", demo:tear, sani:tear, dome:tear, wp:B.some(r => wpFor(r)?.v.length), plumb:B.some(r => S.spec[r]?.opts?.젠다이)};
   for (const k of Object.keys(now)) if (now[k] && !was[k]){ P[k].on = true; if (k === "sani" && !P.sani.항목.length) P.sani.항목 = ["양변기","세면대","수전","샤워기","악세사리"]; }
   S.autoWas = now; }
 function renderAll(three = true){
@@ -1296,13 +1283,14 @@ document.addEventListener("click", e => {
   else if (d.sub){ const [n, s] = d.sub.split("|"), o = x.opts;
     if (n === "졸리컷"){ const a = Array.isArray(o.졸리컷) ? o.졸리컷 : []; o.졸리컷 = a.includes(s) ? a.filter(v => v !== s) : [...a, s]; msg = o.졸리컷.includes(s) ? `${s} 졸리컷` : `${s} 코너비드`; }
     else { o[n] = o[n] === s && n === "걸레받이" ? true : s; msg = `${n} ${SUBL[s] || s}`; } }
-  else if (d.proc){ const p = S.proc[d.proc]; p.on = !p.on; msg = p.on ? `${t.querySelector("b").textContent} 추가` : ""; }
+  else if (d.proc){ const p = S.proc[d.proc]; p.on = !p.on; msg = `${(t.querySelector("b") || t).textContent.replace("✓ ", "")} ${p.on ? "추가" : "뺐어요"}`; }
   else if (d.pv){ const [k, f, v] = d.pv.split("|"), p = S.proc[k]; if (f === "done") p.done = v === "1"; else if (f === "환풍기") p.환풍기 = !p.환풍기; else p[f] = v; }
   else if (d.plumb){ const [rr, v] = d.plumb.split("|"), a = S.proc.plumb.by[rr] || []; S.proc.plumb.by[rr] = a.includes(v) ? a.filter(z => z !== v) : [...a, v]; }
   else if (d.sani){ const a = S.proc.sani.항목; S.proc.sani.항목 = a.includes(d.sani) ? a.filter(v => v !== d.sani) : [...a, d.sani]; }
   else if (d.prod){ const [k, v] = d.prod.split("|"); if (k === "cabinet" && !MIRCAB.includes(v) && x.prod.mirror === "없음" && MIRCAB.includes(x.prod.cabinet)) x.prod.mirror = "사각 거울"; if (x.prod[k] !== v && x.prod.model) delete x.prod.model[k]; x.prod[k] = v; if (k === "brand") x.prod.model = {}; msg = v; }
   else if (d.model !== undefined){ const i = d.model.indexOf("|"), k = d.model.slice(0, i), v = d.model.slice(i + 1); x.prod.model = x.prod.model || {}; if (v) x.prod.model[k] = v; else delete x.prod.model[k]; msg = v || "904 추천"; }
   else if (d.acc){ const a = x.prod.acc, other = {"휴지걸이":"매립 휴지걸이","매립 휴지걸이":"휴지걸이"}[d.acc]; x.prod.acc = a.includes(d.acc) ? a.filter(v => v !== d.acc) : [...a.filter(v => v !== other), d.acc]; msg = d.acc; }
+  else if (d.live){ S.live = d.live; msg = d.live === "살고 있어요" ? "보양 추가" : ""; }
   else if (d.preset){ applyPreset(r, d.preset); msg = `${d.preset}으로 채웠어요`; }
   else if (d.tile){ const t = TILES.find(v => v[0] === d.tile); if (t){ x.tile = t[0]; x.color = t[3]; x.tpat = t[4]; x.tfin = t[5]; msg = t[1]; } }
   else if (d.tf){ x.tfin = d.tf; msg = `타일 ${d.tf}`; }
@@ -1317,7 +1305,7 @@ document.addEventListener("input", e => { const t = e.target, x = X();
   if (t.dataset.dim){ x.dim = {...(x.dim || {}), pk:"custom", [t.dataset.dim]: Number(String(t.value).replace(/[^\d.]/g, "")) || 0}; const a = $("#dimA"); if (a) a.textContent = dimTxt(S.active, x.dim);
     document.querySelectorAll("[data-dimp]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dimp === "custom")); clearTimeout(dimT); dimT = setTimeout(() => { chips(); $("#sum").textContent = summary(); render3D(); save(); }, 350); }
   else if (t.dataset.scopenote){ x.scopeNote = t.value.trim(); $("#sum").textContent = summary(); save(); }
-  else if (t.dataset.pnote){ S.proc[t.dataset.pnote].note = t.value; $("#sum").textContent = summary(); save(); } });
+  else if (t.dataset.pnote){ S.proc[t.dataset.pnote].note = t.value; if (t.dataset.pnote === "etc") S.proc.etc.on = !!t.value.trim(); $("#sum").textContent = summary(); save(); } });
 $("#reset").addEventListener("click", resetCam);
 setTimeout(() => { $("#hint").style.opacity = 0; }, 4000);
 
