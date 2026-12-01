@@ -254,10 +254,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12010960</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12010965</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12010960";
+(function(){ var VER = "12010965";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -615,7 +615,7 @@ function buildBath(r, x){
   // 욕조 (오른쪽 벽 따라, 깊이 전체)
   if (tub){ const g = P("욕조"), th = 0.56, tx = W/2 - TUBW/2, tj = jd && jfull ? JD : 0, tl = Math.min(tj ? 1.5 : 1.6, D - tj), tz = back + tj + tl/2; // 욕조 규격 1600×750(풀 젠다이면 1500) · 안쪽 벽(젠다이가 있으면 젠다이 앞)에 붙여 시작
     if (o.욕조 === "플라스틱"){ g.add(at(rbox(TUBW, th, tl, 0.03, white), tx, th/2, tz)); }
-    else { const sk = tiledBox(TUBW, th, tl, x.size, wc, ["left","top","front"], marbleTop, [tx, tz]); sk.position.set(tx, 0, tz); g.add(sk);
+    else { const gy = GRIDY; GRIDY = 0; /* 욕조 치마는 아래위 경계가 정해져 있고 600이 안 돼서 보통 한 장으로 붙임 → 젠다이 메지와 따로, 바닥부터 */ const sk = tiledBox(TUBW, th, tl, x.size, wc, ["left","top","front"], marbleTop, [tx, tz]); GRIDY = gy; sk.position.set(tx, 0, tz); g.add(sk);
       const onP = o.파티션 && o.파티션 !== "유리"; TUBZ = [tz - tl/2, tz + tl/2];
       if (!jolly.size && !onP) beads(g, [[tx - TUBW/2, th, tz, tl, "z"]]); }
     // 안쪽 오목한 욕조 몸체
