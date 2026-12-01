@@ -265,10 +265,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011010</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011015</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12011010";
+(function(){ var VER = "12011015";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -1222,9 +1222,7 @@ function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add 
   return {zones, extra, tot:[Math.floor(tot[0] / 10) * 10, Math.ceil(tot[1] / 10) * 10]}; }
 function renderEst(){ const el = $("#estBox"); if (!el) return; const e = estimate(); if (!e || !e.tot[1]){ el.hidden = true; return; } el.hidden = false;
   const rng = ([a, b]) => a === b ? `${a}` : `${a}~${b}`, won = v => `${rng(v)}만`;
-  el.innerHTML = `<div class="eh"><span class="el">고른 내용 기준 예상 금액</span><span class="ev">약 ${rng(e.tot)}<small>만원</small></span></div>
-    <div class="en">부가세 별도 · 904 자재 포함 기준 · 대략적인 금액이에요. 현장을 보고 정확한 견적을 드려요.</div>
-    <details><summary>어떻게 나왔는지 보기</summary>${e.zones.map(([r, sum, items]) => `<div class="row"><b>${esc(r)}</b><span>${won(sum)}</span></div>${items.map(([l, v]) => `<div class="row sub"><span>${esc(l)}</span><span>${won(v)}</span></div>`).join("")}`).join("")}${e.extra.map(([l, v]) => `<div class="row"><b>${esc(l)}</b><span>${won(v)}</span></div>`).join("")}</details>`; }
+  el.innerHTML = `<div class="eh"><span class="el">고른 내용 기준 예상 금액 <small style="font-weight:600;color:#5B6068">부가세 별도</small></span><span class="ev">약 ${rng(e.tot)}<small>만원</small></span></div>`; }
 // 자동 체크: 바뀌는 순간에만 켬 (손님이 끄면 그대로 둠)
 function autoProc(){ const P = S.proc, B = S.rooms.filter(isBath), was = S.autoWas || {};
   const tear = B.some(r => S.spec[r]?.work === "철거 후 시공"), now = {demo:tear, sani:tear, dome:tear, wp:B.some(r => wpFor(r)?.v.length), plumb:B.some(r => S.spec[r]?.opts?.젠다이)};
