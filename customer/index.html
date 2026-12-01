@@ -37,7 +37,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 @media (min-width:900px){ .stage{margin:0;padding:0;top:12px} }
 .view{position:relative;border-radius:20px;overflow:hidden;background:var(--view);height:min(40vh,380px)}
 @media (min-width:900px){ .view{height:min(78vh,640px)} }
-.view canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.view canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .view canvas:active{cursor:grabbing}
 .vtabs{position:absolute;left:10px;top:10px;right:10px;display:flex;gap:6px;z-index:2;overflow-x:auto;scrollbar-width:none}
 .vtabs::-webkit-scrollbar{display:none}
@@ -97,6 +97,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.resetbtn.sm{margin-top:0;font-size:12px;padding:6px 11px}.ibtn.arm{background:#C0392B!important;color:#fff!important;border-color:#C0392B!important}.vbtns{display:flex;gap:6px}
 .view:has(.vtabs:not(:empty)) .vbtns{top:52px} /* 구역 탭이 있으면 버튼은 그 아래로 (겹쳐서 안 보이던 것) */
 .resetbtn{margin-top:10px;background:none;border:1.5px dashed #8A8F96;border-radius:99px;padding:7px 14px;font:inherit;font-size:12.5px;font-weight:800;color:#5B6068;cursor:pointer}.resetbtn.arm{border-style:solid;border-color:#C0392B;color:#C0392B}
+.quickgo{display:block;margin-top:10px;text-align:center;background:#111214;color:#fff;font-weight:900;font-size:14.5px;padding:13px;border-radius:12px;text-decoration:none}.pbtn3{width:100%;padding:12px;border:2px dashed #111214;border-radius:12px;background:#fff;color:#111214;font:inherit;font-weight:900;cursor:pointer}.faq h2{margin-bottom:6px}.faq details{border-top:1.5px dashed #CDD1D6;padding:11px 0}.faq details:first-of-type{border-top:0}.faq summary{font-weight:800;font-size:14px;cursor:pointer;line-height:1.5}.faq details p{margin:8px 0 0;font-size:13px;line-height:1.7;color:#3A3E45}
 .est{margin:10px 0 0;border:2px solid #111214;border-radius:14px;background:#fff;padding:12px 14px}
 .est .eh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .est .el{font-size:12.5px;font-weight:800;color:#111214}
@@ -227,7 +228,7 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
   <section class="hero">
     <span class="tag">ESTIMATE REQUEST · 3D BATH PREVIEW</span>
     <h1>우리 집 욕실,<br><em>3D로 미리 보고</em> 견적 받기</h1>
-    <p>시공할 곳을 고르고 타일, 젠다이, 욕조, 파티션부터 변기·세면대·수전·욕실장까지 골라 보세요. 고르는 대로 3D 욕실이 바로 바뀌어요. 손가락으로 돌려서 볼 수 있어요.</p>
+    <p>시공할 곳을 고르고 타일, 젠다이, 욕조, 파티션부터 변기·세면대·수전·욕실장까지 골라 보세요. 고르는 대로 3D 욕실이 바로 바뀌어요. 옆으로 밀면 욕실이 돌아가요.</p>
   </section>
 
   <div class="grid">
@@ -237,7 +238,7 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
         <div class="vbtns"><button type="button" class="ibtn" data-reset="1" data-lbl="↺ 이 곳 처음부터">↺ 이 곳 처음부터</button><button type="button" class="ibtn" id="reset">정면으로</button></div>
         <div class="case" id="case"></div>
         <div class="pop" id="pop"></div>
-        <div class="hint" id="hint">끌어서 돌려 보세요</div>
+        <div class="hint" id="hint">옆으로 밀어서 돌려 보세요</div>
         <div class="chips" id="chips"></div>
       </div>
       <p class="note" id="caseNote">3D는 이해를 돕는 그림이에요. 실제 시공은 상담 후 정해져요.</p>
@@ -251,14 +252,27 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
         <div class="zpick" id="zpick"></div>
       </div>
       <div class="card" id="specCard"></div>
+      <div class="card morebar" id="moreBar" hidden><b>제품·함께 할 공사</b><p class="sub" style="margin:4px 0 10px">고르신 구성에 맞춰 904가 기본으로 넣어 드려요. 바꾸고 싶을 때만 열어 보세요.</p><button type="button" class="pbtn3" data-more="1">더 자세히 고르기 (선택)</button></div>
       <div class="card" id="prodCard"></div>
       <div class="card" id="procCard"></div>
+      <div class="card faq" id="faq">
+        <h2>자주 묻는 질문</h2>
+        <details><summary>예상 금액이랑 실제 금액이 달라질 수 있나요?</summary><p>가장 크게 달라지는 건 고르시는 타일·세면대 같은 제품 가격이에요. 현장 상황에 따라 변수가 생길 수 있는데, 공사 전 미팅 때 최대한 미리 확인해서 말씀드려요.</p></details>
+        <details><summary>덧방이랑 철거 후 시공은 뭐가 달라요?</summary><p>덧방은 기존 타일 위에 새 타일을 붙여서 공사가 짧고 저렴해요. 철거 후 시공은 기존 타일을 뜯고 방수부터 새로 해요. 어느 쪽이 맞는지 모르겠으면 '잘 모르겠어요'를 고르세요. 보고 정해 드려요.</p></details>
+        <details><summary>욕실 2개를 한 칸씩 나눠서 할 수 있나요?</summary><p>가능해요. 다만 공사 기간과 금액이 늘어날 수 있어요. 공사하는 욕실은 그동안 쓸 수 없어요.</p></details>
+        <details><summary>사람이 살고 있어도 공사할 수 있나요?</summary><p>네. 보양을 해서 바닥과 짐·가구를 보호하고 공사해요.</p></details>
+        <details><summary>타일을 직접 보고 고를 수 있나요?</summary><p>대구 중구 타일가게에서 같이 보고 고를 수 있어요. 아래 '자재'에서 타일가게 방문을 골라 주세요.</p></details>
+        <details><summary>결제는 어떻게 해요?</summary><p>계약금은 공사 금액의 20%예요. 나머지는 상담 때 안내해 드려요.</p></details>
+        <details><summary>A/S는 해 주나요?</summary><p>시공 후 1년 동안 A/S 해 드려요.</p></details>
+        <details><summary>대구 말고 다른 지역도 되나요?</summary><p>가능해요. 거리가 먼 곳은 출장비가 따로 들어요.</p></details>
+      </div>
       <div class="card" id="form">
         <h2><span class="n">5</span>견적 받을 연락처</h2>
         <p class="sub">확인하고 904에서 직접 연락드려요.</p>
         <label class="f"><span>이름 <i>*</i></span><input id="fName" autocomplete="name" placeholder="홍길동"></label>
         <label class="f"><span>연락처 <i>*</i></span><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
-        <label class="f"><span>현장 주소 <i>*</i></span><input id="fAddr" autocomplete="street-address" placeholder="예) 수성구 범어동 ○○아파트 101동"></label>
+        <label class="f"><span>아파트 이름 또는 동네 <i>*</i></span><input id="fAddr" autocomplete="address-level3" placeholder="예) 범물하이츠, 수성구 범어동"></label>
+        <label class="f"><span>상세 주소 <small style="font-weight:600;color:#5B6068">선택 · 상담 때 여쭤봐도 돼요</small></span><input id="fAddr2" placeholder="예) 101동 1203호"></label>
         <label class="f"><span>희망 시기</span><select id="fWhen"><option>아직 미정</option><option>1개월 안</option><option>1~3개월 안</option><option>3개월 이후</option></select></label>
         <div class="f"><span>자재</span><div class="opts" id="matOpts"></div></div>
         <label class="f"><span>더 알려주실 것</span><textarea id="fMemo" placeholder="원하는 분위기, 지금 상태(누수·곰팡이 등)를 편하게 적어 주세요"></textarea></label>
@@ -267,11 +281,12 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
         <label class="agree"><input type="checkbox" id="fAgree"><span>견적 상담을 위해 이름·연락처·주소를 받는 데 동의해요. 상담 외 용도로 쓰지 않아요.</span></label>
         <div class="err" id="err"></div>
         <button type="button" class="send" id="send">견적 요청 보내기</button>
+        <p class="sub" style="text-align:center;margin-top:12px">904 시공 사례 보기 · <a href="https://www.instagram.com/904bath/" target="_blank" rel="noopener" style="color:inherit;font-weight:800">인스타그램 @904bath</a></p>
       </div>
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011238</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12012330</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
 (function(){ var VER = "12011238";
@@ -329,7 +344,7 @@ const methodsFor = (r, x) => METHODS.filter(m => !(["600각","800각","600×1200
 const SCOPE = ["욕조 자리","한 벽","두 벽","바닥만","벽만"];
 const DM_ITEMS = ["벽 철거","바닥 철거","욕조 철거","도기 철거"], DM_ALL = "전체 철거";
 const dmIt = a => (a || []).includes(DM_ALL) ? [...DM_ITEMS] : (a || []).filter(v => DM_ITEMS.includes(v));
-const OPT_BATH = [["젠다이",["세면대까지 조적","옆까지 풀 조적","기존 젠다이"],"세면대·변기 뒤 선반"],["욕조",["치마 타일","플라스틱"],""],["파티션",["하프 조적","풀 조적","하프 폼","풀 폼","유리"],"샤워 공간 나누는 벽"],["파티션 선반",[],"파티션 위·옆 선반"],["비드벽",[],"기존에 튀어나온 벽 모서리 마감"],["창틀",[],"창틀 타일 마감"],["코너선반",["타일 수제","기성 제품"],"샤워 모서리 선반"],["모자이크 포인트",["거울장 쪽 벽","샤워 쪽 벽"],"보통 거울장 쪽 한 벽만 포인트"],["졸리컷",null,"모서리 45° 마감"]];
+const OPT_BATH = [["젠다이",["세면대까지 조적","옆까지 풀 조적","기존 젠다이"],"세면대·변기 뒤 선반"],["욕조",["치마 타일","플라스틱"],""],["파티션",["하프 조적","풀 조적","하프 폼","풀 폼","유리"],"샤워 공간 나누는 벽"],["파티션 선반",[],"파티션 벽을 파서 만든 매립 선반"],["비드벽",[],"욕실 안에 기둥처럼 튀어나온 벽"],["창틀",[],"창틀 타일 마감"],["코너선반",["타일 수제","기성 제품"],"샤워 모서리 선반"],["모자이크 포인트",["거울장 쪽 벽","샤워 쪽 벽"],"보통 거울장 쪽 한 벽만 포인트"],["졸리컷",null,"타일 모서리를 비스듬히 갈아 몰딩 없이 깔끔하게"]];
 const JOLLY = ["젠다이","파티션","비드벽","창틀"];
 const SUBL = {"유리":"유리 파티션","하프 조적":"조적 (하프)","풀 조적":"조적 (풀)","하프 폼":"폼세라믹 (하프)","풀 폼":"폼세라믹 (풀)"};
 const SUBN = {"유리@파티션":"타일 없이 강화유리 고정판","하프 조적":"허리 높이 · 벽돌","풀 조적":"천장까지 · 벽돌","세면대까지 조적@젠다이":"변기·세면대 뒤까지만","옆까지 풀 조적@젠다이":"샤워 쪽 옆벽까지 전부 채움","하프 폼@파티션":"허리 높이 + 유리 · 가벼운 판","하프 조적@파티션":"허리 높이 + 유리 · 벽돌","하프 폼":"허리 높이 · 가벼운 판","풀 폼":"천장까지 · 가벼운 판","기존 젠다이":"있는 것 살리기","치마 타일":"앞면 타일 마감","플라스틱":"일반 매립 욕조","타일 싯기":"타일로","타일 수제":"타일 졸리컷으로 직접 만듦","기성 제품":"사서 다는 선반","대리석 싯기":"대리석으로","샤워 쪽 벽":"유리 안쪽 한 벽","거울장 쪽 벽":"젠다이 있는 안쪽 벽 전체"};
@@ -437,7 +452,7 @@ if (ok){
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
   camera = new THREE.PerspectiveCamera(48, 1, 0.05, 60);
   controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false;
+  controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false; controls.enableZoom = false; renderer.domElement.style.touchAction = "pan-y"; /* 위아래로 쓸면 페이지가 내려가고 옆으로 쓸면 3D가 돌아감 */
   controls.minPolarAngle = 0.8; controls.maxPolarAngle = 1.58; controls.minAzimuthAngle = -1.0; controls.maxAzimuthAngle = 1.0;
   controls.addEventListener("start", () => { $("#hint").style.opacity = 0; });
   scene.add(new THREE.HemisphereLight(0xfffaf2, 0xcfc8bc, 0.7));
@@ -1099,6 +1114,7 @@ function specHTML(){
   const same = on.filter(z => z !== r && kindOf(z) === kindOf(r) || (z !== r && isBath(z) && isBath(r)));
   if (same.length) h += `<div class="opts" style="margin:4px 0 6px">${same.map(z => ob(`data-copy="${z}"`, false, `${z}이랑 똑같이`, "", false)).join("")}</div>`;
   if (isBath(r)) h += q("한 번에 고르기", `<div class="pset">${Object.entries(PRESETS).map(([n, v]) => `<button type="button" class="pbtn2" data-preset="${n}" aria-pressed="${x.preset === n}"><b>${n}</b><small>${v.note}</small></button>`).join("")}</div><button type="button" class="pcustom" data-custom="1" aria-pressed="${x.preset === "직접" || !x.preset}"><b>✎ 직접 고르기</b><small>타일·젠다이·제품까지 하나씩 내 맘대로</small></button>`, PRESETS[x.preset] ? "골라 둔 구성 그대로 견적 받을 수 있어요" : "하나씩 고르는 중이에요", true);
+  if (isBath(r) && PRESETS[x.preset]) h += `<a class="quickgo" href="#form">이 구성으로 바로 견적 받기 ↓</a>`;
   // 크기 · 양
   if (isKitchen(r)) h += q("타일 양", `<div class="opts">${KQTY.map(v => ob(`data-k="qty" data-v="${v}"`, x.qty === v, v)).join("")}${ob(`data-k="qty" data-v=""`, !x.qty, "잘 모르겠어요")}</div>`, "주방 벽 타일 장수", true);
   else { const std = ZDIM_STD[kindOf(r)], d = x.dim || {};
@@ -1115,7 +1131,7 @@ function specHTML(){
   }
   // 공사 · 철거
   if (hasWork(r)){
-    h += q("공사 방식", `<div class="opts">${ob(`data-k="work" data-v="덧방"`, x.work === "덧방", "덧방", "기존 타일 위에 붙이기")}${ob(`data-k="work" data-v="철거 후 시공"`, x.work === "철거 후 시공", "철거 후 시공", "기존 타일 뜯고 새로")}${ob(`data-k="work" data-v=""`, !x.work, "잘 모르겠어요", "보고 정해 드려요")}</div>
+    h += q("공사 방식", `<div class="opts">${ob(`data-k="work" data-v="덧방"`, x.work === "덧방", "덧방", "기존 타일 위에 붙이기 · 짧고 저렴")}${ob(`data-k="work" data-v="철거 후 시공"`, x.work === "철거 후 시공", "철거 후 시공", "기존 타일 뜯고 방수부터 새로")}${ob(`data-k="work" data-v=""`, !x.work, "잘 모르겠어요", "보고 정해 드려요")}</div>
       ${isBath(r) && x.work === "철거 후 시공" ? `<div class="qs"><div class="ql">철거 범위<small>여러 개 골라도 돼요</small></div><div class="opts">${[DM_ALL, ...DM_ITEMS].map(v => ob(`data-dm="${v}"`, (x.demo || []).includes(v) || (v !== DM_ALL && (x.demo || []).includes(DM_ALL)), v)).join("")}</div></div>` : ""}`);
   }
   if (isBath(r) && PRESETS[x.preset]){ const pz = PRESETS[x.preset], P2 = x.prod || {}, t = TILES.find(v => v[0] === pz.tile);
@@ -1143,9 +1159,9 @@ function procHTML(){
   const P = S.proc;
   let h = `<h2><span class="n">4</span>함께 할 공사</h2><p class="sub">고른 내용에 맞춰 자동으로 들어가요. 빼고 싶은 것만 눌러서 꺼 주세요.</p>`;
   const AUTO = [["prot","보양"],["demo","철거"],["plumb","설비"],["wp","방수"],["sani","도기 세팅"],["dome","돔천장"]];
-  h += `<div class="pchips">${AUTO.map(([k, l]) => `<button type="button" class="pchip" data-proc="${k}" aria-pressed="${P[k].on}">${P[k].on ? "✓ " : ""}${l}</button>`).join("")}<span class="pchip on" aria-disabled="true">✓ 타일</span></div>`;
-  h += q("메지(줄눈)", `<div class="opts">${ob(`data-pv="tile|메지|일반 메지"`, P.tile.메지 === "일반 메지", "일반 메지", "기본")}${ob(`data-pv="tile|메지|케라폭시"`, P.tile.메지 === "케라폭시", "케라폭시", "곰팡이·오염에 강함")}</div>`, "", true);
-  if (P.dome.on) h += q("매립등", `<div class="opts">${[["6인치","기본"],["2인치","고급 · 여러 개 작게"],["없음",""]].map(([v, n]) => ob(`data-pv="dome|매립등|${v}"`, P.dome.매립등 === v, v, n)).join("")}${ob(`data-pv="dome|환풍기|t"`, P.dome.환풍기, "환풍기(휴젠트)", "", false, "opt add")}</div>`);
+  h += `<div class="pchips">${AUTO.map(([k, l]) => `<button type="button" class="pchip" data-proc="${k}" aria-pressed="${P[k].on}">${P[k].on ? "✓ " : ""}${l}</button>`).join("")}<span class="pchip on" aria-disabled="true">✓ 타일</span></div><p class="sub" style="margin-top:8px;font-size:12px;line-height:1.65">보양: 공사 중 바닥·가구 덮어 보호 · 설비: 물·배수 배관 옮기기 · 방수: 철거 후 물 새지 않게 막기 · 도기 세팅: 변기·세면대 설치 · 돔천장: 조명·환풍기 달리는 욕실 천장판</p>`;
+  h += q("메지(줄눈)", `<div class="opts">${ob(`data-pv="tile|메지|일반 메지"`, P.tile.메지 === "일반 메지", "일반 메지", "기본")}${ob(`data-pv="tile|메지|케라폭시"`, P.tile.메지 === "케라폭시", "케라폭시", "곰팡이·오염에 강한 고급 줄눈")}</div>`, "타일 사이 틈을 메우는 것", true);
+  if (P.dome.on) h += q("매립등<small>천장에 묻히는 조명</small>", `<div class="opts">${[["6인치","기본"],["2인치","고급 · 여러 개 작게"],["없음",""]].map(([v, n]) => ob(`data-pv="dome|매립등|${v}"`, P.dome.매립등 === v, v, n)).join("")}${ob(`data-pv="dome|환풍기|t"`, P.dome.환풍기, "환풍기(휴젠트)", "냄새·벌레 역류 막는 환풍기", false, "opt add")}</div>`);
   h += q("그 밖에 필요한 것", `<label class="f" style="margin:0"><textarea data-pnote="etc" placeholder="예: 욕실 문틀 교체, 수전 위치 옮기기, 실리콘 재시공">${esc(P.etc.note)}</textarea></label>`);
   return pickGate(h, X(), "proc");
 }
@@ -1295,7 +1311,7 @@ function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add 
   return {zones, extra, nego:[...NEGO], tot:[Math.floor(tot[0] / 10) * 10, Math.ceil(tot[1] / 10) * 10]}; }
 function renderEst(){ const el = $("#estBox"); if (!el) return; const e = estimate(); const zero = e && !e.tot[1] && S.rooms.some(r => S.spec[r]?.preset === "직접"); if (!e || (!e.tot[1] && !zero)){ el.hidden = true; return; } el.hidden = false;
   const rng = ([a, b]) => a === b ? `${a}` : `${a}~${b}`, won = v => `${rng(v)}만`;
-  el.innerHTML = `<div class="eh"><span class="el">고른 내용 기준 예상 금액 <small style="font-weight:600;color:#5B6068">부가세 별도</small></span><span class="ev">${zero ? "0<small>원</small>" : `약 ${e.tot[0]} ~<small>만원</small>`}</span></div>${e.nego.length ? `<div class="en" style="margin-top:4px">벽부 매립 수전·타일 세면대는 금액 별도 협의예요.</div>` : ""}`; }
+  el.innerHTML = `<div class="eh"><span class="el">고른 내용 기준 예상 금액 <small style="font-weight:600;color:#5B6068">부가세 별도</small></span><span class="ev">${zero ? "0<small>원</small>" : `약 ${e.tot[0]} ~<small>만원</small>`}</span></div><div class="en" style="margin-top:4px"><a href="#faq" style="color:inherit">금액이 달라질 수 있나요? · 자주 묻는 질문 ↓</a></div>${e.nego.length ? `<div class="en" style="margin-top:4px">벽부 매립 수전·타일 세면대는 금액 별도 협의예요.</div>` : ""}`; }
 // 자동 체크: 바뀌는 순간에만 켬 (손님이 끄면 그대로 둠)
 function autoProc(){ const P = S.proc, B = S.rooms.filter(isBath), was = S.autoWas || {};
   const tear = B.some(r => S.spec[r]?.work === "철거 후 시공"), now = {prot:S.live === "살고 있어요", demo:tear, sani:tear, dome:false /* 철거 후 시공이어도 돔천장은 자동으로 안 붙음 (손님이 고르면) */, wp:B.some(r => wpFor(r)?.v.length), plumb:B.some(r => S.spec[r]?.opts?.젠다이)};
@@ -1306,7 +1322,7 @@ function renderAll(three = true){
 
   for (const r of S.rooms) norm(r, S.spec[r]);
   autoProc();
-  renderZones(); $("#specCard").innerHTML = specHTML(); { const allPart = S.rooms.length > 0 && S.rooms.every(isPart), ph = allPart ? "" : prodHTML(); $("#prodCard").innerHTML = ph; $("#prodCard").hidden = !ph; $("#procCard").hidden = allPart; } $("#procCard").innerHTML = procHTML(); renderCase(); renderMat(); chips(); renderEst(); $("#sum").textContent = summary();
+  renderZones(); $("#specCard").innerHTML = specHTML(); { const allPart = S.rooms.length > 0 && S.rooms.every(isPart), ph = allPart ? "" : prodHTML(); $("#prodCard").innerHTML = ph; $("#prodCard").hidden = !ph; $("#procCard").hidden = allPart; } $("#procCard").innerHTML = procHTML(); { const B = S.rooms.filter(isBath), quick = !S.more && B.length > 0 && B.every(z => PRESETS[S.spec[z]?.preset]); $("#moreBar").hidden = !quick; if (quick){ $("#prodCard").hidden = true; $("#procCard").hidden = true; } } renderCase(); renderMat(); chips(); renderEst(); $("#sum").textContent = summary();
   if (three) render3D(); save();
 }
 
@@ -1314,6 +1330,7 @@ document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t || t.disabled) return; const d = t.dataset, x = X(), r = S.active; let msg = "";
   if (x && x.preset === "직접"){ const pk = d.k || (d.prod && "prod:" + d.prod.split("|")[0]) || (d.dimp && "dim") || (d.scope && "scope") || (d.tile && "tile") || (d.dm && "demo"); if (pk && x.picked){ x.picked[pk] = true; if (pk === "size") x.picked.fsize = true; if (d.prod){ if (!x.fix) x.fix = "새로 사요"; if (x.fix === "새로 사요") S.proc.sani.on = true; } /* 새 제품 고르면 도기 세팅도 같이 */ if (pk === "tile") x.picked.color = true; } if (d.pv && x.picked){ S.pPicked = S.pPicked || {}; S.pPicked[d.pv.split("|")[1]] = true; } } /* 직접 고르기: 손님이 누른 것만 눌린 표시 */
   if (x && !d.preset && !d.custom && ((d.k && d.k !== "work") || d.opt || d.sub || d.tile || d.prod || d.acc) && PRESETS[x.preset]) x.preset = "직접"; // 하나씩 바꾸면 "직접 고르기"로
+  if (d.more){ S.more = true; renderAll(false); return; }
   if (d.zone){ const z = d.zone;
     if (S.rooms.includes(z)){ if (S.rooms.length === 1) return toast("시공할 곳을 하나 이상 골라 주세요"); S.rooms = S.rooms.filter(v => v !== z); if (S.active === z) S.active = S.rooms[0]; }
     else { S.rooms = ZONES.filter(v => v === z || S.rooms.includes(v)); if (!S.spec[z]){ S.spec[z] = blank(z); if (isBath(z)) applyPreset(z, "기본형"); } S.active = z; msg = `${z} 추가`; } }
@@ -1374,8 +1391,8 @@ const SEND_TO = "https://formsubmit.co/ajax/904bath@gmail.com";
 let sending = false;
 $("#send").addEventListener("click", async () => {
   if (sending) return;
-  const name = $("#fName").value.trim(), phone = $("#fPhone").value.trim(), addr = $("#fAddr").value.trim();
-  const err = !name ? "이름을 적어 주세요" : !/\d{3,}.*\d{3,}/.test(phone) ? "연락처를 확인해 주세요" : !addr ? "현장 주소를 적어 주세요" : !$("#fAgree").checked ? "개인정보 수집에 동의해 주세요" : "";
+  const name = $("#fName").value.trim(), phone = $("#fPhone").value.trim(), addr = [$("#fAddr").value.trim(), ($("#fAddr2")?.value || "").trim()].filter(Boolean).join(" ");
+  const err = !name ? "이름을 적어 주세요" : !/\d{3,}.*\d{3,}/.test(phone) ? "연락처를 확인해 주세요" : !$("#fAddr").value.trim() ? "아파트 이름이나 동네를 적어 주세요" : !$("#fAgree").checked ? "개인정보 수집에 동의해 주세요" : "";
   $("#err").textContent = err; if (err) return;
   sending = true; const b = $("#send"); b.disabled = true; b.textContent = "보내는 중…";
   const matNote = "", memo = $("#fMemo").value.trim(), when = $("#fWhen").value;
@@ -1392,7 +1409,7 @@ $("#send").addEventListener("click", async () => {
         구분:"소비자(3D 견적요청)", 이름:name, 연락처:phone, 주소:addr, 희망시기:when, 요청서:summary() + (matNote ? `\n· 원하는 자재: ${matNote}` : ""), 메모:memo,
         data: JSON.stringify({type:"customer", name, phone, addr, when, memo, mat:{by:S.mat === "904" ? "ours" : S.mat === "shop" ? "shop" : "client", note:MAT_TXT[S.mat] || ""}, rooms:S.rooms, zoneSpec, proc:S.proc, wp:Object.fromEntries(S.rooms.filter(isBath).map(r => [r, wpFor(r).v]))})})});
     const j = await res.json().catch(() => ({})); if (!res.ok || j.success === false || j.success === "false") throw new Error(j.message || res.status);
-    $("#form").innerHTML = `<div class="done"><h2>견적 요청을 보냈어요 ✓</h2><p>${esc(name)}님, 확인하고 904에서 직접 연락드릴게요.<br>현장 사진이 있으면 연락드릴 때 같이 보내 주세요.</p></div>`;
+    $("#form").innerHTML = `<div class="done"><h2>견적 요청을 보냈어요 ✓</h2><p>${esc(name)}님, 확인하고 904에서 직접 연락드릴게요.<br>지금 욕실 사진이 있으면 연락드릴 때 같이 보내 주세요. 더 정확하게 알려드릴 수 있어요.</p><p style="margin-top:10px"><a href="https://www.instagram.com/904bath/" target="_blank" rel="noopener" style="color:inherit;font-weight:800">904 시공 사례 보기 · 인스타그램 @904bath</a></p></div>`;
     $("#form").scrollIntoView({behavior:"smooth", block:"center"});
   } catch(_){ toast("보내지 못했어요. 잠시 뒤 다시 눌러 주세요"); b.disabled = false; b.textContent = "견적 요청 보내기"; }
   sending = false;
