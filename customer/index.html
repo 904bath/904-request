@@ -1148,15 +1148,16 @@ function procHTML(){
   h += q("그 밖에 필요한 것", `<label class="f" style="margin:0"><textarea data-pnote="etc" placeholder="예: 욕실 문틀 교체, 수전 위치 옮기기, 실리콘 재시공">${esc(P.etc.note)}</textarea></label>`);
   return pickGate(h, X(), "proc");
 }
+const wpChips = r => { const w = wpFor(r); if (!w || !w.v.length || !S.proc.wp.on) return []; const c = []; if (w.v.includes("액방")) c.push("액체방수"); if (w.v.some(v => v.startsWith("도막"))) c.push("도막방수"); return c; }; /* 철거 후 시공 방수 표시 */
 function chips(){
   const r = S.active, x = X(), c = [];
   if (x.preset === "직접" && x.picked){ const pk = x.picked || {}; /* 직접 고르기: 누른 것만 */
-    if (pk.dim && x.dim?.w) c.push(`${x.dim.w}×${x.dim.l}m`); if (pk.work && x.work) c.push(x.work === "철거 후 시공" && isBath(r) ? dmTxt(x.demo) : x.work);
+    if (pk.dim && x.dim?.w) c.push(`${x.dim.w}×${x.dim.l}m`); if (pk.work && x.work){ c.push(x.work === "철거 후 시공" && isBath(r) ? dmTxt(x.demo) : x.work); c.push(...wpChips(r)); }
     if (pk.size) c.push(`${isFloorZ(r) ? "바닥" : "벽"} ${x.size === "300×600" ? "36" : x.size}`); if (isBath(r) && pk.fsize) c.push(`바닥 ${x.fsize}`);
     for (const [n, v] of Object.entries(x.opts)) c.push(optTxt(n, v)); if (isBath(r) && S.proc.dome.on) c.push("돔천장");
     $("#chips").innerHTML = c.map(t => `<span class="chip">${esc(t)}</span>`).join(""); return; }
   if (x.dim?.w) c.push(`${x.dim.w}×${x.dim.l}m`);
-  if (x.work) c.push(x.work === "철거 후 시공" && isBath(r) ? dmTxt(x.demo) : x.work);
+  if (x.work){ c.push(x.work === "철거 후 시공" && isBath(r) ? dmTxt(x.demo) : x.work); c.push(...wpChips(r)); }
   c.push(`${isFloorZ(r) ? "바닥" : "벽"} ${x.size === "300×600" ? "36" : x.size}`);
   if (isBath(r)) c.push(`바닥 ${x.fsize}`);
   for (const [n, v] of Object.entries(x.opts)) c.push(optTxt(n, v).replace("하프 조적","하프").replace("풀 조적","풀").replace("하프 폼","폼 하프").replace("풀 폼","폼 풀"));
