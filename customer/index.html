@@ -268,7 +268,7 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
       </div>
       <div class="card faq" id="faq">
         <h2>자주 묻는 질문</h2>
-        <details><summary>예상 금액이랑 실제 금액이 달라질 수 있나요?</summary><p>예상 금액은 철거·폐기물부터 타일·도기까지 전 공정 비용이 들어간 금액이에요. 가장 크게 달라지는 건 고르시는 타일·세면대 같은 제품 가격이에요. 현장 상황에 따라 변수가 생길 수 있는데, 공사 전 미팅 때 최대한 미리 확인해서 2차 견적서에 담아 드려요. 특별한 경우가 아니면 2차 견적서 금액대로 진행해요.</p></details>
+        <details><summary>예상 금액이랑 실제 금액이 달라질 수 있나요?</summary><p>예상 금액은 타일·도기·악세사리 자재값과 시공비, 철거·폐기물까지 다 들어간 금액이에요. 가장 크게 달라지는 건 고르시는 타일·세면대 같은 제품 가격이에요. 현장 상황에 따라 변수가 생길 수 있는데, 공사 전 미팅 때 최대한 미리 확인해서 2차 견적서에 담아 드려요. 특별한 경우가 아니면 2차 견적서 금액대로 진행해요.</p></details>
         <details><summary>공사는 며칠 걸려요?</summary><p>덧방은 도기를 떼고 다시 다는 것까지 3~5일, 철거 후 시공은 철거·방수·타일·천장·도기까지 5~8일 정도예요. 케라폭시 줄눈을 하거나 사람이 살고 있어서 보양을 하면 하루씩 늘어나요. 고르신 내용 기준 예상 기간은 위 금액 칸 밑에 나와요. 실제 기간은 현장을 봐야 정확히 알 수 있어요.</p></details>
         <details><summary>덧방이랑 철거 후 시공은 뭐가 달라요?</summary><p>덧방은 기존 타일 위에 새 타일을 붙여서 공사가 짧고 저렴해요. 철거 후 시공은 기존 타일을 뜯고 방수부터 새로 해요. 어느 쪽이 맞는지 모르겠으면 '잘 모르겠어요'를 고르세요. 보고 정해 드려요.</p></details>
         <details><summary>욕실 2개를 한 칸씩 나눠서 할 수 있나요?</summary><p>가능해요. 다만 공사 기간과 금액이 늘어날 수 있어요. 공사하는 욕실은 그동안 쓸 수 없어요.</p></details>
@@ -298,7 +298,7 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12012338</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12012342</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
 (function(){ var VER = "12011238";
@@ -337,11 +337,11 @@ const isPart = r => isBath(r) && (((S.spec[r]?.scope || []).length > 0) || !!S.s
 // 한 번에 고르기: 기본형·고급형·하이엔드형 (고른 뒤 하나씩 바꿔도 됨)
 const PRESETS = {
   "기본형":{work:"덧방", note:"덧방 · 36 화이트 · 젠다이 · 유리 부스", size:"300×600", tile:"wgl", opts:{젠다이:"세면대까지 조적"},
-    prod:{toilet:"원피스", basin:"긴다리", faucet:"원홀", valve:"단일 레버", shower:"해바라기", mirror:"사각 거울", cabinet:"플랩장", finish:"크롬"}, 메지:"일반 메지", 간접등:false, 등:"6인치"},
+    prod:{toilet:"원피스", basin:"긴다리", faucet:"원홀", valve:"단일 레버", shower:"슬라이드바", mirror:"사각 거울", cabinet:"플랩장", finish:"크롬"}, 메지:"일반 메지", 간접등:false, 등:"6인치"},
   "고급형":{work:"덧방", note:"덧방 · 600각 스톤 · 하프 파티션 · 케라폭시", size:"600각", tile:"lgstone", opts:{젠다이:"세면대까지 조적", 파티션:"하프 조적", 코너선반:"타일 수제", 졸리컷:["젠다이","파티션"]},
-    prod:{toilet:"원피스", basin:"하부장 일체형", faucet:"원홀", valve:"온도조절(써모)", shower:"해바라기", mirror:"LED 거울", cabinet:"플랩장", finish:"건메탈"}, 메지:"케라폭시", 간접등:true, 등:"2인치"},
+    prod:{toilet:"원피스", basin:"하부장 일체형", faucet:"원홀", valve:"온도조절(써모)", shower:"슬라이드바", mirror:"LED 거울", cabinet:"플랩장", finish:"건메탈"}, 메지:"케라폭시", 간접등:true, 등:"2인치"},
   "하이엔드형":{work:"덧방", note:"덧방 · 600×1200 대리석 · 풀 젠다이 · 니치", size:"600×1200", tile:"calacatta", opts:{젠다이:"옆까지 풀 조적", 파티션:"풀 조적", "파티션 선반":true, 코너선반:"타일 수제", 졸리컷:["젠다이","파티션"]},
-    prod:{toilet:"비데 일체형", basin:"타일 세면대", faucet:"벽부 매립", valve:"매립 플레이트", shower:"해바라기", mirror:"없음", cabinet:"와이드 플랩장", finish:"무광 블랙"}, 메지:"케라폭시", 간접등:true, 등:"2인치"}
+    prod:{toilet:"비데 일체형", basin:"타일 세면대", faucet:"벽부 매립", valve:"매립 플레이트", shower:"슬라이드바", mirror:"없음", cabinet:"와이드 플랩장", finish:"무광 블랙"}, 메지:"케라폭시", 간접등:true, 등:"2인치"}
 };
 function applyPreset(r, name){ const pz = PRESETS[name], x = S.spec[r]; if (!pz || !x) return; x.picked = null; S.pPicked = null;
   x.work = pz.work || "덧방"; x.demo = x.work === "철거 후 시공" ? [DM_ALL] : []; S.proc.demo.on = S.proc.wp.on = x.work === "철거 후 시공"; x.scope = []; x.scopeNote = ""; x.size = pz.size; x.fsize = FLOOR_AUTO[pz.size] || "300각";
@@ -901,7 +901,7 @@ function buildBath(r, x){
 
   // 해바라기 샤워 (샤워 구역 안쪽 벽, 욕조면 오른쪽 벽)
   { const g = P("shower"), onRight = false /* 샤워 수전은 욕조가 있어도 젠다이 있는 안쪽 벽에 */, sx = onRight ? W/2 - 0.03 : (tub ? W/2 - TUBW/2 : (xp + W/2) / 2), sz = onRight ? back + 0.45 : wallZ(sx) + 0.035; // 샤워 구역 한가운데, 배수구 바로 위
-    const Ps = x.prod?.shower || "해바라기", Pv = x.prod?.valve || "단일 레버", vy = tub ? 0.9 : (wallZ(sx) > back ? Math.min(1.05, JH - 0.1) : 1.05), vz = sz;
+    const Ps = x.prod?.shower || "슬라이드바", Pv = x.prod?.valve || "단일 레버", vy = tub ? 0.9 : (wallZ(sx) > back ? Math.min(1.05, JH - 0.1) : 1.05), vz = sz;
     const wdk = new THREE.MeshStandardMaterial({color:0x2c2c2e, roughness:0.4});
     // 샤워 수전(밸브) — 해바라기와 별개: 물 온도·양을 조절하는 몸통
     if (Pv === "온도조절(써모)"){ g.add(at(rbox(0.26, 0.09, 0.05, 0.02, sMat), sx, vy, vz + 0.025));
@@ -1219,7 +1219,7 @@ const PROD = [
   ["basin","세면대",[["긴다리","젠다이에 붙는 다리형"],["반다리","짧은 다리"],["하부장 일체형","아래 수납장"],["탑볼","상판 위에 올리는 볼"],["언더볼","상판 아래 붙인 도기 볼"],["타일 세면대","볼까지 타일로 만든 세면대"]]],
   ["faucet","세면대 수전",[["원홀","기본형"],["높은 원홀","탑볼용 · 모던"],["벽부 매립","벽에서 나오는 수전"]]],
   ["valve","샤워 수전 (물 조절)",[["단일 레버","냉온 한 레버 · 기본"],["온도조절(써모)","다이얼 2개 · 온도 고정"],["매립 플레이트","벽에 납작하게 매립"]]],
-  ["shower","해바라기 (샤워기)",[["해바라기","머리 위 레인샤워 + 핸드샤워"],["슬라이드바","핸드샤워만 · 높이 조절"]]],
+  ["shower","해바라기 (샤워기)",[["슬라이드바","핸드샤워만 · 높이 조절 · 기본"],["해바라기","머리 위 레인샤워 + 핸드샤워"]]],
   ["mirror","거울",[["사각 거울","세면대 위 기본"],["원형 거울","동그란 거울"],["LED 거울","조명 달린 거울"],["없음","슬라이드장·와이드 플랩장은 거울 포함"]]],
   ["cabinet","수납장",[["슬라이드장","거울+수납 일체 · 벽 크게"],["여닫이장","열고 닫는 문 수납"],["플랩장","변기 위 · 아래위 2단 (약 600×700)"],["와이드 플랩장","가로로 길게 (약 1200×500)"],["없음","수납장 안 함"]]],
 ];
@@ -1239,10 +1239,10 @@ const CATALOG = {
 const FINISH = [["크롬","#D9DDE1"],["무광 블랙","#2A2A2C"],["건메탈","#5D6166"],["브러시드 골드","#C8A66A"]];
 const BRANDS = ["상관없음","대림바스","아메리칸스탠다드","이누스","로얄앤컴퍼니","계림","그로헤","라우체 비엔트"];
 const ACC = ["수건걸이","휴지걸이","매립 휴지걸이","샤워 선반","칫솔꽂이","비누대","로브 후크"];
-const ACCN = {"휴지걸이":"벽 밖으로","매립 휴지걸이":"벽에 파 넣음"};
+const ACCN = {"휴지걸이":"벽 밖으로","매립 휴지걸이":"벽에 파 넣음 · 비용 추가"};
 const TFIN = [["유광","반짝 · 청소 쉬움"],["무광","차분 · 덜 미끄러움"],["폴리싱","대리석 광택"]];
 const TPAT = [["단색","깔끔한 기본"],["대리석","결무늬"],["테라조","알갱이 무늬"],["콘크리트","시멘트 느낌"],["우드","나무결"]];
-function blankProd(){ return {toilet:"원피스", basin:"긴다리", faucet:"원홀", valve:"단일 레버", shower:"해바라기", mirror:"사각 거울", cabinet:"플랩장", finish:"크롬", brand:"상관없음", acc:[...ACC_DEF], accV:1, model:{}}; }
+function blankProd(){ return {toilet:"원피스", basin:"긴다리", faucet:"원홀", valve:"단일 레버", shower:"슬라이드바", mirror:"사각 거울", cabinet:"플랩장", finish:"크롬", brand:"상관없음", acc:[...ACC_DEF], accV:1, model:{}}; }
 function prodHTML(){
   const r = S.active, x = X();
   let h = `<h2><span class="n">3</span>${esc(r)} 제품 고르기</h2><p class="sub">${isBath(r) ? "변기·세면대·수전·욕실장까지 골라 주세요. 모르는 건 그대로 두시면 904가 맞춰 드려요." : "타일 느낌을 골라 주세요."}</p>`;
@@ -1329,7 +1329,8 @@ function days(){ const P = S.proc, B = S.rooms.filter(r => isBath(r) && S.spec[r
   const add = (P.tile.메지 === "케라폭시" ? 1 : 0) + (S.live === "살고 있어요" ? 1 : 0); return [lo + add, hi + add]; }
 function renderEst(){ const el = $("#estBox"); if (!el) return; const e = estimate(); const zero = e && !e.tot[1] && S.rooms.some(r => S.spec[r]?.preset === "직접"); if (!e || (!e.tot[1] && !zero)){ el.hidden = true; return; } el.hidden = false;
   const rng = ([a, b]) => a === b ? `${a}` : `${a}~${b}`, won = v => `${rng(v)}만`;
-  el.innerHTML = `<div class="eh"><span class="el">고른 내용 기준 예상 금액 <small style="font-weight:600;color:#5B6068">부가세 별도</small></span><span class="ev">${zero ? "0<small>원</small>" : `약 ${e.tot[0]} ~<small>만원</small>`}</span></div>${(() => { const d = days(); return d ? `<div class="eh" style="margin-top:6px;padding-top:6px;border-top:1.5px dashed #CDD1D6"><span class="el">예상 공사 기간</span><span class="ev" style="font-size:19px">약 ${d[0] === d[1] ? d[0] : `${d[0]}~${d[1]}`}<small>일</small></span></div><div class="en">실제 기간은 현장을 봐야 정확히 알 수 있어요.</div>` : ""; })()}<div class="en" style="margin-top:4px">철거·폐기물부터 타일·도기까지 전 공정 비용이 들어간 금액이에요. 더 비싼 자재로 바꾸면 올라갈 수 있어요.</div><div class="en" style="margin-top:4px"><a href="#steps" style="color:inherit">견적은 이렇게 정해져요 ↓</a> · <a href="#faq" style="color:inherit">자주 묻는 질문 ↓</a></div>${e.nego.length ? `<div class="en" style="margin-top:4px">벽부 매립 수전·타일 세면대는 금액 별도 협의예요.</div>` : ""}`; }
+  const pit = S.rooms.some(r => isBath(r) && (S.spec[r]?.prod?.acc || []).includes("매립 휴지걸이"));
+  el.innerHTML = `<div class="eh"><span class="el">고른 내용 기준 예상 금액 <small style="font-weight:600;color:#5B6068">부가세 별도</small></span><span class="ev">${zero ? "0<small>원</small>" : `약 ${e.tot[0]} ~<small>만원</small>`}</span></div><div class="en">타일·도기·악세사리 자재값과 시공비, 철거·폐기물까지 다 들어간 금액이에요. 더 비싼 자재로 바꾸면 올라갈 수 있어요.</div>${e.nego.length ? `<div class="en" style="margin-top:2px">벽부 매립 수전·타일 세면대는 금액 별도 협의예요.</div>` : ""}${pit ? `<div class="en" style="margin-top:2px">매립 휴지걸이는 비용이 따로 추가돼요.</div>` : ""}${(() => { const d = days(); return d ? `<div class="eh" style="margin-top:8px;padding-top:6px;border-top:1.5px dashed #CDD1D6"><span class="el">예상 공사 기간</span><span class="ev" style="font-size:19px">약 ${d[0] === d[1] ? d[0] : `${d[0]}~${d[1]}`}<small>일</small></span></div><div class="en">실제 기간은 현장을 봐야 정확히 알 수 있어요.</div>` : ""; })()}<div class="en" style="margin-top:6px"><a href="#steps" style="color:inherit">견적은 이렇게 정해져요 ↓</a> · <a href="#faq" style="color:inherit">자주 묻는 질문 ↓</a></div>`; }
 // 자동 체크: 바뀌는 순간에만 켬 (손님이 끄면 그대로 둠)
 function autoProc(){ const P = S.proc, B = S.rooms.filter(isBath), was = S.autoWas || {};
   const tear = B.some(r => S.spec[r]?.work === "철거 후 시공"), now = {prot:S.live === "살고 있어요", demo:tear, sani:tear, dome:false /* 철거 후 시공이어도 돔천장은 자동으로 안 붙음 (손님이 고르면) */, wp:B.some(r => wpFor(r)?.v.length), plumb:B.some(r => S.spec[r]?.opts?.젠다이)};
