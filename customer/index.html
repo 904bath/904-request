@@ -97,7 +97,8 @@ button,input,textarea,select{font:inherit;color:inherit}
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.resetbtn.sm{margin-top:0;font-size:12px;padding:6px 11px}.ibtn.arm{background:#C0392B!important;color:#fff!important;border-color:#C0392B!important}.vbtns{display:flex;gap:6px}
 .view:has(.vtabs:not(:empty)) .vbtns{top:52px} /* 구역 탭이 있으면 버튼은 그 아래로 (겹쳐서 안 보이던 것) */
 .resetbtn{margin-top:10px;background:none;border:1.5px dashed #8A8F96;border-radius:99px;padding:7px 14px;font:inherit;font-size:12.5px;font-weight:800;color:#5B6068;cursor:pointer}.resetbtn.arm{border-style:solid;border-color:#C0392B;color:#C0392B}
-.quickgo{display:block;margin-top:10px;text-align:center;background:#111214;color:#fff;font-weight:900;font-size:14.5px;padding:13px;border-radius:12px;text-decoration:none}.pbtn3{width:100%;padding:12px;border:2px dashed #111214;border-radius:12px;background:#fff;color:#111214;font:inherit;font-weight:900;cursor:pointer}.faq h2{margin-bottom:6px}.faq details{border-top:1.5px dashed #CDD1D6;padding:11px 0}.faq details:first-of-type{border-top:0}.faq summary{font-weight:800;font-size:14px;cursor:pointer;line-height:1.5}.faq details p{margin:8px 0 0;font-size:13px;line-height:1.7;color:#3A3E45}
+.quickgo{display:block;margin-top:10px;text-align:center;background:#111214;color:#fff;font-weight:900;font-size:14.5px;padding:13px;border-radius:12px;text-decoration:none}.pbtn3{width:100%;padding:12px;border:2px dashed #111214;border-radius:12px;background:#fff;color:#111214;font:inherit;font-weight:900;cursor:pointer}.steps ol{list-style:none;margin:10px 0 0;padding:0;counter-reset:st}.steps li{counter-increment:st;position:relative;padding:0 0 14px 40px}.steps li:last-child{padding-bottom:0}.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border:2px solid #111214;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;background:#fff}.steps li:not(:last-child)::after{content:"";position:absolute;left:14px;top:30px;bottom:2px;border-left:2px dashed #CDD1D6}.steps li b{display:block;font-size:14.5px;line-height:28px}.steps li span{display:block;font-size:13px;color:#3A3E45;line-height:1.6}
+.faq h2{margin-bottom:6px}.faq details{border-top:1.5px dashed #CDD1D6;padding:11px 0}.faq details:first-of-type{border-top:0}.faq summary{font-weight:800;font-size:14px;cursor:pointer;line-height:1.5}.faq details p{margin:8px 0 0;font-size:13px;line-height:1.7;color:#3A3E45}
 .est{margin:10px 0 0;border:2px solid #111214;border-radius:14px;background:#fff;padding:12px 14px}
 .est .eh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .est .el{font-size:12.5px;font-weight:800;color:#111214}
@@ -256,9 +257,18 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
       <div class="card morebar" id="moreBar" hidden><b>제품·함께 할 공사</b><p class="sub" style="margin:4px 0 10px">고르신 구성에 맞춰 904가 기본으로 넣어 드려요. 바꾸고 싶을 때만 열어 보세요.</p><button type="button" class="pbtn3" data-more="1">더 자세히 고르기 (선택)</button></div>
       <div class="card" id="prodCard"></div>
       <div class="card" id="procCard"></div>
+      <div class="card steps" id="steps">
+        <h2>견적은 이렇게 정해져요</h2>
+        <ol>
+          <li><b>견적 요청</b><span>이 화면에서 고른 내용으로 요청을 보내요.</span></li>
+          <li><b>1차 견적서</b><span>고른 내용을 보고 904가 1차 견적서를 보내 드려요.</span></li>
+          <li><b>현장 미팅 → 2차 견적서</b><span>현장을 직접 보고 더 정확한 2차 견적서를 드려요.</span></li>
+          <li><b>공사</b><span>특별한 경우가 아니면 2차 견적서 금액대로 진행해요.</span></li>
+        </ol>
+      </div>
       <div class="card faq" id="faq">
         <h2>자주 묻는 질문</h2>
-        <details><summary>예상 금액이랑 실제 금액이 달라질 수 있나요?</summary><p>가장 크게 달라지는 건 고르시는 타일·세면대 같은 제품 가격이에요. 현장 상황에 따라 변수가 생길 수 있는데, 공사 전 미팅 때 최대한 미리 확인해서 말씀드려요.</p></details>
+        <details><summary>예상 금액이랑 실제 금액이 달라질 수 있나요?</summary><p>예상 금액은 철거·폐기물부터 타일·도기까지 전 공정 비용이 들어간 금액이에요. 가장 크게 달라지는 건 고르시는 타일·세면대 같은 제품 가격이에요. 현장 상황에 따라 변수가 생길 수 있는데, 공사 전 미팅 때 최대한 미리 확인해서 2차 견적서에 담아 드려요. 특별한 경우가 아니면 2차 견적서 금액대로 진행해요.</p></details>
         <details><summary>공사는 며칠 걸려요?</summary><p>덧방은 도기를 떼고 다시 다는 것까지 3~5일, 철거 후 시공은 철거·방수·타일·천장·도기까지 5~8일 정도예요. 케라폭시 줄눈을 하거나 사람이 살고 있어서 보양을 하면 하루씩 늘어나요. 고르신 내용 기준 예상 기간은 위 금액 칸 밑에 나와요. 실제 기간은 현장을 봐야 정확히 알 수 있어요.</p></details>
         <details><summary>덧방이랑 철거 후 시공은 뭐가 달라요?</summary><p>덧방은 기존 타일 위에 새 타일을 붙여서 공사가 짧고 저렴해요. 철거 후 시공은 기존 타일을 뜯고 방수부터 새로 해요. 어느 쪽이 맞는지 모르겠으면 '잘 모르겠어요'를 고르세요. 보고 정해 드려요.</p></details>
         <details><summary>욕실 2개를 한 칸씩 나눠서 할 수 있나요?</summary><p>가능해요. 다만 공사 기간과 금액이 늘어날 수 있어요. 공사하는 욕실은 그동안 쓸 수 없어요.</p></details>
@@ -288,7 +298,7 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12012328</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12012333</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
 (function(){ var VER = "12011238";
@@ -1318,7 +1328,7 @@ function days(){ const P = S.proc, B = S.rooms.filter(r => isBath(r) && S.spec[r
   const add = (P.tile.메지 === "케라폭시" ? 1 : 0) + (S.live === "살고 있어요" ? 1 : 0); return [lo + add, hi + add]; }
 function renderEst(){ const el = $("#estBox"); if (!el) return; const e = estimate(); const zero = e && !e.tot[1] && S.rooms.some(r => S.spec[r]?.preset === "직접"); if (!e || (!e.tot[1] && !zero)){ el.hidden = true; return; } el.hidden = false;
   const rng = ([a, b]) => a === b ? `${a}` : `${a}~${b}`, won = v => `${rng(v)}만`;
-  el.innerHTML = `<div class="eh"><span class="el">고른 내용 기준 예상 금액 <small style="font-weight:600;color:#5B6068">부가세 별도</small></span><span class="ev">${zero ? "0<small>원</small>" : `약 ${e.tot[0]} ~<small>만원</small>`}</span></div>${(() => { const d = days(); return d ? `<div class="eh" style="margin-top:6px;padding-top:6px;border-top:1.5px dashed #CDD1D6"><span class="el">예상 공사 기간</span><span class="ev" style="font-size:19px">약 ${d[0] === d[1] ? d[0] : `${d[0]}~${d[1]}`}<small>일</small></span></div><div class="en">실제 기간은 현장을 봐야 정확히 알 수 있어요.</div>` : ""; })()}<div class="en" style="margin-top:4px"><a href="#faq" style="color:inherit">금액·기간이 달라질 수 있나요? · 자주 묻는 질문 ↓</a></div>${e.nego.length ? `<div class="en" style="margin-top:4px">벽부 매립 수전·타일 세면대는 금액 별도 협의예요.</div>` : ""}`; }
+  el.innerHTML = `<div class="eh"><span class="el">고른 내용 기준 예상 금액 <small style="font-weight:600;color:#5B6068">부가세 별도</small></span><span class="ev">${zero ? "0<small>원</small>" : `약 ${e.tot[0]} ~<small>만원</small>`}</span></div>${(() => { const d = days(); return d ? `<div class="eh" style="margin-top:6px;padding-top:6px;border-top:1.5px dashed #CDD1D6"><span class="el">예상 공사 기간</span><span class="ev" style="font-size:19px">약 ${d[0] === d[1] ? d[0] : `${d[0]}~${d[1]}`}<small>일</small></span></div><div class="en">실제 기간은 현장을 봐야 정확히 알 수 있어요.</div>` : ""; })()}<div class="en" style="margin-top:4px">철거·폐기물부터 타일·도기까지 전 공정 비용이 들어간 금액이에요. 더 비싼 자재로 바꾸면 올라갈 수 있어요.</div><div class="en" style="margin-top:4px"><a href="#steps" style="color:inherit">견적은 이렇게 정해져요 ↓</a> · <a href="#faq" style="color:inherit">자주 묻는 질문 ↓</a></div>${e.nego.length ? `<div class="en" style="margin-top:4px">벽부 매립 수전·타일 세면대는 금액 별도 협의예요.</div>` : ""}`; }
 // 자동 체크: 바뀌는 순간에만 켬 (손님이 끄면 그대로 둠)
 function autoProc(){ const P = S.proc, B = S.rooms.filter(isBath), was = S.autoWas || {};
   const tear = B.some(r => S.spec[r]?.work === "철거 후 시공"), now = {prot:S.live === "살고 있어요", demo:tear, sani:tear, dome:false /* 철거 후 시공이어도 돔천장은 자동으로 안 붙음 (손님이 고르면) */, wp:B.some(r => wpFor(r)?.v.length), plumb:B.some(r => S.spec[r]?.opts?.젠다이)};
@@ -1416,7 +1426,7 @@ $("#send").addEventListener("click", async () => {
         구분:"소비자(3D 견적요청)", 이름:name, 연락처:phone, 주소:addr, 희망시기:when, 요청서:summary() + (matNote ? `\n· 원하는 자재: ${matNote}` : ""), 메모:memo,
         data: JSON.stringify({type:"customer", name, phone, addr, when, memo, mat:{by:S.mat === "904" ? "ours" : S.mat === "shop" ? "shop" : "client", note:MAT_TXT[S.mat] || ""}, rooms:S.rooms, zoneSpec, proc:S.proc, wp:Object.fromEntries(S.rooms.filter(isBath).map(r => [r, wpFor(r).v]))})})});
     const j = await res.json().catch(() => ({})); if (!res.ok || j.success === false || j.success === "false") throw new Error(j.message || res.status);
-    $("#form").innerHTML = `<div class="done"><h2>견적 요청을 보냈어요 ✓</h2><p>${esc(name)}님, 확인하고 904에서 직접 연락드릴게요.<br>지금 욕실 사진이 있으면 연락드릴 때 같이 보내 주세요. 더 정확하게 알려드릴 수 있어요.</p><p style="margin-top:10px"><a href="https://www.instagram.com/904bath/" target="_blank" rel="noopener" style="color:inherit;font-weight:800">904 시공 사례 보기 · 인스타그램 @904bath</a></p></div>`;
+    $("#form").innerHTML = `<div class="done"><h2>견적 요청을 보냈어요 ✓</h2><p>${esc(name)}님, 확인하고 1차 견적서를 보내 드릴게요.<br>지금 욕실 사진이 있으면 연락드릴 때 같이 보내 주세요. 더 정확하게 알려드릴 수 있어요.</p><p style="margin-top:10px"><a href="https://www.instagram.com/904bath/" target="_blank" rel="noopener" style="color:inherit;font-weight:800">904 시공 사례 보기 · 인스타그램 @904bath</a></p></div>`;
     $("#form").scrollIntoView({behavior:"smooth", block:"center"});
   } catch(_){ toast("보내지 못했어요. 잠시 뒤 다시 눌러 주세요"); b.disabled = false; b.textContent = "견적 요청 보내기"; }
   sending = false;
