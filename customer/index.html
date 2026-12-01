@@ -1236,8 +1236,8 @@ function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add 
   let tot = [0, 0];
   for (const r of S.rooms){ const x = S.spec[r]; if (!x || isPart(r)) continue; let sum = [0, 0]; const items = [];
     const put = (label, v) => { if (!v) return; sum = add(sum, v); if (v[0] || v[1]) items.push([label, v]); };
-    if (isBath(r)){ const w = x.work || "잘 모르겠어요"; const sz = x.size === "300×600" ? "36" : x.size; put(`${w === "잘 모르겠어요" ? "공사 방식 상담" : w} · 타일 ${sz}`, bt[`${w}|${x.size}`] || bt[`${w}|기타`] || bt[w]); // 기본 = 공사 방식 × 타일 크기
-      put(`타일 ${sz}`, tt[x.size]);
+    if (isBath(r)){ const w = x.work || "잘 모르겠어요"; put(w === "잘 모르겠어요" ? "공사 방식 상담" : w, bt[w]);
+      put(`타일 ${x.size === "300×600" ? "36" : x.size}`, tt[x.size]);
       for (const [n, v] of Object.entries(x.opts || {})){ if (Array.isArray(v) && !v.length) continue; const k = typeof v === "string" ? `${n}|${v}` : n; put(typeof v === "string" ? `${n} (${v})` : n, ot[k] || ot[n]); }
       if (P.tile.메지 === "케라폭시") put("케라폭시", pt["케라폭시 (욕실 칸마다)"]);
       if (x.work === "덧방" && P.sani.on) put("도기 세팅", pt["덧방인데 도기 세팅 (칸마다)"]);
