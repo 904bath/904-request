@@ -258,6 +258,7 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
       <div class="card faq" id="faq">
         <h2>자주 묻는 질문</h2>
         <details><summary>예상 금액이랑 실제 금액이 달라질 수 있나요?</summary><p>가장 크게 달라지는 건 고르시는 타일·세면대 같은 제품 가격이에요. 현장 상황에 따라 변수가 생길 수 있는데, 공사 전 미팅 때 최대한 미리 확인해서 말씀드려요.</p></details>
+        <details><summary>공사는 며칠 걸려요?</summary><p>덧방은 보통 2일, 철거 후 시공은 철거·방수·타일·천장·도기까지 5~8일 정도예요. 케라폭시 줄눈을 하거나 사람이 살고 있어서 보양을 하면 하루씩 늘어나요. 고르신 내용 기준 예상 기간은 위 금액 칸 밑에 나와요. 실제 기간은 현장을 봐야 정확히 알 수 있어요.</p></details>
         <details><summary>덧방이랑 철거 후 시공은 뭐가 달라요?</summary><p>덧방은 기존 타일 위에 새 타일을 붙여서 공사가 짧고 저렴해요. 철거 후 시공은 기존 타일을 뜯고 방수부터 새로 해요. 어느 쪽이 맞는지 모르겠으면 '잘 모르겠어요'를 고르세요. 보고 정해 드려요.</p></details>
         <details><summary>욕실 2개를 한 칸씩 나눠서 할 수 있나요?</summary><p>가능해요. 다만 공사 기간과 금액이 늘어날 수 있어요. 공사하는 욕실은 그동안 쓸 수 없어요.</p></details>
         <details><summary>사람이 살고 있어도 공사할 수 있나요?</summary><p>네. 보양을 해서 바닥과 짐·가구를 보호하고 공사해요.</p></details>
@@ -286,7 +287,7 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12012330</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12012345</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
 (function(){ var VER = "12011238";
@@ -1309,9 +1310,15 @@ function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add 
   if (P.plumb.on && pt["설비 (고르면)"]){ extra.push(["설비", pt["설비 (고르면)"]]); tot = add(tot, pt["설비 (고르면)"]); }
   if (P.dome.on && P.dome.환풍기 && pt["환풍기(휴젠트)"]){ extra.push(["환풍기(휴젠트)", pt["환풍기(휴젠트)"]]); tot = add(tot, pt["환풍기(휴젠트)"]); }
   return {zones, extra, nego:[...NEGO], tot:[Math.floor(tot[0] / 10) * 10, Math.ceil(tot[1] / 10) * 10]}; }
+// 예상 공사 기간 (904 기준): 덧방 2일 · 철거 후 시공 = 철거 1 + 방수 2 + 타일 1~2(파티션 있으면 3) + 돔·도기 1~2 · 케라폭시 +1 · 사람이 살면 보양 +1 · 욕실 여러 칸은 같이 진행
+function days(){ const P = S.proc, B = S.rooms.filter(r => isBath(r) && S.spec[r]); if (!B.length) return null; let lo = 0, hi = 0;
+  for (const r of B){ const x = S.spec[r], w = x.work || "잘 모르겠어요", part = !!(x.opts && x.opts.파티션), ds = (P.dome.on || P.sani.on) ? [1, 2] : [0, 0];
+    const dt = [2, 2], de = [1 + 2 + (part ? 3 : 1) + ds[0], 1 + 2 + (part ? 3 : 2) + ds[1]];
+    const d = w === "덧방" ? dt : w === "철거 후 시공" ? de : [dt[0], de[1]]; lo = Math.max(lo, d[0]); hi = Math.max(hi, d[1]); }
+  const add = (P.tile.메지 === "케라폭시" ? 1 : 0) + (S.live === "살고 있어요" ? 1 : 0); return [lo + add, hi + add]; }
 function renderEst(){ const el = $("#estBox"); if (!el) return; const e = estimate(); const zero = e && !e.tot[1] && S.rooms.some(r => S.spec[r]?.preset === "직접"); if (!e || (!e.tot[1] && !zero)){ el.hidden = true; return; } el.hidden = false;
   const rng = ([a, b]) => a === b ? `${a}` : `${a}~${b}`, won = v => `${rng(v)}만`;
-  el.innerHTML = `<div class="eh"><span class="el">고른 내용 기준 예상 금액 <small style="font-weight:600;color:#5B6068">부가세 별도</small></span><span class="ev">${zero ? "0<small>원</small>" : `약 ${e.tot[0]} ~<small>만원</small>`}</span></div><div class="en" style="margin-top:4px"><a href="#faq" style="color:inherit">금액이 달라질 수 있나요? · 자주 묻는 질문 ↓</a></div>${e.nego.length ? `<div class="en" style="margin-top:4px">벽부 매립 수전·타일 세면대는 금액 별도 협의예요.</div>` : ""}`; }
+  el.innerHTML = `<div class="eh"><span class="el">고른 내용 기준 예상 금액 <small style="font-weight:600;color:#5B6068">부가세 별도</small></span><span class="ev">${zero ? "0<small>원</small>" : `약 ${e.tot[0]} ~<small>만원</small>`}</span></div>${(() => { const d = days(); return d ? `<div class="eh" style="margin-top:6px;padding-top:6px;border-top:1.5px dashed #CDD1D6"><span class="el">예상 공사 기간</span><span class="ev" style="font-size:19px">약 ${d[0] === d[1] ? d[0] : `${d[0]}~${d[1]}`}<small>일</small></span></div><div class="en">실제 기간은 현장을 봐야 정확히 알 수 있어요.</div>` : ""; })()}<div class="en" style="margin-top:4px"><a href="#faq" style="color:inherit">금액·기간이 달라질 수 있나요? · 자주 묻는 질문 ↓</a></div>${e.nego.length ? `<div class="en" style="margin-top:4px">벽부 매립 수전·타일 세면대는 금액 별도 협의예요.</div>` : ""}`; }
 // 자동 체크: 바뀌는 순간에만 켬 (손님이 끄면 그대로 둠)
 function autoProc(){ const P = S.proc, B = S.rooms.filter(isBath), was = S.autoWas || {};
   const tear = B.some(r => S.spec[r]?.work === "철거 후 시공"), now = {prot:S.live === "살고 있어요", demo:tear, sani:tear, dome:false /* 철거 후 시공이어도 돔천장은 자동으로 안 붙음 (손님이 고르면) */, wp:B.some(r => wpFor(r)?.v.length), plumb:B.some(r => S.spec[r]?.opts?.젠다이)};
