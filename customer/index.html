@@ -271,10 +271,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011120</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011126</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12011120";
+(function(){ var VER = "12011126";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -631,7 +631,7 @@ function buildBath(r, x){
   const g0 = P("room");
 
   // 천장: SMC 돔(광택 판 + 몰딩) 또는 일반 천장재 · 매립등 · 환풍기
-  { const g = P("ceil"), dome = pr.dome.on, smc = dome && pr.dome.천장 === "SMC 돔", cy = H - (smc ? 0.07 : 0.004);
+  { const g = P("ceil"), dome = true /* 3D는 공정 선택과 상관없이 기본 돔천장 모습 */, smc = !pr.dome.on || pr.dome.천장 === "SMC 돔", cy = H - (smc ? 0.07 : 0.004);
     if (smc){ const panel = rbox(W - 0.1, 0.03, D - 0.1, 0.012, new THREE.MeshStandardMaterial({color:0xfbfbf9, roughness:0.22, envMapIntensity:0.5}), false); g.add(at(panel, 0, H - 0.055, 0));
       for (const [w, d, px, pz] of [[W, 0.09, 0, D/2 - 0.045],[W, 0.09, 0, back + 0.045],[0.09, D, W/2 - 0.045, 0],[0.09, D, -W/2 + 0.045, 0]]) g.add(at(rbox(w, 0.08, d, 0.02, white, false), px, H - 0.04, pz));
       for (let i = 1; i < 3; i++){ const sx = -W/2 + i * W/3; g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.004, D - 0.12), new THREE.MeshStandardMaterial({color:0xdedede})), sx, H - 0.071, 0)); } }
@@ -644,7 +644,7 @@ function buildBath(r, x){
       g.add(at(mesh(new THREE.CylinderGeometry(rr, rr, 0.008, 32), new THREE.MeshStandardMaterial({color:0xffffff, emissive:0xfff2dc, emissiveIntensity:2.2}), false), sx, cy - 0.004, sz));
     }
     if (!spots.length){ const l = mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.02, 40), glow, false); g.add(at(l, xv, cy - 0.01, 0)); }
-    if (dome && pr.dome.환풍기){ const fx = W/2 - SZ/2, fz = 0.1;
+    if (pr.dome.on && pr.dome.환풍기){ const fx = W/2 - SZ/2, fz = 0.1;
       g.add(at(rbox(0.26, 0.012, 0.26, 0.004, new THREE.MeshStandardMaterial({color:0xf4f4f2, roughness:0.4}), false), fx, cy - 0.006, fz));
       for (let i = -4; i <= 4; i++) g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.003, 0.009), new THREE.MeshStandardMaterial({color:0x9a9a9a})), fx, cy - 0.013, fz + i * 0.022)); }
     keyLight.position.set(xv * 0.5, H - 0.25, 0.1); keyLight.intensity = 4; }
