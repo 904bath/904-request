@@ -94,6 +94,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .partbox{margin-top:12px;border:2px solid #111214;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:6px}.partbox b{font-size:15px}.partbox span{font-size:13px;color:#5B6068;line-height:1.6}.partbox .pbtn{align-self:flex-start;margin-top:4px;background:#111214;color:#fff;font-weight:800;padding:10px 16px;border-radius:99px;text-decoration:none;font-size:13.5px}
 .pset{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pbtn2{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;padding:10px;border:2px solid #111214;border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:#111214}.pbtn2 b{font-size:14.5px;font-weight:900}.pbtn2 small{font-size:11px;color:#5B6068;line-height:1.35}.pbtn2[aria-pressed="true"]{background:#111214;color:#fff}.pbtn2[aria-pressed="true"] small{color:#D5D8DD}
 .pchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.pchip{border:2px solid #111214;border-radius:99px;padding:7px 12px;font:inherit;font-size:13px;font-weight:800;background:#fff;color:#111214;cursor:pointer}.pchip[aria-pressed="true"],.pchip.on{background:#111214;color:#fff}.pchip[aria-pressed="false"]{color:#8A8F96;border-color:#CDD1D6;text-decoration:line-through}.pchip.on{cursor:default}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.resetbtn.sm{margin-top:0;font-size:12px;padding:6px 11px}.ibtn.arm{background:#C0392B!important;color:#fff!important;border-color:#C0392B!important}.vbtns{display:flex;gap:6px}
 .resetbtn{margin-top:10px;background:none;border:1.5px dashed #8A8F96;border-radius:99px;padding:7px 14px;font:inherit;font-size:12.5px;font-weight:800;color:#5B6068;cursor:pointer}.resetbtn.arm{border-style:solid;border-color:#C0392B;color:#C0392B}
 .est{margin:10px 0 0;border:2px solid #111214;border-radius:14px;background:#fff;padding:12px 14px}
 .est .eh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -231,7 +232,7 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     <div class="stage">
       <div class="view" id="view">
         <div class="vtabs" id="vtabs"></div>
-        <div class="vbtns"><button type="button" class="ibtn" id="reset">정면으로</button></div>
+        <div class="vbtns"><button type="button" class="ibtn" data-reset="1" data-lbl="↺ 처음부터">↺ 처음부터</button><button type="button" class="ibtn" id="reset">정면으로</button></div>
         <div class="case" id="case"></div>
         <div class="pop" id="pop"></div>
         <div class="hint" id="hint">끌어서 돌려 보세요</div>
@@ -269,10 +270,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011100</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011105</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12011100";
+(function(){ var VER = "12011105";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -1073,11 +1074,11 @@ function renderZones(){
 }
 function specHTML(){
   const r = S.active, x = X(), on = S.rooms;
-  let h = `<h2><span class="n">2</span>${esc(r)} 꾸미기</h2><p class="sub">누르면 위 3D에 바로 보여요.</p>`;
+  let h = `<h2 class="hrow"><span><span class="n">2</span>${esc(r)} 꾸미기</span><button type="button" class="resetbtn sm" data-reset="1" data-lbl="↺ 처음부터 다시">↺ 처음부터 다시</button></h2><p class="sub">누르면 위 3D에 바로 보여요.</p>`;
   if (on.length > 1) h += `<div class="ztabs">${on.map(z => `<button type="button" class="ztab" data-tab="${z}" aria-pressed="${z === r}">${z}</button>`).join("")}</div>`;
   const same = on.filter(z => z !== r && kindOf(z) === kindOf(r) || (z !== r && isBath(z) && isBath(r)));
   if (same.length) h += `<div class="opts" style="margin:4px 0 6px">${same.map(z => ob(`data-copy="${z}"`, false, `${z}이랑 똑같이`, "", false)).join("")}</div>`;
-  if (isBath(r)) h += q("한 번에 고르기", `<div class="pset">${Object.entries(PRESETS).map(([n, v]) => `<button type="button" class="pbtn2" data-preset="${n}" aria-pressed="${x.preset === n}"><b>${n}</b><small>${v.note}</small></button>`).join("")}</div><button type="button" class="resetbtn" data-reset="1">↺ 처음부터 다시</button>`, "누르면 아래가 다 채워져요 · 그다음 하나씩 바꿔도 돼요", true);
+  if (isBath(r)) h += q("한 번에 고르기", `<div class="pset">${Object.entries(PRESETS).map(([n, v]) => `<button type="button" class="pbtn2" data-preset="${n}" aria-pressed="${x.preset === n}"><b>${n}</b><small>${v.note}</small></button>`).join("")}</div>`, "누르면 아래가 다 채워져요 · 그다음 하나씩 바꿔도 돼요", true);
   // 크기 · 양
   if (isKitchen(r)) h += q("타일 양", `<div class="opts">${KQTY.map(v => ob(`data-k="qty" data-v="${v}"`, x.qty === v, v)).join("")}${ob(`data-k="qty" data-v=""`, !x.qty, "잘 모르겠어요")}</div>`, "주방 벽 타일 장수", true);
   else { const std = ZDIM_STD[kindOf(r)], d = x.dim || {};
@@ -1308,7 +1309,7 @@ document.addEventListener("click", e => {
   else if (d.model !== undefined){ const i = d.model.indexOf("|"), k = d.model.slice(0, i), v = d.model.slice(i + 1); x.prod.model = x.prod.model || {}; if (v) x.prod.model[k] = v; else delete x.prod.model[k]; msg = v || "904 추천"; }
   else if (d.acc){ const a = x.prod.acc, other = {"휴지걸이":"매립 휴지걸이","매립 휴지걸이":"휴지걸이"}[d.acc]; x.prod.acc = a.includes(d.acc) ? a.filter(v => v !== d.acc) : [...a.filter(v => v !== other), d.acc]; msg = d.acc; }
   else if (d.live){ S.live = d.live; msg = d.live === "살고 있어요" ? "보양 추가" : ""; }
-  else if (d.reset){ if (!t.classList.contains("arm")){ t.classList.add("arm"); t.textContent = "한 번 더 누르면 처음으로"; setTimeout(() => { t.classList.remove("arm"); t.textContent = "↺ 처음부터 다시"; }, 3000); return; }
+  else if (d.reset){ if (!t.classList.contains("arm")){ t.classList.add("arm"); t.textContent = "한 번 더 누르면 초기화"; setTimeout(() => { t.classList.remove("arm"); t.textContent = t.dataset.lbl || "↺ 처음부터 다시"; }, 3000); return; }
     try { localStorage.removeItem(KEY); } catch(_){}
     S = {rooms:["외욕실"], active:"외욕실", spec:{외욕실:blank("외욕실")}, proc:blankProc(), mat:"904", open:null}; renderAll(); window.scrollTo({top:0, behavior:"smooth"}); pop("처음으로 돌렸어요"); return; }
   else if (d.fix){ x.fix = d.fix; msg = d.fix; }
