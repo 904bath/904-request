@@ -269,10 +269,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011085</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011090</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12011085";
+(function(){ var VER = "12011090";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -373,9 +373,9 @@ const SANI = ["양변기","세면대","수전","샤워기","악세사리","욕�
 
 function blank(r){
   const k = kindOf(r), std = ZDIM_STD[k], d = std ? {pk:"30", w:std[30][0], l:std[30][1]} : null;
-  const x = {dim:d, size: isBath(r) || isKitchen(r) ? "300×600" : "300각", method:"", opts:{}, color: isFloorZ(r) ? "gray" : "white", fcolor:"gray"};
+  const x = {dim:d, size: isBath(r) ? "600각" : isKitchen(r) ? "300×600" : "300각", method:"", opts:{}, color: isFloorZ(r) ? "gray" : "white", fcolor:"gray"};
   if (hasWork(r)){ x.work = "철거 후 시공"; if (isBath(r)) x.demo = [DM_ALL]; }
-  if (isBath(r)){ x.fsize = "300각"; x.heat = ""; x.scope = []; x.scopeNote = ""; }
+  if (isBath(r)){ x.fsize = "600각"; x.heat = ""; x.scope = []; x.scopeNote = ""; }
   if (isKitchen(r)) x.qty = "";
   x.tfin = "유광"; x.tpat = "단색"; if (isBath(r)) x.prod = blankProd();
   return x;
@@ -448,7 +448,7 @@ function resetCam(){ if (!ok) return; const {W, D} = room, m = Math.max(W * (cam
   controls.minDistance = 1.4; controls.maxDistance = 3 + m * 2; controls.update(); }
 function resize(){ const r = view.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / Math.max(1, r.height); camera.fov = camera.aspect < 0.9 ? 62 : 48; camera.updateProjectionMatrix(); }
 
-const TILE = {"300×600":[0.3,0.6,4,2], "600각":[0.6,0.6,2,2], "800각":[0.8,0.8,2,2], "600×1200":[0.6,1.2,2,1], "300각":[0.3,0.3,4,4], "모자이크":[0.048,0.048,8,8], "기타":[0.4,0.4,3,3]};
+const TILE = {"300×600":[0.3,0.6,4,2], "600각":[0.6,0.6,2,2], "800각":[0.8,0.8,2,2], "600×1200":[1.2,0.6,1,2] /* 가로 시공 — 메지가 적게 보이게 */, "300각":[0.3,0.3,4,4], "모자이크":[0.048,0.048,8,8], "기타":[0.4,0.4,3,3]};
 const texCache = new Map();
 let TCUR = {pat:"단색", fin:"유광"}; // 지금 보는 구역의 타일 무늬·마감 (render3D에서 채움)
 function sheet(size, hex, patIn){
