@@ -287,7 +287,7 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12012326</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12012327</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
 (function(){ var VER = "12011238";
@@ -1121,14 +1121,13 @@ function specHTML(){
   else { const std = ZDIM_STD[kindOf(r)], d = x.dim || {};
     h += q("크기", `<div class="opts">${Object.entries(std).map(([p, [w, l]]) => ob(`data-dimp="${p}"`, d.pk === p, `${p}평대`, `${w}×${l}m`)).join("")}${ob(`data-dimp="custom"`, d.pk === "custom", "직접 입력", "가로×세로")}</div>
       <div class="dim"><input data-dim="w" inputmode="decimal" value="${d.w || ""}" aria-label="가로(m)">×<input data-dim="l" inputmode="decimal" value="${d.l || ""}" aria-label="세로(m)">m<span class="a" id="dimA">${dimTxt(r, d)}</span></div>`, "아파트 평수 기준 · 3D 크기도 바뀌어요", true); }
-  // 욕실: 시공 범위 · 난방
+  // 욕실: 시공 범위 (난방은 상담 때 확인)
   if (isBath(r)){
     const sc = x.scope || [], all = !sc.length && !x.scopeNote;
     const part = (x.scope || []).length > 0 || !!x.scopeNote;
     h += q("시공 범위", `<div class="opts">${ob(`data-scope="전체"`, !part, "전체", "욕실 전체 시공")}${ob(`data-scope="부분 보수"`, part, "부분 보수", "일부만 손보기")}</div>${part ? `<div class="dim" style="margin-top:8px"><input data-scopenote="1" value="${esc(x.scopeNote || "")}" placeholder="어디를 할지 적어 주세요 (예: 욕조 자리, 수전 벽 한 면)" style="width:100%;text-align:left;font-family:var(--font)"></div>` : ""}`, "");
     h += q("지금 사람이 살고 있나요?", `<div class="opts">${[["살고 있어요","짐·가구 보호(보양) 들어가요"],["비어 있어요","입주 전·이사 나간 집"]].map(([v, n]) => ob(`data-live="${v}"`, S.live === v, v, n)).join("")}</div>`, "");
     if (part) return h + `<div class="partbox"><b>부분 보수는 전화로 상담해요</b><span>현장마다 손볼 곳이 달라서 직접 보고 말씀드려야 해요. 아래에 연락처만 남겨 주시면 904가 바로 전화드릴게요.</span><a class="pbtn" href="#form">연락처 남기기 ↓</a></div>`;
-    h += q("욕실 난방", `<div class="opts">${["들어감","안 들어감"].map(v => ob(`data-k="heat" data-v="${v}"`, x.heat === v, v)).join("")}${ob(`data-k="heat" data-v=""`, !x.heat, "잘 모르겠어요")}</div>`, "바닥 난방 배관");
   }
   // 공사 · 철거
   if (hasWork(r)){
@@ -1186,7 +1185,7 @@ function zoneText(r){ const x = S.spec[r]; if (isPart(r)) return `■ ${r}: 부�
   const head = [x.dim?.w ? `${x.dim.w}×${x.dim.l}m` : "", x.qty || "", isBath(r) && (x.scope?.length || x.scopeNote) ? `범위 ${[...(x.scope || []), x.scopeNote].filter(Boolean).join("·")}` : "",
     hasWork(r) ? (x.work === "철거 후 시공" ? (isBath(r) ? dmTxt(x.demo) : "철거 후 시공") : x.work || "공사 방식 상담") : "",
     `${isFloorZ(r) ? "" : "벽 "}${x.size}(${COLORS[x.color][0]})`, isBath(r) ? `바닥 ${x.fsize}(${COLORS[x.fcolor][0]})` : "",
-     isBath(r) && x.heat ? `난방 ${x.heat === "들어감" ? "있음" : "없음"}` : ""].filter(Boolean).join("·");
+     ""].filter(Boolean) /* 욕실 난방은 상담 때 확인 */.join("·");
   const op = Object.entries(x.opts).map(([n, v]) => optTxt(n, v) + (n === "모자이크 포인트" ? ` ${MCOLORS[x.mcolor || "charcoal"][0]}` : "")).join("·");
   const pt = `${tileOf(x) ? tileOf(x)[1] + "·" : ""}${x.tfin || "유광"}·${x.tpat || "단색"}`, pr = isBath(r) ? prodText(x) : "";
   return `■ ${r}: ${head}·${pt}${op ? " +" + op : ""}${pr ? `\n   제품: ${pr}` : ""}`; }
