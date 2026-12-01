@@ -118,6 +118,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .dim input{width:74px;border:1.5px solid var(--line);background:var(--surface2);border-radius:10px;padding:9px 10px;font-size:16px;font-family:var(--num);text-align:center;outline:none}
 .dim input:focus{border-color:var(--accent)}
 .dim span.a{font-weight:500;color:var(--muted);font-size:12px;margin-left:4px}
+.zdel{display:inline-block;margin:2px 0 8px;padding:7px 12px;border:1.5px dashed #111214;border-radius:99px;background:#fff;color:#111214;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
 .zpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:7px}
 .ztabs{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 6px;padding:0 16px 4px;scrollbar-width:none}
 .ztabs::-webkit-scrollbar{display:none}
@@ -248,7 +249,7 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     <div class="panel">
       <div class="card">
         <h2><span class="n">1</span>시공할 곳</h2>
-        <p class="sub">시공할 곳을 모두 눌러 주세요. 곳마다 따로 고를 수 있어요.</p>
+        <p class="sub">시공할 곳을 모두 눌러 주세요. 곳마다 따로 고를 수 있어요. 잘못 눌렀으면 다시 누르면 빠져요.</p>
         <div class="zpick" id="zpick"></div>
       </div>
       <div class="card" id="specCard"></div>
@@ -287,7 +288,7 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12012327</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12012328</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
 (function(){ var VER = "12011238";
@@ -1093,7 +1094,7 @@ const dmTxt = a => { if (!a?.length) return "철거"; if (a.includes(DM_ALL)) re
 const dimTxt = (r, d) => { if (!d?.w || !d?.l) return ""; const f = d.w * d.l, wall = isBath(r) ? Math.max(0, 2 * (d.w + d.l) * ZH - 1.6) : 0; return `바닥 ${z1(f)}㎡(${z1(f / PY)}평)${wall ? ` · 벽 ${z1(wall)}㎡` : ""}`; };
 
 function renderZones(){
-  $("#zpick").innerHTML = ZONES.map(z => ob(`data-zone="${z}"`, S.rooms.includes(z), `${S.rooms.includes(z) ? "✓ " : ""}${z}`, ZDESC[z])).join("");
+  $("#zpick").innerHTML = ZONES.map(z => ob(`data-zone="${z}"`, S.rooms.includes(z), `${S.rooms.includes(z) ? "✓ " : ""}${z}`, S.rooms.includes(z) && S.rooms.length > 1 ? "다시 누르면 빠져요" : ZDESC[z])).join("");
   const on = S.rooms;
   $("#vtabs").innerHTML = on.length > 1 ? on.map(z => `<button type="button" class="vtab" data-tab="${z}" aria-pressed="${S.active === z}">${z}</button>`).join("") : "";
 }
@@ -1111,7 +1112,7 @@ function pickGate(h, x, kind){ if (!x || x.preset !== "직접" || !x.picked) ret
 function specHTML(){
   const r = S.active, x = X(), on = S.rooms;
   let h = `<h2 class="hrow"><span><span class="n">2</span>${esc(r)} 꾸미기</span><button type="button" class="resetbtn sm" data-reset="1" data-lbl="↺ ${esc(r)}만 처음부터">↺ ${esc(r)}만 처음부터</button></h2><p class="sub">누르면 위 3D에 바로 보여요.</p>`;
-  if (on.length > 1) h += `<div class="ztabs">${on.map(z => `<button type="button" class="ztab" data-tab="${z}" aria-pressed="${z === r}">${z}</button>`).join("")}</div>`;
+  if (on.length > 1) h += `<div class="ztabs">${on.map(z => `<button type="button" class="ztab" data-tab="${z}" aria-pressed="${z === r}">${z}</button>`).join("")}</div><button type="button" class="zdel" data-zone="${r}">✕ ${esc(r)} 빼기</button>`;
   const same = on.filter(z => z !== r && kindOf(z) === kindOf(r) || (z !== r && isBath(z) && isBath(r)));
   if (same.length) h += `<div class="opts" style="margin:4px 0 6px">${same.map(z => ob(`data-copy="${z}"`, false, `${z}이랑 똑같이`, "", false)).join("")}</div>`;
   if (isBath(r)) h += q("한 번에 고르기", `<div class="pset">${Object.entries(PRESETS).map(([n, v]) => `<button type="button" class="pbtn2" data-preset="${n}" aria-pressed="${x.preset === n}"><b>${n}</b><small>${v.note}</small></button>`).join("")}</div><button type="button" class="pcustom" data-custom="1" aria-pressed="${x.preset === "직접" || !x.preset}"><b>✎ 직접 고르기</b><small>타일·젠다이·제품까지 하나씩 내 맘대로</small></button>`, PRESETS[x.preset] ? "골라 둔 구성 그대로 견적 받을 수 있어요" : "하나씩 고르는 중이에요", true);
