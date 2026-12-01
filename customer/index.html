@@ -268,10 +268,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011055</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011060</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12011055";
+(function(){ var VER = "12011060";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -401,6 +401,7 @@ function norm(r, x){
   const ok = new Set(optList(r, x).map(([n]) => n)), o = x.opts;
   for (const k of Object.keys(o)) if (!ok.has(k)) delete o[k];
   if (Array.isArray(o.졸리컷)) o.졸리컷 = o.졸리컷.filter(j => o[j]);
+  if (isBath(r)){ const pres = JOLLY.filter(j => o[j]), sig = bigTile(x) ? pres.join(",") : ""; if (sig !== (x.jSig || "")){ if (sig) o.졸리컷 = [...pres]; x.jSig = sig; } } // 600각 이상이면 졸리컷 기본 (바뀌는 순간에만 · 손님이 빼면 그대로)
   if (o.코너선반 && (o.코너선반 === true || (o.코너선반 === "타일 수제" && !bigTile(x)))) o.코너선반 = bigTile(x) ? "타일 수제" : "기성 제품"; // 수제는 600각 이상 타일로 졸리컷
   if (o.걸레받이 && o.걸레받이 !== true && x.size !== "300각") o.걸레받이 = true;
 }
