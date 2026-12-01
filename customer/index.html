@@ -254,10 +254,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12010985</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12010990</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12010985";
+(function(){ var VER = "12010990";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -288,6 +288,7 @@ const SIZES = r => isKitchen(r) ? ["300×600","600각","800각","600×1200","모
 const SIZE_NOTE = {"300×600":"36 · 가장 많이 써요","600각":"600×600","800각":"800×800","600×1200":"대형 · 줄눈 최소","모자이크":"작은 조각","300각":"300×300","기타":"상담 때 정해요"};
 const FLOOR_SIZES = ["300각","600각","600×1200"];
 const FLOOR_AUTO = {"300×600":"300각", "600각":"600각", "600×1200":"600×1200"}; // 벽 타일 고르면 바닥 자동
+const ACC_DEF = ["수건걸이","휴지걸이","칫솔꽂이","비누대","로브 후크"]; // 기본: 샤워 선반 빼고 다 · 휴지걸이는 벽 밖으로
 const METHODS = ["에폭시","본드","드라이"];
 const METHOD_NOTE = {에폭시:"접착력 가장 강함", 본드:"가벼운 타일", 드라이:"드라이픽스"};
 const heavy = (r, s) => (isBath(r) || isKitchen(r)) && ["600각","800각","600×1200"].includes(s);
@@ -357,13 +358,14 @@ const X = () => S.spec[S.active];
 // 고른 값 중 더는 안 맞는 것 정리 (업체용 zsNorm과 같은 규칙)
 function norm(r, x){
   if (x.opts?.젠다이 === "하프 조적") x.opts.젠다이 = "세면대까지 조적"; else if (x.opts?.젠다이 === "풀 조적") x.opts.젠다이 = "옆까지 풀 조적"; /* 예전 저장값 변환 */
-  x.tfin = x.tfin || "유광"; x.tpat = x.tpat || "단색"; if (isBath(r)){ x.prod = Object.assign(blankProd(), x.prod || {}); const P = x.prod;
+  x.tfin = x.tfin || "유광"; x.tpat = x.tpat || "단색"; if (isBath(r)){ const accV0 = x.prod ? x.prod.accV : 1; x.prod = Object.assign(blankProd(), x.prod || {}); const P = x.prod; if (!accV0) P.accV = 0;
     if (P.cabinet === "여닫이 거울장") P.cabinet = "여닫이장"; /* 예전 저장값 변환 */
     if (P.cabinet === "원형 거울" || P.cabinet === "LED 거울"){ P.mirror = P.cabinet; P.cabinet = "없음"; }
     if (P.cabinet === "슬라이드장") P.mirror = "없음"; /* 슬라이드장은 거울 포함 */
     if (P.shower === "매립 레인샤워") P.shower = "해바라기"; /* 시공 안 함 */
     if (P.toilet === "벽걸이") P.toilet = "원피스"; /* 시공 안 함 */
-    P.model = {}; /* 모델 고르기 없앰 */ }
+    P.model = {}; /* 모델 고르기 없앰 */
+    if (!P.accV){ P.acc = [...new Set([...ACC_DEF, ...(P.acc || []).filter(v => v !== "휴지걸이" || !(P.acc || []).includes("매립 휴지걸이"))])].filter(v => !(v === "휴지걸이" && (P.acc || []).includes("매립 휴지걸이"))); P.accV = 1; } /* 예전 저장값도 기본 악세사리 채움 */ }
   if (isBath(r)){ if (x.size === "모자이크") x.size = "300×600"; x.fsize = x.size === "600×1200" ? (["600각","600×1200"].includes(x.fsize) ? x.fsize : "600×1200") : (FLOOR_AUTO[x.size] || "300각"); /* 바닥은 벽 타일 따라감 · 600×1200만 바닥 600각/600×1200 고르기 */ if (!x.mcolor) x.mcolor = "charcoal"; x.fcolor = x.color; /* 바닥 색은 벽 색과 같게 */ }
   if (x.method && !methodsFor(r, x).includes(x.method)) x.method = "";
   const ok = new Set(optList(r, x).map(([n]) => n)), o = x.opts;
@@ -1129,7 +1131,7 @@ const ACC = ["수건걸이","휴지걸이","매립 휴지걸이","샤워 선반"
 const ACCN = {"휴지걸이":"벽 밖으로","매립 휴지걸이":"벽에 파 넣음"};
 const TFIN = [["유광","반짝 · 청소 쉬움"],["무광","차분 · 덜 미끄러움"],["폴리싱","대리석 광택"]];
 const TPAT = [["단색","깔끔한 기본"],["대리석","결무늬"],["테라조","알갱이 무늬"],["콘크리트","시멘트 느낌"],["우드","나무결"]];
-function blankProd(){ return {toilet:"원피스", basin:"긴다리", faucet:"원홀", valve:"단일 레버", shower:"해바라기", mirror:"사각 거울", cabinet:"플랩장", finish:"크롬", brand:"상관없음", acc:[], model:{}}; }
+function blankProd(){ return {toilet:"원피스", basin:"긴다리", faucet:"원홀", valve:"단일 레버", shower:"해바라기", mirror:"사각 거울", cabinet:"플랩장", finish:"크롬", brand:"상관없음", acc:[...ACC_DEF], accV:1, model:{}}; }
 function prodHTML(){
   const r = S.active, x = X();
   let h = `<h2><span class="n">3</span>${esc(r)} 제품 고르기</h2><p class="sub">${isBath(r) ? "변기·세면대·수전·욕실장까지 골라 주세요. 모르는 건 그대로 두시면 904가 맞춰 드려요." : "타일 느낌을 골라 주세요."}</p>`;
