@@ -311,10 +311,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer style="padding-bottom:80px"><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12020245</span></div></footer>
+<footer style="padding-bottom:80px"><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12020300</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12020245";
+(function(){ var VER = "12020300";
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -1417,7 +1417,7 @@ document.addEventListener("click", e => {
   else if (d.case){ caseIdx = (caseIdx + Number(d.case) + 999) % Math.max(1, matches(r).length); renderCase(); return; }
   else if (d.mat){ S.mat = d.mat; }
   else return;
-  const sy = window.scrollY; renderAll(); window.scrollTo(0, sy); if (msg) pop(msg); $("#hint").style.opacity = 0;
+  const sy = window.scrollY; renderAll(); window.scrollTo(0, sy); /* 3D 위 "○○했어요" 알림은 화면을 가려서 안 띄움 */ $("#hint").style.opacity = 0;
 });
 let dimT = 0;
 document.addEventListener("input", e => { const t = e.target, x = X();
