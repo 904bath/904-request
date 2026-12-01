@@ -254,10 +254,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12010965</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12010975</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12010965";
+(function(){ var VER = "12010975";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -291,17 +291,18 @@ const FLOOR_AUTO = {"300×600":"300각", "600각":"600각", "600×1200":"600×12
 const METHODS = ["에폭시","본드","드라이"];
 const METHOD_NOTE = {에폭시:"접착력 가장 강함", 본드:"가벼운 타일", 드라이:"드라이픽스"};
 const heavy = (r, s) => (isBath(r) || isKitchen(r)) && ["600각","800각","600×1200"].includes(s);
-const methodsFor = (r, x) => METHODS.filter(m => !(x.size === "600×1200" && m === "드라이") && !(heavy(r, x.size) && m === "본드"));
+const methodsFor = (r, x) => METHODS.filter(m => !(["600각","800각","600×1200"].includes(x.size) && m === "드라이") && !(heavy(r, x.size) && m === "본드")); // 600각부터는 드라이 시공 안 함
 const SCOPE = ["욕조 자리","한 벽","두 벽","바닥만","벽만"];
 const DM_ITEMS = ["벽 철거","바닥 철거","욕조 철거","도기 철거"], DM_ALL = "전체 철거";
 const dmIt = a => (a || []).includes(DM_ALL) ? [...DM_ITEMS] : (a || []).filter(v => DM_ITEMS.includes(v));
-const OPT_BATH = [["젠다이",["세면대까지 조적","옆까지 풀 조적","기존 젠다이"],"세면대·변기 뒤 선반"],["욕조",["치마 타일","플라스틱"],""],["파티션",["하프 조적","풀 조적","하프 폼","풀 폼","유리"],"샤워 공간 나누는 벽"],["파티션 선반",[],"파티션 위·옆 선반"],["비드벽",[],"기존에 튀어나온 벽 모서리 마감"],["창틀",[],"창틀 타일 마감"],["코너선반",[],"샤워 모서리 선반"],["모자이크 포인트",["거울장 쪽 벽","샤워 쪽 벽"],"보통 거울장 쪽 한 벽만 포인트"],["졸리컷",null,"모서리 45° 마감"]];
+const OPT_BATH = [["젠다이",["세면대까지 조적","옆까지 풀 조적","기존 젠다이"],"세면대·변기 뒤 선반"],["욕조",["치마 타일","플라스틱"],""],["파티션",["하프 조적","풀 조적","하프 폼","풀 폼","유리"],"샤워 공간 나누는 벽"],["파티션 선반",[],"파티션 위·옆 선반"],["비드벽",[],"기존에 튀어나온 벽 모서리 마감"],["창틀",[],"창틀 타일 마감"],["코너선반",["타일 수제","기성 제품"],"샤워 모서리 선반"],["모자이크 포인트",["거울장 쪽 벽","샤워 쪽 벽"],"보통 거울장 쪽 한 벽만 포인트"],["졸리컷",null,"모서리 45° 마감"]];
 const JOLLY = ["젠다이","파티션","비드벽","창틀"];
 const SUBL = {"유리":"유리 파티션","하프 조적":"조적 (하프)","풀 조적":"조적 (풀)","하프 폼":"폼세라믹 (하프)","풀 폼":"폼세라믹 (풀)"};
-const SUBN = {"유리@파티션":"타일 없이 강화유리 고정판","하프 조적":"허리 높이 · 벽돌","풀 조적":"천장까지 · 벽돌","세면대까지 조적@젠다이":"변기·세면대 뒤까지만","옆까지 풀 조적@젠다이":"샤워 쪽 옆벽까지 전부 채움","하프 폼@파티션":"허리 높이 + 유리 · 가벼운 판","하프 조적@파티션":"허리 높이 + 유리 · 벽돌","하프 폼":"허리 높이 · 가벼운 판","풀 폼":"천장까지 · 가벼운 판","기존 젠다이":"있는 것 살리기","치마 타일":"앞면 타일 마감","플라스틱":"일반 매립 욕조","타일 싯기":"타일로","대리석 싯기":"대리석으로","샤워 쪽 벽":"유리 안쪽 한 벽","거울장 쪽 벽":"젠다이 있는 안쪽 벽 전체"};
+const SUBN = {"유리@파티션":"타일 없이 강화유리 고정판","하프 조적":"허리 높이 · 벽돌","풀 조적":"천장까지 · 벽돌","세면대까지 조적@젠다이":"변기·세면대 뒤까지만","옆까지 풀 조적@젠다이":"샤워 쪽 옆벽까지 전부 채움","하프 폼@파티션":"허리 높이 + 유리 · 가벼운 판","하프 조적@파티션":"허리 높이 + 유리 · 벽돌","하프 폼":"허리 높이 · 가벼운 판","풀 폼":"천장까지 · 가벼운 판","기존 젠다이":"있는 것 살리기","치마 타일":"앞면 타일 마감","플라스틱":"일반 매립 욕조","타일 싯기":"타일로","타일 수제":"타일 졸리컷으로 직접 만듦","기성 제품":"사서 다는 선반","대리석 싯기":"대리석으로","샤워 쪽 벽":"유리 안쪽 한 벽","거울장 쪽 벽":"젠다이 있는 안쪽 벽 전체"};
+const bigTile = x => x.size === "600각" || x.size === "600×1200";
 const floorDemo = x => x.work === "철거 후 시공" && dmIt(x.demo).includes("바닥 철거");
 function optList(r, x){
-  if (isBath(r)) return OPT_BATH.filter(([n]) => (n !== "시다지" || floorDemo(x)) && (n !== "졸리컷" || (x.size !== "300×600" && x.size !== "모자이크" && JOLLY.some(j => x.opts?.[j]))) && (n !== "파티션 선반" || /^풀/.test(String(x.opts?.파티션 || ""))) && (n !== "코너선반" || x.size === "600각" || x.size === "600×1200"));
+  if (isBath(r)) return OPT_BATH.filter(([n]) => (n !== "시다지" || floorDemo(x)) && (n !== "졸리컷" || (x.size !== "300×600" && x.size !== "모자이크" && JOLLY.some(j => x.opts?.[j]))) && (n !== "파티션 선반" || /^풀/.test(String(x.opts?.파티션 || ""))) && true);
   if (/베란다|세탁실/.test(r)) return [["걸레받이", x.size === "300각" ? ["300각","300×600"] : [], "벽 아래 띠"],["단(시다지)",[],"턱·단차"],["샷시 아래",[],"창 아래 벽"]];
   if (/현관/.test(r)) return [["걸레받이",[],"벽 아래 띠"],["단(시다지)",[],"현관 턱"]];
   return [];
@@ -368,6 +369,7 @@ function norm(r, x){
   const ok = new Set(optList(r, x).map(([n]) => n)), o = x.opts;
   for (const k of Object.keys(o)) if (!ok.has(k)) delete o[k];
   if (Array.isArray(o.졸리컷)) o.졸리컷 = o.졸리컷.filter(j => o[j]);
+  if (o.코너선반 && (o.코너선반 === true || (o.코너선반 === "타일 수제" && !bigTile(x)))) o.코너선반 = bigTile(x) ? "타일 수제" : "기성 제품"; // 수제는 600각 이상 타일로 졸리컷
   if (o.걸레받이 && o.걸레받이 !== true && x.size !== "300각") o.걸레받이 = true;
 }
 // 방수 자동 (업체용 wpDefault): 바닥 철거 → 액방·도막 1차·2차 · 욕조 자리 → 도막만 · 덧방 → 안 함
@@ -877,11 +879,18 @@ function buildBath(r, x){
       gR.add(at(rbox(0.06, 0.03, 0.09, 0.014, new THREE.MeshStandardMaterial({color:0xE9D9C4, roughness:0.6}), false), RX - 0.055, sy + 0.021, shz)); } g0a.add(gL, gR, gB); WALLACC = {L:gL, R:gR, W}; }
 
   // 코너선반 (샤워 구역 안쪽 오른쪽 모서리)
-  if (o.코너선반){ const g = P("코너선반");
+  if (o.코너선반 && o.코너선반 !== "기성 제품"){ const g = P("코너선반"); // 타일 수제: 타일을 졸리컷으로 잘라 모서리에 끼움 · 두 단
     for (const y of [1.15, 1.45]){ const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(0.25, 0); sh.quadraticCurveTo(0.2, 0.2, 0, 0.25); sh.lineTo(0, 0);
       const geo = new THREE.ExtrudeGeometry(sh, {depth:0.025, bevelEnabled:true, bevelSize:0.004, bevelThickness:0.004, bevelSegments:2}); geo.rotateX(Math.PI/2);
-      const m = mesh(geo, marbleTop ? marbleMat(0.3, 0.3) : tileMat(x.size, wc, 0.3, 0.3, 0.4)); m.scale.set(-1, 1, 1); g.add(at(m, W/2, y, back));
+      const m = mesh(geo, tileMat(x.size, wc, 0.3, 0.3, 0.4)); m.scale.set(-1, 1, 1); g.add(at(m, W/2, y, back));
       g.add(at(mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.16, 18), new THREE.MeshStandardMaterial({color:y > 1.3 ? 0xEDE6DA : 0x51606B, roughness:0.35})), W/2 - 0.07, y + 0.08, back + 0.07)); } }
+  else if (o.코너선반){ const g = P("코너선반"); // 기성 제품: 모서리에 다는 금속 2단 선반 (수전 색)
+    for (const y of [1.1, 1.42]){ const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(0.22, 0); sh.quadraticCurveTo(0.18, 0.18, 0, 0.22); sh.lineTo(0, 0);
+      const geo = new THREE.ExtrudeGeometry(sh, {depth:0.006, bevelEnabled:false}); geo.rotateX(Math.PI/2); const m = mesh(geo, sMat, false); m.scale.set(-1, 1, 1); g.add(at(m, W/2, y, back));
+      const rail = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0.2), new THREE.Vector3(-0.14, 0, 0.14), new THREE.Vector3(-0.2, 0, 0)]); g.add(at(mesh(new THREE.TubeGeometry(rail, 16, 0.004, 8), sMat, false), W/2 - 0.01, y + 0.035, back + 0.01));
+      for (const [dx, dz] of [[-0.01, 0.2], [-0.2, 0.01], [-0.14, 0.14]]) g.add(at(box(0.004, 0.035, 0.004, sMat, false), W/2 + dx, y + 0.018, back + dz));
+      g.add(at(mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.15, 18), new THREE.MeshStandardMaterial({color:y > 1.3 ? 0xEDE6DA : 0x51606B, roughness:0.35}), false), W/2 - 0.07, y + 0.08, back + 0.07)); }
+    g.add(at(box(0.006, 0.4, 0.012, sMat, false), W/2 - 0.004, 1.26, back + 0.006)); }
 
   // 창틀 (왼쪽 벽, 변기 위)
   if (o.창틀){ const g = P("창틀"), z = Math.min(0, back + D * 0.45), ww = 0.7, wh = 0.55, y0 = 1.45, dep = 0.12;
@@ -1024,7 +1033,7 @@ function specHTML(){
   }
   // 붙이는 방법 (벽 타일)
   if (!isFloorZ(r)){ const ms = methodsFor(r, x);
-    h += q("붙이는 방법", `<div class="opts">${METHODS.map(m => ob(`data-k="method" data-v="${m}"`, x.method === m, m, ms.includes(m) ? METHOD_NOTE[m] : "이 타일엔 안 돼요", !ms.includes(m))).join("")}${ob(`data-k="method" data-v=""`, !x.method, "잘 모르겠어요", "맞춰서 해 드려요")}</div>`, heavy(r, x.size) ? "600각 이상 벽은 본드 안 돼요" : x.size === "600×1200" ? "" : ""); }
+    h += q("붙이는 방법", `<div class="opts">${METHODS.map(m => ob(`data-k="method" data-v="${m}"`, x.method === m, m, ms.includes(m) ? METHOD_NOTE[m] : "이 타일엔 안 돼요", !ms.includes(m))).join("")}${ob(`data-k="method" data-v=""`, !x.method, "잘 모르겠어요", "맞춰서 해 드려요")}</div>`, heavy(r, x.size) ? "600각 이상은 본드·드라이 안 돼요" : x.size === "600×1200" ? "" : ""); }
   // 추가 항목
   const list = optList(r, x);
   if (list.length){ const o = x.opts;
@@ -1032,8 +1041,8 @@ function specHTML(){
     for (const [n, subs] of list){ if (!o[n]) continue;
       const ch = n === "졸리컷" ? JOLLY.filter(j => o[j]) : subs; if (!ch || !ch.length) continue;
       const multi = n === "졸리컷", cur = o[n];
-      b += `<div class="qs"><div class="ql">${n}${multi ? "<small>어디에 할지</small>" : ""}</div><div class="opts">${ch.map(s => ob(`data-sub="${n}|${s}"`, multi ? (Array.isArray(cur) && cur.includes(s)) : cur === s, SUBL[s] || s, SUBN[s + "@" + n] || SUBN[s] || "")).join("")}</div>${n === "모자이크 포인트" ? `<div class="ql" style="margin-top:10px">모자이크 색<small>${MCOLORS[x.mcolor || "charcoal"][0]}</small></div><div class="opts">${Object.entries(MCOLORS).map(([c, [nm, hex]]) => ob(`data-k="mcolor" data-v="${c}"`, (x.mcolor || "charcoal") === c, `<span class="fin" style="background:${hex}"></span>${nm}`)).join("")}</div>` : ""}</div>`; }
-    if (isBath(r) && !list.some(([n]) => n === "코너선반")) b += `<div class="dis">코너선반은 600각 이상, 졸리컷은 큰 타일에 젠다이·파티션·비드벽·창틀이 있을 때 고를 수 있어요.</div>`;
+      b += `<div class="qs"><div class="ql">${n}${multi ? "<small>어디에 할지</small>" : ""}</div><div class="opts">${ch.map(s => { const off = n === "코너선반" && s === "타일 수제" && !bigTile(x); return ob(`data-sub="${n}|${s}"`, multi ? (Array.isArray(cur) && cur.includes(s)) : cur === s, SUBL[s] || s, off ? "600각 이상 타일만" : SUBN[s + "@" + n] || SUBN[s] || "", off); }).join("")}</div>${n === "모자이크 포인트" ? `<div class="ql" style="margin-top:10px">모자이크 색<small>${MCOLORS[x.mcolor || "charcoal"][0]}</small></div><div class="opts">${Object.entries(MCOLORS).map(([c, [nm, hex]]) => ob(`data-k="mcolor" data-v="${c}"`, (x.mcolor || "charcoal") === c, `<span class="fin" style="background:${hex}"></span>${nm}`)).join("")}</div>` : ""}</div>`; }
+    if (isBath(r) && !list.some(([n]) => n === "졸리컷")) b += `<div class="dis">졸리컷은 큰 타일에 젠다이·파티션·비드벽·창틀이 있을 때 고를 수 있어요.</div>`;
     h += q("추가", b, isBath(r) ? "누르면 3D에 생겨요" : "");
   }
   return h;
