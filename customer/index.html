@@ -269,10 +269,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011090</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011100</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12011090";
+(function(){ var VER = "12011100";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -335,7 +335,7 @@ const bigTile = x => x.size === "600각" || x.size === "600×1200";
 const floorDemo = x => x.work === "철거 후 시공" && dmIt(x.demo).includes("바닥 철거");
 function optList(r, x){
   if (isBath(r)) return OPT_BATH.filter(([n]) => (n !== "시다지" || floorDemo(x)) && (n !== "졸리컷" || (x.size !== "300×600" && x.size !== "모자이크" && JOLLY.some(j => x.opts?.[j]))) && (n !== "파티션 선반" || /^풀/.test(String(x.opts?.파티션 || ""))) && true);
-  if (/베란다|세탁실/.test(r)) return [["걸레받이", x.size === "300각" ? ["300각","300×600"] : [], "벽 아래 띠"],["단(시다지)",[],"턱·단차"],["샷시 아래",[],"창 아래 벽"]];
+  if (/베란다|세탁실/.test(r)) return [...(/세탁실/.test(r) ? [["세탁기 단 올림",[],"세탁기·건조기 자리 높이기"]] : []), ["걸레받이", x.size === "300각" ? ["300각","300×600"] : [], "벽 아래 띠"],["단(시다지)",[],"턱·단차"],["샷시 아래",[],"창 아래 벽"]];
   if (/현관/.test(r)) return [["걸레받이",[],"벽 아래 띠"],["단(시다지)",[],"현관 턱"]];
   return [];
 }
@@ -998,8 +998,16 @@ function buildOther(r, x){
     for (const [w, h, px, py] of [[sw, 0.05, 0, sy],[sw, 0.05, 0, sy + sh],[0.05, sh, -sw/2, sy + sh/2],[0.05, sh, sw/2, sy + sh/2], ...Array.from({length:nP - 1}, (_, i) => [0.04, sh, -sw/2 + sw * (i + 1) / nP, sy + sh/2])]){ const b = box(w, h, 0.06, fr, false); b.position.set(px, py, -D/2 + 0.03); g.add(b); }
     const sl = new THREE.PointLight(0xdfeeff, 2, 4); sl.position.set(0, 1.4, -D/2 + 0.5); g.add(sl);
     if (o["샷시 아래"]){ const t = tiledBox(W, sy - 0.02, 0.06, x.size === "기타" ? "300각" : x.size, c, ["front","top"]); t.position.set(0, 0, -D/2 + 0.03); P("샷시 아래").add(t); } }
-  if (laundry){ const g = P("wm"), wm = box(0.6, 0.85, 0.6, porcelain); wm.position.set(W/2 - 0.35, 0.425, D/2 - 0.5); g.add(wm);
-    const door = mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.02, 32), new THREE.MeshStandardMaterial({color:0x9aa3ab, roughness:0.1, metalness:0.5}), false); door.rotation.z = Math.PI/2; door.position.set(W/2 - 0.66, 0.45, D/2 - 0.5); g.add(door); }
+  if (laundry){ // 세탁기·건조기 나란히 (오른쪽 벽) · 단 올림이면 타일 단(약 15cm) 위에
+    const g = P("wm"), up = !!o["세탁기 단 올림"], y0 = up ? 0.15 : 0, span0 = Math.min(1.34, D - 0.3), stack = span0 < 1.25, span = stack ? 0.66 : span0, z0 = -D/2 + 0.1, mx = W/2 - 0.36;
+    if (up){ const st = tiledBox(0.7, 0.15, span + 0.04, x.size === "기타" ? "300각" : x.size, c, ["front","top","left","back"], false, [W/2 - 0.35, z0 + span/2], 0); st.position.set(W/2 - 0.35, 0, z0 + span/2); P("세탁기 단 올림").add(st); }
+    const body = new THREE.MeshStandardMaterial({color:0xf1f2f2, roughness:0.35}), glass = new THREE.MeshStandardMaterial({color:0x5c6670, roughness:0.08, metalness:0.4}), ring = new THREE.MeshStandardMaterial({color:0xc9ced3, roughness:0.2, metalness:0.7});
+    // 자리 좁으면 건조기를 위로 (워시타워처럼)
+    for (const [i, dry] of [[0, false], [1, true]]){ const mz = stack ? z0 + 0.32 : z0 + 0.32 + i * 0.66, yy = y0 + (stack ? i * 0.86 : 0);
+      g.add(at(rbox(0.6, 0.85, 0.62, 0.03, body), mx, yy + 0.425, mz));
+      const rr = mesh(new THREE.TorusGeometry(0.18, 0.025, 12, 40), ring, false); rr.rotation.y = Math.PI/2; g.add(at(rr, mx - 0.305, yy + 0.4, mz));
+      const dg = mesh(new THREE.CircleGeometry(0.17, 40), dry ? new THREE.MeshStandardMaterial({color:0xdfe3e6, roughness:0.3}) : glass, false); dg.rotation.y = -Math.PI/2; g.add(at(dg, mx - 0.304, yy + 0.4, mz));
+      g.add(at(box(0.01, 0.08, 0.5, new THREE.MeshStandardMaterial({color:0x2a2b2d, roughness:0.4}), false), mx - 0.302, yy + 0.77, mz)); } }
   if (entry){ const g = P("entry"), sc = box(0.38, 2.1, Math.min(1.2, D - 0.2), new THREE.MeshStandardMaterial({color:0xE7E3DA, roughness:0.5})); sc.position.set(-W/2 + 0.19, 1.05, 0); g.add(sc);
     const door = box(0.95, 2.05, 0.05, new THREE.MeshStandardMaterial({color:0x5b5d63, roughness:0.4})); door.position.set(0.2, 1.025, -D/2 + 0.03); g.add(door);
     g.add(at(box(0.03, 0.2, 0.04, chrome), -0.15, 1.05, -D/2 + 0.07)); }
@@ -1245,7 +1253,7 @@ function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add 
         for (const [k, l] of [["toilet","양변기"],["basin","세면대"],["faucet","세면대 수전"],["valve","샤워 수전"],["shower","샤워기"],["mirror","거울"],["cabinet","수납장"]]) put(`${l} ${X2[k]}`, ft[`${l}|${X2[k]}`]);
         if ((X2.acc || []).length) put("악세사리", ft["악세사리 (한 세트)"]); }
       if (P.dome.on) put("돔천장", pt["돔천장 (칸마다)"]); }
-    else put(r, zt[r]);
+    else { put(r, zt[r]); const xt2 = PRICE["다른 구역 추가 항목"] || {}; for (const n of Object.keys(x.opts || {})) put(n, xt2[n]); }
     zones.push([r, sum, items]); tot = add(tot, sum); }
   const extra = [];
   { const lv = pt["사람이 살고 있는 집 (보양 등)"]; if (S.live === "살고 있어요" && lv && S.rooms.some(r => !isPart(r))){ extra.push(["사람이 살고 있는 집", lv]); tot = add(tot, lv); } }
