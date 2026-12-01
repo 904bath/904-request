@@ -305,13 +305,15 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer style="padding-bottom:80px"><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12020024</span></div></footer>
+<footer style="padding-bottom:80px"><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12020100</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12011238";
+(function(){ var VER = "12020100";
+  /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
+  try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
-      location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
+      var fr = ""; try { fr = sessionStorage.getItem("from904") || ""; } catch(e){} location.replace(location.pathname + "?v=" + j.v + (fr ? "&from=" + encodeURIComponent(fr) : "")); } }).catch(function(){}); })();
 </script>
 <div class="toast" id="toast"></div>
 <a class="fab" href="tel:01094599904" aria-label="전화 상담 010-9459-9904">☎ 전화 상담</a>
@@ -1300,6 +1302,9 @@ function renderCase(){
   $("#caseNote").innerHTML = it.c.ref ? `참고 사진 · 고른 내용과 비슷한 욕실이에요 · 사진 <a href="${esc(it.c.credit || "https://unsplash.com")}" target="_blank" rel="noopener" style="color:inherit">Unsplash</a>` : esc(it.c.title ? `904 시공 사례 · ${it.c.title}` : "904가 실제로 시공한 사진이에요.");
 }
 
+const FROM_RAW = () => { let f = ""; try { f = new URLSearchParams(location.search).get("from") || sessionStorage.getItem("from904") || ""; } catch(_){} return f; };
+const FROM_NAME = {insta:"인스타 프로필", reels:"인스타 릴스", carousel:"인스타 캐러셀", story:"인스타 스토리", blog:"네이버 블로그", place:"네이버 플레이스", kakao:"카카오톡", qr:"QR 전단"};
+const FROM_TXT = () => { const f = FROM_RAW(); return f ? (FROM_NAME[f] || f) : "직접 접속·모름"; };
 const MAT_TXT = {"904":"904가 준비", own:"직접 고른 자재 있음", shop:"타일가게 방문 (대구 중구)"};
 function renderMat(){ $("#matOpts").innerHTML = ob(`data-mat="904"`, S.mat === "904", "904가 골라서 준비", "추천해 드려요") + ob(`data-mat="shop"`, S.mat === "shop", "타일가게 방문", "대구 중구 · 같이 보고 골라요") + ob(`data-mat="own"`, S.mat === "own", "직접 고른 자재 있음", "상담 때 말씀해 주세요"); }
 // 예상 금액: prices.json(만원, [최소,최대])을 읽어 고른 내용대로 더함 — 금액표는 904가 따로 정함
@@ -1436,8 +1441,8 @@ $("#send").addEventListener("click", async () => {
   try {
     const res = await fetch(SEND_TO, {method:"POST", headers:{"Content-Type":"application/json", "Accept":"application/json"},
       body: JSON.stringify({_subject:`[소비자 견적요청] ${name} · ${addr}`, _template:"box", _captcha:"false",
-        구분:"소비자(3D 견적요청)", 이름:name, 연락처:phone, 주소:addr, 희망시기:when, 요청서:summary() + (matNote ? `\n· 원하는 자재: ${matNote}` : ""), 메모:memo,
-        data: JSON.stringify({type:"customer", name, phone, addr, when, memo, mat:{by:S.mat === "904" ? "ours" : S.mat === "shop" ? "shop" : "client", note:MAT_TXT[S.mat] || ""}, rooms:S.rooms, zoneSpec, proc:S.proc, wp:Object.fromEntries(S.rooms.filter(isBath).map(r => [r, wpFor(r).v]))})})});
+        구분:"소비자(3D 견적요청)", 유입:FROM_TXT(), 이름:name, 연락처:phone, 주소:addr, 희망시기:when, 요청서:summary() + (matNote ? `\n· 원하는 자재: ${matNote}` : ""), 메모:memo,
+        data: JSON.stringify({type:"customer", from:FROM_RAW(), name, phone, addr, when, memo, mat:{by:S.mat === "904" ? "ours" : S.mat === "shop" ? "shop" : "client", note:MAT_TXT[S.mat] || ""}, rooms:S.rooms, zoneSpec, proc:S.proc, wp:Object.fromEntries(S.rooms.filter(isBath).map(r => [r, wpFor(r).v]))})})});
     const j = await res.json().catch(() => ({})); if (!res.ok || j.success === false || j.success === "false") throw new Error(j.message || res.status);
     $("#form").innerHTML = `<div class="done"><h2>견적 요청을 보냈어요 ✓</h2><p>${esc(name)}님, 확인하고 1시간 안에 연락드리고, 1차 견적서를 보내 드릴게요.<br>지금 욕실 사진이 있으면 연락드릴 때 같이 보내 주세요. 더 정확하게 알려드릴 수 있어요.</p><p style="margin-top:10px">급하시면 <a href="tel:01094599904" style="color:inherit;font-weight:800">☎ 010-9459-9904</a></p><p style="margin-top:10px"><a href="https://www.instagram.com/904bath/" target="_blank" rel="noopener" style="color:inherit;font-weight:800">904 시공 사례 보기 · 인스타그램 @904bath</a></p></div>`;
     $("#form").scrollIntoView({behavior:"smooth", block:"center"});
