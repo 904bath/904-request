@@ -104,6 +104,12 @@ button,input,textarea,select{font:inherit;color:inherit}
 .etop{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}.ecol{display:flex;flex-direction:column;gap:1px}.ev.ed{font-size:19px}.emore{display:none;margin-left:auto;align-self:center;border:1.5px solid #111214;border-radius:99px;background:#fff;color:#111214;font:inherit;font-size:12px;font-weight:800;padding:6px 10px;cursor:pointer}.ebody{margin-top:8px;border-top:1.5px dashed #CDD1D6;padding-top:6px}
 @media (max-width:899px){ .view{height:270px;height:min(34svh,320px)} /* svh: 주소창이 나왔다 들어가도 3D 높이 고정 */ .stage>.note{display:none} .est{padding:8px 12px;margin-top:8px} .est .ev{font-size:20px} .ev.ed{font-size:17px} .emore{display:inline-block} .est:not(.open) .ebody{display:none} }
 .fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:6px;background:#111214;color:#fff;font-weight:900;font-size:14px;padding:12px 16px;border-radius:99px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);border:2px solid #fff}
+.view.full{position:fixed!important;left:0;top:0;right:0;bottom:0;width:100vw;height:100vh;height:100dvh;z-index:300;border-radius:0!important;border:0!important;margin:0}
+body.v3dfull{overflow:hidden}body.v3dfull .fab{display:none}
+.view.full .vbtns{top:calc(14px + env(safe-area-inset-top))!important;right:14px}
+.view.full .vtabs{top:calc(64px + env(safe-area-inset-top))}
+.view.full .chips{max-height:none}
+.ibtn.big{background:#111214!important;color:#fff!important}
 .est{margin:10px 0 0;border:2px solid #111214;border-radius:14px;background:#fff;padding:12px 14px}
 .est .eh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .est .el{font-size:12.5px;font-weight:800;color:#111214}
@@ -243,7 +249,7 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     <div class="stage">
       <div class="view" id="view">
         <div class="vtabs" id="vtabs"></div>
-        <div class="vbtns"><button type="button" class="ibtn" data-reset="1" data-lbl="↺ 이 곳 처음부터">↺ 이 곳 처음부터</button><button type="button" class="ibtn" id="reset">정면으로</button></div>
+        <div class="vbtns"><button type="button" class="ibtn" data-reset="1" data-lbl="↺ 이 곳 처음부터">↺ 이 곳 처음부터</button><button type="button" class="ibtn" id="reset">정면으로</button><button type="button" class="ibtn big" id="bigBtn">⤢ 크게 보기</button></div>
         <div class="case" id="case"></div>
         <div class="pop" id="pop"></div>
         <div class="hint" id="hint">옆으로 밀어서 돌려 보세요</div>
@@ -305,10 +311,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer style="padding-bottom:80px"><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12020230</span></div></footer>
+<footer style="padding-bottom:80px"><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12020240</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12020230";
+(function(){ var VER = "12020240";
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -1420,6 +1426,11 @@ document.addEventListener("input", e => { const t = e.target, x = X();
   else if (t.dataset.scopenote){ x.scopeNote = t.value.trim(); $("#sum").textContent = summary(); save(); }
   else if (t.dataset.pnote){ S.proc[t.dataset.pnote].note = t.value; if (t.dataset.pnote === "etc") S.proc.etc.on = !!t.value.trim(); $("#sum").textContent = summary(); save(); } });
 $("#reset").addEventListener("click", resetCam);
+/* 3D 크게 보기: 화면 가득 + 두 손가락 확대·모든 방향 돌리기 */
+$("#bigBtn").addEventListener("click", () => { const v = $("#view"), on = !v.classList.contains("full"); v.classList.toggle("full", on); document.body.classList.toggle("v3dfull", on);
+  $("#bigBtn").textContent = on ? "✕ 닫기" : "⤢ 크게 보기";
+  if (ok && controls){ controls.enableZoom = on; renderer.domElement.style.touchAction = on ? "none" : "pan-y"; controls.minPolarAngle = on ? 0.4 : 0.8; controls.minAzimuthAngle = on ? -1.4 : -1.0; controls.maxAzimuthAngle = on ? 1.4 : 1.0; }
+  setTimeout(() => { try { resize(); resetCam(); } catch(_){} }, 60); });
 setTimeout(() => { $("#hint").style.opacity = 0; }, 4000);
 
 /* ═══════════ 보내기 ═══════════ */
