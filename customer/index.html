@@ -91,6 +91,11 @@ button,input,textarea,select{font:inherit;color:inherit}
 .opt.add[aria-pressed="true"]::before{content:"✓ ";color:var(--accent)}
 .sw{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);cursor:pointer;padding:0}
 .sw[aria-pressed="true"]{outline:2.5px solid var(--accent);outline-offset:2px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.tpick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:6px 6px 8px;border:1.5px solid #CDD1D6;border-radius:10px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.tpick .tim{width:100%;aspect-ratio:1;border-radius:6px;background-size:cover;background-position:center;border:1px solid rgba(0,0,0,.08);margin-bottom:4px}
+.tpick b{font-size:12.5px;line-height:1.25}.tpick small{font-size:11px;color:#6b7076;line-height:1.25}
+.tpick[aria-pressed="true"]{outline:3px solid #111;outline-offset:1px;border-color:#111}
 .dis{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.5}
 .dim{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:14px;font-weight:700}
 .dim input{width:74px;border:1.5px solid var(--line);background:var(--surface2);border-radius:10px;padding:9px 10px;font-size:16px;font-family:var(--num);text-align:center;outline:none}
@@ -249,10 +254,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 11301470</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12010920</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "11301470";
+(function(){ var VER = "12010920";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -290,7 +295,7 @@ const methodsFor = (r, x) => METHODS.filter(m => !(x.size === "600×1200" && m =
 const SCOPE = ["욕조 자리","한 벽","두 벽","바닥만","벽만"];
 const DM_ITEMS = ["벽 철거","바닥 철거","욕조 철거","도기 철거"], DM_ALL = "전체 철거";
 const dmIt = a => (a || []).includes(DM_ALL) ? [...DM_ITEMS] : (a || []).filter(v => DM_ITEMS.includes(v));
-const OPT_BATH = [["젠다이",["세면대까지 조적","옆까지 풀 조적","기존 젠다이"],"세면대·변기 뒤 선반"],["욕조",["치마 타일","플라스틱"],""],["파티션",["하프 조적","풀 조적","하프 폼","풀 폼","유리"],"샤워 공간 나누는 벽"],["파티션 선반",[],"파티션 위·옆 선반"],["시다지",[],"바닥 구배 바탕"],["비드벽",[],"기존에 튀어나온 벽 모서리 마감"],["창틀",[],"창틀 타일 마감"],["싯기",["타일 싯기","대리석 싯기"],"선반 윗면 마감"],["코너선반",[],"샤워 모서리 선반"],["모자이크 포인트",["거울장 쪽 벽","샤워 쪽 벽"],"보통 거울장 쪽 한 벽만 포인트"],["졸리컷",null,"모서리 45° 마감"]];
+const OPT_BATH = [["젠다이",["세면대까지 조적","옆까지 풀 조적","기존 젠다이"],"세면대·변기 뒤 선반"],["욕조",["치마 타일","플라스틱"],""],["파티션",["하프 조적","풀 조적","하프 폼","풀 폼","유리"],"샤워 공간 나누는 벽"],["파티션 선반",[],"파티션 위·옆 선반"],["비드벽",[],"기존에 튀어나온 벽 모서리 마감"],["창틀",[],"창틀 타일 마감"],["코너선반",[],"샤워 모서리 선반"],["모자이크 포인트",["거울장 쪽 벽","샤워 쪽 벽"],"보통 거울장 쪽 한 벽만 포인트"],["졸리컷",null,"모서리 45° 마감"]];
 const JOLLY = ["젠다이","파티션","비드벽","창틀"];
 const SUBL = {"유리":"유리 파티션","하프 조적":"조적 (하프)","풀 조적":"조적 (풀)","하프 폼":"폼세라믹 (하프)","풀 폼":"폼세라믹 (풀)"};
 const SUBN = {"유리@파티션":"타일 없이 강화유리 고정판","하프 조적":"허리 높이 · 벽돌","풀 조적":"천장까지 · 벽돌","세면대까지 조적@젠다이":"변기·세면대 뒤까지만","옆까지 풀 조적@젠다이":"샤워 쪽 옆벽까지 전부 채움","하프 폼@파티션":"허리 높이 + 유리 · 가벼운 판","하프 조적@파티션":"허리 높이 + 유리 · 벽돌","하프 폼":"허리 높이 · 가벼운 판","풀 폼":"천장까지 · 가벼운 판","기존 젠다이":"있는 것 살리기","치마 타일":"앞면 타일 마감","플라스틱":"일반 매립 욕조","타일 싯기":"타일로","대리석 싯기":"대리석으로","샤워 쪽 벽":"유리 안쪽 한 벽","거울장 쪽 벽":"젠다이 있는 안쪽 벽 전체"};
@@ -305,6 +310,28 @@ const KQTY = ["600각 10장 이하","600각 20장 이하"];
 const MCOLORS_EXTRA = {black:["블랙","#1F2023"], navy:["네이비","#2E3E5C"], blue:["블루","#7C9BBE"], mint:["민트","#A9CFC4"], olive:["올리브","#7C8060"], brown:["브라운","#6B5444"], terracotta:["테라코타","#B87D62"], pink:["핑크","#DDB9B2"]};
 const COLORS = {white:["화이트","#F4F3EF"], ivory:["아이보리","#ECE5D6"], beige:["베이지","#D9CDB8"], lgray:["라이트그레이","#D5D6D4"], gray:["그레이","#A7A9A8"], concrete:["콘크리트","#8E8C86"], charcoal:["차콜","#4A4B4E"], green:["세이지","#AEB9A3"]};
 const MCOLORS = {...COLORS, ...MCOLORS_EXTRA}; // 모자이크 색은 더 다양하게
+Object.assign(COLORS, {calacatta:["칼라카타","#F2EFE9"], travertine:["트래버틴","#D9C8AB"], wood:["우드","#B8946F"], warmgray:["웜그레이","#BDB7AD"]});
+// 자주 쓰는 타일 (904 시공 + 요즘 많이 쓰는 것) — 고르면 색·무늬·마감이 같이 정해짐
+const TILES = [
+  ["wgl","화이트 유광","가장 많이 써요","white","단색","유광"],
+  ["wmat","화이트 무광","차분한 기본","white","단색","무광"],
+  ["carrara","비앙코 카라라","은은한 회색 결 대리석","white","대리석","폴리싱"],
+  ["calacatta","칼라카타","굵은 결 · 호텔 느낌","calacatta","칼라카타","폴리싱"],
+  ["lgstone","라이트그레이 스톤","석재 질감 무광","lgray","스톤","무광"],
+  ["warmstone","웜그레이 스톤","따뜻한 회색 무광","warmgray","스톤","무광"],
+  ["cement","그레이 시멘트","노출 콘크리트 느낌","concrete","콘크리트","무광"],
+  ["charcoal","차콜 스톤","어두운 무광 · 모던","charcoal","스톤","무광"],
+  ["travertine","베이지 트래버틴","가로 결 · 요즘 인기","travertine","트래버틴","무광"],
+  ["sand","샌드 베이지","부드러운 베이지","beige","스톤","무광"],
+  ["terrazzo","테라조","알갱이 무늬","ivory","테라조","무광"],
+  ["wood","우드","나무결 · 베란다","wood","우드","무광"],
+];
+const tileOf = x => TILES.find(t => t[0] === x.tile) || TILES.find(t => t[3] === x.color && t[4] === (x.tpat || "단색")) || null;
+const swCache = new Map();
+function tileSw(size, t){ const k = size + t[0]; if (swCache.has(k)) return swCache.get(k);
+  let u = ""; try { const src = sheet(size === "모자이크" ? "300×600" : size, COLORS[t[3]][1], t[4]).tex.image, c = document.createElement("canvas"); c.width = c.height = 120;
+    const sw = Math.min(src.width, src.height); c.getContext("2d").drawImage(src, 0, 0, sw, sw, 0, 0, 120, 120); u = c.toDataURL("image/jpeg", 0.8); } catch(_){}
+  swCache.set(k, u); return u; }
 
 // 공정 (업체용과 같은 순서·이름)
 const PROCS = [["prot","보양"],["demo","철거"],["plumb","설비"],["wp","방수"],["tile","타일"],["sani","도기 세팅"],["dome","돔천장"],["etc","기타"]];
@@ -409,6 +436,15 @@ function sheet(size, hex, patIn){
       if (pat === "대리석"){ for (let i = 0; i < 5; i++){ g.globalAlpha = R(0.2, 0.42); g.strokeStyle = dark ? "#ffffff" : "#6b6f75"; g.lineWidth = R(0.6, 2.4) * ppm / 520;
           g.beginPath(); let vx = x0 + R(0, tw0), vy = y0; g.moveTo(vx, vy); for (let j = 0; j < 5; j++){ vx += R(-0.35, 0.35) * tw0; vy += th0 / 5; g.quadraticCurveTo(vx + R(-0.1, 0.1) * tw0, vy - th0 / 10, vx, vy); } g.stroke(); }
         for (let i = 0; i < 4; i++){ g.globalAlpha = 0.07; g.fillStyle = L(R(-0.08, 0.06)); g.beginPath(); g.ellipse(x0 + R(0, tw0), y0 + R(0, th0), R(0.1, 0.35) * tw0, R(0.05, 0.2) * th0, R(0, 3), 0, 7); g.fill(); } }
+      else if (pat === "칼라카타"){ for (let i = 0; i < 3; i++){ g.globalAlpha = R(0.45, 0.7); g.strokeStyle = rnd() > 0.5 ? "#8a7a62" : "#6d6a66"; g.lineWidth = R(2.5, 6) * ppm / 520;
+          g.beginPath(); let vx = x0 + R(-0.2, 1.2) * tw0, vy = y0 - 4; g.moveTo(vx, vy); for (let j = 0; j < 6; j++){ vx += R(-0.4, 0.4) * tw0; vy += th0 / 5; g.quadraticCurveTo(vx + R(-0.15, 0.15) * tw0, vy - th0 / 10, vx, vy); } g.stroke();
+          g.globalAlpha = 0.25; g.lineWidth = R(0.6, 1.4) * ppm / 520; g.stroke(); }
+        for (let i = 0; i < 6; i++){ g.globalAlpha = R(0.12, 0.3); g.strokeStyle = "#9b958c"; g.lineWidth = R(0.5, 1.2) * ppm / 520; g.beginPath(); let vx = x0 + R(0, tw0), vy = y0 + R(0, th0); g.moveTo(vx, vy); for (let j = 0; j < 3; j++){ vx += R(-0.25, 0.25) * tw0; vy += R(0.05, 0.2) * th0; g.lineTo(vx, vy); } g.stroke(); } }
+      else if (pat === "트래버틴"){ for (let i = 0; i < 26; i++){ g.globalAlpha = R(0.08, 0.22); g.fillStyle = L(R(-0.09, 0.06)); const yy = y0 + R(0, th0), hh = R(0.01, 0.05) * th0; g.beginPath(); g.moveTo(x0, yy);
+          g.bezierCurveTo(x0 + tw0 * .3, yy + R(-8, 8), x0 + tw0 * .7, yy + R(-8, 8), x0 + tw0, yy + R(-5, 5)); g.lineTo(x0 + tw0, yy + hh); g.bezierCurveTo(x0 + tw0 * .7, yy + hh + R(-6, 6), x0 + tw0 * .3, yy + hh + R(-6, 6), x0, yy + hh); g.fill(); }
+        for (let i = 0; i < 70; i++){ g.globalAlpha = R(0.2, 0.45); g.fillStyle = L(R(-0.22, -0.12)); g.beginPath(); g.ellipse(x0 + R(0, tw0), y0 + R(0, th0), R(1.5, 5) * ppm / 520, R(0.6, 1.6) * ppm / 520, 0, 0, 7); g.fill(); } }
+      else if (pat === "스톤"){ for (let i = 0; i < 30; i++){ g.globalAlpha = R(0.04, 0.1); g.fillStyle = L(R(-0.07, 0.06)); g.beginPath(); g.ellipse(x0 + R(0, tw0), y0 + R(0, th0), R(0.08, 0.35) * tw0, R(0.08, 0.35) * th0, R(0, 3), 0, 7); g.fill(); }
+        for (let i = 0; i < 700; i++){ g.globalAlpha = R(0.08, 0.3); g.fillStyle = rnd() > 0.55 ? L(-0.18) : L(0.1); const r0 = R(0.4, 1.4); g.fillRect(x0 + R(0, tw0), y0 + R(0, th0), r0, r0); } }
       else if (pat === "테라조"){ const cols = dark ? ["#ffffff", "#cfd3d8", "#8c8f94", "#e8d9c0"] : ["#ffffff", "#9aa0a6", "#6e7378", "#c9b89c", "#e8e2d6", "#b7a58b"]; const n = Math.round(90 * tw0 * th0 / (0.09 * ppm * ppm));
         for (let i = 0; i < n; i++){ g.globalAlpha = R(0.55, 0.95); g.fillStyle = cols[Math.floor(rnd() * cols.length)]; const r = R(0.6, 3.6) * ppm / 520 * 2.2; g.beginPath(); const cx = x0 + R(0, tw0), cy = y0 + R(0, th0), a = R(0, 6); for (let j = 0; j < 6; j++){ const ang = a + j * Math.PI / 3, rr = r * R(0.6, 1.1); g.lineTo(cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr); } g.fill(); } }
       else if (pat === "콘크리트"){ for (let i = 0; i < 40; i++){ g.globalAlpha = R(0.03, 0.08); g.fillStyle = L(R(-0.09, 0.07)); g.beginPath(); g.ellipse(x0 + R(0, tw0), y0 + R(0, th0), R(0.05, 0.3) * tw0, R(0.05, 0.3) * th0, R(0, 3), 0, 7); g.fill(); }
@@ -924,8 +960,8 @@ function specHTML(){
   }
   // 타일 크기 · 색
   h += q(isFloorZ(r) ? "바닥 타일 크기" : "벽 타일 크기", `<div class="opts">${SIZES(r).map(s => ob(`data-k="size" data-v="${s}"`, x.size === s, `<span class="big">${s}</span>`, SIZE_NOTE[s])).join("")}</div>`);
-  h += q(isFloorZ(r) ? "바닥 타일 색" : isBath(r) ? "타일 색 (벽·바닥 같은 색)" : "벽 타일 색", `<div class="opts">${Object.entries(COLORS).map(([c, [n, hex]]) => `<button type="button" class="sw" data-k="color" data-v="${c}" aria-pressed="${x.color === c}" title="${n}" aria-label="${n}" style="background:${hex}"></button>`).join("")}</div>`, COLORS[x.color][0]);
-  h += q("타일 무늬", `<div class="opts">${TPAT.map(([v, n]) => ob(`data-tp="${v}"`, (x.tpat || "단색") === v, v, n)).join("")}</div>`, "색 바로 아래 · 3D에 바로 보여요");
+  { const cur = tileOf(x), sz = x.size || "300×600";
+    h += q("타일 고르기", `<div class="tgrid">${TILES.map(t => `<button type="button" class="tpick" data-tile="${t[0]}" aria-pressed="${cur && cur[0] === t[0]}"><span class="tim" style="background-image:url(${tileSw(sz, t)});background-color:${COLORS[t[3]][1]}"></span><b>${t[1]}</b><small>${t[2]}</small></button>`).join("")}</div>`, cur ? `${cur[1]}${isBath(r) ? " · 벽·바닥 같은 타일" : ""}` : "904가 자주 쓰는 타일이에요"); }
   if (isBath(r)){
     h += q("바닥 타일 크기", `<div class="opts">${FLOOR_SIZES.map(s => ob(`data-k="fsize" data-v="${s}"`, x.fsize === s, `<span class="big">${s}</span>`, s === "모자이크" ? "미끄럼 방지" : SIZE_NOTE[s])).join("")}</div>`, FLOOR_AUTO[x.size] ? `벽 ${x.size === "300×600" ? "36" : x.size}이라 ${FLOOR_AUTO[x.size]} · 바꿀 수 있어요` : "");
   }
@@ -986,7 +1022,7 @@ function zoneText(r){ const x = S.spec[r];
     `${isFloorZ(r) ? "" : "벽 "}${x.size}(${COLORS[x.color][0]})`, isBath(r) ? `바닥 ${x.fsize}(${COLORS[x.fcolor][0]})` : "",
     !isFloorZ(r) ? (x.method || "방법 상담") : "", isBath(r) && x.heat ? `난방 ${x.heat === "들어감" ? "있음" : "없음"}` : ""].filter(Boolean).join("·");
   const op = Object.entries(x.opts).map(([n, v]) => optTxt(n, v) + (n === "모자이크 포인트" ? ` ${MCOLORS[x.mcolor || "charcoal"][0]}` : "")).join("·");
-  const pt = `${x.tfin || "유광"}·${x.tpat || "단색"}`, pr = isBath(r) ? prodText(x) : "";
+  const pt = `${tileOf(x) ? tileOf(x)[1] + "·" : ""}${x.tfin || "유광"}·${x.tpat || "단색"}`, pr = isBath(r) ? prodText(x) : "";
   return `■ ${r}: ${head}·${pt}${op ? " +" + op : ""}${pr ? `\n   제품: ${pr}` : ""}`; }
 function procText(){ const P = S.proc, L = [];
   if (P.prot.on) L.push(`보양: ${P.prot.범위}`);
@@ -1077,8 +1113,14 @@ function renderCase(){
 }
 
 function renderMat(){ $("#matOpts").innerHTML = ob(`data-mat="904"`, S.mat === "904", "904가 골라서 준비", "추천해 드려요") + ob(`data-mat="own"`, S.mat === "own", "직접 고른 자재 있음", "적어 주세요"); $("#matNoteWrap").hidden = S.mat !== "own"; }
+// 자동 체크: 바뀌는 순간에만 켬 (손님이 끄면 그대로 둠)
+function autoProc(){ const P = S.proc, B = S.rooms.filter(isBath), was = S.autoWas || {};
+  const tear = B.some(r => S.spec[r]?.work === "철거 후 시공"), now = {demo:tear, sani:tear, dome:tear, wp:B.some(r => wpFor(r)?.v.length), plumb:B.some(r => S.spec[r]?.opts?.젠다이)};
+  for (const k of Object.keys(now)) if (now[k] && !was[k]){ P[k].on = true; if (k === "sani" && !P.sani.항목.length) P.sani.항목 = ["양변기","세면대","수전","샤워기","악세사리"]; }
+  S.autoWas = now; }
 function renderAll(three = true){
   for (const r of S.rooms) norm(r, S.spec[r]);
+  autoProc();
   renderZones(); $("#specCard").innerHTML = specHTML(); $("#prodCard").innerHTML = prodHTML(); $("#procCard").innerHTML = procHTML(); renderCase(); renderMat(); chips(); $("#sum").textContent = summary();
   if (three) render3D(); save();
 }
@@ -1114,6 +1156,7 @@ document.addEventListener("click", e => {
   else if (d.prod){ const [k, v] = d.prod.split("|"); if (k === "cabinet" && v !== "슬라이드장" && x.prod.mirror === "없음" && x.prod.cabinet === "슬라이드장") x.prod.mirror = "사각 거울"; if (x.prod[k] !== v && x.prod.model) delete x.prod.model[k]; x.prod[k] = v; if (k === "brand") x.prod.model = {}; msg = v; }
   else if (d.model !== undefined){ const i = d.model.indexOf("|"), k = d.model.slice(0, i), v = d.model.slice(i + 1); x.prod.model = x.prod.model || {}; if (v) x.prod.model[k] = v; else delete x.prod.model[k]; msg = v || "904 추천"; }
   else if (d.acc){ const a = x.prod.acc; x.prod.acc = a.includes(d.acc) ? a.filter(v => v !== d.acc) : [...a, d.acc]; }
+  else if (d.tile){ const t = TILES.find(v => v[0] === d.tile); if (t){ x.tile = t[0]; x.color = t[3]; x.tpat = t[4]; x.tfin = t[5]; msg = t[1]; } }
   else if (d.tf){ x.tfin = d.tf; msg = `타일 ${d.tf}`; }
   else if (d.tp){ x.tpat = d.tp; msg = `타일 ${d.tp}`; }
   else if (d.case){ caseIdx = (caseIdx + Number(d.case) + 999) % Math.max(1, matches(r).length); renderCase(); return; }
