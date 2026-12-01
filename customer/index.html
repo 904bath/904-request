@@ -161,7 +161,8 @@ body{background:var(--bg)}
 .top a{border:2px solid var(--ink);border-radius:8px;padding:7px 12px;color:var(--ink);font-weight:800;font-size:12.5px;background:#fff}
 .hero{padding:22px 0 24px}
 .hero .tag{border-radius:6px;background:var(--ink);color:#fff;letter-spacing:.18em;padding:7px 11px;font-family:var(--fx)}
-.hero h1{font-weight:900;letter-spacing:-.04em;margin:16px 0 12px}
+.hero h1{font-weight:900;letter-spacing:-.04em;margin:16px 0 12px;line-height:1.28}
+.hero h1 em,:root:not([data-theme="light"]) .hero h1 em{display:inline-block;line-height:1.12;padding:.04em .22em .08em;margin:.1em 0 0} /* 검은 띠가 윗줄 글씨를 덮지 않게 */
 .hero h1 em,:root:not([data-theme="light"]) .hero h1 em{background:var(--ink);color:#fff;padding:0 .22em;border-radius:10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero p{color:var(--muted)}
 .view{border:2px solid var(--ink);border-radius:16px;background:var(--view)}
@@ -270,10 +271,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011116</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011120</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12011116";
+(function(){ var VER = "12011120";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
