@@ -99,6 +99,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .resetbtn{margin-top:10px;background:none;border:1.5px dashed #8A8F96;border-radius:99px;padding:7px 14px;font:inherit;font-size:12.5px;font-weight:800;color:#5B6068;cursor:pointer}.resetbtn.arm{border-style:solid;border-color:#C0392B;color:#C0392B}
 .quickgo{display:block;margin-top:10px;text-align:center;background:#111214;color:#fff;font-weight:900;font-size:14.5px;padding:13px;border-radius:12px;text-decoration:none}.pbtn3{width:100%;padding:12px;border:2px dashed #111214;border-radius:12px;background:#fff;color:#111214;font:inherit;font-weight:900;cursor:pointer}.steps ol{list-style:none;margin:10px 0 0;padding:0;counter-reset:st}.steps li{counter-increment:st;position:relative;padding:0 0 14px 40px}.steps li:last-child{padding-bottom:0}.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border:2px solid #111214;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;background:#fff}.steps li:not(:last-child)::after{content:"";position:absolute;left:14px;top:30px;bottom:2px;border-left:2px dashed #CDD1D6}.steps li b{display:block;font-size:14.5px;line-height:28px}.steps li span{display:block;font-size:13px;color:#3A3E45;line-height:1.6}
 .sumbox{margin:12px 0 4px;border:1.5px dashed #CDD1D6;border-radius:12px;padding:10px 12px}.sumbox summary{font-weight:800;font-size:13.5px;cursor:pointer}.sumbox .sum{margin-top:8px}
+.easy{margin:10px 0 0;padding:10px 14px;border:2px dashed var(--ink,#111214);border-radius:12px;background:#fff;font-size:14px;line-height:1.6;color:#111214}
 .faq h2{margin-bottom:6px}.faq details{border-top:1.5px dashed #CDD1D6;padding:11px 0}.faq details:first-of-type{border-top:0}.faq summary{font-weight:800;font-size:14px;cursor:pointer;line-height:1.5}.faq details p{margin:8px 0 0;font-size:13px;line-height:1.7;color:#3A3E45}
 .est{margin:10px 0 0;border:2px solid #111214;border-radius:14px;background:#fff;padding:12px 14px}
 .est .eh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -232,6 +233,7 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     <span class="tag">ESTIMATE REQUEST · 3D BATH PREVIEW</span>
     <h1>우리 집 욕실,<br><em>3D로 미리 보고</em> 견적 받기</h1>
     <p>시공할 곳을 고르고 타일, 젠다이, 욕조, 파티션부터 변기·세면대·수전·욕실장까지 골라 보세요. 고르는 대로 3D 욕실이 바로 바뀌어요. 옆으로 밀면 욕실이 돌아가요.</p>
+    <p class="easy"><b>정확하지 않아도 괜찮아요.</b> 고른 내용은 상담과 현장 미팅에서 얼마든지 바뀌어요. 편하게 이것저것 눌러 보세요.</p>
   </section>
 
   <div class="grid">
@@ -261,7 +263,7 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
       <div class="card steps" id="steps">
         <h2>견적은 이렇게 정해져요</h2>
         <ol>
-          <li><b>견적 요청</b><span>이 화면에서 고른 내용으로 요청을 보내요.</span></li>
+          <li><b>견적 요청</b><span>이 화면에서 편하게 골라서 보내요. 대충 골라도 괜찮아요.</span></li>
           <li><b>1차 견적서</b><span>고른 내용을 보고 904가 1차 견적서를 보내 드려요.</span></li>
           <li><b>현장 미팅 → 2차 견적서</b><span>현장을 직접 보고 더 정확한 2차 견적서를 드려요.</span></li>
           <li><b>공사</b><span>특별한 경우가 아니면 2차 견적서 금액대로 진행해요.</span></li>
@@ -282,7 +284,7 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
       </div>
       <div class="card" id="form">
         <h2><span class="n" id="formN">5</span>견적 받을 연락처</h2>
-        <p class="sub">확인하고 904가 1차 견적서를 보내 드려요.</p>
+        <p class="sub">확인하고 904가 1차 견적서를 보내 드려요. 보낸 뒤에도 상담 때 얼마든지 바꿀 수 있으니 부담 없이 보내 주세요.</p>
         <label class="f"><span>이름 <i>*</i></span><input id="fName" autocomplete="name" placeholder="홍길동"></label>
         <label class="f"><span>연락처 <i>*</i></span><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
         <label class="f"><span>아파트 이름 또는 동네 <i>*</i></span><input id="fAddr" autocomplete="address-level3" placeholder="예) 범물하이츠, 수성구 범어동"></label>
@@ -300,7 +302,7 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12012355</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12012357</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
 (function(){ var VER = "12011238";
