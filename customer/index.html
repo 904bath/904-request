@@ -268,10 +268,10 @@ footer{background:transparent;border-top:1.5px dashed var(--ink);margin-top:8px;
     </div>
   </div>
 </div>
-<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011065</span></div></footer>
+<footer><div style="display:inline-block;background:#fff;border:2px solid #111214;border-radius:12px;padding:12px 18px;line-height:1.8">90.4 BATH INTERIOR DESIGN WITH TILO X 楚越<br>구공사(90.4BATH)<br><span id="ver" style="opacity:.45;font-size:11px">버전 12011070</span></div></footer>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12011065";
+(function(){ var VER = "12011070";
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
       location.replace(location.pathname + "?v=" + j.v); } }).catch(function(){}); })();
@@ -1232,12 +1232,14 @@ function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add 
   let tot = [0, 0];
   for (const r of S.rooms){ const x = S.spec[r]; if (!x || isPart(r)) continue; let sum = [0, 0]; const items = [];
     const put = (label, v) => { if (!v) return; sum = add(sum, v); if (v[0] || v[1]) items.push([label, v]); };
-    if (isBath(r)){ const w = x.work || "잘 모르겠어요"; put(w === "잘 모르겠어요" ? "공사 방식 상담" : w, bt[w]);
+    if (isBath(r)){ const w = x.work || "잘 모르겠어요", dt = PRICE["철거 후 시공 추가"] || {}; put("타일 시공", bt["타일 시공 (덧방·철거 후 시공 공통)"] || bt[w]);
       put(`타일 ${x.size === "300×600" ? "36" : x.size}`, tt[x.size]);
+      if (w === "철거 후 시공"){ if (P.demo.on) put("철거", dt["철거 (폐기물 포함)"]); const wp = wpFor(r); if (P.wp.on && wp && wp.v.length) put("방수", wp.v.includes("액방") ? dt["방수 (액방·도막 1차·2차)"] : dt["방수 (욕조 자리 등 도막만)"]); }
+      else if (w === "잘 모르겠어요"){ const a1 = dt["철거 (폐기물 포함)"], a2 = dt["방수 (액방·도막 1차·2차)"]; if (a1 && a2) put("철거·방수 (상담)", [0, a1[1] + a2[1]]); }
       for (const [n, v] of Object.entries(x.opts || {})){ if (Array.isArray(v) && !v.length) continue; const k = typeof v === "string" ? `${n}|${v}` : n; put(typeof v === "string" ? `${n} (${v})` : n, ot[k] || ot[n]); }
       if (P.tile.메지 === "케라폭시") put("케라폭시", pt["케라폭시 (욕실 칸마다)"]);
-      if (x.work === "덧방" && P.sani.on) put("도기 세팅", pt["덧방인데 도기 세팅 (칸마다)"]);
-      if (x.work === "덧방" && P.dome.on) put("돔천장", pt["덧방인데 돔천장 (칸마다)"]); }
+      if (P.sani.on) put("도기 세팅", pt["도기 세팅 (칸마다)"]);
+      if (P.dome.on) put("돔천장", pt["돔천장 (칸마다)"]); }
     else put(r, zt[r]);
     zones.push([r, sum, items]); tot = add(tot, sum); }
   const extra = [];
