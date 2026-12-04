@@ -1,0 +1,72 @@
+"""904BATH 블로그 시공기 공통 꼬리말 + 붙여넣기 페이지 도구 (2026-12-04 확정)
+
+모든 블로그 글 맨 아래 순서:
+  1) 사장님 한마디 (노란 칸, 사장님이 직접 3~5줄 타이핑)
+  2) 공통 꼬리말 (3D 견적요청서 링크 ?from=blog, 진행 방식, 서비스 키워드, 연락처)
+  3) 장소 첨부 자리 (노란 칸, 블로그 '장소' 버튼으로 904BATH) — 이게 있어야 플레이스 '블로그 리뷰'에 뜸
+
+사진은 복사 붙여넣기(외부 주소)로 넣으면 플레이스 사진으로 잘 안 잡히므로,
+붙여넣기 페이지에 '사진 zip 받기' + '글만 복사(사진 자리 표시)' + '휴대폰용 번호별 사진 그리드'를 같이 넣는다.
+
+사용:
+    from blog_footer import footer_parts, add_paste_kit
+    body += footer_parts(P, E)          # P(html)->'<p>..</p>', E -> '<p><br></p>'
+    page = add_paste_kit(page, version, n_photos, video_url=None)
+"""
+
+REQUEST_URL = "https://904bath.github.io/904-request/customer/?from=blog"
+PLACE_URL = "https://map.naver.com/p/entry/place/2018592692"
+YELLOW = 'style="background:#fff3a8"'
+
+
+def footer_parts(P, E):
+    """블로그 본문 맨 아래에 붙일 블록 리스트."""
+    return [
+        '<h3><b>사장님 한마디</b></h3>',
+        f'<p {YELLOW}>[여기 3~5줄 직접 타이핑 — 이 현장에서 신경 쓴 점, 고객님 반응 등. 이 노란 줄은 지우고 쓰세요]</p>', E,
+        '<h3><b>우리 집 욕실도 궁금하다면</b></h3>',
+        P('휴대폰으로 우리 집 욕실을 <b>3D로 골라 보고 예상 견적</b>까지 바로 확인해 보세요.'),
+        P(f'👉 <a href="{REQUEST_URL}">{REQUEST_URL}</a>'),
+        P('요청 주시면 <b>1시간 안에</b> 연락드리고, 1차 견적 → 현장 미팅 → 2차 견적, 특별한 변수가 없으면 2차 견적 그대로 시공합니다.'), E,
+        P('<b>90.4 BATH INTERIOR DESIGN</b> · 대구 욕실리모델링 · 욕실 인테리어 · 현관 · 베란다 · 주방 타일시공'),
+        P('90년대생 시공팀이 철거부터 마감까지 직접 합니다. 상담은 편하게, 시공은 확실하게.'),
+        P('☎ 010-9459-9904 · 인스타그램 @904bath'),
+        P(f'네이버 플레이스 <a href="{PLACE_URL}">{PLACE_URL}</a>'), E,
+        f'<p {YELLOW}>[여기에 장소 첨부: 글쓰기 상단 \'장소\' → 904BATH 검색 → 추가. 이 노란 줄은 지우세요]</p>',
+    ]
+
+
+def add_paste_kit(page, version, n_photos, video_url=None):
+    """붙여넣기 페이지에 사진 zip·글만 복사·휴대폰 사진 그리드·(선택)영상 받기 추가.
+    zip은 미리 blog/<슬러그>/<version>/blog_photos.zip 으로 만들어 둘 것."""
+    btn_old = "<button onclick=\"cp('tags')\">③ 태그 복사</button>"
+    btn_new = btn_old + (
+        f'<a href="{version}/blog_photos.zip" download style="background:#ffd54a;color:#111;border-radius:8px;'
+        'padding:10px 14px;font-size:14px;font-weight:700;text-decoration:none">📷 사진 한번에 받기</a>'
+        '<button onclick="cpText()" style="background:#ffd54a">②-B 글만 복사 (사진 자리 표시)</button>')
+    page = page.replace(btn_old, btn_new, 1)
+    how = ('<div class="how" style="background:#fff3a8;border-radius:8px;padding:12px 16px;color:#222">'
+           '<b>플레이스에 사진까지 뜨게 하려면 (추천)</b><br>사진은 블로그 \'사진\' 버튼으로 직접 올려야 네이버가 우리 사진으로 인식해요. '
+           '<b>📷 사진 받기</b> → <b>②-B 글만 복사</b>로 글 붙이기 → <b>[사진 NN]</b> 자리에 같은 번호 사진 올리기 → '
+           '노란 줄(사장님 한마디 직접 쓰기 · 맨 아래 장소 904BATH 첨부) 처리 후 발행.</div>')
+    vid = (f' &nbsp;<a href="{video_url}" download style="background:#111;color:#fff;border-radius:6px;padding:4px 10px;'
+           'text-decoration:none;font-weight:700">🎬 블로그 영상 받기</a>') if video_url else ''
+    cells = ''.join(
+        f'<a href="{version}/{i:02d}.jpg" target="_blank" style="position:relative;display:block">'
+        f'<img src="{version}/{i:02d}.jpg" loading="lazy" style="width:100%;display:block;border-radius:6px">'
+        f'<span style="position:absolute;left:4px;top:4px;background:#111;color:#fff;font-size:12px;padding:1px 6px;border-radius:4px">{i:02d}</span></a>'
+        for i in range(1, n_photos + 1))
+    grid = ('<div class="how" id="photos"><b>📱 휴대폰이면: 사진을 꾹 눌러 하나씩 저장 (번호 = 본문 [사진 NN] 자리)</b>'
+            + vid + '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px">' + cells + '</div></div>')
+    page = page.replace('<div class="how">', how + '<div class="how">', 1)
+    page = page.replace('<div class="paper">', grid + '<div class="paper">', 1)
+    js = '''<script>
+function cpText(){
+  const el=document.getElementById('post').cloneNode(true);
+  el.querySelectorAll('img').forEach(function(im){const m=im.src.match(/(\\d\\d)\\.jpg/);const t=document.createElement('span');t.textContent='[사진 '+(m?m[1]:'')+']';im.replaceWith(t);});
+  el.querySelectorAll('p,h3').forEach(function(b){b.appendChild(document.createTextNode('\\n'));});
+  const txt=el.innerText.replace(/\\n{3,}/g,'\\n\\n');
+  navigator.clipboard.writeText(txt).then(function(){document.getElementById('msg').textContent='글(사진 자리 표시)을 복사했어요. 붙인 뒤 [사진 NN] 자리에 사진을 올리세요.';},function(){document.getElementById('msg').textContent='복사가 안 됐어요. 아래 본문을 드래그해서 복사해 주세요.';});
+}
+</script></body>'''
+    return page.replace('</body>', js, 1)
