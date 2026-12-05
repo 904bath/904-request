@@ -11,7 +11,7 @@
 사용 예:
     from promo_style import square, make
     make(square('photo.jpg', (x0,y0,x1,y1)), "90년대생 시공팀", "말이 통하는", "젊은 시공팀",
-         "90년대생이 시공하는 트렌디한 공사 904", "out.jpg", hl=1, top=True)
+         "90년대생의 요즘 공사 904", "out.jpg", hl=1, top=True)
 """
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw, ImageFont
 _FONT_DIR = os.path.join(os.path.dirname(__file__), '..', 'assets', 'fonts')
 S = 1080
 GREEN = (60, 255, 140)
-SLOGAN = "90년대생이 시공하는 트렌디한 공사 904"
+SLOGAN = "90년대생의 요즘 공사 904"
 HEADLINE = ("말이 통하는", "젊은 시공팀")
 
 
