@@ -44,8 +44,12 @@ function cpText(){
     var t=document.createElement('p');t.textContent=nums.length>1?'[사진 '+nums[0]+'~'+nums[nums.length-1]+' 한번에 ('+nums.length+'장)]':'[사진 '+nums[0]+']';
     p.replaceWith(t);for(var k=i+1;k<j;k++)ps[k].remove();i=j-1;}
   el.querySelectorAll('img').forEach(function(im){if(im.src.indexOf('banner_')>=0){const b=document.createElement('span');b.textContent='[배너: '+im.alt+' — 아래 배너 받기에서 같은 이미지 올리고 링크 걸기]';im.replaceWith(b);return;}const m=im.src.match(/(\d\d)\.jpg/);const t=document.createElement('span');t.textContent='[사진 '+(m?m[1]:'')+']';im.replaceWith(t);});
-  el.querySelectorAll('p,h3').forEach(function(b){b.appendChild(document.createTextNode('\n'));});
-  const txt=el.innerText.replace(/\n{3,}/g,'\n\n');
-  navigator.clipboard.writeText(txt).then(function(){document.getElementById('msg').textContent='글(사진 자리 표시)을 복사했어요. 붙인 뒤 [사진 NN] 자리에 사진을 올리세요.';},function(){document.getElementById('msg').textContent='복사가 안 됐어요. 아래 본문을 드래그해서 복사해 주세요.';});
+  el.querySelectorAll('blockquote').forEach(function(q){var p=document.createElement('p');p.style.textAlign='center';p.innerHTML='<span style="font-size:19px;background:#f1efea"><b>'+(q.querySelector('b')?q.querySelector('b').innerHTML:q.innerHTML)+'</b></span>';q.replaceWith(p);});
+  el.querySelectorAll('p,h3').forEach(function(b){if(!b.style.textAlign)b.style.textAlign='center';});
+  var html=el.innerHTML; var txt=el.innerText.replace(/\n{3,}/g,'\n\n');
+  var ok=function(){document.getElementById('msg').textContent='글(가운데 정렬·굵게 포함, 사진 자리 표시)을 복사했어요. 붙인 뒤 [사진] 자리에 사진을 올리세요.';};
+  var bad=function(){document.getElementById('msg').textContent='복사가 안 됐어요. 아래 본문을 드래그해서 복사해 주세요.';};
+  if(window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([txt],{type:'text/plain'})})]).then(ok,bad);}
+  else{navigator.clipboard.writeText(txt).then(ok,bad);}
 }
 </script></body></html>
