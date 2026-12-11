@@ -4,10 +4,11 @@ t=open(R+'media/index.html').read()
 i=t.index('<section id="gyeongju-villa">'); j=t.index('</section>',i)+10; sec=t[i:j]
 sec=sec.replace('gyeongju-villa/12052230',f'{SL}/{V}').replace('gyeongju-villa',SL)
 sec=re.sub(r'<h2>.*?</h2>','<h2>상주 · 재건축 앞둔 집 세입자용 가성비 욕실 + 주방 · 베란다 · 현관</h2>',sec,count=1)
-cap='''상주 · 재건축 앞둔 집, 세입자용 가성비 욕실 🛁
+cap='''이게 가성비 공사라고요? 🛁
+상주 · 재건축 예정인 집, 세입자용 욕실
 
-"최대한 깔끔하게, 그리고 가성비 있게"
-재건축 전까지 세입자를 받을 집이라 돈 쓸 곳과 아낄 곳을 나눴어요.
+"깔끔하게, 대신 돈은 최대한 아껴서"
+합리적인 가격으로 새 집처럼 — 돈 쓸 곳과 아낄 곳을 나눴어요.
 
 ✔ 방수는 액방 → 도막 1차 → 도막 2차 그대로, 방수재만 고마스로
 ✔ 도기 · 수전은 저렴하지만 깔끔한 제품으로
