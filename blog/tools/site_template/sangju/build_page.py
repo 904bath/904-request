@@ -1,6 +1,6 @@
 import re, json
 R='/home/claude/904-request/'; SL='sangju'; V='12112215'
-t=open(R+'media/index.html').read()
+t=open('/home/claude/904-media/index.html').read()
 i=t.index('<section id="gyeongju-villa">'); j=t.index('</section>',i)+10; sec=t[i:j]
 sec=sec.replace('gyeongju-villa/12052230',f'{SL}/{V}').replace('gyeongju-villa',SL)
 sec=re.sub(r'<h2>.*?</h2>','<h2>상주 · 재건축 앞둔 집 세입자용 가성비 욕실 + 주방 · 베란다 · 현관</h2>',sec,count=1)
@@ -62,6 +62,6 @@ else:
     k=t.index('<section id="daegu-600-gray">'); t=t[:k]+sec+t[k:]
     li=f'<li><a href="#{SL}">상주 현장 · 욕실 + 주방 · 베란다 · 현관 · 다용도실 🆕</a> · <a href="../blog/{SL}/">블로그 글</a></li>'
     k=t.index('<li><a href="#daegu-600-gray">'); t=t[:k]+li+t[k:]
-open(R+'media/index.html','w').write(t)
-json.dump({'v':V},open(R+'media/version.json','w'))
+open('/home/claude/904-media/index.html','w').write(t)
+json.dump({'v':V},open('/home/claude/904-media/version.json','w'))
 print('ok')

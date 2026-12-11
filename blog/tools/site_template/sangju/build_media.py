@@ -3,7 +3,7 @@ sys.path.insert(0,'/home/claude/904-request/blog/tools')
 from PIL import Image
 from playwright.sync_api import sync_playwright
 import cover_unified as CU, reel_minimal as RM
-R='/home/claude/904-request/'; SL='sangju'; V=sys.argv[1]; W='/home/claude/sj/w/'; M=R+f'media/{SL}/{V}/'; os.makedirs(M,exist_ok=True)
+R='/home/claude/904-request/'; SL='sangju'; V=sys.argv[1]; W='/home/claude/sj/w/'; M=f'/home/claude/904-media/{SL}/{V}/'; os.makedirs(M,exist_ok=True)
 C='/home/claude/sj/crop/'; os.makedirs(C,exist_ok=True)
 def crop(f,box,out):
     im=Image.open(W+f); w,h=im.size; im.crop((int(box[0]*w),int(box[1]*h),int(box[2]*w),int(box[3]*h))).save(out,quality=95)

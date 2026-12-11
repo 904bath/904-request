@@ -94,6 +94,6 @@ assert 'gyeongju' not in head, head[-500:]
 tail=tpl[tpl.index('<script>\nasync function cp'):]
 tail=tail[:tail.index('</script>')+9]+'</body></html>'
 page=head+f'<div class="paper"><div class="ttl" id="title">{html.escape(title)}</div><div id="post">{"".join(body)}</div>\n<div id="tags" style="display:none">{html.escape(tags)}</div></div>\n'+tail
-page=add_paste_kit(page,V,len(seq),video_url=f'../../media/{SL}/{V}/reel.mp4')
+page=add_paste_kit(page,V,len(seq),video_url=f'https://904bath.github.io/904-media/{SL}/{V}/reel.mp4')
 open(R+f'blog/{SL}/index.html','w').write(page); open(R+f'blog/{SL}/version.json','w').write('{"v": "%s"}'%V)
 print('ok',len(seq))
