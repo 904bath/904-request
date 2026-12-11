@@ -16,6 +16,14 @@
 
 REQUEST_URL = "https://904bath.github.io/904-request/customer/?from=blog"
 PLACE_URL = "https://map.naver.com/p/entry/place/2018592692"
+KAKAO_URL = "http://pf.kakao.com/_xlxeVxmX/chat"
+PHONE = "0507-1420-9904"  # 네이버 스마트콜 번호 (2026-12-11부터 홍보물 대표번호)
+BANNER = "https://904bath.github.io/904-request/blog/assets/"
+
+
+def banner(img, url, alt):
+    """링크 걸린 이미지 배너 (블로그에서 이미지 눌러 바로 이동)."""
+    return f'<p style="text-align:center"><a href="{url}"><img src="{BANNER}{img}" alt="{alt}" style="max-width:100%"></a></p>'
 YELLOW = 'style="background:#fff3a8"'
 
 
@@ -26,12 +34,15 @@ def footer_parts(P, E):
         f'<p {YELLOW}>[여기 3~5줄 직접 타이핑 — 이 현장에서 신경 쓴 점, 고객님 반응 등. 이 노란 줄은 지우고 쓰세요]</p>', E,
         '<h3><b>우리 집 욕실도 궁금하다면</b></h3>',
         P('휴대폰으로 우리 집 욕실을 <b>3D로 골라 보고 예상 견적</b>까지 바로 확인해 보세요.'),
+        banner('banner_3d.png', REQUEST_URL, '우리 집 욕실 3D 견적'),
         P(f'👉 <a href="{REQUEST_URL}">{REQUEST_URL}</a>'),
         P('요청 주시면 <b>1시간 안에</b> 연락드리고, 1차 견적 → 현장 미팅 → 2차 견적, 특별한 변수가 없으면 2차 견적 그대로 시공합니다.'),
         P('타일은 대구 중구 제휴 타일 매장 <b>폴세라믹</b>에서 실물로 보고 고르실 수 있어요. 혼자 가셔도 되고, 원하시면 같이 가서 골라 드려요. 904 고객은 가격 혜택도 있어요.'), E,
         P('<b>90.4 BATH INTERIOR DESIGN</b> — 욕실 · 현관 · 베란다 · 주방 타일'),  # 검색 키워드는 본문 첫 문장에 (여기 넣으면 네이버 검색 설명에 연락처 줄이 뜸)
         P('90년대생의 요즘 공사 904. 대부분의 공정은 저희 팀이 직접 하고, 나머지도 오래 손발 맞춘 팀만 들어와요. 대표가 시작부터 마감까지 책임집니다.'),
-        P('☎ 010-9459-9904 · 인스타그램 @904bath'),
+        banner('banner_kakao.png', KAKAO_URL, '카카오톡으로 상담하기'),
+        banner('banner_call.png', f'tel:{PHONE.replace("-", "")}', '전화 상담'),
+        P(f'☎ {PHONE} · 카카오톡 <a href="{KAKAO_URL}">{KAKAO_URL}</a> · 인스타그램 @904bath'),
         P(f'네이버 플레이스 <a href="{PLACE_URL}">{PLACE_URL}</a>'), E,
         f'<p {YELLOW}>[여기에 장소 첨부: 글쓰기 상단 \'장소\' → 904BATH 검색 → 추가. 이 노란 줄은 지우세요]</p>',
     ]
@@ -59,12 +70,15 @@ def add_paste_kit(page, version, n_photos, video_url=None):
         for i in range(1, n_photos + 1))
     grid = ('<div class="how" id="photos"><b>📱 휴대폰이면: 사진을 꾹 눌러 하나씩 저장 (번호 = 본문 [사진 NN] 자리)</b>'
             + vid + '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px">' + cells + '</div></div>')
+    bn = ''.join(f'<div style="margin-top:8px"><img src="{BANNER}{f}" style="width:100%;max-width:450px;display:block;border-radius:8px"><span style="font-size:13px">링크: {u}</span></div>'
+                 for f, u in [('banner_3d.png', REQUEST_URL), ('banner_kakao.png', KAKAO_URL), ('banner_call.png', 'tel:' + PHONE.replace('-', ''))])
+    grid += ('<div class="how" id="banners"><b>🔗 배너 이미지 (꾹 눌러 저장 → 블로그에 올린 뒤 이미지 선택 → 링크 버튼에 아래 주소)</b>' + bn + '</div>')
     page = page.replace('<div class="how">', how + '<div class="how">', 1)
     page = page.replace('<div class="paper">', grid + '<div class="paper">', 1)
     js = '''<script>
 function cpText(){
   const el=document.getElementById('post').cloneNode(true);
-  el.querySelectorAll('img').forEach(function(im){const m=im.src.match(/(\\d\\d)\\.jpg/);const t=document.createElement('span');t.textContent='[사진 '+(m?m[1]:'')+']';im.replaceWith(t);});
+  el.querySelectorAll('img').forEach(function(im){if(im.src.indexOf('banner_')>=0){const b=document.createElement('span');b.textContent='[배너: '+im.alt+' — 아래 배너 받기에서 같은 이미지 올리고 링크 걸기]';im.replaceWith(b);return;}const m=im.src.match(/(\\d\\d)\\.jpg/);const t=document.createElement('span');t.textContent='[사진 '+(m?m[1]:'')+']';im.replaceWith(t);});
   el.querySelectorAll('p,h3').forEach(function(b){b.appendChild(document.createTextNode('\\n'));});
   const txt=el.innerText.replace(/\\n{3,}/g,'\\n\\n');
   navigator.clipboard.writeText(txt).then(function(){document.getElementById('msg').textContent='글(사진 자리 표시)을 복사했어요. 붙인 뒤 [사진 NN] 자리에 사진을 올리세요.';},function(){document.getElementById('msg').textContent='복사가 안 됐어요. 아래 본문을 드래그해서 복사해 주세요.';});
