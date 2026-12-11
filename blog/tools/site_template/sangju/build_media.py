@@ -7,7 +7,7 @@ R='/home/claude/904-request/'; SL='sangju'; V=sys.argv[1]; W='/home/claude/sj/w/
 C='/home/claude/sj/crop/'; os.makedirs(C,exist_ok=True)
 def crop(f,box,out):
     im=Image.open(W+f); w,h=im.size; im.crop((int(box[0]*w),int(box[1]*h),int(box[2]*w),int(box[3]*h))).save(out,quality=95)
-crop('r_wide.jpg',(0.0,0.10,1.0,0.85),C+'A.jpg'); crop('r_wide.jpg',(0.0,0.0,1.0,1.0),C+'R.jpg'); crop('r_light.jpg',(0.0,0.05,1.0,0.80),C+'B.jpg')
+crop('r_sink.jpg',(0.0,0.06,1.0,0.81),C+'A.jpg'); crop('r_sink.jpg',(0.0,0.0,1.0,1.0),C+'R.jpg'); crop('r_light.jpg',(0.0,0.05,1.0,0.80),C+'B.jpg')
 LOGO='file://'+R+'blog/assets/logo-line-white.png'
 def cover_html(src,name):
     return f'''<html><head><meta charset="utf-8"><style>body{{margin:0}}</style></head><body><div style="width:1080px;height:1080px;position:relative;overflow:hidden">
@@ -21,7 +21,7 @@ with sync_playwright() as p:
         open('/tmp/c.html','w').write(cover_html(C+k+'.jpg','상주 욕실 리모델링')); pg.goto('file:///tmp/c.html'); pg.wait_for_timeout(300)
         pg.screenshot(path=f'{M}blog_cover_{k}.jpg',type='jpeg',quality=92)
     b.close()
-CU.render([(C+'R.jpg','상주 욕실 리모델링','재건축 앞둔 집 · 가성비로 깔끔하게',C+'reel_cover.jpg','center 40%')])
+CU.render([(C+'R.jpg','상주 욕실 리모델링','재건축 앞둔 집 · 가성비로 깔끔하게',C+'reel_cover.jpg','center 45%')])
 if len(sys.argv)>2 and sys.argv[2]=='covers': sys.exit()
 aft='<div style="font-family:Lora,serif;font-size:118px">after ..</div><div style="font-family:\'Noto Sans CJK KR\';font-weight:500;font-size:44px;margin-top:18px">세입자용 가성비 욕실 · 주방 · 베란다 · 현관</div>'
 ph=lambda f,d,l='',z=0.04:{'t':'photo','src':W+f+'.jpg','d':d,'label':l,'zoom':z}

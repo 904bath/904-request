@@ -1,5 +1,5 @@
 import re, json
-R='/home/claude/904-request/'; SL='sangju'; V='12112130'
+R='/home/claude/904-request/'; SL='sangju'; V='12112200'
 t=open(R+'media/index.html').read()
 i=t.index('<section id="gyeongju-villa">'); j=t.index('</section>',i)+10; sec=t[i:j]
 sec=sec.replace('gyeongju-villa/12052230',f'{SL}/{V}').replace('gyeongju-villa',SL)
