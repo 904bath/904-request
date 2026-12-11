@@ -59,7 +59,7 @@ def add_paste_kit(page, version, n_photos, video_url=None):
     page = page.replace(btn_old, btn_new, 1)
     how = ('<div class="how" style="background:#fff3a8;border-radius:8px;padding:12px 16px;color:#222">'
            '<b>플레이스에 사진까지 뜨게 하려면 (추천)</b><br>사진은 블로그 \'사진\' 버튼으로 직접 올려야 네이버가 우리 사진으로 인식해요. '
-           '<b>📷 사진 받기</b> → <b>②-B 글만 복사</b>로 글 붙이기 → <b>[사진 NN]</b> 자리에 같은 번호 사진 올리기 → '
+           '<b>📷 사진 받기</b> → <b>②-B 글만 복사</b>로 글 붙이기 → <b>[사진 07~08 한번에]</b> 자리마다 사진 버튼 → 그 번호 사진들을 Shift로 한번에 골라 올리기 → '
            '노란 줄(사장님 한마디 직접 쓰기 · 맨 아래 장소 904BATH 첨부) 처리 후 발행.</div>')
     vid = (f' &nbsp;<a href="{video_url}" download style="background:#111;color:#fff;border-radius:6px;padding:4px 10px;'
            'text-decoration:none;font-weight:700">🎬 블로그 영상 받기</a>') if video_url else ''
@@ -78,6 +78,12 @@ def add_paste_kit(page, version, n_photos, video_url=None):
     js = '''<script>
 function cpText(){
   const el=document.getElementById('post').cloneNode(true);
+  /* 연속된 사진 묶음은 [사진 07~08 한번에] 한 줄로 */
+  var ps=Array.prototype.slice.call(el.children);
+  for(var i=0;i<ps.length;i++){var p=ps[i];var im=p.querySelector&&p.querySelector('img');if(!im||im.src.indexOf('banner_')>=0)continue;
+    var nums=[];var j=i;while(j<ps.length){var q=ps[j].querySelector&&ps[j].querySelector('img');if(!q||q.src.indexOf('banner_')>=0)break;var mm=q.src.match(/(\\d\\d)\\.jpg/);nums.push(mm?mm[1]:'');j++;}
+    var t=document.createElement('p');t.textContent=nums.length>1?'[사진 '+nums[0]+'~'+nums[nums.length-1]+' 한번에 ('+nums.length+'장)]':'[사진 '+nums[0]+']';
+    p.replaceWith(t);for(var k=i+1;k<j;k++)ps[k].remove();i=j-1;}
   el.querySelectorAll('img').forEach(function(im){if(im.src.indexOf('banner_')>=0){const b=document.createElement('span');b.textContent='[배너: '+im.alt+' — 아래 배너 받기에서 같은 이미지 올리고 링크 걸기]';im.replaceWith(b);return;}const m=im.src.match(/(\\d\\d)\\.jpg/);const t=document.createElement('span');t.textContent='[사진 '+(m?m[1]:'')+']';im.replaceWith(t);});
   el.querySelectorAll('p,h3').forEach(function(b){b.appendChild(document.createTextNode('\\n'));});
   const txt=el.innerText.replace(/\\n{3,}/g,'\\n\\n');
