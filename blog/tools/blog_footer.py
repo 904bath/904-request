@@ -1,7 +1,7 @@
 """904BATH 블로그 시공기 공통 꼬리말 + 붙여넣기 페이지 도구 (2026-12-04 확정)
 
 모든 블로그 글 맨 아래 순서:
-  1) 사장님 한마디 (노란 칸, 사장님이 직접 3~5줄 타이핑)
+  1) 한팀장 한마디 (노란 칸, 한팀장이 직접 3~5줄 타이핑)
   2) 공통 꼬리말 (3D 견적요청서 링크 ?from=blog, 진행 방식, 서비스 키워드, 연락처)
   3) 장소 첨부 자리 (노란 칸, 블로그 '장소' 버튼으로 904BATH) — 이게 있어야 플레이스 '블로그 리뷰'에 뜸
 
@@ -30,7 +30,7 @@ YELLOW = 'style="background:#fff3a8"'
 def footer_parts(P, E):
     """블로그 본문 맨 아래에 붙일 블록 리스트."""
     return [
-        '<h3><b>사장님 한마디</b></h3>',
+        '<h3><b>한팀장 한마디</b></h3>',
         f'<p {YELLOW}>[여기 3~5줄 직접 타이핑 — 이 현장에서 신경 쓴 점, 고객님 반응 등. 이 노란 줄은 지우고 쓰세요]</p>', E,
         '<h3><b>우리 집 욕실도 궁금하다면</b></h3>',
         P('휴대폰으로 우리 집 욕실을 <b>3D로 골라 보고 예상 견적</b>까지 바로 확인해 보세요.'),
@@ -60,7 +60,7 @@ def add_paste_kit(page, version, n_photos, video_url=None):
     how = ('<div class="how" style="background:#fff3a8;border-radius:8px;padding:12px 16px;color:#222">'
            '<b>플레이스에 사진까지 뜨게 하려면 (추천)</b><br>사진은 블로그 \'사진\' 버튼으로 직접 올려야 네이버가 우리 사진으로 인식해요. '
            '<b>📷 사진 받기</b> → <b>②-B 글만 복사</b>로 글 붙이기 → <b>[사진 07~08 한번에]</b> 자리마다 사진 버튼 → 그 번호 사진들을 Shift로 한번에 골라 올리기 → '
-           '노란 줄(사장님 한마디 직접 쓰기 · 맨 아래 장소 904BATH 첨부) 처리 후 발행.</div>')
+           '노란 줄(한팀장 한마디 직접 쓰기 · 맨 아래 장소 904BATH 첨부) 처리 후 발행.</div>')
     vid = (f' &nbsp;<a href="{video_url}" download style="background:#111;color:#fff;border-radius:6px;padding:4px 10px;'
            'text-decoration:none;font-weight:700">🎬 블로그 영상 받기</a>') if video_url else ''
     cells = ''.join(
