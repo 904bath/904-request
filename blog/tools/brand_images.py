@@ -56,6 +56,18 @@ items = [
  <span style="align-self:flex-start;background:{G};color:#111;font-weight:700;font-size:32px;padding:8px 26px;border-radius:999px">90년대생의 요즘 공사 904</span>
  <span style="font-weight:800;font-size:96px;line-height:1.15;letter-spacing:-0.05em"><span style="border-bottom:8px solid {G}">말이 통하는</span><br>젊은 시공팀</span>
 </div>'''),
+    # 모바일 커버 (PC 타이틀과 같은 검은 90.4 배경, 2026-12-13 사용자 요청)
+    ('mobile_cover_dark_1200.jpg', 1200, 1200, f'''
+<img src="{HERO}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:37% center">
+<div style="position:absolute;inset:0;background:rgba(17,17,17,.15)"></div>
+<div style="position:absolute;left:0;right:0;top:300px;display:flex;flex-direction:column;align-items:center;gap:30px;color:#fff;text-align:center">
+ <span style="font-weight:800;font-size:30px;letter-spacing:.08em">90.4 BATH</span>
+ <span style="background:{G};color:#111;font-weight:700;font-size:34px;padding:8px 28px;border-radius:999px">90년대생의 요즘 공사 904</span>
+ <span style="font-weight:800;font-size:110px;line-height:1.15;letter-spacing:-0.05em"><span style="border-bottom:8px solid {G}">말이 통하는</span><br>젊은 시공팀</span>
+ <span style="font-weight:500;font-size:34px;color:#e6e6e6">대구 욕실리모델링 · 타일 시공</span>
+</div>'''),
+    # 블로그 스킨 배경 (타이틀 바탕과 같은 어두운 타일 격자, 바둑판 반복용)
+    ('skin_bg_tile.png', 640, 320, f'''<img src="{HERO}" style="position:absolute;left:0;top:0;width:1920px;height:1080px">'''),
     # 배너 위젯 3종 (화면 가로 170, 선명하게 2배 340×240)
     ('widget_3d.png', 340, 240, f'''<div style="position:absolute;inset:0;background:#111;border-radius:20px;padding:30px;display:flex;flex-direction:column;justify-content:space-between">
  <span style="color:{G};font-weight:700;font-size:24px">우리집 욕실 사진으로</span>
