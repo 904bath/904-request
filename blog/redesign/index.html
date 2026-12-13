@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>904 블로그 개편 적용 안내</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+body{margin:0;background:#f4efe6;font-family:Pretendard,sans-serif;color:#111;letter-spacing:-0.02em;line-height:1.7}
+.w{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:34px;margin:8px 0 4px;letter-spacing:-0.05em}
+h2{font-size:21px;margin:0 0 8px}
+.chip{display:inline-block;background:#c6ff3a;font-weight:700;font-size:13px;padding:3px 12px;border-radius:999px}
+.card{background:#fff;border-radius:14px;padding:22px 24px;margin-top:16px}
+.n{display:inline-block;background:#111;color:#c6ff3a;font-weight:800;border-radius:8px;padding:1px 9px;margin-right:8px}
+.path{background:#f4efe6;border-radius:6px;padding:1px 8px;font-weight:600}
+img.pv{max-width:100%;border-radius:10px;display:block;margin:10px 0;border:1px solid #e5e5e5}
+.dl{display:inline-block;background:#111;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:8px;margin:2px 6px 2px 0}
+textarea{width:100%;box-sizing:border-box;height:64px;font-size:12px;font-family:monospace;border:1px solid #ccc;border-radius:8px;padding:8px}
+button{background:#c6ff3a;border:0;border-radius:8px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+ul{margin:6px 0;padding-left:20px}
+.tip{font-size:14px;color:#555}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+</style>
+</head>
+<body><div class="w">
+<span class="chip">2026.12.13 블로그 개편</span>
+<h1>904 블로그 개편 적용 안내</h1>
+<p class="tip">PC에서 <b>blog.naver.com/904bath</b>에 로그인한 상태로 위에서부터 순서대로 하시면 됩니다. 이미지는 각 버튼으로 받으세요. 네이버 화면의 메뉴 이름은 조금 다를 수 있어요.</p>
+
+<div class="card">
+<h2><span class="n">1</span>레이아웃을 1단으로</h2>
+<p>내 블로그 → <span class="path">관리</span> → <span class="path">꾸미기 설정</span> → <span class="path">레이아웃·위젯 설정</span>에서 <b>1단</b>(본문만, 프로필·카테고리·위젯이 맨 아래로 가는 형태)을 고르고 <b>적용</b>.</p>
+<p class="tip">참고 블로그(소공담디자인)처럼 큰 타이틀 + 사진 목록만 보이게 하는 핵심 단계예요.</p>
+</div>
+
+<div class="card">
+<h2><span class="n">2</span>타이틀 이미지 바꾸기</h2>
+<img class="pv" src="../assets/brand/title_966x500.png" alt="타이틀 이미지">
+<a class="dl" href="../assets/brand/title_966x500.png" download>타이틀 이미지 받기 (966×500)</a>
+<p><span class="path">꾸미기 설정</span> → <span class="path">세부 디자인 설정</span>(리모콘) → <span class="path">타이틀</span> → <b>디자인: 직접등록</b> → 받은 이미지 올리기 → 영역 높이 <b>500</b> → <b>블로그 제목 표시 끄기</b> → 적용.</p>
+</div>
+
+<div class="card">
+<h2><span class="n">3</span>카테고리 5개로 정리</h2>
+<p><span class="path">관리</span> → <span class="path">메뉴·글·동영상 관리</span> → <span class="path">카테고리 관리·설정</span></p>
+<ul>
+<li><b>처음 오셨나요?</b> (공지 글 1개)</li>
+<li><b>시공사례</b> — 하위: 욕실 / 베란다·현관 / 주방 / 상업공간 <span class="tip">(목록 보기: 앨범형)</span></li>
+<li><b>욕실 상식</b> (덧방 vs 철거, 방수, 견적서 보는 법 …)</li>
+<li><b>904 이야기</b></li>
+<li><b>고객 후기</b></li>
+</ul>
+<p class="tip">기존 글은 카테고리만 옮기면 되고, 글 주소는 그대로라 예전 링크도 안 깨져요.</p>
+</div>
+
+<div class="card">
+<h2><span class="n">4</span>첫 화면을 사진 목록(앨범형)으로</h2>
+<p><span class="path">관리</span> → <span class="path">메뉴·글·동영상 관리</span> → <span class="path">상단메뉴 설정</span>에서 대표메뉴를 <b>프롤로그</b>로, <span class="path">프롤로그 관리</span>에서 <b>이미지 강조</b>형 + 보여줄 카테고리 <b>시공사례</b> 선택.</p>
+<p class="tip">상단 메뉴에는 시공사례 · 욕실 상식 · 904 이야기 · 고객 후기 4개를 걸어 두세요.</p>
+</div>
+
+<div class="card">
+<h2><span class="n">5</span>배너 위젯 3개 넣기</h2>
+<div class="grid">
+<div><img class="pv" src="../assets/brand/widget_3d.png" alt="3D 견적 위젯"></div>
+<div><img class="pv" src="../assets/brand/widget_kakao.png" alt="카톡 상담 위젯"></div>
+<div><img class="pv" src="../assets/brand/widget_call.png" alt="전화 상담 위젯"></div>
+</div>
+<p><span class="path">꾸미기 설정</span> → <span class="path">레이아웃·위젯 설정</span> → <span class="path">+ 위젯직접등록</span> → 위젯명 입력 → 아래 코드를 <b>복사해서 붙여넣기</b> → 다음 → 등록. 3개 반복.</p>
+<p><b>3D 견적</b></p>
+<textarea id="w1" readonly>&lt;a href="https://904bath.github.io/904-request/customer/?from=blog_widget" target="_blank"&gt;&lt;img src="https://904bath.github.io/904-request/blog/assets/brand/widget_3d.png" width="170" alt="3D 무료 견적받기"&gt;&lt;/a&gt;</textarea>
+<button onclick="cp('w1')">복사</button>
+<p><b>카톡 상담</b></p>
+<textarea id="w2" readonly>&lt;a href="http://pf.kakao.com/_xlxeVxmX/chat" target="_blank"&gt;&lt;img src="https://904bath.github.io/904-request/blog/assets/brand/widget_kakao.png" width="170" alt="카톡 상담"&gt;&lt;/a&gt;</textarea>
+<button onclick="cp('w2')">복사</button>
+<p><b>전화 상담</b></p>
+<textarea id="w3" readonly>&lt;a href="tel:050714209904"&gt;&lt;img src="https://904bath.github.io/904-request/blog/assets/brand/widget_call.png" width="170" alt="전화 상담 0507-1420-9904"&gt;&lt;/a&gt;</textarea>
+<button onclick="cp('w3')">복사</button>
+<p class="tip">예전 widget.png(010 번호) 위젯이 있으면 지우세요.</p>
+</div>
+
+<div class="card">
+<h2><span class="n">6</span>블로그 정보·프로필</h2>
+<p><span class="path">관리</span> → <span class="path">기본 설정</span> → <span class="path">블로그 정보</span></p>
+<ul>
+<li>블로그명: <b>904BATH 대구 욕실리모델링</b></li>
+<li>소개글: <b>90년대생 대표 셋이 직접 시공하는 욕실·타일 팀. 상담·견적·현장 방문 무료, 2차 견적 후 추가금 없음. 0507-1420-9904</b></li>
+<li>프로필 이미지: 지금은 로고, <b>팀 얼굴 사진 찍으면 교체</b></li>
+</ul>
+</div>
+
+<div class="card">
+<h2><span class="n">7</span>모바일 커버 (휴대폰)</h2>
+<img class="pv" src="../assets/brand/mobile_cover_1200.jpg" alt="모바일 커버" style="max-width:320px">
+<a class="dl" href="../assets/brand/mobile_cover_1200.jpg" download>모바일 커버 받기</a>
+<p>휴대폰 <b>네이버 블로그 앱</b> → 내 블로그 → <span class="path">홈편집</span> → 커버 이미지 변경 → 받은 사진 선택 → 커버 스타일은 사진이 크게 나오는 것으로.</p>
+<p class="tip">앱에서 위아래가 조금 잘려도 글씨는 남도록 만들었어요.</p>
+</div>
+
+<div class="card">
+<h2><span class="n">8</span>"처음 오셨나요?" 공지 글</h2>
+<p>저한테 <b>"처음 오셨나요 공지글 만들어줘"</b>라고 하시면 붙여넣기 페이지로 만들어 드려요. 발행한 뒤 글 오른쪽 위 <span class="path">⋯</span> → <b>공지사항으로 등록</b>.</p>
+</div>
+
+<div class="card">
+<h2><span class="n">9</span>앞으로 올리는 글 (자동 적용)</h2>
+<img class="pv" src="../assets/brand/banner_footer.png" alt="꼬리말 배너" style="max-width:450px">
+<ul>
+<li>제목: <b>대구 욕실리모델링 | 단지명 욕실 N칸 (타일 규격)</b></li>
+<li>맨 위 인용구 <i>after .. 현장명</i> → 검은 머리줄 <b>공사내용</b> 표(구역별 자재·방수·공사 기간·금액대·정찰제 아님) → 대표 사진 → 장소</li>
+<li>01~08 번호 소제목 → Q&amp;A → 한팀장 한마디 → <b>꼬리말 배너</b>(위 이미지, 3D 견적 링크) + 3D·카톡·전화 배너</li>
+<li>대표이미지: 사진 꽉 차게 + 아래 작게 "after .. 현장명", 문틀 안 보이는 확대 컷</li>
+</ul>
+<p class="tip">새 시공기 붙여넣기 페이지에 이 구성이 자동으로 들어가요. 꼬리말 배너는 붙여넣기 페이지 아래 "배너 이미지"에서 받아 올리고 링크를 거시면 됩니다.</p>
+</div>
+
+<div class="card">
+<h2><span class="n">10</span>예전 글 정리 (천천히)</h2>
+<p>최근 글부터 제목을 위 형식으로 바꾸고, 대표이미지를 완성 확대 컷으로 바꿔 주세요. 목록이 사진 갤러리처럼 깔끔해집니다.</p>
+</div>
+</div>
+<script>
+function cp(id){var t=document.getElementById(id);t.select();navigator.clipboard.writeText(t.value).then(function(){alert('복사했어요');},function(){document.execCommand('copy');});}
+</script>
+</body>
+</html>

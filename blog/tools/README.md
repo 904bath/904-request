@@ -13,3 +13,9 @@
 ## 블로그 공통 꼬리말 (2026-12-04 확정) — blog_footer.py
 모든 시공기 본문 맨 아래: 사장님 한마디(노란 칸) → 3D 견적요청서 링크(?from=blog)·진행 방식·서비스 키워드·연락처 → 장소 첨부(노란 칸, 904BATH).
 붙여넣기 페이지에는 add_paste_kit()으로 사진 zip 받기 · 글만 복사(사진 자리 표시) · 휴대폰 번호별 사진 그리드를 넣는다. 사진은 블로그에 직접 업로드해야 플레이스에 잡힌다.
+
+## 블로그 개편 (2026-12-13 확정) — blog_style.py · brand_images.py
+참고: 소공담디자인 블로그 구조 + 904 색(블랙 #111 · 레이저 초록 #C6FF3A · 베이지 #F4EFE6, 프리텐다드).
+- 블로그 꾸미기: 1단 레이아웃, 타이틀 assets/brand/title_966x500.png, 프롤로그 이미지 강조(시공사례), 카테고리 5개(처음 오셨나요? / 시공사례 / 욕실 상식 / 904 이야기 / 고객 후기), 위젯 widget_3d·kakao·call, 모바일 커버 mobile_cover_1200.jpg. 적용 안내 페이지: blog/redesign/
+- 모든 시공기: 제목 "지역 욕실리모델링 | 단지명 욕실 N칸 (타일 규격)" → open_quote(현장명) → work_box(공사 기간, 구역별 자재·공정, 금액대) → 대표 사진 → 장소 → num_title('01'..'08') 본문(상주 로직) → Q&A → footer_parts()(꼬리말 배너 brand/banner_footer.png 포함)
+- 이미지 다시 만들기: python3 blog/tools/brand_images.py <about-hero.jpg·sangju-29.jpg 있는 폴더>

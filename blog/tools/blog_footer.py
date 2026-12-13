@@ -1,4 +1,4 @@
-"""904BATH 블로그 시공기 공통 꼬리말 + 붙여넣기 페이지 도구 (2026-12-04 확정)
+"""904BATH 블로그 시공기 공통 꼬리말 + 붙여넣기 페이지 도구 (2026-12-04 확정, 2026-12-13 개편 꼬리말 배너 추가 — blog_style.py와 같이 씀)
 
 모든 블로그 글 맨 아래 순서:
   1) 한팀장 한마디 (노란 칸, 한팀장이 직접 3~5줄 타이핑)
@@ -32,6 +32,7 @@ def footer_parts(P, E):
     return [
         '<h3><b>한팀장 한마디</b></h3>',
         f'<p {YELLOW}>[여기 3~5줄 직접 타이핑 — 이 현장에서 신경 쓴 점, 고객님 반응 등. 이 노란 줄은 지우고 쓰세요]</p>', E,
+        banner('brand/banner_footer.png', REQUEST_URL, '상담은 편하게, 시공은 확실하게 — 우리 집 욕실 3D 견적'),  # 2026-12-13 개편 꼬리말 배너
         '<h3><b>우리 집 욕실도 궁금하다면</b></h3>',
         P('휴대폰으로 우리 집 욕실을 <b>3D로 골라 보고 예상 견적</b>까지 바로 확인해 보세요.'),
         banner('banner_3d.png', REQUEST_URL, '우리 집 욕실 3D 견적'),
@@ -71,7 +72,7 @@ def add_paste_kit(page, version, n_photos, video_url=None):
     grid = ('<div class="how" id="photos"><b>📱 휴대폰이면: 사진을 꾹 눌러 하나씩 저장 (번호 = 본문 [사진 NN] 자리)</b>'
             + vid + '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px">' + cells + '</div></div>')
     bn = ''.join(f'<div style="margin-top:8px"><img src="{BANNER}{f}" style="width:100%;max-width:450px;display:block;border-radius:8px"><span style="font-size:13px">링크: {u}</span></div>'
-                 for f, u in [('banner_3d.png', REQUEST_URL), ('banner_kakao.png', KAKAO_URL), ('banner_call.png', 'tel:' + PHONE.replace('-', ''))])
+                 for f, u in [('brand/banner_footer.png', REQUEST_URL), ('banner_3d.png', REQUEST_URL), ('banner_kakao.png', KAKAO_URL), ('banner_call.png', 'tel:' + PHONE.replace('-', ''))])
     grid += ('<div class="how" id="banners"><b>🔗 배너 이미지 (꾹 눌러 저장 → 블로그에 올린 뒤 이미지 선택 → 링크 버튼에 아래 주소)</b>' + bn + '</div>')
     page = page.replace('<div class="how">', how + '<div class="how">', 1)
     page = page.replace('<div class="paper">', grid + '<div class="paper">', 1)
