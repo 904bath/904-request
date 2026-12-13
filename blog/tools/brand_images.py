@@ -44,9 +44,10 @@ items = [
  <span style="font-weight:800;font-size:60px;line-height:1.15;letter-spacing:-0.05em"><span style="border-bottom:5px solid {G}">말이 통하는</span> 젊은 시공팀</span>
  <span style="font-weight:500;font-size:17px;color:#eee">대구 욕실리모델링 · 베란다 · 현관 · 주방 타일</span>
 </div>
-<div style="position:absolute;left:0;right:0;bottom:40px;display:flex;justify-content:center;gap:10px">
- {pill('3D로 무료 견적받기', G, '#111')}{pill('카톡 상담', '#fff', '#111')}{pill('방문 상담 예약', '#111', '#fff', 'border:1.5px solid #fff;padding:11px 22px')}
+<div style="position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:center;align-items:center;gap:14px;color:#fff;font-weight:700;font-size:17px">
+ <span>상담 · 견적 · 현장 방문 무료</span><span style="width:1px;height:16px;background:#888"></span><span>대표 직접 방문</span><span style="width:1px;height:16px;background:#888"></span><span style="color:{G}">☎ 0507-1420-9904</span>
 </div>'''),
+    # (예전 버튼 모양 타이틀은 클릭이 안 돼서 2026-12-13 위처럼 글자로 바꿈)
     # 모바일 커버 (정사각형, 아래쪽에 글씨 — 앱에서 위아래가 잘려도 안전)
     ('mobile_cover_1200.jpg', 1200, 1200, f'''
 <img src="{SJ}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%">
