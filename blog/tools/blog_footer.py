@@ -2,7 +2,7 @@
 
 모든 블로그 글 맨 아래 순서:
   1) 한팀장 한마디 (노란 칸, 한팀장이 직접 3~5줄 타이핑)
-  2) 공통 꼬리말 (3D 견적요청서 링크 ?from=blog, 진행 방식, 서비스 키워드, 연락처)
+  2) 공통 꼬리말 (홈페이지 904bath.com 링크 ?from=blog — 2026-12-19부터, 예전엔 3D 견적요청서, 진행 방식, 서비스 키워드, 연락처)
   3) 장소 첨부 자리 (노란 칸, 블로그 '장소' 버튼으로 904BATH) — 이게 있어야 플레이스 '블로그 리뷰'에 뜸
 
 사진은 복사 붙여넣기(외부 주소)로 넣으면 플레이스 사진으로 잘 안 잡히므로,
@@ -14,7 +14,8 @@
     page = add_paste_kit(page, version, n_photos, video_url=None)
 """
 
-REQUEST_URL = "https://904bath.github.io/904-request/customer/?from=blog"
+REQUEST_URL = "https://904bath.github.io/904-request/customer/?from=blog"  # (예전 글용) 3D 견적요청서
+HOME_URL = "https://904bath.com/?from=blog"  # 2026-12-19부터 꼬리말은 3D 견적 대신 홈페이지로
 PLACE_URL = "https://map.naver.com/p/entry/place/2018592692"
 KAKAO_URL = "http://pf.kakao.com/_xlxeVxmX/chat"
 PHONE = "0507-1420-9904"  # 네이버 스마트콜 번호 (2026-12-11부터 홍보물 대표번호)
@@ -32,11 +33,11 @@ def footer_parts(P, E):
     return [
         '<h3><b>한팀장 한마디</b></h3>',
         f'<p {YELLOW}>[여기 3~5줄 직접 타이핑 — 이 현장에서 신경 쓴 점, 고객님 반응 등. 이 노란 줄은 지우고 쓰세요]</p>', E,
-        banner('brand/banner_footer.png', REQUEST_URL, '상담은 편하게, 시공은 확실하게 — 우리 집 욕실 3D 견적'),  # 2026-12-13 개편 꼬리말 배너
-        '<h3><b>우리 집 욕실도 궁금하다면</b></h3>',
-        P('휴대폰으로 우리 집 욕실을 <b>3D로 골라 보고 예상 견적</b>까지 바로 확인해 보세요.'),
-        banner('banner_3d.png', REQUEST_URL, '우리 집 욕실 3D 견적'),
-        P(f'👉 <a href="{REQUEST_URL}">{REQUEST_URL}</a>'),
+        banner('brand/banner_footer_home.png', HOME_URL, '상담은 편하게, 시공은 확실하게 — 904BATH 홈페이지'),  # 2026-12-19 홈페이지 배너
+        '<h3><b>904BATH가 궁금하다면</b></h3>',
+        P('추가금 없는 견적, 대표 직접 시공, 진행상황 공유, 남은 타일 보관까지<br><b>고객 안심 서비스</b>를 홈페이지에 한눈에 정리해 뒀어요.'),
+        banner('banner_home.png', HOME_URL, '904BATH 홈페이지'),
+        P(f'👉 <a href="{HOME_URL}">904bath.com</a>'),
         P('요청 주시면 <b>1시간 안에</b> 연락드리고, 1차 견적 → 현장 미팅 → 2차 견적, 특별한 변수가 없으면 2차 견적 그대로 시공합니다.'),
         P('타일은 대구 중구 제휴 타일 매장 <b>폴세라믹</b>에서 실물로 보고 고르실 수 있어요. 혼자 가셔도 되고, 원하시면 같이 가서 골라 드려요. 904 고객은 가격 혜택도 있어요.'), E,
         P('<b>90.4 BATH INTERIOR DESIGN</b> — 욕실 · 현관 · 베란다 · 주방 타일'),  # 검색 키워드는 본문 첫 문장에 (여기 넣으면 네이버 검색 설명에 연락처 줄이 뜸)
@@ -72,7 +73,7 @@ def add_paste_kit(page, version, n_photos, video_url=None):
     grid = ('<div class="how" id="photos"><b>📱 휴대폰이면: 사진을 꾹 눌러 하나씩 저장 (번호 = 본문 [사진 NN] 자리)</b>'
             + vid + '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px">' + cells + '</div></div>')
     bn = ''.join(f'<div style="margin-top:8px"><img src="{BANNER}{f}" style="width:100%;max-width:450px;display:block;border-radius:8px"><span style="font-size:13px">링크: {u}</span></div>'
-                 for f, u in [('brand/banner_footer.png', REQUEST_URL), ('banner_3d.png', REQUEST_URL), ('banner_kakao.png', KAKAO_URL), ('banner_call.png', 'tel:' + PHONE.replace('-', ''))])
+                 for f, u in [('brand/banner_footer_home.png', HOME_URL), ('banner_home.png', HOME_URL), ('banner_kakao.png', KAKAO_URL), ('banner_call.png', 'tel:' + PHONE.replace('-', ''))])
     grid += ('<div class="how" id="banners"><b>🔗 배너 이미지 (꾹 눌러 저장 → 블로그에 올린 뒤 이미지 선택 → 링크 버튼에 아래 주소)</b>' + bn + '</div>')
     page = page.replace('<div class="how">', how + '<div class="how">', 1)
     page = page.replace('<div class="paper">', grid + '<div class="paper">', 1)

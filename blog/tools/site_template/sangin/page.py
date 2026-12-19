@@ -3,17 +3,17 @@ sys.path.insert(0, '/home/claude/sangin')
 from lib import V
 MR = '/home/claude/904-media/'
 LINKS = '''📝 시공 과정 블로그 https://blog.naver.com/904bath
-🛁 우리 집 욕실 3D 견적요청서 (1분) https://904bath.github.io/904-request/customer/?from=insta
+🏠 904BATH 홈페이지 https://904bath.com/?from=insta
 📍 네이버 플레이스 904BATH https://map.naver.com/p/entry/place/2018592692
 
 💬 카카오톡 상담 http://pf.kakao.com/_xlxeVxmX/chat
 📞 0507-1420-9904 · DM 환영'''
-CLIPLINKS = '''3D 견적요청서 https://904bath.github.io/904-request/customer/?from=clip
+CLIPLINKS = '''904BATH 홈페이지 https://904bath.com/?from=clip
 시공 과정 블로그 https://blog.naver.com/904bath
 네이버 플레이스 https://map.naver.com/p/entry/place/2018592692
 카카오톡 상담 http://pf.kakao.com/_xlxeVxmX/chat
 문의 0507-1420-9904'''
-PLACELINKS = '''👉 3D 견적요청서 https://904bath.github.io/904-request/customer/?from=place
+PLACELINKS = '''👉 904BATH 홈페이지 https://904bath.com/?from=place
 📝 시공 과정 블로그 https://blog.naver.com/904bath
 💬 카카오톡 상담 http://pf.kakao.com/_xlxeVxmX/chat
 📞 0507-1420-9904'''
