@@ -16,7 +16,7 @@ else:
         IM.ba(F+'b_out.jpg',F+'a_out_shower.jpg',2,N,'외욕실','center 50%','center 40%')]
     L=[('float_out','process ..','거울장 자리, 타일을 공중에','center 40%'),('float_out3','process ..','받침 빼고 한 줄로'),('floor_out2','process ..','욕조 조적 · 치마 한 장'),
        ('out_day_c','process ..','낮 — 줄눈 비어 있을 때'),('out_night_c','process ..','밤 — 케라폭시까지 끝'),
-       ('out_cov2','after ..','외욕실','center 50%'),('p_entry','process ..','현관 바탕부터 다시'),('a_util','after ..','세탁실 바닥'),
+       ('out_cov2','after ..','외욕실','center 50%'),('p_util','process ..','세탁실 바닥 작업'),('a_util','after ..','세탁실 바닥'),
        ('a_bal','after ..','안방 발코니'),('out_hero','after ..','거울장 · 간접조명'),('p_kit','process ..','주방 미드웨이'),('a_kit','after ..','주방 벽','center 45%')]
 for i,t in enumerate(L,3): sl.append(IM.photo(F+t[0]+'.jpg',i,N,t[1],t[2],*(t[3:] or ['center'])))
 sl.append('END')

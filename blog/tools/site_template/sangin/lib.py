@@ -8,7 +8,7 @@ R = '/home/claude/904-request/'
 MR = '/home/claude/904-media/'
 W = '/home/claude/sangin/w/'
 VID = '/home/claude/sangin/vids/'
-V = '12191300'
+V = '12191530'
 
 E = '<p><br></p>'
 P = lambda t: f'<p>{t}</p>'
