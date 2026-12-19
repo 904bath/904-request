@@ -7,9 +7,9 @@ N=15
 if SL=='sangin-1':
     sl=[IM.cover(F+'a_in_shower.jpg','상인자이 내욕실','거울장 자리, 타일을 공중에','center 40%'),
         IM.ba(F+'b_in.jpg',F+'a_in_shower2.jpg',2,N,'내욕실','center 50%','center 35%')]
-    L=[('wp_in1','process ..','액방 → 도막 1차 → 도막 2차'),('laser_in','process ..','레이저로 첫 줄부터'),('tile_in2','process ..','파티션 · 니치 자리'),
-       ('float_in','process ..','받칠 데 없는 타일, 띄워서 고정'),('niche_in','process ..','창 막은 자리에 니치'),('floor_in','process ..','바닥 600각 · 트렌치 유가'),
-       ('in_night_c','process ..','케라폭시는 다 끝난 밤에'),('in_hero','after ..','파티션 · 니치 · 거울장','center 40%'),('a_in_niche','after ..','졸리컷 니치'),('in_hero2','after ..','니치 · 거울장'),
+    L=[('wp_in1','process ..','액방 → 도막 1차 → 도막 2차'),('laser_in','process ..','레이저로 첫 줄부터'),('tile_in2','process ..','파티션 · 샴푸선반 자리'),
+       ('float_in','process ..','받칠 데 없는 타일, 띄워서 고정'),('niche_in','process ..','창 막은 자리에 샴푸선반'),('floor_in','process ..','바닥 600각 · 트렌치 유가'),
+       ('in_night_c','process ..','케라폭시는 다 끝난 밤에'),('in_hero','after ..','파티션 · 샴푸선반 · 거울장','center 40%'),('a_in_niche','after ..','졸리컷 샴푸선반'),('in_hero2','after ..','샴푸선반 · 거울장'),
        ('a_in_shower2','after ..','샤워 공간','center 40%'),('in_light_c','after ..','거울장 아래 간접조명')]
 else:
     sl=[IM.cover(F+'out_cov2.jpg','상인자이 외욕실','케라폭시는 다 끝난 밤에','center 50%'),

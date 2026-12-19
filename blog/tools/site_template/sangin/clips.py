@@ -9,7 +9,7 @@ vd=lambda f,d,l='',sp=1,ss=0:{'t':'video','src':f+'.mp4','d':d,'label':l,'speed'
 logo={'t':'logo','d':1.0,'logo':'file://'+R+'blog/assets/90.4BATH_로고_투명_검정선(밝은배경용).png'}
 C={'float':[ph('float_out',2.6,lab('process ..','받칠 데 없는 타일, 띄워서 고정')),ph('float_out2',1.8,'process ..'),ph('float_in',2.0,lab('process ..','내욕실도 똑같이')),ph('float_out3',2.0,lab('process ..','받침 빼면')),
             vd('out_float',3.9,lab('after ..','거울장 위 라인 한 줄로')),vd('in_cab',3.0),logo],
-   'jolly':[vd('in_niche',6.0,lab('detail ..','니치 모서리, 졸리컷'),1,1),vd('in_corner',5.5,lab('detail ..','실리콘 최소화 모서리'),1),vd('out_corner',4.2,lab('detail ..','젠다이 모서리'),1,0),ph('a_in_niche',2.0),logo],
+   'jolly':[vd('in_niche',6.0,lab('detail ..','샴푸선반 모서리, 졸리컷'),1,1),vd('in_corner',5.5,lab('detail ..','실리콘 최소화 모서리'),1),vd('out_corner',4.2,lab('detail ..','젠다이 모서리'),1,0),ph('a_in_niche',2.0),logo],
    'night':[ph('out_day_c',2.4,lab('12.17 낮','줄눈 비어 있을 때')),ph('sani_in',2.0,lab('process ..','다른 공정이 계속 이어지는 중')),ph('out_night_c',2.6,lab('같은 날 밤','다 끝난 뒤 케라폭시')),
             ph('in_night_c',2.4,lab('process ..','아무도 안 다닐 때 양생')),ph('out_hero',2.0),ph('in_hero',2.0),logo]}
 for k in sys.argv[1:]:

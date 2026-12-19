@@ -13,9 +13,9 @@ if SL=='sangin-1':
       ph('b_in',1.3,'before ..'),ph('wp_in1',1.3,'before ..'),ph('wp_in2',1.2,'before ..'),
       ph('laser_in',1.6,lab('process ..','레이저로 첫 줄부터')),ph('tile_in1',1.5,'process ..'),ph('tile_in2',1.5,'process ..'),
       ph('float_in',2.4,lab('process ..','받칠 데 없는 타일, 띄워서 고정')),vd('in_cab',3.0,lab('process ..','거울장 위 라인 한 줄로'),1),
-      ph('niche_in',1.8,lab('process ..','창 막은 자리에 니치')),ph('floor_in',1.6,'process ..'),ph('sill_in',1.4,'process ..'),ph('sani_in',1.6,'process ..'),
+      ph('niche_in',1.8,lab('process ..','창 막은 자리에 샴푸선반')),ph('floor_in',1.6,'process ..'),ph('sill_in',1.4,'process ..'),ph('sani_in',1.6,'process ..'),
       ph('in_night_c',2.2,lab('process ..','케라폭시는 다 끝난 밤에')),
-      ph('a_in_shower2',2.6,lab('after ..','600각 · 파티션 · 니치 · 공중 타일')),vd('in_shower',5.0,'',1,0),ph('a_in_niche',2.0),vd('in_niche',6.0,lab('','니치 모서리 졸리컷'),1,1),
+      ph('a_in_shower2',2.6,lab('after ..','600각 · 파티션 · 샴푸선반 · 공중 타일')),vd('in_shower',5.0,'',1,0),ph('a_in_niche',2.0),vd('in_niche',6.0,lab('','샴푸선반 모서리 졸리컷'),1,1),
       ph('in_hero',2.0),vd('in_corner',5.0,lab('','실리콘 최소화 · 졸리컷 모서리'),1),ph('in_hero2',2.0),vd('in_nicheA',4.0,'',1,0),ph('in_light_c',2.2),logo]
     out='reel.mp4'
 else:
