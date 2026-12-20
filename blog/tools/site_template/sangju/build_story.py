@@ -10,7 +10,7 @@ from blog_style import num_title as N
 from blog_footer import add_paste_kit
 from PIL import Image
 
-V = '12210000'
+V = '12210810'
 RB = '/home/claude/904-request/blog/'
 H = '/home/claude/home/img/'
 md = html.unescape(open(sys.argv[1]).read()).replace('\\]', ']').replace('\\[', '[')
