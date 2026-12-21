@@ -10,13 +10,13 @@ from blog_style import num_title as N
 from blog_footer import add_paste_kit
 from PIL import Image
 
-V = '12210810'
+V = '12211210'
 RB = '/home/claude/904-request/blog/'
 H = '/home/claude/home/img/'
 md = html.unescape(open(sys.argv[1]).read()).replace('\\]', ']').replace('\\[', '[')
 
 TOP = {1: 'team-03.jpg', 2: 'dongil-04.jpg', 3: 'dongil-07.jpg', 4: 'chilgok-11.jpg', 5: 'sangju-07.jpg', 6: 'team-01.jpg'}
-PHOTO = {(1, '팀장 3인'): 'team-card-02.jpg', (2, '현장 작업'): 'chilgok-12.jpg', (3, '철거 후 벽 상태'): 'sangju-03.jpg',
+PHOTO = {(1, '팀장 3인'): 'team-02.jpg', (2, '현장 작업'): 'chilgok-12.jpg', (3, '철거 후 벽 상태'): 'sangju-03.jpg',
          (3, '방수 공정'): 'dongil-01.jpg', (4, '팀장 3인 작업'): 'team-02.jpg', (4, '3D 견적 화면'): 'q3d-phone.jpg',
          (5, '현장 작업'): 'dongil-13.jpg', (5, '팀장 3인 / 연장'): 'team-tools.jpg', (6, '팀장 3인'): 'team-card-01.jpg'}
 TAGS = '#904이야기 #대구욕실리모델링 #욕실리모델링 #대구타일시공 #욕실시공팀 #90년대생 #904BATH'
