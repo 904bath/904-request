@@ -595,7 +595,7 @@ body.s8start .dots9,body.s8start .more9,body.s8start .tip9,body.s8sheet .tip9,bo
  body{--vh8:30svh}body.s8in{--vh8:42svh}body.s8in .nav9{display:none}body.s8in .stage{top:0}body.s8in .sp8{top:var(--vh8)}.stage .view:not(.full){height:var(--vh8)!important}
  body.s8sheet .stage .view:not(.full){display:none}body.s8sheet{--vh8:0px}
  .nw h1{font-size:22px;margin:6px 0 3px}.nw .ld{font-size:14px;margin:0 0 9px}.nw h3.h8{margin:14px 0 8px;font-size:15px}
- .pb8{gap:8px}.pb8 img{display:none}.pb8 span{padding:13px 14px}.pb8 b{font-size:18px}.pb8 small{font-size:12.5px}.pb8 i{top:50%;margin-top:-15px;right:12px;width:30px;height:30px;font-size:17px;background:var(--bg)}
+ .pb8{gap:8px}.pb8 img,.pb8 .ni{display:none!important}.pb8 span{padding:13px 14px}.pb8 b{font-size:18px}.pb8 small{font-size:12.5px}.pb8 i{top:50%;margin-top:-15px;right:12px;width:30px;height:30px;font-size:17px;background:var(--bg)}
  .oz8 .opts{gap:6px}.oz8 .opt{min-height:44px;padding:8px 13px;font-size:14px}
  .wk8{gap:7px}.wk8 button{padding:8px 14px;min-height:58px;border-radius:16px}.wk8 b{font-size:16.5px}.wk8 small{font-size:12.5px}.wk8 em{font-size:14px}.wk8 em i{font-size:12px}
  .sc8 .lay9 .opt{font-size:12.5px;padding:8px 3px}.sc8 .lay9 svg{height:44px}.sc8 .dr9{gap:7px}.sc8 .dr9>span{font-size:13px;letter-spacing:-.04em}.sc8 .lb9{gap:6px}.sc8 .lb9 button{font-size:13px;letter-spacing:-.04em}
@@ -692,11 +692,11 @@ body.s8start .dots9,body.s8start .more9,body.s8start .tip9,body.s8sheet .tip9,bo
     </div>
   </div>
 </div>
-<footer><b>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越</b><br>구공사(90.4BATH) · 공동사업자 · 대구<br><span id="ver">버전 12230140</span></footer>
+<footer><b>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越</b><br>구공사(90.4BATH) · 공동사업자 · 대구<br><span id="ver">버전 12230150</span></footer>
 
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12230140";
+(function(){ var VER = "12230150";
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -6741,7 +6741,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
   const pic = (v, alt = "") => { const s = v?.img || PIC[v?.x?.preset]; return s ? `<img src="${s}" alt="${esc(alt)}">` : `<span class="ni"></span>`; };
   const TABS = ["타일","젠다이·파티션","도기·그 밖"]; let anim = "", seen = "";
   const draws = {
-    start(){ return `<h1>우리 집 욕실,<br>3D로 먼저 만들어 보세요</h1><p class="ld">할 곳을 모두 눌러 주세요. 나중에 더하거나 뺄 수 있어요.</p><div class="pb8">${BR.map((z, i) => { const on = F.pk.includes(z); return `<button type="button" data-n8="pk:${z}" aria-pressed="${on}">${C[z] ? pic(cur(z)) : `<img src="style${i + 1}.jpg" alt="">`}<span><b>${z}</b><small>${z === "외욕실" ? "거실 쪽 공용 욕실" : "안방 욕실"}</small></span><i>${on ? "✓" : "+"}</i></button>`; }).join("")}</div><div class="oz8"><h3 class="h8">다른 곳 타일도 하세요?<small>시공비만 · 타일값 별도</small></h3><div class="opts">${ZONES.filter(z => !isBath(z)).map(z => `<button type="button" class="opt add" data-n8="pk:${z}" aria-pressed="${F.pk.includes(z)}">${z}</button>`).join("")}</div></div>`; },
+    start(){ return `<h1>우리 집 욕실,<br>3D로 먼저 만들어 보세요</h1><p class="ld">할 곳을 모두 눌러 주세요. 나중에 더하거나 뺄 수 있어요.</p><div class="pb8">${BR.map((z, i) => { const on = F.pk.includes(z); return `<button type="button" data-n8="pk:${z}" aria-pressed="${on}"><img src="${cur(z)?.img || PIC[cur(z)?.x.preset] || PIC[cur(z)?.from] || `style${i + 1}.jpg`}" alt=""><span><b>${z}</b><small>${z === "외욕실" ? "거실 쪽 공용 욕실" : "안방 욕실"}</small></span><i>${on ? "✓" : "+"}</i></button>`; }).join("")}</div><div class="oz8"><h3 class="h8">다른 곳 타일도 하세요?<small>시공비만 · 타일값 별도</small></h3><div class="opts">${ZONES.filter(z => !isBath(z)).map(z => `<button type="button" class="opt add" data-n8="pk:${z}" aria-pressed="${F.pk.includes(z)}">${z}</button>`).join("")}</div></div>`; },
     home(r){ const x = S.spec[r], part = isPart(r), H = specHTML(), W = ["덧방","철거 후 시공",""].map(w => swap(() => { const y = S.spec[r]; y.work = w; if (w === "철거 후 시공" && !(y.demo || []).length) y.demo = [DM_ALL]; return calc(r); })), gap = W[1].lo - W[0].lo;
       const wb = (w, t, s, em) => `<button type="button" data-k="work" data-v="${w}" aria-pressed="${(x.work || "") === w}"><b>${t}</b><small>${s}</small><em>${em}</em></button>`, i = F.want.indexOf(r);
       return `<h1>${r}, 지금 어떤가요?</h1><p class="ld">${F.want.length > 1 && !F.back ? `욕실 두 칸 중 ${i + 1}번째예요. ` : ""}정확한 건 현장에서 봐요.</p>
@@ -6763,15 +6763,15 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
   function paint(){ const r = F.room, st = F.step, ST = F.only ? ["start","sheet"] : ["start","home","style","edit","sheet"], ph = innerWidth < 1000, NM = {start:"할 곳", home:ph ? "욕실" : "우리 집 욕실", style:"스타일", edit:"바꾸기", sheet:ph ? "견적서" : "우리 집 견적서"}, at = ST.indexOf(st === "cmp" ? "sheet" : st), pt = done.includes(r) && isPart(r);
     step9 = st; for (const c of ["start","home","style","edit","cmp","sheet"]) document.body.classList.toggle("s8" + c, st === c); document.body.classList.toggle("s8in", st !== "start"); document.body.classList.toggle("nobath9", F.only);
     SP.innerHTML = ST.map((k, i) => `<button type="button" data-n8="go:${k}" class="${i === at ? "on" : i < at ? "dn" : ""}" ${i === at ? 'aria-current="step"' : ""} ${k !== "start" && !done.length && !F.only || pt && (k === "style" || k === "edit") ? "disabled" : ""}>${NM[k]}</button>`).join("");
-    tag.textContent = F.only ? "" : st === "start" && !done.includes(S.active) ? "예: 기본형" : S.active + (st === "cmp" ? ` · 후보 ${sel[r] + 1}` : ""); FM.hidden = st !== "sheet";
+    tag.textContent = F.only ? "" : st === "start" && !cur(S.active) ? "예: 기본형" : S.active + (st === "cmp" ? ` · 후보 ${sel[r] + 1}` : ""); FM.hidden = st !== "sheet";
     const key = st + r + F.tab + (sel[r] || 0), keep = key === seen, sl = keep ? [".st8",".tf9"].map(c => BD.querySelector(c)?.scrollLeft || 0) : null, op = keep ? [...BD.querySelectorAll("details")].map(d => d.open) : [];
     BD.innerHTML = draws[st](r); anim = ""; [".st8",".tf9"].forEach((c, i) => { const n = BD.querySelector(c); if (!n) return; if (keep) n.scrollLeft = sl[i]; else { const on = n.querySelector("[aria-pressed=true]"); if (on) n.scrollLeft = on.offsetLeft - n.offsetLeft - (i ? 60 : 14); } }); BD.querySelectorAll("details").forEach((d, i) => { if (op[i]) d.open = true; }); seen = key;
     if (!tapOK() && tapKey){ tapKey = ""; drawTap(); } drawDots(); drawTap(); bar(); keepAll(); }
   let was9 = null, dT = 0;
-  function bar(){ const el = $("#estBox"); el.hidden = false; if (!PRICE){ el.innerHTML = ""; return; } const st = F.step === "start", B = BR.filter(z => F.pk.includes(z)), Z = F.pk.filter(z => !isBath(z)), none = st && !F.pk.length, h = none ? house(["외욕실"], []) : st ? house(B, order(Z)) : house(), many = h.R.length + h.zs.length > 1, r = F.room, i = F.want.indexOf(r), nr = F.want.slice(i + 1).find(z => !done.includes(z)), part = !st && !F.only && isPart(r);
+  function bar(){ const el = $("#estBox"); el.hidden = false; if (!PRICE){ el.innerHTML = ""; return; } const st = F.step === "start", B = BR.filter(z => F.pk.includes(z)), Z = F.pk.filter(z => !isBath(z)), none = st && !F.pk.length, seen8 = isBath(F.room) && cur(F.room), h = none ? house([seen8 ? F.room : "외욕실"], []) : st ? house(B, order(Z)) : house(), many = h.R.length + h.zs.length > 1, r = F.room, i = F.want.indexOf(r), nr = F.want.slice(i + 1).find(z => !done.includes(z)), part = !st && !F.only && isPart(r);
     const nx = st ? "다음" : F.step === "sheet" ? "견적 요청하기" : F.step === "cmp" ? "이걸로 할게요" : F.back === "cmp" ? "비교하기" : F.back ? "견적서로" : F.step === "home" && !part ? "스타일 고르기" : nr ? (innerWidth < 1000 ? `${nr}로` : `${nr} 하러 가기`) : "견적서 보기";
     const k = [st, h.R.map(v => v.r), h.zs.length, F.step === "cmp"].join(), d = was9 && was9.k === k ? h.lo - was9.lo : 0; was9 = {k, lo:h.lo};
-    const L = st ? (none ? "욕실 한 칸, 기본형 시공비" : `고른 곳 시공비${B.some(z => !C[z]) ? " · 욕실은 기본형 기준" : ""}`) : many ? "우리 집 합계 시공비" : `${h.R[0]?.r || h.zs[0]?.[0] || "예상"} 시공비`, n = h.lo - h.mat;
+    const L = st ? (none ? (seen8 ? `지금 보이는 ${F.room} 시공비` : "욕실 한 칸, 기본형 시공비") : `고른 곳 시공비${B.some(z => !C[z]) ? " · 욕실은 기본형 기준" : ""}`) : many ? "우리 집 합계 시공비" : `${h.R[0]?.r || h.zs[0]?.[0] || "예상"} 시공비`, n = h.lo - h.mat;
     el.innerHTML = `${st ? "" : `<button type="button" class="pv" data-n8="prev" aria-label="이전">←</button>`}<div class="x"><div class="la">${L}${d ? ` <span class="dl8${d < 0 ? " dn" : ""}">${d > 0 ? "+" : "−"}${Math.abs(d)}만원</span>` : ""}</div><div class="bi">${h.lo ? `약 ${rg(n, h.ask)}<small>만원</small>` : `<small>${h.R.length ? "전화로 상담해요" : "할 곳을 골라 주세요"}</small>`}</div><div class="to">${h.mat ? `<span>+ 도기·타일${h.dome ? "·돔천장" : ""} ${h.mat}</span> <span>≒ <b>총 ${rg(h.lo, h.ask)}만원</b></span>` : ""}</div><div class="vt8">${h.zs.length ? `<b class="nt8">${h.R.length ? `${h.zs.length > 1 ? "다른 곳" : h.zs[0][0]} ` : ""}타일값</b>·` : ""}부가세 별도 <button type="button" data-n8="info">금액 안내</button></div></div><button type="button" class="nx" data-n8="next">${nx}</button>`; clearTimeout(dT); dT = setTimeout(() => el.querySelector(".dl8")?.remove(), 2600); }
   renderEst = bar;
   /* ── 작은 그림 · 저장 ── */
