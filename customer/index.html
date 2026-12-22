@@ -480,7 +480,7 @@ footer b{color:#fff}.fab{display:none}.toast{background:#121212;color:#fff;borde
 
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12221945";
+(function(){ var VER = "12222000";
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -2357,7 +2357,7 @@ const isPart = r => isBath(r) && (((S.spec[r]?.scope || []).length > 0) || !!S.s
 // 한 번에 고르기: 기본형·고급형·하이엔드형 (고른 뒤 하나씩 바꿔도 됨)
 const PRESETS = {
   "기본형":{work:"덧방", note:"덧방 · 36 화이트 · 젠다이 · 유리 부스", size:"300×600", tile:"wgl", opts:{젠다이:"세면대까지 조적"},
-    prod:{toilet:"원피스", basin:"긴다리", faucet:"원홀", valve:"단일 레버", shower:"슬라이드바", drain:"기본 유가", mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:false, 등:"6인치"},
+    prod:{toilet:"원피스", basin:"반다리", faucet:"원홀", valve:"단일 레버", shower:"슬라이드바", drain:"기본 유가", mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:false, 등:"6인치"},
   "고급형":{work:"덧방", note:"덧방 · 600각 스톤 · 하프 파티션 · 원형 거울", size:"600각", tile:"lgstone", opts:{젠다이:"세면대까지 조적", 파티션:"하프 조적", 코너선반:"타일 수제", 졸리컷:["젠다이","파티션"]},
     prod:{toilet:"원피스", basin:"반다리", faucet:"원홀", valve:"단일 레버", shower:"슬라이드바", drain:"트렌치 유가", mirror:"원형 거울", cabinet:"플랩장", finish:"건메탈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
   "하이엔드형":{work:"덧방", note:"덧방 · 600×1200 대리석 · 풀 젠다이 · 니치", size:"600×1200", tile:"calacatta", opts:{젠다이:"옆까지 풀 조적", 파티션:"풀 조적", "파티션 선반":true, 코너선반:"타일 수제", 졸리컷:["젠다이","파티션"]},
@@ -6031,7 +6031,7 @@ const summary = () => S.rooms.map(zoneText).join("\n") + (S.live ? `\n· 거주:
 /* ═══════════ 제품 고르기 (욕실마다) ═══════════ */
 const PROD = [
   ["toilet","양변기",[["원피스","일체형 · 가장 많이 써요"],["투피스","물탱크 분리형"],["비데 일체형","전자식 비데"]]],
-  ["basin","세면대",[["긴다리","젠다이에 붙는 다리형"],["반다리","짧은 다리"],["탑볼","상판 위에 올리는 볼"],["언더볼","상판 아래 붙인 도기 볼"],["타일 세면대","볼까지 타일로 만든 세면대"]]],
+  ["basin","세면대",[["반다리","짧은 다리 · 가장 많이 써요"],["긴다리","바닥까지 내려오는 다리"],["탑볼","상판 위에 올리는 볼"],["언더볼","상판 아래 붙인 도기 볼"],["타일 세면대","볼까지 타일로 만든 세면대"]]],
   ["faucet","세면대 수전",[["원홀","기본형"],["높은 원홀","탑볼용 · 모던"],["벽부 매립","벽에서 나오는 수전"]]],
   ["valve","샤워 수전 (물 조절)",[["단일 레버","냉온 한 레버 · 기본"],["온도조절(써모)","다이얼 2개 · 온도 고정"],["매립 플레이트","벽에 납작하게 매립"]]],
   ["shower","샤워기",[["슬라이드바","핸드샤워만 · 높이 조절 · 기본"],["해바라기","머리 위 레인샤워 + 핸드샤워"]]],
@@ -6058,7 +6058,7 @@ const ACC = ["수건걸이","휴지걸이","매립 휴지걸이","샤워 선반"
 const ACCN = {"휴지걸이":"벽 밖으로","매립 휴지걸이":"벽에 파 넣음 · 비용 따로 (현장 보고)"};
 const TFIN = [["유광","반짝 · 청소 쉬움"],["무광","차분 · 덜 미끄러움"],["폴리싱","대리석 광택"]];
 const TPAT = [["단색","깔끔한 기본"],["대리석","결무늬"],["테라조","알갱이 무늬"],["콘크리트","시멘트 느낌"],["우드","나무결"]];
-function blankProd(){ return {toilet:"원피스", basin:"긴다리", faucet:"원홀", valve:"단일 레버", shower:"슬라이드바", drain:"기본 유가", mirror:"없음", cabinet:"슬라이드장", finish:"크롬", brand:"상관없음", acc:[...ACC_DEF], accV:1, model:{}}; }
+function blankProd(){ return {toilet:"원피스", basin:"반다리", faucet:"원홀", valve:"단일 레버", shower:"슬라이드바", drain:"기본 유가", mirror:"없음", cabinet:"슬라이드장", finish:"크롬", brand:"상관없음", acc:[...ACC_DEF], accV:1, model:{}}; }
 function prodHTML(){
   const r = S.active, x = X();
   let h = `<h2><span class="n">3</span>${esc(r)} 제품 고르기</h2><p class="sub">${isBath(r) ? "등급만 고르시면 그 안에서 904가 맞춰 드려요. 어떤 제품이 들어가는지는 눌러서 볼 수 있어요." : "타일 느낌을 골라 주세요."}</p>`;
