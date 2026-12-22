@@ -397,6 +397,8 @@ footer b{color:#fff}.fab{display:none}.toast{background:#121212;color:#fff;borde
 @media(max-width:600px){#mt9{width:100vw;height:100dvh;border-radius:0}#mt9 .ls9{padding:4px 14px 14px}}
 
 @media(min-width:1000px) and (max-width:1399px){.est:not([hidden]){display:block}.est .emore{display:inline-block}.est:not(.open) .ebody{display:none}.est .ebody{border-left:0;border-top:1px solid #38352f;padding:10px 0 0;margin-top:10px}}
+.zpick .zh9{grid-column:1/-1;font-weight:800;font-size:14px;margin-top:8px}.zpick .zh9:first-child{margin-top:0}.zh9 small{font-weight:500;font-size:12.5px;opacity:.72;margin-left:4px}
+.nb9{display:none}.nobath9 .nb9{display:flex;position:absolute;inset:0;z-index:4;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;background:#1b1a17;color:#fff}.nb9 b{font-size:20px}.nb9 span{font-size:14px;line-height:1.7;opacity:.82}.nobath9 .steps9{display:none}
 </style>
 </head>
 <body>
@@ -409,6 +411,7 @@ footer b{color:#fff}.fab{display:none}.toast{background:#121212;color:#fff;borde
         <div class="vbtns"><button type="button" class="ibtn" data-reset="1" data-lbl="↺ 이 곳 처음부터">↺ 이 곳 처음부터</button><button type="button" class="ibtn" id="reset">정면으로</button><button type="button" class="ibtn big" id="bigBtn">⤢ 크게 보기</button></div>
         <div class="case" id="case"></div>
         <div class="pop" id="pop"></div>
+        <div class="nb9"><b>체크만 하시면 돼요</b><span>3D는 욕실만 볼 수 있어요.<br>다른 곳은 연락처를 남겨 주시면 상담 때 크기와 타일을 같이 정해요.</span></div>
         <div class="hint" id="hint">옆으로 밀어서 돌려 보세요</div>
         <div class="chips" id="chips"></div>
         <button id="physicalView" type="button" hidden></button><span id="physicalStatus" hidden></span>
@@ -422,7 +425,7 @@ footer b{color:#fff}.fab{display:none}.toast{background:#121212;color:#fff;borde
       <div class="steps9" id="steps9"><button type="button" data-go="zpick" class="on">시공할 곳</button><button type="button" data-go="ql:크기">크기·공사</button><button type="button" data-go="ql:타일 고르기">타일</button><button type="button" data-go="ql:추가">젠다이·욕조</button><button type="button" data-go="prodCard">도기·제품</button><button type="button" data-openmat="1">마감재 보기</button><button type="button" data-go="procCard">함께 할 공사</button><button type="button" data-go="form">견적 받기</button></div>
       <div class="card">
         <h2><span class="n">1</span>시공할 곳</h2>
-        <p class="sub">시공할 곳을 모두 눌러 주세요. 곳마다 따로 고를 수 있어요. 잘못 눌렀으면 다시 누르면 빠져요.</p>
+        <p class="sub">시공할 곳을 모두 눌러 주세요. 잘못 눌렀으면 다시 누르면 빠져요.</p>
         <div class="zpick" id="zpick"></div>
       </div>
       <div class="card" id="specCard"></div>
@@ -473,11 +476,11 @@ footer b{color:#fff}.fab{display:none}.toast{background:#121212;color:#fff;borde
     </div>
   </div>
 </div>
-<footer><b>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越</b><br>구공사(90.4BATH) · 공동사업자 · 대구<br><span id="ver">버전 12221805</span></footer>
+<footer><b>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越</b><br>구공사(90.4BATH) · 공동사업자 · 대구<br><span id="ver">버전 12221945</span></footer>
 
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12221905";
+(function(){ var VER = "12221945";
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -5268,8 +5271,64 @@ function mirrorMat(){ // 거울: 흰빛 은색 유리 + 비스듬한 빛 줄기 
     g.strokeStyle = "rgba(120,150,170,0.45)"; g.lineWidth = 4; g.strokeRect(2, 2, 252, 508);
     mirTex = new THREE.CanvasTexture(c); mirTex.colorSpace = THREE.SRGBColorSpace; }
   return new THREE.MeshBasicMaterial({map:mirTex, toneMapped:false}); }
+/* 렉 방지: 누른 버튼이 먼저 화면에 반영된 뒤 3D를 만들고, 그래픽 준비(셰이더)는 뒤에서 끝낸 다음 한 번에 바꿔 끼움 */
+let buildTimer=0, buildToken=0, building=false, lastInput=0;
+for(const type of ["pointerdown","pointerup","wheel","keydown","input","touchmove","scroll"])
+  addEventListener(type,()=>{lastInput=performance.now();},{passive:true,capture:true});
+let pointerHeld=false;
+addEventListener("pointerdown",()=>{pointerHeld=true;},{passive:true,capture:true});
+for(const type of ["pointerup","pointercancel","blur"])addEventListener(type,()=>{pointerHeld=false;},{passive:true,capture:true});
 function render3D(){
+  if(!ok || !isBath(S.active))return;
+  building=true; buildToken++;
+  clearTimeout(buildTimer);
+  buildTimer=setTimeout(()=>{try{build3D();}catch(error){building=false;throw error;}},30);
+}
+function keepPrograms(){ // 한 번 준비한 셰이더는 버리지 않고 다시 씀
+  for(const program of renderer.info.programs)if(!program.kept904 && renderer.info.programs.length<320){program.kept904=true;program.usedTimes++;}
+}
+const programsReady=()=>renderer.info.programs.every(program=>program.isReady());
+const compileTarget=ok ? new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType}) : null;
+let blankProbe=null;
+const isFixtureCeramic=object=>object.material===glazedCeramic && object.geometry.type==="BufferGeometry";
+const isFixtureMetal=object=>(object.material?.metalness ?? 0)>=.66 && object.material!==chrome;
+function compileFor(all,bath){ // 화면·반사·실사 밑그림에서 쓰는 조합을 미리 만들어 둠 (기다리지 않음)
+  const previousTarget=renderer.getRenderTarget(), shown=built?.all.visible;
+  if(built)built.all.visible=false;
+  const clones=new Set(), swapped=[];
+  const pass=()=>{
+    renderer.setRenderTarget(null); renderer.compile(all,camera,scene);
+    renderer.setRenderTarget(compileTarget); renderer.compile(all,camera,scene);
+    if(bath && physicalBounce){const restore=guideLighting(all);try{renderer.compile(all,camera,scene);}finally{restore();}}
+  };
+  try{
+    pass();
+    if(bath && localReflections && surfaceFinish){
+      if(!blankProbe){
+        probeGenerator ||= new THREE.PMREMGenerator(renderer);
+        const cube=new THREE.WebGLCubeRenderTarget(128,{type:THREE.HalfFloatType});
+        blankProbe=probeGenerator.fromCubemap(cube.texture); cube.dispose();
+      }
+      const copies=new Map();
+      all.traverse(object=>{
+        if(!object.isMesh || !(isFixtureCeramic(object) || isFixtureMetal(object)))return;
+        const original=object.material;
+        if(!copies.has(original)){const copy=original.clone();copy.envMap=blankProbe.texture;copies.set(original,copy);clones.add(copy);}
+        swapped.push([object,original]); object.material=copies.get(original);
+      });
+      if(swapped.length)pass();
+    }
+  }finally{
+    for(const [object,original] of swapped)object.material=original;
+    keepPrograms();
+    for(const copy of clones)copy.dispose();
+    renderer.setRenderTarget(previousTarget);
+    if(built)built.all.visible=shown;
+  }
+}
+function build3D(){
   if (!ok) return;
+  const token=buildToken;
   const r = S.active, x = X();
   for(const control of document.querySelectorAll('[data-angle="4"],[data-angle="5"]')){
     control.hidden=!surfaceFinish || !isBath(r);
@@ -5285,6 +5344,22 @@ function render3D(){
     if(!sharedBathFinish || !(pk["prod:valve"] || pk["prod:shower"])) delete nb.parts.glass; }
   const all = new THREE.Group(); for (const g of Object.values(nb.parts)) all.add(g);
   all.traverse(o => { const g = o.isMesh && o.geometry; if (g && o.material.vertexColors && !g.getAttribute("color")) g.setAttribute("color", new THREE.BufferAttribute(new Float32Array(g.getAttribute("position").count * 3).fill(1), 3)); });
+  if (improved) all.traverse(object => { if (object.isMesh && object.material.transparent) object.castShadow = false; });
+  const walls=WALLACC, started=performance.now();
+  try{compileFor(all,isBath(r));}catch(error){console.warn("미리 준비 생략",error);}
+  const swap=()=>{
+    if(token!==buildToken){ // 그 사이 다른 걸 누름 → 이건 버림
+      all.traverse(object=>{if(object instanceof Reflector)object.dispose();if(object.isSpotLight)object.shadow.dispose();object.geometry?.dispose();});
+      return;
+    }
+    if(!programsReady() && performance.now()-started<45000){setTimeout(swap,40);return;}
+    WALLACC=walls;
+    try{commit3D(r,x,nb,all);keepPrograms();}finally{building=false;}
+    lastInput=Math.max(lastInput,performance.now()-500);
+  };
+  swap();
+}
+function commit3D(r,x,nb,all){
   if (built) {
     const oldFinishes=new Set();
     built.all.traverse(object => {
@@ -5300,12 +5375,7 @@ function render3D(){
   }
   const bathKeyIntensity=roomPass ? 2.5 : 4;
   keyLight.intensity=isBath(r) ? bathKeyIntensity*(improved ? photoLighting ? .70 : 1.7 : 1) : 7;
-  if (improved) {
-    all.traverse(object => {
-      if (object.isMesh && object.material.transparent) object.castShadow = false;
-    });
-    all.updateMatrixWorld(true);
-  }
+  if (improved) all.updateMatrixWorld(true);
   scene.add(all);
   if (localReflections && isBath(r)) {
     if(surfaceFinish)refreshFixtureReflections(all,nb.W,nb.D);
@@ -5364,7 +5434,7 @@ const easeOutBack = t => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow
 let visible = true;
 let physicalMode=false, physicalModule=null, physicalTracer=null, physicalScene=null, physicalSources=null;
 let physicalInput=null, lastPhysicalMotion=0, physicalPending=false, physicalTried=false;
-let physicalGuide=null, physicalBounce=null;
+let physicalGuide=null, physicalBounce=ok && surfaceFinish ? new THREE.AmbientLight(0xf4f4f4,.255) : null, physicalDisplay=null;
 const physicalButton=$("#physicalView"), physicalStatus=$("#physicalStatus");
 const qualityHint="빛의 반사와 부드러운 그림자를 계산합니다.";
 function clearPhysicalScene(){
@@ -5393,7 +5463,8 @@ async function switchPhysicalView(){
     if(!physicalTracer){
       physicalTracer=new physicalModule.WebGLPathTracer(renderer);
       physicalTracer.textureSize.set(512,512);
-      physicalTracer.tiles.set(2,2);
+      physicalTracer.tiles.set(3,3);
+      physicalTracer.rasterizeScene=false;
       const pixels=renderer.domElement.width*renderer.domElement.height;
       physicalTracer.renderScale=Math.min(.82,Math.sqrt(190000/Math.max(pixels,1)));
       physicalTracer.filterGlossyFactor=.6;
@@ -5404,7 +5475,6 @@ async function switchPhysicalView(){
         const colorSamples=gl.getInternalformatParameter(gl.RENDERBUFFER,gl.RGBA16F,gl.SAMPLES);
         const depthSamples=gl.getInternalformatParameter(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,gl.SAMPLES);
         physicalGuide.samples=[4,2].find(count=>colorSamples?.includes(count) && depthSamples?.includes(count)) || 0;
-        physicalBounce=new THREE.AmbientLight(0xf4f4f4,.255);
       }
       physicalTracer.bounces=5;
       physicalTracer.transmissiveBounces=7;
@@ -5553,6 +5623,7 @@ async function switchPhysicalView(){
             #endif
           }`
       });
+      physicalDisplay=displayMaterial;
       const upInView=new THREE.Vector3();
       physicalTracer.renderToCanvasCallback=(target,output,quad)=>{
         displayMaterial.uniforms.displayMap.value=target.texture;
@@ -5671,34 +5742,46 @@ function preparePhysicalScene(){
   result.environmentIntensity=.38;
   return result;
 }
-function renderPhysicalGuide(){
-  const previousTarget=renderer.getRenderTarget();
+function guideLighting(all){
   const shadowMap=renderer.shadowMap;
   const previousEnabled=shadowMap.enabled;
   const previousType=shadowMap.type;
   const previousKeyShadow=keyLight.castShadow;
   const lamps=[];
-  if(surfaceFinish){
-    shadowMap.enabled=true;
-    shadowMap.type=THREE.PCFShadowMap;
-    scene.add(physicalBounce);
-    keyLight.castShadow=false;
-    built.all.traverse(spot=>{
-      if(!spot.isSpotLight)return;
-      lamps.push([spot,spot.intensity,spot.castShadow]);
-      spot.intensity*=spot.userData.reflectancePower ? .68 : .76;
-      spot.castShadow=true;
-      const shadow=spot.shadow;
-      if(!shadow.map){
-        shadow.mapSize.set(512,512);
-        shadow.normalBias=.012;
-        shadow.bias=-.00018;
-        shadow.radius=5;
-        shadow.autoUpdate=false;
-        shadow.needsUpdate=true;
-      }
-    });
-  }
+  if(!surfaceFinish)return ()=>{};
+  shadowMap.enabled=true;
+  shadowMap.type=THREE.PCFShadowMap;
+  scene.add(physicalBounce);
+  keyLight.castShadow=false;
+  all.traverse(spot=>{
+    if(!spot.isSpotLight)return;
+    lamps.push([spot,spot.intensity,spot.castShadow]);
+    spot.intensity*=spot.userData.reflectancePower ? .68 : .76;
+    spot.castShadow=true;
+    const shadow=spot.shadow;
+    if(!shadow.map){
+      shadow.mapSize.set(512,512);
+      shadow.normalBias=.012;
+      shadow.bias=-.00018;
+      shadow.radius=5;
+      shadow.autoUpdate=false;
+      shadow.needsUpdate=true;
+    }
+  });
+  return ()=>{
+    for(const [spot,intensity,castShadow] of lamps){
+      spot.intensity=intensity;
+      spot.castShadow=castShadow;
+    }
+    scene.remove(physicalBounce);
+    shadowMap.enabled=previousEnabled;
+    shadowMap.type=previousType;
+    keyLight.castShadow=previousKeyShadow;
+  };
+}
+function renderPhysicalGuide(){
+  const previousTarget=renderer.getRenderTarget();
+  const restoreLighting=guideLighting(built.all);
   const halos=[], guideBackground=scene.background;
   built.all.traverse(o=>{ if(!o.userData.ringLight)return; const pk=o.userData.ringLight.pk; halos.push(o); o.material.color.setScalar(3*(Math.pow(1+pk,2.2)-1)/pk); });
   scene.background=new THREE.Color(0x121212);
@@ -5708,22 +5791,29 @@ function renderPhysicalGuide(){
   } finally {
     renderer.setRenderTarget(previousTarget);
     scene.background=guideBackground; for(const o of halos)o.material.color.setScalar(1);
-    if(surfaceFinish){
-      for(const [spot,intensity,castShadow] of lamps){
-        spot.intensity=intensity;
-        spot.castShadow=castShadow;
-      }
-      scene.remove(physicalBounce);
-      shadowMap.enabled=previousEnabled;
-      shadowMap.type=previousType;
-      keyLight.castShadow=previousKeyShadow;
-    }
+    restoreLighting();
   }
 }
+/* 실사 조명 셰이더는 아주 커서 바로 쓰면 화면이 몇 초씩 멈춤 → 뒤에서 준비하고 끝날 때까지 기본 3D를 보여 줌 */
+function warmTracer(){
+  const inner=physicalTracer._pathTracer, previousTarget=renderer.getRenderTarget();
+  inner.material.onBeforeRender();
+  try{
+    renderer.setRenderTarget(inner.target);
+    renderer.compile(inner._fsQuad._mesh,camera);
+    renderer.setRenderTarget(null);
+    renderer.compile(new THREE.Mesh(compileQuad,physicalDisplay),camera);
+  }finally{renderer.setRenderTarget(previousTarget);}
+  keepPrograms();
+}
+const compileQuad=new THREE.PlaneGeometry(2,2);
+let tracerWarm=false;
 function drawPhysical(cameraMoving,now){
   if(!physicalMode || !isBath(S.active) || !built)return false;
   if(cameraMoving){lastPhysicalMotion=now;slowLast=0;}
-  if(now-lastPhysicalMotion<350)return false;
+  if(building || pointerHeld || now-lastPhysicalMotion<350){slowLast=0;return false;}
+  const quiet=now-lastInput; // 누르거나 스크롤하는 동안은 계산을 쉬어서 화면이 밀리지 않게
+  if(quiet<(physicalInput===built ? 220 : 900)){slowLast=0;return false;}
   try{
     if(physicalInput!==built){
       const next=preparePhysicalScene();
@@ -5733,6 +5823,12 @@ function drawPhysical(cameraMoving,now){
       physicalScene=next;
       physicalInput=built;
       physicalSources=null;
+      warmTracer();
+      tracerWarm=false;
+    }
+    if(!tracerWarm){
+      if(!programsReady())return false;
+      tracerWarm=true;
     }
     const {width,height}=renderer.domElement;
     const signature=[...camera.position.toArray(),...camera.quaternion.toArray(),camera.aspect,camera.fov,width,height].join(",");
@@ -5747,12 +5843,20 @@ function drawPhysical(cameraMoving,now){
       physicalSources=signature;
     }
     if(physicalTracer.samples<32){
+      /* 한 장이 다 모였을 때만 화면에 올림 (조각마다 올리면 그때마다 후처리가 돌아 느려짐) */
+      const part=1/(physicalTracer.tiles.x*physicalTracer.tiles.y), next=physicalTracer.samples+part;
+      physicalTracer.renderToCanvas=next>3.99 && Math.abs(next-Math.round(next))<part*.5;
       physicalTracer.renderSample();
-      /* 느린 폰: 한 장이 너무 오래 걸리면 기본 3D로 돌아감 */
-      if(physicalTracer.samples>=1 && !location.search.includes("light=on")){
-        const gap=now-slowLast; if(slowLast && gap<4000){slowSum+=gap;slowN++;}
+      /* 느린 기기: 조각을 더 잘게 나누고, 그래도 느리면 기본 3D로 돌아감 */
+      if(!location.search.includes("light=on")){
+        const gap=now-slowLast; if(slowLast && gap<4000 && !(gap>900 && gap<1100)){slowSum+=gap;slowN++;}
         slowLast=now;
-        if(slowN>=8){ if(slowSum/slowN>260){physicalMode=false;frameDirty=true;clearPhysicalScene();physicalInput=null;return false;} slowSum=slowN=0; }
+        const whole=Math.abs(physicalTracer.samples-Math.round(physicalTracer.samples))<1e-4;
+        if(slowN>=8 && (whole || slowSum/slowN>400)){
+          const pace=slowSum/slowN, size=physicalTracer.tiles.x; slowSum=slowN=0;
+          if(pace>40 && size<6){physicalTracer.tiles.set(size+1,size+1);if(!whole)physicalSources=null;}
+          else if(pace>130){physicalMode=false;frameDirty=true;clearPhysicalScene();physicalInput=null;return false;}
+        }
       }
     } else slowLast=0;
     view.dataset.samples=physicalTracer.samples.toFixed(1);
@@ -5776,7 +5880,7 @@ if (ok){
     const animating = anims.length > 0;
     anims = anims.filter(a => { const t = Math.min(1, (now - a.t0) / a.dur); a.g.scale.y = Math.max(0.001, easeOutBack(t)); return t < 1; });
     const moved=controls.update();
-    if(!physicalTried && built && document.body.dataset.ready==="1" && isBath(S.active))switchPhysicalView();
+    if(!physicalTried && built && !building && now-lastInput>900 && document.body.dataset.ready==="1" && isBath(S.active))switchPhysicalView();
     if(drawPhysical(frameDirty || moved || animating,now))return;
     if (!frameDirty && !animating) return;
     frameDirty = false;
@@ -5811,8 +5915,11 @@ function optTag(n, s){ if (!PRICE) return ""; const t = PRICE["욕실 추가 항
 const sizeTag = (r, s) => !PRICE ? "" : isBath(r) ? amt9((PRICE["욕실 타일 추가"] || {})[s]) : "";
 const work9 = k => PRICE ? amt9((PRICE["함께 할 공사 추가"] || {})[k]) : "";
 function renderZones(){
-  $("#zpick").innerHTML = ZONES.map(z => ob(`data-zone="${z}"`, S.rooms.includes(z), `${S.rooms.includes(z) ? "✓ " : ""}${z}`, S.rooms.includes(z) && S.rooms.length > 1 ? "다시 누르면 빠져요" : ZDESC[z])).join("");
-  const on = S.rooms;
+  /* 3D는 욕실만 · 주방·현관·베란다·세탁실은 체크만 (크기·타일은 상담 때) */
+  const zbtn = z => { const has = S.rooms.includes(z), v = !isBath(z) && PRICE && (PRICE["다른 구역"] || {})[z]; return ob(`data-zone="${z}"`, has, `${has ? "✓ " : ""}${z}`, (has && S.rooms.length > 1 ? "다시 누르면 빠져요" : ZDESC[z]) + (v ? tag9(`+${v[0]}만원~`) : "")); };
+  $("#zpick").innerHTML = `<div class="zh9">욕실 <small>3D로 꾸며 볼 수 있어요</small></div>${ZONES.filter(isBath).map(zbtn).join("")}<div class="zh9">다른 곳 타일도 같이 <small>체크만 해 주세요 · 크기와 타일은 상담 때 정해요 · 금액은 타일값 뺀 시공비</small></div>${ZONES.filter(z => !isBath(z)).map(zbtn).join("")}`;
+  const on = S.rooms.filter(isBath);
+  document.body.classList.toggle("nobath9", !on.length);
   $("#vtabs").innerHTML = on.length > 1 ? on.map(z => `<button type="button" class="vtab" data-tab="${z}" aria-pressed="${S.active === z}">${z}</button>`).join("") : "";
 }
 /* 직접 고르기: 손님이 아직 안 누른 기본값은 눌린 표시를 끔 */
@@ -5827,7 +5934,8 @@ function pickGate(h, x, kind){ if (!x || x.preset !== "직접" || !x.picked) ret
     if (key === null || pk[key]) return m;
     return m.replace('aria-pressed="true"', 'aria-pressed="false"'); }); }
 function specHTML(){
-  const r = S.active, x = X(), on = S.rooms;
+  const r = S.active, x = X(), on = S.rooms.filter(isBath);
+  if (!isBath(r)) return "";
   let h = `<h2 class="hrow"><span><span class="n">2</span>${esc(r)} 꾸미기</span><button type="button" class="resetbtn sm" data-reset="1" data-lbl="↺ ${esc(r)}만 처음부터">↺ ${esc(r)}만 처음부터</button></h2><p class="sub">누르면 3D에 바로 보여요.</p>`;
   if (on.length > 1) h += `<div class="ztabs">${on.map(z => `<button type="button" class="ztab" data-tab="${z}" aria-pressed="${z === r}">${z}</button>`).join("")}</div><button type="button" class="zdel" data-zone="${r}">✕ ${esc(r)} 빼기</button>`;
   const same = on.filter(z => z !== r && kindOf(z) === kindOf(r) || (z !== r && isBath(z) && isBath(r)));
@@ -5886,6 +5994,7 @@ function procHTML(){
 const wpChips = r => { const w = wpFor(r); if (!w || !w.v.length || !S.proc.wp.on) return []; const c = []; if (w.v.includes("액방")) c.push("액체방수"); if (w.v.some(v => v.startsWith("도막"))) c.push("도막방수"); return c; }; /* 철거 후 시공 방수 표시 */
 function chips(){
   const r = S.active, x = X(), c = [];
+  if (!isBath(r)){ $("#chips").innerHTML = ""; return; }
   if (x.preset === "직접" && x.picked){ const pk = x.picked || {}; /* 직접 고르기: 누른 것만 */
     if (pk.dim && x.dim?.w) c.push(`${x.dim.w}×${x.dim.l}m`); if (pk.work && x.work){ c.push(x.work === "철거 후 시공" && isBath(r) ? dmTxt(x.demo) : x.work); c.push(...wpChips(r)); }
     if (pk.size) c.push(`${isFloorZ(r) ? "바닥" : "벽"} ${x.size === "300×600" ? "36" : x.size}`); if (isBath(r) && pk.fsize) c.push(`바닥 ${x.fsize}`);
@@ -5899,7 +6008,7 @@ function chips(){
   if (isBath(r) && S.proc.dome.on) c.push(S.proc.dome.천장 === "SMC 돔" ? "돔천장" : "천장재");
   $("#chips").innerHTML = c.map(t => `<span class="chip">${esc(t)}</span>`).join("");
 }
-function zoneText(r){ const x = S.spec[r]; if (isPart(r)) return `■ ${r}: 부분 보수${x.scopeNote ? ` · ${x.scopeNote}` : ""} (전화 상담)`;
+function zoneText(r){ const x = S.spec[r]; if (!isBath(r)) return `■ ${r}: 타일 시공 (크기·타일은 상담 때)`; if (isPart(r)) return `■ ${r}: 부분 보수${x.scopeNote ? ` · ${x.scopeNote}` : ""} (전화 상담)`;
   const head = [x.dim?.w ? `${x.dim.w}×${x.dim.l}m` : "", x.qty || "", isBath(r) && (x.scope?.length || x.scopeNote) ? `범위 ${[...(x.scope || []), x.scopeNote].filter(Boolean).join("·")}` : "",
     hasWork(r) ? (x.work === "철거 후 시공" ? (isBath(r) ? dmTxt(x.demo) : "철거 후 시공") : x.work || "공사 방식 상담") : "",
     `${isFloorZ(r) ? "" : "벽 "}${x.size}(${COLORS[x.color][0]})`, isBath(r) ? `바닥 ${x.fsize}(${COLORS[x.fcolor][0]})` : "",
@@ -5917,7 +6026,7 @@ function procText(){ const P = S.proc, L = [];
   if (P.dome.on) L.push(`돔천장: ${P.dome.천장} · 매립등 ${P.dome.매립등}${P.dome.환풍기 ? " · 환풍기(휴젠트)" : ""}`);
   if (P.etc.on && P.etc.note) L.push(`기타: ${P.etc.note}`);
   return L.map(l => "· " + l).join("\n"); }
-const summary = () => S.rooms.map(zoneText).join("\n") + (S.live ? `\n· 거주: ${S.live}` : "") + (S.rooms.length && S.rooms.every(isPart) ? "\n\n부분 보수 — 전화로 상담 부탁드려요" : "\n\n[공정]\n" + procText() + `\n· 자재: ${MAT_TXT[S.mat] || "904가 준비"}`);
+const summary = () => S.rooms.map(zoneText).join("\n") + (S.live ? `\n· 거주: ${S.live}` : "") + (S.rooms.length && S.rooms.every(isPart) ? "\n\n부분 보수 — 전화로 상담 부탁드려요" : !S.rooms.some(isBath) ? `\n· 자재: ${MAT_TXT[S.mat] || "904가 준비"}` : "\n\n[공정]\n" + procText() + `\n· 자재: ${MAT_TXT[S.mat] || "904가 준비"}`);
 
 /* ═══════════ 제품 고르기 (욕실마다) ═══════════ */
 const PROD = [
@@ -5953,7 +6062,7 @@ function blankProd(){ return {toilet:"원피스", basin:"긴다리", faucet:"원
 function prodHTML(){
   const r = S.active, x = X();
   let h = `<h2><span class="n">3</span>${esc(r)} 제품 고르기</h2><p class="sub">${isBath(r) ? "등급만 고르시면 그 안에서 904가 맞춰 드려요. 어떤 제품이 들어가는지는 눌러서 볼 수 있어요." : "타일 느낌을 골라 주세요."}</p>`;
-  const on = S.rooms; if (on.length > 1) h += `<div class="ztabs">${on.map(z => `<button type="button" class="ztab" data-tab="${z}" aria-pressed="${z === r}">${z}</button>`).join("")}</div>`;
+  const on = S.rooms.filter(isBath); if (on.length > 1) h += `<div class="ztabs">${on.map(z => `<button type="button" class="ztab" data-tab="${z}" aria-pressed="${z === r}">${z}</button>`).join("")}</div>`;
   if (!isBath(r)) return ""; /* 타일 마감(유광·무광)은 타일 고르면 정해져서 뺌 */
   const pMode = !!PRESETS[x.preset];
   h += q("도기·수전은요?", `<div class="opts">${[["새로 사요","고른 제품으로 새로"],["있던 거 다시 달아요","떼었다가 다시 설치"]].map(([v, n]) => ob(`data-fix="${v}"`, (x.preset === "직접" ? x.fix : (x.fix || "새로 사요")) === v, v, n)).join("")}</div>`, x.fix === "있던 거 다시 달아요" ? "아래는 3D 보기용이에요" : "", true);
@@ -6073,7 +6182,7 @@ function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add 
         if (x.fix !== "있던 거 다시 달아요") for (const [k, l] of [["toilet","양변기"],["basin","세면대"],["faucet","세면대 수전"],["valve","샤워 수전"],["shower","샤워기"],["drain","배수구"],["mirror","거울"],["cabinet","수납장"]]) if ((!dj || pk["prod:" + k]) && !(k === "drain" && x.opts?.욕조)){ const g = PNEGO[k] === X2[k] || X2[k] === "없음" ? "기본" : grade9(k, X2), a = g === "기본" ? null : rng9(k, X2[k], g); const v9 = a !== null ? a : k === "drain" && gradeTr(x) ? null : ft[`${l}|${X2[k]}`]; put(`${l} ${X2[k]}${g === "기본" ? "" : ` · ${g}`}`, v9); if (v9) mat += v9[0] - (k === "basin" ? (GOODS.기준[`basin|${X2.basin}`] || [0])[0] : 0); /* 탑볼·언더볼 기본 추가는 상판 시공이라 시공비 쪽 */ }
         if (X2.faucet === "벽부 매립" || X2.valve === "매립 플레이트" || X2.basin === "타일 세면대") NEGO.add(r); }
       if (P.dome.on) put("돔천장", pt["돔천장 (칸마다)"]); }
-    else { put(`${r} ${x.size === "300×600" ? "36" : x.size}`, zt[`${r}|${x.size}`] || zt[r]); /* 구역 × 타일 크기 */ const xt2 = PRICE["다른 구역 추가 항목"] || {}; for (const n of Object.keys(x.opts || {})) put(n, xt2[n]); }
+    else { put(`${r} 타일 시공`, zt[r]); /* 구역 × 타일 크기 */ const xt2 = PRICE["다른 구역 추가 항목"] || {}; for (const n of Object.keys(x.opts || {})) put(n, xt2[n]); }
     zones.push([r, sum, items]); tot = add(tot, sum); }
   const extra = [];
   { const lv = pt["사람이 살고 있는 집 (보양 등)"]; if (S.live === "살고 있어요" && lv && S.rooms.some(r => !isPart(r))){ extra.push(["사람이 살고 있는 집", lv]); tot = add(tot, lv); } }
@@ -6090,7 +6199,7 @@ function renderEst(){ const el = $("#estBox"); if (!el) return; const e = estima
   const rng = ([a, b]) => a === b ? `${a}` : `${a}~${b}`, won = v => `${rng(v)}만`;
   const pit = S.rooms.some(r => isBath(r) && (S.spec[r]?.prod?.acc || []).includes("매립 휴지걸이"));
   const d = days(), dTxt = d ? (d[0] === d[1] ? `${d[0]}` : `${d[0]}~${d[1]}`) : "";
-  el.innerHTML = `<div class="etop"><div class="ecol"><span class="el">${split9 ? "예상 시공비" : "예상 금액"} <small style="font-weight:600;color:#5B6068">부가세 별도</small></span><span class="ev">${zero ? "0<small>원</small>" : `약 ${e.tot[0] - split9} ~<small>만원</small>`}</span>${split9 ? `<span class="tt9">+ 도기·타일 <i>약 </i>${split9}만원 = <b>총 <i>약 </i>${e.tot[0]}만원부터</b></span>` : ""}</div>${d ? `<div class="ecol"><span class="el">예상 공사 기간</span><span class="ev ed">약 ${dTxt}<small>일</small></span></div>` : ""}<button type="button" class="emore" data-emore="1" aria-expanded="${!!S.estOpen}">${S.estOpen ? "접기 ▴" : "안내 ▾"}</button></div><div class="ebody"><div class="en">${split9 ? "시공비에는 철거·폐기물과 본드·메지 같은 부자재까지 들어 있어요. 도기·타일은 고르는 제품에 따라 달라져요." : "자재값과 시공비, 철거·폐기물까지 들어간 금액이에요. 더 비싼 자재로 바꾸면 올라갈 수 있어요."}</div>${e.nego.length ? `<div class="en" style="margin-top:2px">벽부 매립 수전·타일 세면대는 금액 별도 협의예요.</div>` : ""}${pit ? `<div class="en" style="margin-top:2px">매립 휴지걸이는 비용이 따로 추가돼요. 금액은 현장을 보고 정해져요.</div>` : ""}${d ? `<div class="en" style="margin-top:2px">공사 기간은 현장을 봐야 정확히 알 수 있어요.</div>` : ""}<div class="en" style="margin-top:6px"><a href="#steps" style="color:inherit">견적은 이렇게 정해져요 ↓</a> · <a href="#faq" style="color:inherit">자주 묻는 질문 ↓</a></div></div>`; el.classList.toggle("open", !!S.estOpen); }
+  el.innerHTML = `<div class="etop"><div class="ecol"><span class="el">${split9 ? "예상 시공비" : "예상 금액"} <small style="font-weight:600;color:#5B6068">부가세 별도</small></span><span class="ev">${zero ? "0<small>원</small>" : `약 ${e.tot[0] - split9} ~<small>만원</small>`}</span>${split9 ? `<span class="tt9">+ 도기·타일 <i>약 </i>${split9}만원 = <b>총 <i>약 </i>${e.tot[0]}만원부터</b></span>` : ""}</div>${d ? `<div class="ecol"><span class="el">예상 공사 기간</span><span class="ev ed">약 ${dTxt}<small>일</small></span></div>` : ""}<button type="button" class="emore" data-emore="1" aria-expanded="${!!S.estOpen}">${S.estOpen ? "접기 ▴" : "안내 ▾"}</button></div><div class="ebody"><div class="en">${!S.rooms.some(isBath) ? "타일값을 뺀 시공비예요. 크기와 타일에 따라 달라지고, 정확한 금액은 상담 때 말씀드려요." : split9 ? "시공비에는 철거·폐기물과 본드·메지 같은 부자재까지 들어 있어요. 도기·타일은 고르는 제품에 따라 달라져요." : "자재값과 시공비, 철거·폐기물까지 들어간 금액이에요. 더 비싼 자재로 바꾸면 올라갈 수 있어요."}</div>${e.nego.length ? `<div class="en" style="margin-top:2px">벽부 매립 수전·타일 세면대는 금액 별도 협의예요.</div>` : ""}${pit ? `<div class="en" style="margin-top:2px">매립 휴지걸이는 비용이 따로 추가돼요. 금액은 현장을 보고 정해져요.</div>` : ""}${d ? `<div class="en" style="margin-top:2px">공사 기간은 현장을 봐야 정확히 알 수 있어요.</div>` : ""}<div class="en" style="margin-top:6px"><a href="#steps" style="color:inherit">견적은 이렇게 정해져요 ↓</a> · <a href="#faq" style="color:inherit">자주 묻는 질문 ↓</a></div></div>`; el.classList.toggle("open", !!S.estOpen); }
 let lastLo = null, dltT = 0;
 { const base = renderEst; renderEst = function(){ base(); const e = estimate(); if (!e) return; const d = lastLo === null ? 0 : e.tot[0] - lastLo; lastLo = e.tot[0]; const box = $("#estBox .etop"); if (!d || !box) return;
   const s = document.createElement("span"); s.className = "dlt" + (d < 0 ? " dn" : ""); s.textContent = `${d > 0 ? "+" : "−"}${Math.abs(d)}만원`; box.querySelector(".ecol").after(s); clearTimeout(dltT); dltT = setTimeout(() => s.remove(), 2600); }; }
@@ -6102,9 +6211,11 @@ function autoProc(){ const P = S.proc, B = S.rooms.filter(isBath), was = S.autoW
   S.autoWas = now; }
 function renderAll(three = true){
 
+  for (const r of S.rooms) if (!isBath(r)) S.spec[r] = blank(r); /* 체크만 하는 곳은 늘 기본값 (예전 저장값 정리) */
+  if (!isBath(S.active) || !S.rooms.includes(S.active)) S.active = S.rooms.find(isBath) || S.rooms[0];
   for (const r of S.rooms) norm(r, S.spec[r]);
   autoProc();
-  renderZones(); $("#specCard").innerHTML = specHTML(); { const allPart = S.rooms.length > 0 && S.rooms.every(isPart), ph = allPart ? "" : prodHTML(); $("#prodCard").innerHTML = ph; $("#prodCard").hidden = !ph; $("#procCard").hidden = allPart; } $("#procCard").innerHTML = procHTML(); { const B = S.rooms.filter(isBath), quick = !S.more && B.length > 0 && B.every(z => PRESETS[S.spec[z]?.preset]); $("#moreBar").hidden = !quick; if (quick){ $("#prodCard").hidden = true; $("#procCard").hidden = true; } $("#formN").textContent = quick ? "3" : "5"; } renderCase(); renderMat(); chips(); renderEst(); $("#sum").textContent = summary();
+  renderZones(); $("#specCard").innerHTML = specHTML(); { const allPart = S.rooms.length > 0 && S.rooms.every(isPart), ph = allPart ? "" : prodHTML(); $("#prodCard").innerHTML = ph; $("#prodCard").hidden = !ph; $("#procCard").hidden = allPart; } $("#procCard").innerHTML = procHTML(); { const B = S.rooms.filter(isBath), quick = !S.more && B.length > 0 && B.every(z => PRESETS[S.spec[z]?.preset]); $("#moreBar").hidden = !quick; if (quick){ $("#prodCard").hidden = true; $("#procCard").hidden = true; } if (!B.length) for (const id of ["#specCard","#prodCard","#procCard"]) $(id).hidden = true; else $("#specCard").hidden = false; $("#formN").textContent = !B.length ? "2" : quick ? "3" : "5"; } renderCase(); renderMat(); chips(); renderEst(); $("#sum").textContent = summary();
   if (three) render3D(); save();
   document.querySelectorAll(".vtab[aria-pressed=true], .ztab[aria-pressed=true]").forEach(b => { const p = b.parentElement; if (p && p.scrollWidth > p.clientWidth) p.scrollLeft = b.offsetLeft - (p.clientWidth - b.offsetWidth) / 2; }); /* 지금 보는 곳 탭이 줄 밖에 있으면 보이게 */
 }
@@ -6123,12 +6234,13 @@ document.addEventListener("click", e => {
     const sy = scrollY; renderAll(); scrollTo(0, sy); if (!d.all9){ draw9(); if (v || d.gr9) $("#dl9 .gr9").scrollTop = 0; } return; }
   if (d.tf9){ S.tf = d.tf9; renderAll(false); return; }
   if (d.go){ const k = d.go, el = k.startsWith("ql:") ? [...document.querySelectorAll("#specCard>.q>.ql")].find(q => q.textContent.startsWith(k.slice(3)) || (k === "ql:크기" && q.textContent.startsWith("타일 양")))?.parentElement : k === "zpick" ? $("#zpick").parentElement : $("#" + k);
-    (el && !el.hidden ? el : $("#specCard")).scrollIntoView({behavior:"smooth", block:"start"}); return; }
+    (el && !el.hidden ? el : !$("#specCard").hidden ? $("#specCard") : $("#form")).scrollIntoView({behavior:"smooth", block:"start"}); return; }
   if (d.more){ S.more = true; renderAll(false); return; }
   if (d.emore){ S.estOpen = !S.estOpen; renderEst(); return; }
   if (d.zone){ const z = d.zone;
     if (S.rooms.includes(z)){ if (S.rooms.length === 1) return toast("시공할 곳을 하나 이상 골라 주세요"); S.rooms = S.rooms.filter(v => v !== z); if (S.active === z) S.active = S.rooms[0]; }
-    else { S.rooms = ZONES.filter(v => v === z || S.rooms.includes(v)); if (!S.spec[z]){ S.spec[z] = blank(z); if (isBath(z)) applyPreset(z, "기본형"); } S.active = z; msg = `${z} 추가`; } }
+    else { S.rooms = ZONES.filter(v => v === z || S.rooms.includes(v)); if (!S.spec[z]){ S.spec[z] = blank(z); if (isBath(z)) applyPreset(z, "기본형"); } if (isBath(z)) S.active = z; msg = `${z} 추가`; }
+    if (!isBath(z)){ const sy = scrollY; renderAll(!isBath(r) && isBath(S.active)); scrollTo(0, sy); return; } /* 체크만 하는 곳은 3D를 다시 그리지 않음 */ }
   else if (d.tab){ S.active = d.tab; }
   else if (d.copy){ const src = S.spec[d.copy]; S.spec[r] = Object.assign(structuredClone(src), isBath(r) === isBath(d.copy) && kindOf(r) !== kindOf(d.copy) ? {dim:x.dim} : {}); msg = `${d.copy}이랑 똑같이`; }
   else if (d.dimp){ const std = ZDIM_STD[kindOf(r)]; x.dim = d.dimp === "custom" ? {...(x.dim || {}), pk:"custom"} : {pk:d.dimp, w:std[d.dimp][0], l:std[d.dimp][1]}; if (d.dimp !== "custom") msg = `${d.dimp}평대 크기`; }
@@ -6204,6 +6316,7 @@ $("#send").addEventListener("click", async () => {
     if (hasWork(r) && x.work){ o.work = x.work; if (isBath(r) && x.work === "철거 후 시공"){ const it = dmIt(x.demo), w = it.includes("벽 철거"), f = it.includes("바닥 철거"); o.demo = w && f ? "올철거" : f ? "바닥만 철거" : w ? "벽만 철거" : it.includes("욕조 철거") ? "욕조 자리만" : it.includes("도기 철거") ? "도기만 철거" : ""; } }
     o.size = x.size; if (x.method) o.method = x.method; if (x.heat) o.heat = x.heat; if (x.scope?.length) o.scope = x.scope; if (x.scopeNote) o.scopeNote = x.scopeNote;
     if (Object.keys(x.opts).length) o.opts = x.opts; if (x.opts["모자이크 포인트"]) o.mosaicColor = MCOLORS[x.mcolor || "charcoal"][0]; o.color = COLORS[x.color][0]; o.tileFinish = x.tfin; o.tilePattern = x.tpat; if (x.prod) o.products = x.prod; if (isBath(r)){ o.floorSize = x.fsize; o.floorColor = COLORS[x.fcolor][0]; }
+    if (!isBath(r)) o.scopeNote = "고객이 체크만 함 · 크기·타일은 상담 때";
     return [r, o]; }));
   try {
     const res = await fetch(SEND_TO, {method:"POST", headers:{"Content-Type":"application/json", "Accept":"application/json"},
