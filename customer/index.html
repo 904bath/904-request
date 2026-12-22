@@ -692,11 +692,11 @@ body.s8start .dots9,body.s8start .more9,body.s8start .tip9,body.s8sheet .tip9,bo
     </div>
   </div>
 </div>
-<footer><b>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越</b><br>구공사(90.4BATH) · 공동사업자 · 대구<br><span id="ver">버전 12230150</span></footer>
+<footer><b>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越</b><br>구공사(90.4BATH) · 공동사업자 · 대구<br><span id="ver">버전 12230160</span></footer>
 
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12230150";
+(function(){ var VER = "12230160";
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -6778,7 +6778,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
   const wait = async () => { for (let i = 0; i < 120; i++){ await new Promise(f => setTimeout(f, 150)); if (document.body.dataset.ready === "1" && !building) return true; } return false; };
   const shot = () => { try { if (!ok) return ""; drawFrame(); const s = renderer.domElement, c = document.createElement("canvas"); c.width = 560; c.height = 420; const k = Math.min(s.width / 560, s.height / 420); if (!(k > .1)) return ""; const w = 560 * k, h = 420 * k, g = c.getContext("2d"); if (X()?.flip){ g.translate(560, 0); g.scale(-1, 1); } g.drawImage(s, (s.width - w) / 2, (s.height - h) / 2, w, h, 0, 0, 560, 420); frameDirty = true; return c.toDataURL("image/jpeg", .82); } catch(_){ return ""; } };
   let sh = 0, kT = 0; const snap = () => { const r = F.room, v = cur(r); if (!v || !done.includes(r) || S.active !== r) return; clearTimeout(sh); sh = setTimeout(async () => { if (!await wait() || F.room !== r || cur(r) !== v || S.active !== r) return; const im = shot(); if (!im) return; v.img = im; if (["cmp","sheet"].includes(F.step)) paint(); else keepAll(); }, 500); };
-  const keepAll = () => { clearTimeout(kT); kT = setTimeout(() => { try { localStorage.setItem(FK, JSON.stringify({v:1, C, sel, done, zones:F.zones, pk:F.pk})); } catch(_){} }, 150); };
+  const keepNow = () => { clearTimeout(kT); try { localStorage.setItem(FK, JSON.stringify({v:1, C, sel, done, zones:F.zones, pk:F.pk})); } catch(_){} }, keepAll = () => { clearTimeout(kT); kT = setTimeout(keepNow, 150); }; addEventListener("pagehide", () => { syncNow(); keepNow(); }); /* 바로 닫거나 새로고침해도 안 잃게 */
   const spot = () => ({step:F.step, room:F.room, tab:F.tab, back:F.back, want:F.want, only:F.only});
   window.spot9 = () => JSON.stringify(spot());
   /* ── 움직이기 ── */
@@ -6789,8 +6789,8 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
   const base = renderAll; renderAll = function(...a){ base(...a); syncNow(); if (dirty || !cur(F.room)?.img){ dirty = false; snap(); } paint(); };
   const push = () => { try { history.pushState({w8:spot()}, ""); } catch(_){} };
   const land = () => { const h = document.querySelector(".v3dfull"); if (!h) scrollTo(0, 0); for (const el of [BD]) { el.classList.remove("in8"); void el.offsetWidth; el.classList.add("in8"); } };
-  const back8 = w => { if (!w || !w.step || w.step === "start"){ F.pk = [...done, ...F.zones]; if (F.only){ F.only = false; F.room = "외욕실"; rooms9(); renderAll(); } F.step = "start"; F.back = ""; paint(); return; }
-    if (w.only){ if (F.zones.length) return onlyMode(); return back8(null); } if (!done.includes(w.room)) return done.length ? (F.step = "sheet", paint()) : back8(null);
+  const back8 = w => { if (!w || !w.step || w.step === "start"){ if (F.step !== "start") F.pk = order([...done, ...F.want, ...F.zones]); if (F.only){ F.only = false; F.room = "외욕실"; rooms9(); renderAll(); } F.step = "start"; F.back = ""; paint(); return; }
+    if (w.only){ if (F.zones.length) return onlyMode(); return back8(null); } if (!done.includes(w.room)) return back8(null);
     Object.assign(F, {step:w.step, tab:w.tab || 0, back:w.back || "", only:false, want:order([...(w.want || []).filter(z => isBath(z)), ...done])}); if (isPart0(cur(w.room)) && !["home","sheet"].includes(F.step)) F.step = "home"; if (F.room !== w.room || S.active !== w.room) show(w.room); else paint(); };
   addEventListener("popstate", e => { if (dlg.open) dlg.close(); if (location.hash && !e.state) return; back8(e.state?.w8); land(); }); /* 휴대폰 뒤로가기 = 이전 화면 */
   goStep = k => { if (k === "tile"){ if (F.step === "edit" && F.tab === 0) return; if (!["cmp"].includes(F.step) && !F.back && F.step !== "edit") F.back = ""; if (F.step === "cmp") F.back = "cmp"; F.step = "edit"; F.tab = 0; paint(); land(); push(); }
@@ -6800,10 +6800,11 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
     if (!b || b.disabled) return; const i0 = b.dataset.n8.indexOf(":"), a = i0 < 0 ? b.dataset.n8 : b.dataset.n8.slice(0, i0), v = i0 < 0 ? "" : b.dataset.n8.slice(i0 + 1), r = F.room, p0 = JSON.stringify([F.step, F.room, F.tab]);
     if (a === "close") return dlg.close(); if (a === "info") return info(); if (a === "send") return sendDlg(); if (a === "copy" || a === "share") return share(a, b); if (a === "take"){ dlg.close(); take(got); return; }
     const next = F.want.slice(F.want.indexOf(r) + 1).find(z => !done.includes(z));
-    if (a === "pk") F.pk = F.pk.includes(v) ? F.pk.filter(z => z !== v) : [...F.pk, v];
+    if (a === "pk"){ const off = F.pk.includes(v); F.pk = off ? F.pk.filter(z => z !== v) : [...F.pk, v];
+      if (off){ syncNow(); done = done.filter(z => z !== v); F.want = F.want.filter(z => z !== v); F.zones = F.zones.filter(z => z !== v); if (F.room === v && done.length){ show(done[0]); return; } rooms9(); $("#sum").textContent = summary(); } } /* 체크를 풀면 바로 빠짐 (만들던 구성은 기억해 둠) */
     else if (a === "next" && F.step === "start"){ if (!F.pk.length) return toast("할 곳을 하나 이상 눌러 주세요"); const W = BR.filter(z => F.pk.includes(z)); F.zones = order(F.pk.filter(z => !isBath(z))); done = done.filter(z => W.includes(z)); F.back = ""; F.want = W;
       if (!W.length) onlyMode(); else { F.only = false; const n = W.find(z => !done.includes(z)); F.step = n ? "home" : "sheet"; n ? open(n) : show(done[0]); } }
-    else if (a === "go"){ if (v === "start") back8(null); else if (v === "sheet"){ F.back = ""; if (!F.only) for (const z of F.want) if (!done.includes(z)) open(z); F.step = "sheet"; } else { if (["sheet","cmp"].includes(F.step)) F.back = "sheet"; F.step = v; if (v === "edit") F.tab = 0; } }
+    else if (a === "go"){ if (v === "start") back8(null); else if (v === "sheet"){ if (F.step === "start"){ F.want = BR.filter(z => F.pk.includes(z)); F.zones = order(F.pk.filter(z => !isBath(z))); } F.back = ""; if (!F.only) for (const z of F.want) if (!done.includes(z)) open(z); F.step = "sheet"; } else { if (["sheet","cmp"].includes(F.step)) F.back = "sheet"; if (F.step === "start"){ F.want = BR.filter(z => F.pk.includes(z)); F.zones = order(F.pk.filter(z => !isBath(z))); F.back = ""; if (!done.includes(F.room)) show(done[0]); else rooms9(); } F.step = v; if (v === "edit") F.tab = 0; } }
     else if (a === "prev"){ const S1 = F.step, i = F.want.indexOf(r); if (F.only || S1 === "sheet" && !done.length) back8(null); else if (S1 === "edit") F.step = F.back === "cmp" ? "cmp" : F.back === "sheet" ? "sheet" : "style"; else if (S1 === "style") F.step = F.back === "cmp" ? "cmp" : F.back === "sheet" ? "sheet" : "home"; else if (S1 === "cmp"){ F.step = "sheet"; F.back = ""; } else if (S1 === "home"){ if (F.back) F.step = "sheet"; else if (i > 0){ const z = F.want[i - 1]; F.step = isPart0(cur(z)) ? "home" : "style"; show(z); } else back8(null); } else { const z = done.at(-1); F.step = isPart0(cur(z)) ? "home" : "style"; if (z !== r) show(z); } if (F.step === "sheet") F.back = ""; }
     else if (a === "style"){ restyle(r, v); Object.assign(cur(r), {from:v, img:""}); renderAll(); return; }
     else if (a === "same"){ const o = cur(done.find(z => z !== r && !isPart0(cur(z)))); Object.assign(cur(r), alike(r, o)); show(r); return; }
