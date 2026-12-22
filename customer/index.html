@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>904BATH 3D 욕실 견적요청서 · 대구 욕실 리모델링</title>
+<meta name="claude:search" content="욕실을 3D로 미리 꾸며 보고 예상 금액을 확인한 뒤 견적을 요청하는 화면. 할 곳, 공사 방식, 스타일, 타일·젠다이·도기를 단계별로 고르고 후보를 비교한다. 욕실 인테리어 3D 견적기, bathroom remodel configurator.">
 <meta name="description" content="우리 집 욕실을 3D로 미리 보고 예상 금액까지 바로 확인하세요. 대구 욕실 리모델링 904BATH — 견적·현장 방문 무료, 2차 견적 확정 후 추가금 없음.">
 <link rel="canonical" href="https://904bath.com/904-request/customer/">
 <meta property="og:type" content="website">
@@ -541,7 +542,7 @@ body.v3dfull .tap9{position:fixed;top:auto!important;bottom:calc(14px + env(safe
 .gl9 .g9{font-size:inherit;color:var(--g)}.gl9 button{display:block;margin:12px auto 0;height:44px;padding:0 22px;border:0;border-radius:99px;background:var(--g);color:#111;font:800 15px var(--font);cursor:pointer}.gl9 small{display:block;margin-top:8px;font-size:11px;opacity:.55;word-break:break-word}
 /* ═══ 새 틀: 할 곳 → 우리 집 욕실 → 스타일 → 바꾸기 → 우리 집 견적서 ═══ */
 .panel.old8,.vtabs,.vbtns [data-reset],.stage .chips{display:none!important}
-.rm8{position:absolute;left:16px;top:16px;z-index:3;height:40px;display:flex;align-items:center;padding:0 16px;border-radius:99px;background:rgba(18,18,18,.82);color:#fff;font-weight:800;font-size:14px}.rm8:empty{display:none}
+.rm8{position:absolute;left:16px;top:16px;z-index:3;height:40px;display:flex;align-items:center;padding:0 16px;border-radius:99px;background:rgba(18,18,18,.82);color:#fff;font-weight:800;font-size:14px}.rm8{pointer-events:none}.rm8:empty{display:none}.jl9{display:block;font-size:11.5px;letter-spacing:-.04em;opacity:.8}.sent9>:not(.done){display:none!important}.nw{overflow-x:clip}@media(max-width:384px){.pg8 .opts.sz9{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 body.s8start .dots9,body.s8start .more9,body.s8start .tip9,body.s8sheet .tip9,body.s8sheet .more9,body.s8sheet .dots9{display:none!important}
 .sp8{position:sticky;top:64px;z-index:20;display:flex;gap:4px;margin:0 -22px;padding:12px 22px;background:var(--bg)}
 .sp8 button{flex:1;min-height:44px;border:0;border-bottom:4px solid var(--line);background:none;font:700 14px/1.2 var(--font);color:#6a6358;cursor:pointer;padding:0 2px;white-space:nowrap;letter-spacing:-.03em}
@@ -698,12 +699,12 @@ body.s8start .dots9,body.s8start .more9,body.s8start .tip9,body.s8sheet .tip9,bo
 
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12230190";
+(function(){ var VER = "12230640", HASH = location.hash;
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.v && j.v !== VER){ var k = "reload" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){}
-      var fr = ""; try { fr = sessionStorage.getItem("from904") || ""; } catch(e){} location.replace(location.pathname + "?v=" + j.v + (fr ? "&from=" + encodeURIComponent(fr) : "") + location.hash); } }).catch(function(){}); })();
+      var fr = ""; try { fr = sessionStorage.getItem("from904") || ""; } catch(e){} location.replace(location.pathname + "?v=" + j.v + (fr ? "&from=" + encodeURIComponent(fr) : "") + (location.hash || HASH)); } }).catch(function(){}); })();
 </script>
 <div class="toast" id="toast"></div>
 <dialog id="mt9" aria-label="마감재"><div class="hd9"><div class="t9"><h2>마감재</h2><button type="button" data-closemat="1" aria-label="닫기">✕</button></div><input type="search" placeholder="제품 이름, 품번, 브랜드로 찾기" aria-label="마감재 찾기"><div class="ch9 mk9"></div><div class="ch9 mt9t"></div></div><div class="ls9"></div><p class="ft9">제품값만 대략 적은 거예요. 배송비와 시공비는 들어 있지 않고, 실제 제품과 금액은 상담 때 확정돼요. <span class="up9"></span></p></dialog>
@@ -2662,7 +2663,7 @@ const TF9 = [["hot","인기 색 16"],["w","화이트·아이보리"],["b","베�
 const tileShow = () => TILES.filter(t => S.tf === "all" ? true : (S.tf || "hot") === "hot" ? /^n\d/.test(t[0]) : TGRP[t[0]] === S.tf);
 const tileOf = x => availableTiles(S.active).find(t => t[0] === x.tile) || TILES.find(t => t[3] === x.color && t[4] === (x.tpat || "단색")) || null;
 const swCache = new Map();
-function tileSw(size, t){ if (ZEAL_TILES[t[0]]) return "./tiles/" + ZEAL_TILES[t[0]].file + ".jpg"; const k = size + t[0]; if (swCache.has(k)) return swCache.get(k);
+function tileSw(size, t){ if (ZEAL_TILES[t[0]]) return "./tiles/" + ZEAL_TILES[t[0]].file + ".jpg"; const k = t[0]; /* 그림은 크기와 상관없이 같아서 한 번만 그림 */ if (swCache.has(k)) return swCache.get(k);
   let u = ""; try { const c = document.createElement("canvas"); c.width = c.height = 200; paintTile9(c.getContext("2d"), 0, 0, 200, 200, photoHex(t[0], COLORS[t[3]][1]), t[4], 3, 380); u = c.toDataURL("image/jpeg", 0.85); } catch(_){}
   swCache.set(k, u); return u; }
 
@@ -2709,7 +2710,7 @@ function norm(r, x){ if (isBath(r) && x){ if (!LAYN[x.lay]){ x.lay = x.opts?.욕
   const ok = new Set(optList(r, x).map(([n]) => n)), o = x.opts;
   for (const k of Object.keys(o)) if (!ok.has(k)) delete o[k];
   if (Array.isArray(o.졸리컷)) o.졸리컷 = o.졸리컷.filter(j => o[j]);
-  if (isBath(r)){ const pres = JOLLY.filter(j => o[j]), sig = bigTile(x) ? pres.join(",") : ""; if (sig !== (x.jSig || "")){ if (sig) o.졸리컷 = [...pres]; x.jSig = sig; } } // 600각 이상이면 졸리컷 기본 (바뀌는 순간에만 · 손님이 빼면 그대로)
+  if (isBath(r)){ const pres = JOLLY.filter(j => o[j]), sig = bigTile(x) ? pres.join(",") : ""; if (sig !== (x.jSig || "")){ if (sig) o.졸리컷 = [...pres]; x.jSig = sig; } if (!bigTile(x)) delete o.졸리컷; } // 600각 이상이면 졸리컷 기본 (바뀌는 순간에만 · 손님이 빼면 그대로)
   if (o.코너선반 && (o.코너선반 === true || (o.코너선반 === "타일 수제" && !bigTile(x)))) o.코너선반 = "기성 제품"; // 수제는 600각 이상 타일로 졸리컷
   if (o.걸레받이 && o.걸레받이 !== true && x.size !== "300각") o.걸레받이 = true;
 }
@@ -5667,7 +5668,8 @@ function commit3D(r,x,nb,all){
     if (!(k in prevSig) || (prevSig[k] !== sig[k] && /^(젠다이|욕조|파티션|비드벽|파티션 선반|코너선반|창틀|걸레받이|단|샷시 아래)/.test(k) && !(k in prevSig))) { g.scale.set(1, 0.001, 1); anims.push({g, t0:performance.now(), dur:520}); } } }
   const refined = thirdPass && isBath(r);
   const dimChanged = room.W !== nb.W || room.D !== nb.D || prevKey !== r || room.refined !== refined || room.door !== doorOf(x);
-  if (room.door !== doorOf(x)) view9 = "door"; room = {W:nb.W, D:nb.D, refined, door:doorOf(x)}; if (dimChanged) resetCam();
+  const win9 = prevKey === r && nb.parts.창틀 && !("창틀" in prevSig) && view9 === "door" && doorOf(x) === "s";
+  if (room.door !== doorOf(x)) view9 = "door"; if (win9) view9 = "front"; room = {W:nb.W, D:nb.D, refined, door:doorOf(x)}; if (dimChanged || win9) resetCam();
   built = {all,shower:nb.parts.shower}; prevKey = r; prevSig = sig; frameDirty = true; renderer.shadowMap.needsUpdate = true;
 }
 /* ═══ 시공 사진 기준 마무리: 물건 뒤·구석·바닥 닿는 곳의 자연스러운 음영 (화면 깊이로 계산) ═══ */
@@ -6166,7 +6168,7 @@ if (ok){
     if (WALLACC){
       const left = camera.position.x > -WALLACC.W/2;
       const right = camera.position.x < WALLACC.W/2;
-      WALLACC.L.visible = left;
+      WALLACC.L.visible = left; { const w9 = built?.all.getObjectByName("창틀"); if (w9) w9.visible = left; } /* 벽 없이 창틀만 떠 보이지 않게 */
       WALLACC.R.visible = right;
       if (WALLACC.F) WALLACC.F.visible = camera.position.z < WALLACC.D/2;
     } drawFrame(); });
@@ -6188,11 +6190,13 @@ const PNEGO = {faucet:"벽부 매립", valve:"매립 플레이트", basin:"타�
 const tag9 = (t, c = "") => `<span class="pr9 ${c}">${t}</span>`;
 const amt9 = v => !v ? "" : v[1] === 0 ? tag9("포함", "z") : tag9(`+${v[0] === v[1] ? v[0] : `${v[0]}~${v[1]}`}만원`);
 const gradeTr = x => x?.grade === "고급형" || x?.grade === "하이엔드형";
-function prodTag(k, v){ if (!PRICE || !PBASE[k] || v === "없음") return ""; if (PBASE[k].includes(v) || (k === "drain" && gradeTr(X()))) return tag9("포함", "z"); if (PNEGO[k] === v) return tag9("별도 협의", "u");
+function prodTag(k, v){ if (!PRICE || !PBASE[k]) return ""; if (v === "없음"){ const m = (PRICE["도기 바꿀 때 추가 (기본 도기·악세사리는 기본 금액에 포함)"] || {})[`${PKO[k]}|없음`]; return m && m[0] < 0 && X()?.fix !== "있던 거 다시 달아요" ? tag9(`−${-m[0]}만원`) : ""; } if (PBASE[k].includes(v) || (k === "drain" && gradeTr(X()))) return tag9("포함", "z"); if (PNEGO[k] === v) return tag9("별도 협의", "u");
   return amt9((PRICE["도기 바꿀 때 추가 (기본 도기·악세사리는 기본 금액에 포함)"] || {})[`${PKO[k]}|${v}`]) || tag9("금액 미정", "u"); }
 function optTag(n, s){ if (!PRICE) return ""; const t = PRICE["욕실 추가 항목"] || {}; if (!isBath(S.active)) return amt9((PRICE["다른 구역 추가 항목"] || {})[n]);
   if (s) return n === "졸리컷" ? "" : amt9(t[`${n}|${s}`]); if (t[n]) return amt9(t[n]); const a = Object.entries(t).filter(([k]) => k.startsWith(n + "|")).map(([, v]) => v[0]); return a.length ? (Math.min(...a) ? tag9(`+${Math.min(...a)}만원부터`) : tag9("포함", "z")) : ""; }
-const sizeTag = (r, s) => !PRICE ? "" : isBath(r) ? amt9((PRICE["욕실 타일 추가"] || {})[s]) : "";
+/* 600각 이상은 젠다이·파티션·창틀이 있으면 졸리컷이 자동으로 붙음 → 버튼 금액에도 같이 적음 */
+const sizeTag = (r, s) => { if (!PRICE || !isBath(r)) return ""; const v = (PRICE["욕실 타일 추가"] || {})[s], o = S.spec[r]?.opts || {}, j = (PRICE["욕실 추가 항목"] || {}).졸리컷, x = S.spec[r] || {};
+  const on = bigTile({size:s}) && (bigTile(x) ? Array.isArray(o.졸리컷) && o.졸리컷.length : JOLLY.some(n => o[n])); return on && v && j ? `${amt9([v[0] + j[0], v[1] + j[1]])}<span class="jl9">졸리컷 포함</span>` : amt9(v); };
 const work9 = k => PRICE ? amt9((PRICE["함께 할 공사 추가"] || {})[k]) : "";
 /* 직접 고르기: 손님이 아직 안 누른 기본값은 눌린 표시를 끔 */
 function pickGate(h, x, kind){ if (!x || x.preset !== "직접" || !x.picked) return h;
@@ -6453,7 +6457,7 @@ function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add 
       for (const [n, v] of Object.entries(x.opts || {})){ if (Array.isArray(v) && !v.length) continue; const k = typeof v === "string" ? `${n}|${v}` : n; put(typeof v === "string" ? `${n} (${v})` : n, ot[k] || ot[n]); }
       if (P.tile.메지 === "케라폭시"){ const kv = pt["케라폭시 (욕실 칸마다)"]; put("케라폭시", kv); if (kv) pt9.k += kv[0]; }
       { const ft = PRICE["도기 바꿀 때 추가 (기본 도기·악세사리는 기본 금액에 포함)"] || {}, X2 = x.prod || {}; // 기본 도기는 기본 금액에 포함 · 바꾼 것만 추가
-        if (x.fix !== "있던 거 다시 달아요") for (const [k, l] of [["toilet","양변기"],["basin","세면대"],["faucet","세면대 수전"],["valve","샤워 수전"],["shower","샤워기"],["drain","배수구"],["mirror","거울"],["cabinet","수납장"]]) if ((!dj || pk["prod:" + k]) && !(x.lay === "x" && (k === "shower" || k === "valve")) && !(k === "drain" && x.opts?.욕조)){ const g = PNEGO[k] === X2[k] || X2[k] === "없음" ? "기본" : grade9(k, X2), a = g === "기본" ? null : rng9(k, X2[k], g); const v9 = a !== null ? a : k === "drain" && gradeTr(x) ? null : ft[`${l}|${X2[k]}`]; put(`${l} ${X2[k]}${g === "기본" ? "" : ` · ${g}`}`, v9); if (v9){ const top = k === "basin" ? (GOODS.기준[`basin|${X2.basin}`] || [0])[0] : 0; mat += v9[0] - top; pt9.g += top; } /* 탑볼·언더볼 기본 추가는 상판 시공이라 시공비 쪽 */ }
+        if (x.fix !== "있던 거 다시 달아요") for (const [k, l] of [["toilet","양변기"],["basin","세면대"],["faucet","세면대 수전"],["valve","샤워 수전"],["shower","샤워기"],["drain","배수구"],["mirror","거울"],["cabinet","수납장"]]) if ((!dj || pk["prod:" + k]) && !(x.lay === "x" && (k === "shower" || k === "valve")) && !(k === "drain" && x.opts?.욕조)){ const g = PNEGO[k] === X2[k] || X2[k] === "없음" ? "기본" : grade9(k, X2), a = g === "기본" ? null : rng9(k, X2[k], g); const v9 = a !== null ? a : k === "drain" && gradeTr(x) ? null : X2[k] === "없음" && dj && !pk.work && !pk.size ? null : ft[`${l}|${X2[k]}`]; put(X2[k] === "없음" ? `${l} 빼기` : `${l} ${X2[k]}${g === "기본" ? "" : ` · ${g}`}`, v9); if (v9){ const top = k === "basin" ? (GOODS.기준[`basin|${X2.basin}`] || [0])[0] : 0; mat += v9[0] - top; pt9.g += top; } /* 탑볼·언더볼 기본 추가는 상판 시공이라 시공비 쪽 */ }
         if (X2.faucet === "벽부 매립" || X2.valve === "매립 플레이트" || X2.basin === "타일 세면대") NEGO.add(r); }
       { const dv = pt["돔천장 (칸마다)"], bs = !dj || pk.work || pk.size; /* 돔천장은 욕실 기본 금액에 이미 들어 있음 → 켜져 있으면 자재 쪽으로 나누고, 빼면 그만큼 뺌 */
         if (dv){ if (bs && !P.dome.on) put("돔천장 빼기", [-dv[0], -dv[1]]); else if (!bs && P.dome.on) put("돔천장", dv); if (P.dome.on) mat += dv[0]; } } }
@@ -6654,8 +6658,10 @@ document.addEventListener("click", e => {
   const sy = window.scrollY; renderAll(); window.scrollTo(0, sy); /* 3D 위 "○○했어요" 알림은 화면을 가려서 안 띄움 */ $("#hint").style.opacity = 0;
 });
 let dimT = 0;
+const m9 = t => { const v = Number(String(t).replace(/,/g, ".").replace(/[^\d.]/g, "")) || 0; return Math.round((v >= 500 ? v / 1000 : v >= 20 ? v / 100 : v) * 1000) / 1000; }; /* 150(cm)·1500(mm)로 적어도 1.5m */
+document.addEventListener("change", e => { const t = e.target; if (t.dataset?.dim && t.value) t.value = m9(t.value) || ""; });
 document.addEventListener("input", e => { const t = e.target, x = X();
-  if (t.dataset.dim){ x.dim = {...(x.dim || {}), pk:"custom", [t.dataset.dim]: Number(String(t.value).replace(/[^\d.]/g, "")) || 0}; const a = $("#dimA"); if (a) a.textContent = dimTxt(S.active, x.dim);
+  if (t.dataset.dim){ x.dim = {...(x.dim || {}), pk:"custom", [t.dataset.dim]: m9(t.value)}; const a = $("#dimA"); if (a) a.textContent = dimTxt(S.active, x.dim);
     document.querySelectorAll("[data-dimp]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dimp === "custom")); clearTimeout(dimT); dimT = setTimeout(() => { chips(); $("#sum").textContent = summary(); render3D(); save(); }, 350); }
   else if (t.dataset.scopenote){ x.scopeNote = t.value.trim(); $("#sum").textContent = summary(); save(); }
   else if (t.dataset.pnote){ S.proc[t.dataset.pnote].note = t.value; if (t.dataset.pnote === "etc") S.proc.etc.on = !!t.value.trim(); $("#sum").textContent = summary(); save(); } });
@@ -6670,7 +6676,14 @@ setTimeout(() => { $("#hint").style.opacity = 0; }, 4000);
 
 /* ═══════════ 보내기 ═══════════ */
 const SEND_TO = "https://formsubmit.co/ajax/904bath@gmail.com";
-let sending = false;
+let sending = false, sentN = 0;
+/* 보낸 뒤 구성을 바꿨을 때: 적은 연락처 그대로 다시 보낼 수 있게 */
+document.addEventListener("click", e => { if (!e.target.closest("[data-resend]")) return; $("#form .done")?.remove(); $("#form").classList.remove("sent9"); $("#err").textContent = ""; $("#send").scrollIntoView({behavior:"smooth", block:"center"}); });
+/* 적던 연락처: 새로고침되거나 3D가 다시 켜져도 이 창에서는 그대로 (창을 닫거나 보내고 나면 지워짐) */
+const FORMK = "904-form", FORMF = ["fName","fPhone","fAddr","fAddr2","fWhen","fMemo"];
+try { const v = JSON.parse(sessionStorage.getItem(FORMK) || "null"); if (v) for (const k of FORMF) if (typeof v[k] === "string" && $("#" + k)) $("#" + k).value = v[k]; } catch(_){}
+const keepForm = e => { if (!FORMF.includes(e.target.id)) return; try { sessionStorage.setItem(FORMK, JSON.stringify(Object.fromEntries(FORMF.map(k => [k, $("#" + k)?.value || ""])))); } catch(_){} };
+document.addEventListener("input", keepForm); document.addEventListener("change", keepForm);
 $("#send").addEventListener("click", async () => {
   if (sending) return;
   const name = $("#fName").value.trim(), phone = $("#fPhone").value.trim(), addr = [$("#fAddr").value.trim(), ($("#fAddr2")?.value || "").trim()].filter(Boolean).join(" ");
@@ -6679,6 +6692,7 @@ $("#send").addEventListener("click", async () => {
   sending = true; const b = $("#send"); b.disabled = true; b.textContent = "보내는 중…";
   const matNote = "", memo = $("#fMemo").value.trim(), when = $("#fWhen").value;
   // 캘린더 받은요청과 같은 모양 (rooms · zoneSpec · proc)
+  const fail9 = () => { sending = false; b.disabled = false; b.textContent = "견적 요청 보내기"; $("#err").innerHTML = `보내지 못했어요. 잠시 뒤 다시 눌러 주시거나 <a href="tel:050714209904" style="color:inherit;font-weight:800;white-space:nowrap">0507-1420-9904</a>로 전화 주세요.<a class="lk8" href="http://pf.kakao.com/_xlxeVxmX/chat" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none;background:#fee500;border-color:#fee500">카톡으로 상담하기</a>`; };
   const S0 = S; let body = ""; const saved9 = await window.flow9.mail().catch(() => ({}));
   try { S = window.flow9.full();
   const zoneSpec = Object.fromEntries(S.rooms.map(r => { const x = S.spec[r], o = {};
@@ -6688,15 +6702,16 @@ $("#send").addEventListener("click", async () => {
     if (Object.keys(x.opts).length) o.opts = x.opts; if (x.opts["모자이크 포인트"]) o.mosaicColor = MCOLORS[x.mcolor || "cream9"][0]; o.color = COLORS[x.color][0]; o.tileFinish = x.tfin; o.tilePattern = x.tpat; if (x.prod) o.products = x.prod; if (isBath(r)){ o.floorSize = x.fsize; o.floorColor = COLORS[x.fcolor][0]; }
     if (!isBath(r)) o.scopeNote = "고객이 체크만 함 · 크기·타일은 상담 때"; else Object.assign(o, window.flow9.extra(r)); /* 줄눈·돔천장은 욕실마다 */
     return [r, o]; }));
-    body = JSON.stringify({_subject:`[소비자 견적요청] ${name} · ${addr}`, _template:"box", _captcha:"false",
+    body = JSON.stringify({_subject:`[소비자 견적요청${sentN ? " · 바꿔서 다시 보냄" : ""}] ${name} · ${addr}`, _template:"box", _captcha:"false",
         구분:"소비자(3D 견적요청)", 유입:FROM_TXT(), 이름:name, 연락처:phone, 주소:addr, 희망시기:when, 요청서:summary() + (matNote ? `\n· 원하는 자재: ${matNote}` : ""), 메모:memo, ...saved9,
-        data: JSON.stringify({type:"customer", from:FROM_RAW(), name, phone, addr, when, memo, mat:{by:S.mat === "904" ? "ours" : S.mat === "shop" ? "shop" : "client", note:MAT_TXT[S.mat] || ""}, rooms:S.rooms, zoneSpec, proc:S.proc, wp:Object.fromEntries(S.rooms.filter(isBath).map(r => [r, wpFor(r).v]))})}); } finally { S = S0; }
+        data: JSON.stringify({type:"customer", from:FROM_RAW(), name, phone, addr, when, memo, mat:{by:S.mat === "904" ? "ours" : S.mat === "shop" ? "shop" : "client", note:MAT_TXT[S.mat] || ""}, rooms:S.rooms, zoneSpec, proc:S.proc, wp:Object.fromEntries(S.rooms.filter(isBath).map(r => [r, wpFor(r).v]))})}); } catch(e){ console.warn(e); return fail9(); } finally { S = S0; }
+  const stop9 = new AbortController(), late9 = setTimeout(() => stop9.abort(), 30000);
   try {
-    const res = await fetch(SEND_TO, {method:"POST", headers:{"Content-Type":"application/json", "Accept":"application/json"}, body});
+    const res = await fetch(SEND_TO, {method:"POST", headers:{"Content-Type":"application/json", "Accept":"application/json"}, body, signal:stop9.signal});
     const j = await res.json().catch(() => ({})); if (!res.ok || j.success === false || j.success === "false") throw new Error(j.message || res.status);
-    $("#form").innerHTML = `<div class="done"><h2>견적 요청을 보냈어요 ✓</h2><p>${esc(name)}님, 확인하고 1시간 안에 연락드리고, 1차 견적서를 보내 드릴게요.<br>지금 욕실 사진이 있으면 연락드릴 때 같이 보내 주세요. 더 정확하게 알려드릴 수 있어요.</p><p style="margin-top:10px">급하시면 <a href="tel:050714209904" style="color:inherit;font-weight:800">☎ 0507-1420-9904</a></p><p style="margin-top:10px"><a href="https://www.instagram.com/904bath/" target="_blank" rel="noopener" style="color:inherit;font-weight:800">904 시공 사례 보기 · 인스타그램 @904bath</a></p></div>`;
+    try { sessionStorage.removeItem(FORMK); } catch(_){} b.disabled = false; b.textContent = "견적 요청 보내기"; sentN++; $("#form").querySelector(".done")?.remove(); $("#form").classList.add("sent9"); $("#form").insertAdjacentHTML("afterbegin", `<div class="done"><h2>견적 요청을 보냈어요 ✓</h2><p>${esc(name)}님, 확인하고 1시간 안에 연락드리고, 1차 견적서를 보내 드릴게요.<br>지금 욕실 사진이 있으면 연락드릴 때 같이 보내 주세요. 더 정확하게 알려드릴 수 있어요.</p><p style="margin-top:10px">급하시면 <a href="tel:050714209904" style="color:inherit;font-weight:800">☎ 0507-1420-9904</a></p><p style="margin-top:10px"><a href="https://www.instagram.com/904bath/" target="_blank" rel="noopener" style="color:inherit;font-weight:800">904 시공 사례 보기 · 인스타그램 @904bath</a></p><button type="button" class="lk8" data-resend="1">바꾼 내용으로 다시 보내기</button></div>`);
     $("#form").scrollIntoView({behavior:"smooth", block:"center"});
-  } catch(_){ toast("보내지 못했어요. 잠시 뒤 다시 눌러 주세요"); b.disabled = false; b.textContent = "견적 요청 보내기"; }
+  } catch(_){ fail9(); } finally { clearTimeout(late9); }
   sending = false;
 });
 
@@ -6704,7 +6719,9 @@ $("#send").addEventListener("click", async () => {
 document.addEventListener("error", e => { const i = e.target; if (i?.tagName !== "IMG") return; const n = document.createElement("span"); n.className = "ni"; i.replaceWith(n); }, true);
 /* 실제 타일 사진을 읽은 뒤 3D를 한 번 더 그리고 실사 조명을 켬 */
 if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), ...Object.entries(ZEAL_TILES).map(async ([id, t]) => { const im = new Image(); im.src = "./tiles/" + t.file + ".jpg"; await im.decode(); catalogPhotos.set(id, im); })])
-  .then(() => { swCache.clear(); renderAll(); document.body.dataset.ready = "1"; });
+  .then(() => { swCache.clear(); renderAll(); document.body.dataset.ready = "1";
+    /* 타일 작은 그림을 한가할 때 하나씩 미리 그려 둠 (바꾸기 화면이 바로 열리게) */
+    const L9 = [...TILES], idle9 = window.requestIdleCallback ? f => requestIdleCallback(f, {timeout:1500}) : f => setTimeout(f, 60), go9 = () => { const t = L9.shift(); if (!t) return; tileSw("", t); idle9(go9); }; setTimeout(() => idle9(go9), 1200); });
 /* ═══════════ 새 흐름: 할 곳 → 우리 집 욕실 → 스타일 → 바꾸기 → 우리 집 견적서 ═══════════
    C[욕실] = 후보들(최대 3개) · sel[욕실] = 고른 후보 · 후보 하나 = {x: 구성, p: 공정, w: 자동 체크 상태, img}
    S에는 지금 보는 욕실 하나만 올려 두고, 합계·보내는 내용은 full()에서 다 합침 */
@@ -6741,7 +6758,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
   /* 보내는 내용: 고른 욕실을 모두 합친 S */
   let dirty = false; /* 화면에서 바뀐 것을 후보에 담기 (모양·공사 방식은 그 욕실 후보 전부에) */
   const syncNow = () => { const r = F.room, v = cur(r); if (!v || F.only || S.all9 || !done.includes(r) || S.active !== r || !S.spec[r]) return; const g = grab(r), o0 = JSON.stringify(own(v.x)); if (JSON.stringify(g.x) !== JSON.stringify(v.x)) dirty = true; if (PRESETS[g.x.preset]) v.from = g.x.preset; Object.assign(v, g); if (JSON.stringify(own(v.x)) !== o0) for (const c of C[r]) if (c !== v){ fit(c.x, own(v.x)); c.img = ""; } };
-  const full = () => { syncNow(); const s = cl(S), R = order([...done, ...F.zones]), V = done.map(r => cur(r)); s.all9 = true; s.rooms = R; s.active = R[0]; s.spec = Object.fromEntries(R.map(r => [r, isBath(r) ? cl(cur(r).x) : blank(r)]));
+  const full = () => { syncNow(); const s = cl(S), R = order([...done, ...F.zones]), V = done.map(r => cur(r)); s.all9 = true; s.rooms = R; s.active = R[0]; s.spec = Object.fromEntries(R.map(r => [r, isBath(r) ? cl(cur(r).x) : blank(r)])); for (const v of V) if (v.w?.prot && S.live !== "살고 있어요") v.p.prot.on = v.w.prot = false; /* 다른 욕실에서 "비어 있어요"로 바꾼 것도 맞춤 */
     const P = s.proc = V.length ? Object.assign(blankProc(), cl(V[0].p)) : blankProc(); if (V.length > 1){ for (const k of ["prot","demo","plumb","wp","sani","dome"]) P[k].on = V.some(v => v.p[k].on); P.dome.환풍기 = V.some(v => v.p.dome.on && v.p.dome.환풍기); if (V.some(v => v.p.tile.메지 === "케라폭시")) P.tile.메지 = "케라폭시"; P.sani.항목 = [...new Set(V.flatMap(v => v.p.sani.항목))]; } return s; };
   const each9 = () => { const L = done.filter(r => !isPart0(cur(r))).map(r => { const p = cur(r).p, off = [["demo","철거"],["wp","방수"],["plumb","설비"],["sani","도기 세팅"]].filter(([k]) => cur(r).w?.[k] && !p[k].on).map(v => v[1]); return `${r} ${p.tile.메지}·${p.dome.on ? `돔천장${p.dome.환풍기 ? "(휴젠트)" : ""}` : "돔천장 없음"}${off.length ? `·${off.join("·")} 뺌` : ""}`; }); return L.length > 1 ? `\n· 욕실별: ${L.join(" / ")}` : ""; };
   const sum0 = summary; summary = () => { const k = S; try { S = full(); return S.rooms.length ? sum0() + each9() : ""; } finally { S = k; } };
@@ -6749,6 +6766,27 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
   const P8 = $(".panel"); P8.classList.add("nw"); P8.innerHTML = `<div class="sp8" aria-label="고르는 순서"></div><div class="bd8"></div><div class="fm8" hidden></div>`; const [SP, BD, FM] = P8.children; FM.append(FORM9.form, FORM9.steps, FORM9.faq);
   const tag = document.createElement("div"); tag.className = "rm8"; $("#view").append(tag); $("#estBox").classList.add("b8");
   const dlg = document.createElement("dialog"); dlg.className = "m9"; document.body.append(dlg); dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  /* 견적서 한 장을 그림으로: 저장·공유 버튼, 안 되는 앱에서는 꾹 눌러 저장 */
+  let png9 = null, url9 = "";
+  async function img9(){ const h = house(done, F.zones, false), W = 1080, M = 64, L = [], c = document.createElement("canvas"), g = c.getContext("2d"), FN = getComputedStyle(document.body).fontFamily;
+    const font = (w, z) => { g.font = `${w} ${z}px ${FN}`; }, wrap = (t, w) => { const o = []; let l = ""; for (const k of String(t).split(" ")){ const n = l ? `${l} ${k}` : k; if (g.measureText(n).width > w && l){ o.push(l); l = k; } else l = n; } if (l) o.push(l); return o; };
+    try { await document.fonts?.ready; } catch(_){}
+    const pics = await Promise.all(h.R.map(async v => { const s = cur(v.r)?.img || PIC[cur(v.r)?.x?.preset]; if (!s) return null; const i = new Image(); i.src = s; try { await i.decode(); return i; } catch(_){ return null; } }));
+    let y = 0; const T = (t, x, z, w, col, al = "left") => { const y0 = y; L.push(() => { font(w, z); g.fillStyle = col; g.textAlign = al; g.fillText(t, x, y0); }); };
+    y = 104; T("90.4 BATH", M, 46, 900, "#121212"); T(new Date().toLocaleDateString("ko-KR"), W - M, 26, 600, "#6b665d", "right"); y += 74; T("우리 집 예상 견적서", M, 54, 900, "#121212"); y += 44;
+    h.R.forEach((v, i) => { const x0 = pics[i] ? M + 392 : M, w0 = W - M - x0, top = y, m = pics[i]; if (m) L.push(() => { const k = Math.max(360 / m.width, 270 / m.height), sw = 360 / k, sh = 270 / k; g.drawImage(m, (m.width - sw) / 2, (m.height - sh) / 2, sw, sh, M, top, 360, 270); });
+      y = top + 38; T(v.r, x0, 38, 900, "#121212"); y += 40; T(v.part ? "부분 보수" : title(cur(v.r)), x0, 27, 800, "#121212"); font(500, 25); for (const t of wrap(brief(cur(v.r)), w0)){ y += 36; T(t, x0, 25, 500, "#55504a"); } y += 52; T(v.part ? "전화 상담" : `${rg(v.lo, v.ask)}만원`, x0, 36, 900, "#121212"); y = Math.max(y + 34, top + (m ? 270 : 0) + 36); });
+    for (const z of h.zs){ y += 34; T(`${z[0]} 타일 시공 (타일값 별도)`, M, 28, 700, "#121212"); T(`${z[1]}만원`, W - M, 28, 800, "#121212", "right"); y += 22; }
+    if (h.save > 0){ y += 34; T("같이 하면 한 번만 드는 비용", M, 28, 600, "#55504a"); T(`−${h.save}만원`, W - M, 28, 800, "#55504a", "right"); y += 22; }
+    y += 20; const b0 = y, rows = [["시공비", rg(h.c.lab, h.ask)], ...rest9(h.c).map(([n, v]) => [n, nf(v)])], bh = 130 + rows.length * 46 + (h.d ? 46 : 0) + 24; L.push(() => { g.fillStyle = "#121212"; g.beginPath(); g.roundRect ? g.roundRect(M - 20, b0, W - M * 2 + 40, bh, 30) : g.rect(M - 20, b0, W - M * 2 + 40, bh); g.fill(); });
+    y += 82; T("총 예상 금액", M + 20, 32, 700, "#fff"); T(`≒ ${rg(h.lo, h.ask)}만원`, W - M - 20, 52, 900, "#4dff3d", "right"); y += 24; for (const [n, v] of rows){ y += 46; T(n, M + 20, 28, 600, "#fff"); T(`${v}만원`, W - M - 20, 28, 700, "#fff", "right"); } if (h.d){ y += 46; T("예상 공사 기간", M + 20, 28, 600, "#c9c4ba"); T(`약 ${h.d[0]}~${h.d[1]}일`, W - M - 20, 28, 700, "#c9c4ba", "right"); }
+    y = b0 + bh + 26; font(500, 24); for (const t of wrap("부가세 별도예요. 정찰제가 아니라서 고르시는 제품과 현장 상황에 따라 달라질 수 있어요. 정확한 금액은 현장을 보고 2차 견적서로 드려요.", W - M * 2)){ y += 34; T(t, M, 24, 500, "#6b665d"); } y += 56; T("상담 0507-1420-9904 · 904bath.com", M, 28, 800, "#121212"); y += 60;
+    c.width = W; c.height = y; g.fillStyle = "#fff"; g.fillRect(0, 0, W, y); g.textBaseline = "alphabetic"; L.forEach(f => f());
+    const u = c.toDataURL("image/png"); png9 = await new Promise(k => c.toBlob(k, "image/png")); url9 = u;
+    pop9("견적서 이미지", `<img src="${u}" alt="우리 집 예상 견적서" style="display:block;width:100%;border:1px solid #ddd8ce;border-radius:14px"><p style="margin:12px 0 0">버튼이 안 되면 그림을 꾹 눌러 저장해 주세요.</p><button type="button" class="lk8 f" data-n8="imgsave">저장·공유하기</button>`); }
+  async function imgSave(){ if (!png9) return; const n = "904BATH 예상 견적서.png", fl = new File([png9], n, {type:"image/png"});
+    if (matchMedia("(pointer:coarse)").matches && navigator.canShare?.({files:[fl]})) try { await navigator.share({files:[fl]}); return; } catch(e){ if (e?.name === "AbortError") return; }
+    const a = document.createElement("a"); a.href = url9; a.download = n; document.body.append(a); a.click(); a.remove(); }
   const pop9 = (t, b) => { dlg.innerHTML = `<div class="hd"><h3>${t}</h3><button type="button" data-n8="close" aria-label="닫기">✕</button></div><div class="bd">${b}</div>`; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; };
   const pickQ = (html, L) => { const t = document.createElement("template"); t.innerHTML = html; const Q = [...t.content.querySelectorAll(".q")]; return L.map(l => Q.find(q => q.querySelector(".ql")?.textContent.startsWith(l))?.outerHTML || "").join(""); };
   const pic = (v, alt = "") => { const s = v?.img || PIC[v?.x?.preset]; return s ? `<img src="${s}" alt="${esc(alt)}">` : `<span class="ni"></span>`; };
@@ -6770,7 +6808,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
     sheet(){ const h = house(done, F.zones, true), miss = BR.filter(z => !done.includes(z)), zt = F.zones.join("·");
       const ZB = `<div class="bx8"><h3>${F.only ? "할 곳을 모두 눌러 주세요" : "다른 곳 타일도 같이"}</h3><p><b>시공비만이에요. 타일값은 별도예요.</b> 크기와 타일은 상담 때 정해요.</p><div class="opts">${ZONES.filter(z => !isBath(z)).map(z => { const p = (PRICE?.["다른 구역"] || {})[z]; return `<button type="button" class="opt add" data-n8="zone:${z}" aria-pressed="${F.zones.includes(z)}">${z}${p ? `<small>시공비 약 ${p[0]}만원</small>` : ""}</button>`; }).join("")}</div></div>`;
       return `<h1>우리 집 견적서</h1><p class="ld">${F.only ? "욕실 없이 다른 곳만 해도 돼요." : "욕실마다 지금 정한 구성이에요. 언제든 바꿀 수 있어요."}</p><div class="sh8">${F.only ? ZB : ""}${h.R.map(v => { const c = cur(v.r); return `<div class="ho8"><button type="button" class="hd8" data-n8="${v.part ? "home" : "re"}:${v.r}">${pic(c, v.r + " 3D")}<span class="x8" style="display:block"><b>${v.r}</b><p><b>${v.part ? "부분 보수" : esc(title(c))}</b><br>${esc(brief(c))}</p>${w1(v)}</span></button>${v.part ? "" : `<details><summary>이 금액에 들어간 것</summary>${v.sc}</details>`}<div class="ac8">${v.part ? "" : `<button type="button" data-n8="re:${v.r}">바꾸기</button>`}<button type="button" data-n8="home:${v.r}">모양·공사 방식</button>${v.part ? "" : `<button type="button" data-n8="cmp:${v.r}">${C[v.r].length > 1 ? `후보 ${C[v.r].length}개 비교` : "다른 것과 비교"}</button>`}${done.length > 1 || F.zones.length ? `<button type="button" data-n8="drop:${v.r}">빼기</button>` : ""}</div></div>`; }).join("")}${miss.map(z => `<button type="button" class="ad8" data-n8="add:${z}">+ ${z}도 할래요</button>`).join("")}${F.only ? "" : ZB}
-        <div class="tt8">${h.R.map(v => `<div class="r"><span>${v.r}<small>${v.part ? "부분 보수" : "자재·폐기물 포함"}</small></span><span>${v.part ? "전화 상담" : `${rg(v.lo, v.ask)}만원`}</span></div>`).join("")}${h.zs.map(z => `<div class="r"><span>${z[0]}<small>시공비만 · 타일값 별도</small></span><span>${z[1]}만원</span></div>`).join("")}${h.save > 0 ? `<div class="r m"><span>같이 하면 한 번만 드는 비용</span><span>−${h.save}만원</span></div>` : ""}<div class="s"><span>총 예상 금액</span><b>${h.lo ? `≒ ${rg(h.lo, h.ask)}만원` : h.R.length ? "전화 상담" : "할 곳을 골라 주세요"}</b></div>${rest9(h.c).length ? `<div class="sp9">${[["시공비", h.c.lab, "타일·철거·방수·도기 설치까지"], ...rest9(h.c)].map(([n, v]) => `<div class="r"><span>${n}<small>${({시공비:h.zs.length ? "욕실과 다른 곳 모두" : "", 폐기물:"싣고 버리는 비용", 부자재:"접착제·줄눈·실리콘", "도기·타일":`${h.dome ? "돔천장·" : ""}악세사리 포함`, 기타:"케라폭시·휴젠트"})[n]}</small></span><span>${n === "시공비" ? rg(v, h.ask) : nf(v)}만원</span></div>`).join("")}</div>` : ""}${h.ask ? `<div class="r nt"><span>공사 방식을 아직 안 정해서, 철거·방수가 들어가면 큰 쪽 금액이 돼요.</span></div>` : ""}${zt ? `<div class="r nt"><span>${zt} 타일값은 이 금액에 안 들어 있어요. 고르신 타일과 크기에 따라 따로 정해져요.</span></div>` : ""}<div class="r m"><span>예상 공사 기간</span><span>${h.d ? `약 ${h.d[0]}~${h.d[1]}일` : "보고 알려 드려요"}</span></div><p>부가세 별도예요. 정찰제가 아니라서 고르시는 제품과 현장 상황에 따라 달라질 수 있어요. 정확한 금액은 현장을 보고 2차 견적서로 드려요.</p></div>${done.length ? `<button type="button" class="lk8" style="margin:0" data-n8="send">가족에게 3D 링크 보내기</button>` : ""}</div>`; }
+        <div class="tt8">${h.R.map(v => `<div class="r"><span>${v.r}<small>${v.part ? "부분 보수" : "자재·폐기물 포함"}</small></span><span>${v.part ? "전화 상담" : `${rg(v.lo, v.ask)}만원`}</span></div>`).join("")}${h.zs.map(z => `<div class="r"><span>${z[0]}<small>시공비만 · 타일값 별도</small></span><span>${z[1]}만원</span></div>`).join("")}${h.save > 0 ? `<div class="r m"><span>같이 하면 한 번만 드는 비용</span><span>−${h.save}만원</span></div>` : ""}<div class="s"><span>총 예상 금액</span><b>${h.lo ? `≒ ${rg(h.lo, h.ask)}만원` : h.R.length ? "전화 상담" : "할 곳을 골라 주세요"}</b></div>${rest9(h.c).length ? `<div class="sp9">${[["시공비", h.c.lab, "타일·철거·방수·도기 설치까지"], ...rest9(h.c)].map(([n, v]) => `<div class="r"><span>${n}<small>${({시공비:h.zs.length ? "욕실과 다른 곳 모두" : "", 폐기물:"싣고 버리는 비용", 부자재:"접착제·줄눈·실리콘", "도기·타일":`${h.dome ? "돔천장·" : ""}악세사리 포함`, 기타:"케라폭시·휴젠트"})[n]}</small></span><span>${n === "시공비" ? rg(v, h.ask) : nf(v)}만원</span></div>`).join("")}</div>` : ""}${h.ask ? `<div class="r nt"><span>공사 방식을 아직 안 정해서, 철거·방수가 들어가면 큰 쪽 금액이 돼요.</span></div>` : ""}${zt ? `<div class="r nt"><span>${zt} 타일값은 이 금액에 안 들어 있어요. 고르신 타일과 크기에 따라 따로 정해져요.</span></div>` : ""}<div class="r m"><span>예상 공사 기간</span><span>${h.d ? `약 ${h.d[0]}~${h.d[1]}일` : "보고 알려 드려요"}</span></div><p>부가세 별도예요. 정찰제가 아니라서 고르시는 제품과 현장 상황에 따라 달라질 수 있어요. 정확한 금액은 현장을 보고 2차 견적서로 드려요.</p></div>${done.length ? `<button type="button" class="lk8" style="margin:0" data-n8="send">가족에게 3D 링크 보내기</button>` : ""}${h.lo ? `<button type="button" class="lk8" style="margin:0" data-n8="img">견적서 이미지로 저장</button>` : ""}</div>`; }
   };
   const alike = (r, v0) => swap(() => { S.spec[r] = fit(cl(v0.x), own(cur(r).x)); put(v0); S.rooms = [r]; S.active = r; norm(r, S.spec[r]); autoProc(); if (S.spec[r].work === "철거 후 시공") S.proc.demo.on = S.proc.wp.on = true; return {...grab(r), from:v0.from || (PRESETS[v0.x.preset] ? v0.x.preset : ""), img:""}; });
   function paint(){ const r = F.room, st = F.step, ST = F.only ? ["start","sheet"] : ["start","home","style","edit","sheet"], ph = innerWidth < 1000, NM = {start:"할 곳", home:ph ? "욕실" : "우리 집 욕실", style:"스타일", edit:"바꾸기", sheet:ph ? "견적서" : "우리 집 견적서"}, at = ST.indexOf(st === "cmp" ? "sheet" : st), pt = done.includes(r) && isPart(r);
@@ -6791,9 +6829,9 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
   renderEst = bar;
   /* ── 작은 그림 · 저장 ── */
   const wait = async () => { for (let i = 0; i < 120; i++){ await new Promise(f => setTimeout(f, 150)); if (document.body.dataset.ready === "1" && !building) return true; } return false; };
-  const shot = () => { try { if (!ok) return ""; drawFrame(); const s = renderer.domElement, c = document.createElement("canvas"); c.width = 560; c.height = 420; const k = Math.min(s.width / 560, s.height / 420); if (!(k > .1)) return ""; const w = 560 * k, h = 420 * k, g = c.getContext("2d"); if (X()?.flip){ g.translate(560, 0); g.scale(-1, 1); } g.drawImage(s, (s.width - w) / 2, (s.height - h) / 2, w, h, 0, 0, 560, 420); frameDirty = true; return c.toDataURL("image/jpeg", .82); } catch(_){ return ""; } };
+  const shot = () => { try { if (!ok) return ""; const up9 = anims.map(a => [a.g, a.g.scale.y]); up9.forEach(([g]) => { g.scale.y = 1; }); if (up9.length) renderer.shadowMap.needsUpdate = true; drawFrame(); up9.forEach(([g, y]) => { g.scale.y = y; }); const s = renderer.domElement, c = document.createElement("canvas"); c.width = 560; c.height = 420; const k = Math.min(s.width / 560, s.height / 420); if (!(k > .1)) return ""; const w = 560 * k, h = 420 * k, g = c.getContext("2d"); if (X()?.flip){ g.translate(560, 0); g.scale(-1, 1); } g.drawImage(s, (s.width - w) / 2, (s.height - h) / 2, w, h, 0, 0, 560, 420); frameDirty = true; return c.toDataURL("image/jpeg", .82); } catch(_){ return ""; } };
   let sh = 0, kT = 0; const snap = () => { const r = F.room, v = cur(r); if (!v || !done.includes(r) || S.active !== r) return; clearTimeout(sh); sh = setTimeout(async () => { if (!await wait() || F.room !== r || cur(r) !== v || S.active !== r) return; const im = shot(); if (!im) return; v.img = im; if (["cmp","sheet"].includes(F.step)) paint(); else keepAll(); }, 500); };
-  const keepNow = () => { clearTimeout(kT); try { localStorage.setItem(FK, JSON.stringify({v:1, C, sel, done, zones:F.zones, pk:F.pk, live:S.live})); } catch(_){} }, keepAll = () => { clearTimeout(kT); kT = setTimeout(keepNow, 150); }; addEventListener("pagehide", () => { syncNow(); keepNow(); }); /* 바로 닫거나 새로고침해도 안 잃게 */
+  const keepNow = () => { clearTimeout(kT); try { localStorage.setItem(FK, JSON.stringify({v:1, C, sel, done, zones:F.zones, pk:F.pk, live:S.live, mat:S.mat})); } catch(_){} }, keepAll = () => { clearTimeout(kT); kT = setTimeout(keepNow, 150); }; addEventListener("pagehide", () => { syncNow(); keepNow(); }); /* 바로 닫거나 새로고침해도 안 잃게 */
   const spot = () => ({step:F.step, room:F.room, tab:F.tab, back:F.back, want:F.want, only:F.only});
   window.spot9 = () => JSON.stringify(spot());
   /* ── 움직이기 ── */
@@ -6807,13 +6845,13 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
   const back8 = w => { if (!w || !w.step || w.step === "start"){ if (F.step !== "start") F.pk = order([...done, ...F.want, ...F.zones]); if (F.only){ F.only = false; F.room = "외욕실"; rooms9(); renderAll(); } F.step = "start"; F.back = ""; paint(); return; }
     if (w.only){ if (F.zones.length) return onlyMode(); return back8(null); } if (!done.includes(w.room)) return back8(null);
     Object.assign(F, {step:w.step, tab:w.tab || 0, back:w.back || "", only:false, want:order([...(w.want || []).filter(z => isBath(z)), ...done])}); if (isPart0(cur(w.room)) && !["home","sheet"].includes(F.step)) F.step = "home"; if (F.room !== w.room || S.active !== w.room) show(w.room); else paint(); };
-  addEventListener("popstate", e => { if (dlg.open) dlg.close(); if (location.hash && !e.state) return; back8(e.state?.w8); land(); }); /* 휴대폰 뒤로가기 = 이전 화면 */
+  addEventListener("popstate", e => { const op9 = [...document.querySelectorAll("dialog[open]")]; if (op9.length || document.body.classList.contains("v3dfull")){ op9.forEach(d => d.close()); if (document.body.classList.contains("v3dfull")) $("#bigBtn").click(); push(); return; } if (location.hash && !e.state) return; back8(e.state?.w8); land(); }); /* 휴대폰 뒤로가기 = 이전 화면 */
   goStep = k => { if (k === "tile"){ if (F.step === "edit" && F.tab === 0) return; if (!["cmp"].includes(F.step) && !F.back && F.step !== "edit") F.back = ""; if (F.step === "cmp") F.back = "cmp"; F.step = "edit"; F.tab = 0; paint(); land(); push(); }
-    else if (k === "form"){ if (F.step !== "sheet"){ if (!done.length && !F.zones.length){ toast("할 곳을 먼저 눌러 주세요"); return false; } if (!done.length) onlyMode(); else { F.step = "sheet"; F.back = ""; paint(); } push(); } } return true; };
+    else if (k === "form"){ if (F.step !== "sheet"){ if (!done.length && !F.zones.length){ toast("할 곳을 먼저 눌러 주세요"); return false; } if (!done.length) onlyMode(); else { if (!F.only) for (const z of F.want) if (!done.includes(z)) open(z); F.step = "sheet"; F.back = ""; paint(); } push(); } } return true; };
   document.addEventListener("click", e => { const b = e.target.closest("[data-n8]"), lk = e.target.closest('a[href="#form"],a[href="#steps"],a[href="#faq"]');
     if (lk){ e.preventDefault(); if (goStep("form")) $(lk.getAttribute("href")).scrollIntoView({behavior:"smooth", block:"start"}); return; }
     if (!b || b.disabled) return; const i0 = b.dataset.n8.indexOf(":"), a = i0 < 0 ? b.dataset.n8 : b.dataset.n8.slice(0, i0), v = i0 < 0 ? "" : b.dataset.n8.slice(i0 + 1), r = F.room, p0 = JSON.stringify([F.step, F.room, F.tab]);
-    if (a === "resume"){ load8(prev8); prev8 = null; F.only = false; F.back = ""; F.step = "sheet"; show(done[0]); land(); push(); draw1(); return; } if (a === "close") return dlg.close(); if (a === "info") return info(); if (a === "send") return sendDlg(); if (a === "copy" || a === "share") return share(a, b); if (a === "take"){ dlg.close(); take(got); return; }
+    if (a === "resume"){ load8(prev8); prev8 = null; F.only = false; F.back = ""; F.step = "sheet"; show(done[0]); land(); push(); draw1(); return; } if (a === "close") return dlg.close(); if (a === "info") return info(); if (a === "send") return sendDlg(); if (a === "img") return img9(); if (a === "imgsave") return imgSave(); if (a === "copy" || a === "share") return share(a, b); if (a === "take"){ dlg.close(); take(got); return; }
     const next = F.want.slice(F.want.indexOf(r) + 1).find(z => !done.includes(z));
     if (a === "pk"){ const off = F.pk.includes(v); F.pk = off ? F.pk.filter(z => z !== v) : [...F.pk, v];
       if (!off && cur(v)){ done = order([...done, v]); show(v); return; } /* 다시 체크: 만들던 그대로 */
@@ -6829,7 +6867,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
     else if (a === "next"){ if (F.step === "sheet"){ if (F.only && !F.zones.length) return toast("할 곳을 하나 이상 골라 주세요"); $("#form").scrollIntoView({behavior:"smooth", block:"start"}); return; }
       if (F.back === "cmp" && F.step !== "cmp"){ F.step = "cmp"; F.back = "sheet"; } else if (F.step === "home" && !F.back && !isPart(r)) F.step = "style"; else if (F.step === "cmp" || F.back || !next){ F.step = "sheet"; F.back = ""; if (cur(r) && !cur(r).img) snap(); } else { F.step = "home"; open(next); } }
     else if (a === "re" || a === "home" || a === "cmp"){ F.step = a === "re" ? "edit" : a; F.tab = 0; F.back = "sheet"; show(v, v !== r || !ok); }
-    else if (a === "cand"){ C[r].push({...cl(cur(r))}); sel[r] = C[r].length - 1; F.step = "style"; F.back = "cmp"; show(r, false); toast(`후보 ${sel[r] + 1}을 만들어요. 앞에 고른 건 그대로 있어요`); }
+    else if (a === "cand"){ C[r].push({...cl(cur(r))}); sel[r] = C[r].length - 1; F.step = "style"; F.back = "cmp"; show(r, false); toast(`후보 ${sel[r] + 1}${sel[r] === 1 ? "를" : "을"} 만들어요. 앞에 고른 건 그대로 있어요`); }
     else if (a === "sel"){ sel[r] = +v; show(r); return; }
     else if (a === "del"){ C[r].splice(+v, 1); sel[r] = Math.min(sel[r] > +v ? sel[r] - 1 : sel[r], C[r].length - 1); show(r); return; }
     else if (a === "drop"){ done = done.filter(z => z !== v); F.want = [...done]; F.pk = [...done, ...F.zones]; if (done.length) show(done[0]); else onlyMode(); toast(`${v}을 뺐어요`); return; }
@@ -6858,7 +6896,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
     const i = $("#lk9"); (navigator.clipboard?.writeText ? navigator.clipboard.writeText(i.value) : Promise.reject()).catch(() => { i.focus(); i.select(); if (!document.execCommand("copy")) throw 0; }).then(() => { b.textContent = "복사했어요 ✓"; }, () => { b.textContent = "링크를 길게 눌러 복사해 주세요"; }); }
   /* 받은 링크는 남이 고칠 수 있으니, 꺾쇠·따옴표가 든 글자나 모르는 모양은 통째로 거절 */
   const safe = (v, d = 0) => v === null || typeof v === "boolean" || (typeof v === "number" && isFinite(v)) || (typeof v === "string" && v.length < 80 && !/[<>&"'`\\]/.test(v)) || (d < 9 && typeof v === "object" && (Array.isArray(v) ? v.length < 60 && v.every(z => safe(z, d + 1)) : Object.keys(v).length < 60 && Object.entries(v).every(([k, z]) => !/^__|^constructor$|^prototype$/.test(k) && safe(k) && safe(z, d + 1))));
-  const okD = v => v && v.x && v.p && TILES.some(t => t[0] === v.x.tile) && COLORS[v.x.color] && ["300×600","600각","600×1200"].includes(v.x.size) && ["일반 메지","케라폭시"].includes(v.p.메지) && v.x.opts && !Array.isArray(v.x.opts) && typeof v.x.opts === "object" && v.x.prod && typeof v.x.prod === "object" && (!v.x.preset || typeof v.x.preset === "string") && (v.x.demo === undefined || Array.isArray(v.x.demo)) && (v.x.scope === undefined || Array.isArray(v.x.scope)) && Array.isArray(v.x.prod.acc);
+  const okD = v => v && v.x && v.p && TILES.some(t => t[0] === v.x.tile) && COLORS[v.x.color] && ["300×600","600각","600×1200","기타"].includes(v.x.size) && ["일반 메지","케라폭시"].includes(v.p.메지) && v.x.opts && !Array.isArray(v.x.opts) && typeof v.x.opts === "object" && v.x.prod && typeof v.x.prod === "object" && (!v.x.preset || typeof v.x.preset === "string") && (v.x.demo === undefined || Array.isArray(v.x.demo)) && (v.x.scope === undefined || Array.isArray(v.x.scope)) && Array.isArray(v.x.prod.acc);
   const okG = x => { const d = x.dim; if (!(d && d.w > .5 && d.w < 10 && d.l > .5 && d.l < 10)) x.dim = undefined; if (!LAYN[x.lay]) x.lay = "s"; x.flip = !!x.flip; x.door = x.door === "l" ? "l" : "s"; if (!["덧방","철거 후 시공",""].includes(x.work)) x.work = "덧방"; return x; };
   const grow = (v, r) => swap(() => { const p = v.p, P = S.proc = blankProc(); P.tile.메지 = p.메지; P.sani.항목 = ["양변기","세면대","수전","샤워기","악세사리", ...(p.간접등 ? ["간접등"] : [])]; P.sani.on = true; P.dome.on = !!p.돔; P.dome.환풍기 = !!p.환; S.autoWas = {}; if (Array.isArray(p.on)){ for (const k of KS) P[k].on = p.on.includes(k); S.autoWas = Object.fromEntries(KS.map(k => [k, (p.w || []).includes(k)])); }
     S.spec[r] = okG(Object.assign(blank(r), cl(v.x))); S.rooms = [r]; S.active = r; norm(r, S.spec[r]); autoProc(); return {...grab(r), from:PRESETS[v.f] ? v.f : PRESETS[v.x.preset] ? v.x.preset : "", img:""}; });
@@ -6883,7 +6921,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
       if (M.length) o.비교한후보 = M.map(r => C[r].map((v, k) => { const c = one(r, v); return `[${r} 후보 ${k + 1}${k === sel[r] ? " · 고름" : ""}] ≒ ${rg(c.lo, c.ask)}만원\n` + Object.entries(facts(v)).map(([a, t]) => `· ${a}: ${t}`).join("\n"); }).join("\n\n")).join("\n\n"); if (done.length) try { o.고객3D링크 = await link(); } catch(_){} return o; }};
   /* ── 처음 열 때: 나갔다 들어오면 새로 시작 · 새로고침이나 뒤로가기로 돌아온 것만 그대로 이어짐 · 지난번 것은 첫 화면의 '이어서 보기'로 ── */
   const wipe = () => { for (const r of BR){ delete C[r]; delete sel[r]; } done = []; F.zones = []; F.pk = []; F.want = []; };
-  const load8 = j => { wipe(); try { if (!j || j.v !== 1) return false; for (const r of BR) if (Array.isArray(j.C?.[r]) && j.C[r].length && j.C[r].every(v => v?.x?.prod && v.x.opts && v.p?.tile)){ C[r] = j.C[r].slice(0, 3); sel[r] = C[r][j.sel?.[r]] ? j.sel[r] : 0; } done = BR.filter(r => C[r] && (j.done || []).includes(r)); F.zones = order((j.zones || []).filter(z => !isBath(z))); F.pk = (j.pk || []).filter(z => ZONES.includes(z)); F.want = [...done]; if (["비어 있어요","살고 있어요"].includes(j.live)) S.live = j.live; return true; } catch(e){ console.warn(e); wipe(); return false; } };
+  const load8 = j => { wipe(); try { if (!j || j.v !== 1) return false; for (const r of BR) if (Array.isArray(j.C?.[r]) && j.C[r].length && j.C[r].every(v => v?.x?.prod && v.x.opts && v.p?.tile)){ C[r] = j.C[r].slice(0, 3); sel[r] = C[r][j.sel?.[r]] ? j.sel[r] : 0; } done = BR.filter(r => C[r] && (j.done || []).includes(r)); F.zones = order((j.zones || []).filter(z => !isBath(z))); F.pk = (j.pk || []).filter(z => ZONES.includes(z)); F.want = [...done]; if (["비어 있어요","살고 있어요"].includes(j.live)) S.live = j.live; if (MAT_TXT[j.mat]) S.mat = j.mat; return true; } catch(e){ console.warn(e); wipe(); return false; } };
   /* 아무것도 안 골랐을 때: 3D도 금액도 기본형 */
   const plain = () => { F.room = "외욕실"; F.only = false; const f = fresh("외욕실"); S.spec.외욕실 = f.x; S.proc = f.p; S.autoWas = f.w; rooms9(); renderAll(); };
   { const get = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch(_){ return null; } }, nav = performance.getEntriesByType?.("navigation")?.[0]?.type, back = nav === "reload" || nav === "back_forward" || !!sessionStorage.getItem("904-step"), j = get(FK);
