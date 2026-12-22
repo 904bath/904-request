@@ -37,14 +37,13 @@ def footer_parts(P, E):
         '<h3><b>904BATH가 궁금하다면</b></h3>',
         P('추가금 없는 견적, 대표 직접 시공, 진행상황 공유, 남은 타일 보관까지<br><b>904 안심프로세스</b>를 홈페이지에 한눈에 정리해 뒀어요.'),
         banner('banner_home.png', HOME_URL, '904BATH 홈페이지'),
-        P(f'👉 <a href="{HOME_URL}">904bath.com</a>'),
         P('요청 주시면 <b>1시간 안에</b> 연락드리고, 1차 견적 → 현장 미팅 → 2차 견적, 특별한 변수가 없으면 2차 견적 그대로 시공합니다.'),
         P('타일은 대구 중구 제휴 타일 매장 <b>폴세라믹</b>에서 실물로 보고 고르실 수 있어요. 혼자 가셔도 되고, 원하시면 같이 가서 골라 드려요. 904 고객은 가격 혜택도 있어요.'), E,
         P('<b>90.4 BATH INTERIOR DESIGN</b> — 욕실 · 현관 · 베란다 · 주방 타일'),  # 검색 키워드는 본문 첫 문장에 (여기 넣으면 네이버 검색 설명에 연락처 줄이 뜸)
         P('90년대생의 요즘 공사 904. 대부분의 공정은 저희 팀이 직접 하고, 나머지도 오래 손발 맞춘 팀만 들어와요. 대표가 시작부터 마감까지 책임집니다.'),
         banner('banner_kakao.png', KAKAO_URL, '카카오톡으로 상담하기'),
         banner('banner_call.png', f'tel:{PHONE.replace("-", "")}', '전화 상담'),
-        P(f'☎ {PHONE} · 카카오톡 <a href="{KAKAO_URL}">{KAKAO_URL}</a> · 인스타그램 @904bath'),
+        P(f'☎ {PHONE} · 카카오톡 <a href="{KAKAO_URL}">{KAKAO_URL}</a>'),
         P(f'네이버 플레이스 <a href="{PLACE_URL}">{PLACE_URL}</a>'), E,
         f'<p {YELLOW}>[여기에 장소 첨부: 글쓰기 상단 \'장소\' → 904BATH 검색 → 추가. 이 노란 줄은 지우세요]</p>',
     ]

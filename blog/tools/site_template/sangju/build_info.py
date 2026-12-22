@@ -51,7 +51,7 @@ C('<b>Q. 욕실리모델링 비용은 얼마나 드나요?</b>'),C('덧방이냐
 C('<b>Q. 덧방하면 방수는요?</b>'),C('덧방은 방수를 새로 하지 않아요.'),C('그래서 기존 방수가 멀쩡한지 먼저 봐야 하고,'),C('의심되면 철거를 권해 드려요.'),HR]
 body+=[x.replace('<p>','<p style="text-align:center">').replace('<h3>','<h3 style="text-align:center">') for x in footer_parts(P,E)]
 tags='#덧방 #욕실덧방 #욕실철거 #욕실리모델링 #욕실인테리어 #대구욕실리모델링 #욕실방수 #타일시공 #욕실리모델링비용 #구공사 #904BATH'
-body+=[E,C('인스타그램에서 시공 영상도 보실 수 있어요 👉 <a href="https://www.instagram.com/904bath/">@904bath</a>'),E,P(tags)]
+body+=[E,C('인스타그램에서 시공 영상도 보실 수 있어요 👉 <a href="https://www.instagram.com/904bath/">https://www.instagram.com/904bath/</a>'),E,P(tags)]
 title='대구 욕실리모델링 | 덧방 vs 철거, 우리 집은 뭐가 맞을까? (현장 시공팀이 정리)'
 tpl=open(R+'blog/sangju/index.html').read()
 head=tpl[:tpl.index('<div class="paper">')]

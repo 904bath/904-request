@@ -11,7 +11,7 @@ PH=lambda t:f'<p style="text-align:center;background:#fff3a8">[사진 넣기: {t
 INTRO=[C('안녕하세요.','90년대생 시공팀, <b>90.4 BATH</b>입니다.')]
 def make(slug,title,tags,body):
     body=body+[x.replace('<p>','<p style="text-align:center">').replace('<h3>','<h3 style="text-align:center">') for x in footer_parts(P,E)]
-    body+=[E,C('인스타그램에서 시공 영상도 보실 수 있어요 👉 <a href="https://www.instagram.com/904bath/">@904bath</a>'),E,P(tags)]
+    body+=[E,C('인스타그램에서 시공 영상도 보실 수 있어요 👉 <a href="https://www.instagram.com/904bath/">https://www.instagram.com/904bath/</a>'),E,P(tags)]
     t=open(R+'blog/sangju/index.html').read()
     t=re.sub(r'<a href="\d{8}/blog_photos.zip"[^>]*>.*?</a>','',t,flags=re.S)
     i=t.index('<div class="how" id="photos">'); j=t.index('<div class="how" id="banners">'); t=t[:i]+t[j:]
