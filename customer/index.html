@@ -622,11 +622,11 @@ body.v3dfull .tap9{position:fixed;top:auto!important;bottom:calc(14px + env(safe
     </div>
   </div>
 </div>
-<footer><b>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越</b><br>구공사(90.4BATH) · 공동사업자 · 대구<br><span id="ver">버전 12230010</span></footer>
+<footer><b>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越</b><br>구공사(90.4BATH) · 공동사업자 · 대구<br><span id="ver">버전 12230020</span></footer>
 
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12230010";
+(function(){ var VER = "12230020";
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -6376,7 +6376,7 @@ let PRICE = null;
 fetch("prices.json?" + Date.now(), {cache:"no-store"}).then(r => r.json()).then(j => { PRICE = j; renderAll(false); }).catch(() => {});
 function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add = (a, b) => [a[0] + b[0], a[1] + b[1]], Z = [0, 0];
   const bt = PRICE["욕실 기본"] || {}, tt = PRICE["욕실 타일 추가"] || {}, ot = PRICE["욕실 추가 항목"] || {}, pt = PRICE["함께 할 공사 추가"] || {}, zt = PRICE["다른 구역"] || {};
-  let tot = [0, 0], mat = 0, matOk = true; const NEGO = new Set(), MAT9 = {"300×600":125, "600각":134, "600×1200":148, "기타":125} /* 기본 도기 95 + 타일 30·39·53 */;
+  let tot = [0, 0], mat = 0, matOk = true, ask = 0; /* ask: 공사 방식을 모를 때 철거·방수가 들어가면 더해질 금액 */ const NEGO = new Set(), MAT9 = {"300×600":125, "600각":134, "600×1200":148, "기타":125} /* 기본 도기 95 + 타일 30·39·53 */;
   for (const r of S.rooms){ const x = S.spec[r]; if (!x || isPart(r)) continue; let sum = [0, 0]; const items = [];
     const put = (label, v) => { if (!v) return; sum = add(sum, v); if (v[0] || v[1]) items.push([label, v]); };
     if (isBath(r)){ const w = x.work || "잘 모르겠어요", dt = PRICE["철거 후 시공 추가"] || {}, dj = x.preset === "직접" && !!x.picked, pk = x.picked || {}; /* 직접 고르기: 손님이 고른 것만 금액에 넣음 (아무것도 안 고르면 0원) */
@@ -6384,20 +6384,21 @@ function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add 
       if (!dj || pk.size) put(`타일 ${x.size === "300×600" ? "36" : x.size}`, tt[x.size]);
       if (dj && !pk.work){}
       else if (w === "철거 후 시공"){ if (P.demo.on) put("철거", dt[`철거 (폐기물 포함)|${x.size}`] || dt["철거 (폐기물 포함)"]); const wp = wpFor(r); if (P.wp.on && wp && wp.v.length) put("방수", wp.v.includes("액방") ? dt["방수 (액방·도막 1차·2차)"] : dt["방수 (욕조 자리 등 도막만)"]); }
-      else if (w === "잘 모르겠어요"){ const a1 = dt["철거 (폐기물 포함)"], a2 = dt["방수 (액방·도막 1차·2차)"]; if (a1 && a2) put("철거·방수 (상담)", [0, a1[1] + a2[1]]); }
+      else if (w === "잘 모르겠어요"){ const a1 = dt["철거 (폐기물 포함)"], a2 = dt["방수 (액방·도막 1차·2차)"]; if (a1 && a2) { put("철거·방수 (상담)", [0, a1[1] + a2[1]]); ask += (dt[`철거 (폐기물 포함)|${x.size}`] || a1)[0] + a2[0]; } }
       for (const [n, v] of Object.entries(x.opts || {})){ if (Array.isArray(v) && !v.length) continue; const k = typeof v === "string" ? `${n}|${v}` : n; put(typeof v === "string" ? `${n} (${v})` : n, ot[k] || ot[n]); }
       if (P.tile.메지 === "케라폭시") put("케라폭시", pt["케라폭시 (욕실 칸마다)"]);
       { const ft = PRICE["도기 바꿀 때 추가 (기본 도기·악세사리는 기본 금액에 포함)"] || {}, X2 = x.prod || {}; // 기본 도기는 기본 금액에 포함 · 바꾼 것만 추가
         if (x.fix !== "있던 거 다시 달아요") for (const [k, l] of [["toilet","양변기"],["basin","세면대"],["faucet","세면대 수전"],["valve","샤워 수전"],["shower","샤워기"],["drain","배수구"],["mirror","거울"],["cabinet","수납장"]]) if ((!dj || pk["prod:" + k]) && !(x.lay === "x" && (k === "shower" || k === "valve")) && !(k === "drain" && x.opts?.욕조)){ const g = PNEGO[k] === X2[k] || X2[k] === "없음" ? "기본" : grade9(k, X2), a = g === "기본" ? null : rng9(k, X2[k], g); const v9 = a !== null ? a : k === "drain" && gradeTr(x) ? null : ft[`${l}|${X2[k]}`]; put(`${l} ${X2[k]}${g === "기본" ? "" : ` · ${g}`}`, v9); if (v9) mat += v9[0] - (k === "basin" ? (GOODS.기준[`basin|${X2.basin}`] || [0])[0] : 0); /* 탑볼·언더볼 기본 추가는 상판 시공이라 시공비 쪽 */ }
         if (X2.faucet === "벽부 매립" || X2.valve === "매립 플레이트" || X2.basin === "타일 세면대") NEGO.add(r); }
-      if (P.dome.on) put("돔천장", pt["돔천장 (칸마다)"]); }
+      { const dv = pt["돔천장 (칸마다)"], bs = !dj || pk.work || pk.size; /* 돔천장은 욕실 기본 금액에 이미 들어 있음 → 켜져 있으면 자재 쪽으로 나누고, 빼면 그만큼 뺌 */
+        if (dv){ if (bs && !P.dome.on) put("돔천장 빼기", [-dv[0], -dv[1]]); else if (!bs && P.dome.on) put("돔천장", dv); if (P.dome.on) mat += dv[0]; } } }
     else { put(`${r} 타일 시공`, zt[r]); /* 구역 × 타일 크기 */ const xt2 = PRICE["다른 구역 추가 항목"] || {}; for (const n of Object.keys(x.opts || {})) put(n, xt2[n]); }
     zones.push([r, sum, items]); tot = add(tot, sum); }
   const extra = [];
   { const lv = pt["사람이 살고 있는 집 (보양 등)"]; if (S.live === "살고 있어요" && lv && S.rooms.some(r => !isPart(r))){ extra.push(["사람이 살고 있는 집", lv]); tot = add(tot, lv); } }
   if (P.plumb.on && S.rooms.some(r => isBath(r) && !isPart(r)) && pt["설비 (고르면)"]){ extra.push(["설비", pt["설비 (고르면)"]]); tot = add(tot, pt["설비 (고르면)"]); }
   if (P.dome.on && P.dome.환풍기 && pt["환풍기(휴젠트)"]){ extra.push(["환풍기(휴젠트)", pt["환풍기(휴젠트)"]]); tot = add(tot, pt["환풍기(휴젠트)"]); }
-  return {zones, extra, nego:[...NEGO], mat:matOk ? Math.round(mat / 5) * 5 : 0, tot:[Math.floor(tot[0] / 5) * 5, Math.ceil(tot[1] / 5) * 5]}; }
+  return {zones, extra, ask, nego:[...NEGO], mat:matOk ? Math.round(mat / 5) * 5 : 0, tot:[Math.floor(tot[0] / 5) * 5, Math.ceil(tot[1] / 5) * 5]}; }
 // 예상 공사 기간 (904 기준): 덧방 3~5일 · 철거 후 시공 = 철거 1 + 방수 2 + 타일 1~2(파티션 있으면 3) + 돔·도기 1~2 · 케라폭시 +1 · 사람이 살면 보양 +1 · 욕실 여러 칸은 같이 진행
 function days(){ const P = S.proc, B = S.rooms.filter(r => isBath(r) && S.spec[r]); if (!B.length) return null; let lo = 0, hi = 0;
   for (const r of B){ const x = S.spec[r], w = x.work || "잘 모르겠어요", part = !!(x.opts && x.opts.파티션), ds = (P.dome.on || P.sani.on) ? [1, 2] : [0, 0];
@@ -6412,10 +6413,10 @@ function scope9(e){
     if (base) L.push("벽·바닥 타일 시공(본드·메지 포함)");
     if (w === "철거 후 시공" && P.demo.on) L.push("철거·폐기물 처리"); { const v = wpFor(r)?.v || []; if (w === "철거 후 시공" && P.wp.on && v.length) L.push(v.includes("액방") ? "방수(액방·도막 1·2차)" : "방수(도막)"); }
     for (const [n, v] of Object.entries(o)) if (n !== "졸리컷") L.push(n === "코너선반" ? `코너선반(${v})` : typeof v === "string" ? `${n}(${(SUBL[v] || v)})` : n); else if (v.length) L.push(`졸리컷(${v.join("·")})`);
-    if (P.tile.메지 === "케라폭시") L.push("케라폭시"); if (P.dome.on) L.push("돔천장(2인치 조명 포함)");
+    if (P.tile.메지 === "케라폭시") L.push("케라폭시"); if (P.dome.on) G.push("돔천장(2인치 조명 포함)");
     if (base){ G.push("벽·바닥 타일"); if (!re){ G.push("양변기", "세면대", x.lay === "x" ? "수전" : "수전·샤워기"); for (const k of ["cabinet","mirror"]) if (X2[k] && X2[k] !== "없음") G.push(X2[k] === "와이드 플랩장" ? `와이드 플랩장(${X2.wide || WIDE9[0][0]})` : X2[k]); if ((X2.acc || []).length) G.push(`악세사리(${X2.acc.filter(v => v !== "매립 휴지걸이").join("·")})`); } }
     if (P.sani.on && !re && X2.cabinet && X2.cabinet !== "없음") L.push("장 밑 간접등");
-    if (many) h += `<div class="rn9">${esc(r)}</div>`; h += row("시공비에", L) + row("도기·타일에", G);
+    if (many) h += `<div class="rn9">${esc(r)}</div>`; h += row("시공비에", L) + row("도기·타일·돔천장에", G);
     const no = t => out.includes(t) || out.push(t);
     if (w === "덧방") no("철거·방수(덧방이라 안 해요)"); else if (!w) ask.push("철거·방수(공사 방식이 정해지면 더해져요)"); if (!P.dome.on) no("천장 공사"); if (re) no("새 도기·수전(있던 걸 다시 달아요)");
     if (X2.cabinet === "와이드 플랩장" && X2.wide === "1500×500") ask.push("와이드 플랩장 1500 주문제작 금액");
@@ -6423,12 +6424,12 @@ function scope9(e){
     if ((X2.acc || []).includes("매립 휴지걸이")) ask.push("매립 휴지걸이"); if (e.nego.includes(r)) ask.push([X2.faucet === "벽부 매립" ? "세면대 벽부 매립 수전" : "", X2.valve === "매립 플레이트" ? "샤워 매립 수전" : "", X2.basin === "타일 세면대" ? "타일 세면대" : ""].filter(Boolean).join("·")); }
   if (B.length && e.extra.length) h += row("같이", e.extra.map(([n]) => ({"사람이 살고 있는 집":"보양(바닥·짐 보호)", "환풍기(휴젠트)":"휴젠트 환풍기"}[n] || n)));
   if (O.length){ h += row(O.join("·"), ["타일 시공비만"]); out.push(`${O.join("·")} 타일값`); }
-  out.push("부가세"); return `<dl class="sc9">${h}${row("안 들어감", out)}${row("상담 때", [...new Set(ask)])}</dl><div class="en" style="margin-top:6px">도기·타일은 기본 제품 기준이라 고르는 제품에 따라 달라져요.</div>`; }
+  out.push("부가세"); return `<dl class="sc9">${h}${row("안 들어감", out)}${row("상담 때", [...new Set(ask)])}</dl><div class="en" style="margin-top:6px">기본 제품 기준 금액이에요. 정찰제가 아니라서 고르는 제품과 현장 상황에 따라 달라질 수 있어요.</div>`; }
 function renderEst(){ const el = $("#estBox"); if (!el) return; const e = estimate(); const zero = e && !e.tot[1] && S.rooms.some(r => S.spec[r]?.preset === "직접"); if (!e || (!e.tot[1] && !zero)){ el.hidden = true; return; } el.hidden = false; const split9 = !zero && e.mat > 0 && e.tot[0] - e.mat > 0 ? e.mat : 0;
   const rng = ([a, b]) => a === b ? `${a}` : `${a}~${b}`, won = v => `${rng(v)}만`;
   const pit = S.rooms.some(r => isBath(r) && (S.spec[r]?.prod?.acc || []).includes("매립 휴지걸이"));
   const d = days(), dTxt = d ? (d[0] === d[1] ? `${d[0]}` : `${d[0]}~${d[1]}`) : "";
-  el.innerHTML = `<div class="etop"><div class="ecol"><span class="el">${split9 ? "예상 시공비" : "예상 금액"} <small style="font-weight:600;color:#5B6068">부가세 별도</small></span><span class="ev">${zero ? "0<small>원</small>" : `약 ${e.tot[0] - split9} ~<small>만원</small>`}</span>${split9 ? `<span class="tt9">+ 도기·타일 <i>약 </i>${split9}만원 = <b>총 <i>약 </i>${e.tot[0]}만원부터</b></span>` : ""}</div>${d ? `<div class="ecol"><span class="el">예상 공사 기간</span><span class="ev ed">약 ${dTxt}<small>일</small></span></div>` : ""}<button type="button" class="emore" data-emore="1" aria-expanded="${!!S.estOpen}">${S.estOpen ? "접기 ▴" : "안내 ▾"}</button></div><div class="ebody">${scope9(e)}${d ? `<div class="en" style="margin-top:2px">예상 공사 기간 약 ${dTxt}일 · 현장을 봐야 정확히 알 수 있어요.</div>` : ""}<div class="en" style="margin-top:6px"><a href="#steps" style="color:inherit">견적은 이렇게 정해져요 ↓</a> · <a href="#faq" style="color:inherit">자주 묻는 질문 ↓</a></div></div>`; el.classList.toggle("open", !!S.estOpen); }
+  el.innerHTML = `<div class="etop"><div class="ecol"><span class="el">${split9 ? "예상 시공비" : "예상 금액"} <small style="font-weight:600;color:#5B6068">부가세 별도</small></span><span class="ev">${zero ? "0<small>원</small>" : `약 ${e.tot[0] - split9}${e.ask ? `~${e.tot[0] - split9 + e.ask}` : ""}<small>만원</small>`}</span>${split9 ? `<span class="tt9">+ 도기·타일${S.proc.dome.on ? "·돔천장" : ""} ${split9}만원 <span style="white-space:nowrap">≒ <b>총 ${e.tot[0]}${e.ask ? `~${e.tot[0] + e.ask}` : ""}만원</b></span></span>` : ""}</div>${d ? `<div class="ecol"><span class="el">예상 공사 기간</span><span class="ev ed">약 ${dTxt}<small>일</small></span></div>` : ""}<button type="button" class="emore" data-emore="1" aria-expanded="${!!S.estOpen}">${S.estOpen ? "접기 ▴" : "안내 ▾"}</button></div><div class="ebody">${scope9(e)}${d ? `<div class="en" style="margin-top:2px">예상 공사 기간 약 ${dTxt}일 · 현장을 봐야 정확히 알 수 있어요.</div>` : ""}<div class="en" style="margin-top:6px"><a href="#steps" style="color:inherit">견적은 이렇게 정해져요 ↓</a> · <a href="#faq" style="color:inherit">자주 묻는 질문 ↓</a></div></div>`; el.classList.toggle("open", !!S.estOpen); }
 let lastLo = null, dltT = 0;
 { const base = renderEst; renderEst = function(){ base(); const e = estimate(); if (!e) return; const d = lastLo === null ? 0 : e.tot[0] - lastLo; lastLo = e.tot[0]; const box = $("#estBox .etop"); if (!d || !box) return;
   const s = document.createElement("span"); s.className = "dlt" + (d < 0 ? " dn" : ""); s.textContent = `${d > 0 ? "+" : "−"}${Math.abs(d)}만원`; box.querySelector(".ecol").after(s); clearTimeout(dltT); dltT = setTimeout(() => s.remove(), 2600); }; }
