@@ -59,21 +59,45 @@ h=''.join(f'<div class="w" style="border-radius:14px;padding:34px 20px;text-alig
 h=f'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px">{h}</div><div class="k" style="border-radius:14px;margin-top:34px;padding:34px;text-align:center;font-size:44px;font-weight:700">팀과 팀 <span style="color:#3CFF8C">사이</span>는 누가 챙길까요?</div>'
 fig('3-A','작은 욕실 하나에<br><u>여섯 팀</u>이 들어와요',h,'각자 자기 일만 하고 나가는 구조')
 
-# 3-B 모서리 (위에서 본 그림)
-def room(x,left):
-    o=R(x,60,440,420,'url(#h)','#111',0)+R(x+40,100,360,340,'#fff','#111',0)
-    if left:
-        o+=f'<path d="M{x+40} 100h46l-46 46z M{x+400} 100h-46l46 46z" fill="#111"/>'
-        o+=f'<rect x="{x+92}" y="152" width="256" height="288" fill="#eafff2" stroke="#19b45c" stroke-width="12"/>'
-        o+=T(x+220,290,'이만큼',38,800)+T(x+220,338,'좁아져요',38,800)
-    else:
-        o+=f'<rect x="{x+48}" y="108" width="344" height="332" fill="#eafff2" stroke="#19b45c" stroke-width="12"/>'+T(x+220,290,'원래 넓이',38,800)
+# 3-B 아래쪽 모서리 (입체 단면, 2026-12-22 한팀장 지적으로 다시 그림: 잔재는 벽 아래쪽이 두껍고 위로 갈수록 얇음)
+def room3(ox,oy,off,left):
+    W,HH,th=452,520,34
+    def p(x,y,z):
+        k=1-.40*z; return (ox+W/2+(x-W/2)*k, oy+HH*.42+(y-HH*.42)*k)
+    def pg(pts,f,s='#111',sw=3,e=''): return '<polygon points="'+' '.join('%.1f,%.1f'%p(*q) for q in pts)+f'" fill="{f}" stroke="{s}" stroke-width="{sw}" stroke-linejoin="round" {e}/>'
+    ln=lambda a,b,c='#9bcfae',w=2:'<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%s"/>'%(*p(*a),*p(*b),c,w)
+    L,Rr,B=th,W-th,HH-th; zc=.34
+    o=pg([(L,0,1),(Rr,0,1),(Rr,B,1),(L,B,1)],'#eee9de')
+    o+=pg([(L,B,0),(Rr,B,0),(Rr,B,1),(L,B,1)],'#d9d3c6')
+    for side in(0,1):
+        m=(lambda x:x) if side==0 else (lambda x:W-x)
+        o+=pg([(m(L),0,0),(m(L),0,1),(m(L),B,1),(m(L),B,0)],'#cfc7b6')
+        t=off
+        if left:
+            top=B-300; tip=L+off-4
+        # 새 타일: 앞쪽을 잘라 속이 보이게
+        if left:
+            o+=pg([(m(L),0,zc),(m(L+t),0,zc),(m(L+t),B,zc),(m(L),B,zc)],'#fff','#111',2)
+            o+=pg([(m(L),top,zc),(m(tip),B,zc),(m(L),B,zc)],'#111')
+        x=L+t+10
+        o+=pg([(m(x),0,zc),(m(x),0,1),(m(x),B,1),(m(x),B,zc)],'#dffbea','#19b45c',3)
+        for q in(1,2,3): o+=ln((m(x),B*q/4,zc),(m(x),B*q/4,1),'#19b45c')
+        for z in(.56,.78): o+=ln((m(x),0,z),(m(x),B,z),'#19b45c')
+        o+=pg([(m(L+t),0,zc),(m(x),0,zc),(m(x),B,zc),(m(L+t),B,zc)],'#19b45c','#19b45c',2)
+        if left:  # 앞쪽 덜 뜯긴 부분 (비스듬한 면 + 잘린 면)
+            o+=pg([(m(L),top,0),(m(L),top,zc),(m(tip),B,zc),(m(tip),B,0)],'#8d8474')
+            o+=pg([(m(L),top,0),(m(tip),B,0),(m(L),B,0)],'#111')
+        o+=pg([(m(0),0,0),(m(L),0,0),(m(L),B,0),(m(0),B,0)],'url(#h)')
+    o+=pg([(0,B,0),(W,B,0),(W,HH,0),(0,HH,0)],'url(#h)')
+    x=L+off+14; (x1,y1),(x2,_)=p(x,B*.52,zc),p(W-x,B*.52,zc)
+    o+=f'<path d="M{x1+6} {y1}H{x2-6}" stroke="#111" stroke-width="5" marker-start="url(#a)" marker-end="url(#a)"/>'
+    lab='좁아져요' if left else '원래 넓이'
+    o+=R((x1+x2)/2-82,y1-76,164,56,'#111','none',10,0)+T((x1+x2)/2,y1-37,lab,36,800,c='#fff')
     return o
-b=T(220,34,'모서리까지 철거하면',38,800)+T(732,34,'모서리가 남으면',38,800)+room(0,0)+room(512,1)
-b+='<rect x="0" y="524" width="44" height="30" fill="url(#h)" stroke="#111" stroke-width="2"/>'+T(58,551,'기존 벽',34,500,'start')
-b+='<path d="M220 524h34l-34 34z" fill="#111"/>'+T(268,551,'덜 뜯긴 모서리',34,500,'start')
-b+='<rect x="530" y="532" width="44" height="12" fill="#19b45c"/>'+T(588,551,'새로 붙인 타일',34,500,'start')
-fig('3-B','철거가 모서리에 조금 남으면<br><u>욕실이 좁아져요</u>',svg(566,b),'위에서 내려다본 모습이에요.<br>이해하기 쉽게 크게 그렸어요.')
+b=T(226,34,'아래까지 철거하면',38,800)+T(726,34,'아래쪽이 남으면',38,800)+room3(0,64,0,0)+room3(500,64,52,1)
+LG=lambda x,y,f,t:f'<rect x="{x}" y="{y}" width="44" height="30" fill="{f}" stroke="#111" stroke-width="2"/>'+T(x+58,y+27,t,34,500,'start')
+b+=LG(0,616,'url(#h)','기존 벽 · 바닥')+LG(500,616,'#111','덜 뜯긴 부분')+LG(0,668,'#19b45c','새로 붙인 타일')+LG(500,668,'#fff','수직 맞추려고 띄운 공간')
+fig('3-B','벽 아래쪽이 덜 뜯기면<br><u>욕실이 좁아져요</u>',svg(704,b),'튀어나온 아래에 맞춰 벽 전체를 띄워야 수직이 맞아요.<br>이해하기 쉽게 크게 그렸어요.')
 
 # 3-C 방수층
 b=''
