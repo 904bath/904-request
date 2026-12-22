@@ -382,6 +382,12 @@ footer b{color:#fff}.fab{display:none}.toast{background:#121212;color:#fff;borde
 @media(max-width:600px){#dl9{width:100vw}.gw9 .ln9 i{display:none}.gw9 .ln9{padding:0 12px}.gd9 .pr9{font-size:13px}}
 .tt9{font-size:15px;color:#c9c4ba;white-space:nowrap;margin-top:5px;letter-spacing:-.02em}.tt9 b{color:#fff;font-weight:800}.tt9 i{font-style:normal}@media(max-width:899px){.tt9{font-size:12.5px;margin-top:2px}.etop{gap:12px!important}.ecol .el,.ecol .ev{white-space:nowrap}}@media(max-width:480px){.tt9 i{display:none}.etop .emore{padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 등급으로 고르기 */
+.al9,.gs9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gs9{margin-top:12px}.gs9:empty{display:none}.al9 .opt,.gs9 .opt{text-align:left;font-size:16px}.gs9 .opt:disabled{opacity:.5}.ea9{padding-top:18px;border-top:1px solid var(--line)}
+.it9{flex:1;min-width:0;padding:12px 0}.it9 b{display:block;font-size:16px;line-height:1.35}.it9 small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.lk9{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);color:#121212;font-size:20px;line-height:1;cursor:pointer}.lk9[aria-pressed="true"]{background:#121212;color:var(--g)}
+#dl9 .ft9{display:flex;gap:16px;align-items:center}#dl9 .ft9 p{flex:1;margin:0}#dl9 .ft9 button{flex:none;min-height:48px;padding:0 22px;border:0;border-radius:99px;background:var(--g);color:#111;font:800 15px var(--font);cursor:pointer}
+@media(max-width:600px){.al9 .opt,.gs9 .opt{padding:10px}.al9 .opt small{display:none}.al9 .pr9,.gs9 .pr9{font-size:12px;padding:3px 7px;letter-spacing:-.03em}#dl9 .ft9{display:grid;gap:10px}}
 
 #mt9{width:min(860px,94vw);height:min(860px,90dvh);max-width:none;max-height:none;border:0;border-radius:26px;padding:0;background:#fff;color:#121212;overflow:hidden}
 #mt9[open]{display:flex;flex-direction:column}#mt9::backdrop{background:rgba(10,10,10,.72)}
@@ -469,7 +475,7 @@ footer b{color:#fff}.fab{display:none}.toast{background:#121212;color:#fff;borde
 
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12221730";
+(function(){ var VER = "12221800";
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -478,7 +484,7 @@ footer b{color:#fff}.fab{display:none}.toast{background:#121212;color:#fff;borde
 </script>
 <div class="toast" id="toast"></div>
 <dialog id="mt9" aria-label="마감재"><div class="hd9"><div class="t9"><h2>마감재</h2><button type="button" data-closemat="1" aria-label="닫기">✕</button></div><input type="search" placeholder="제품 이름, 품번, 브랜드로 찾기" aria-label="마감재 찾기"><div class="ch9 mk9"></div><div class="ch9 mt9t"></div></div><div class="ls9"></div><p class="ft9">제품값만 대략 적은 거예요. 배송비와 시공비는 들어 있지 않고, 실제 제품과 금액은 상담 때 확정돼요. <span class="up9"></span></p></dialog>
-<dialog id="dl9" aria-label="제품 고르기"><div class="hd9"><div class="t9"><h2>제품 고르기</h2><button type="button" data-close9="1" aria-label="닫기">✕</button></div><input type="search" placeholder="제품 이름, 품번, 브랜드로 찾기" aria-label="제품 찾기"><div class="ch9"></div><div class="ch9 br9" aria-label="브랜드"></div></div><div class="gr9"></div><p class="ft9">실제 사진은 제조사나 판매처 페이지에서 새 창으로 열려요. 그 페이지 가격에는 배송비와 설치비가 빠져 있어요. 여기 금액은 기본 제품에서 바꿀 때 더해지는 대략적인 범위이고, 상담 때 확정돼요.</p></dialog>
+<dialog id="dl9" aria-label="제품 고르기"><div class="hd9"><div class="t9"><h2>제품 고르기</h2><button type="button" data-close9="1" aria-label="닫기">✕</button></div><div class="ch9" aria-label="종류"></div><div class="gs9" aria-label="등급"></div></div><div class="gr9"></div><div class="ft9"><p>여기 있는 제품이나 같은 급의 제품으로 준비해 드려요. ♡를 눌러 두시면 상담 때 그 제품부터 확인해 드려요. 금액은 대략적인 범위이고 상담 때 확정돼요.</p><button type="button" data-close9="1">선택 완료</button></div></dialog>
 <a class="fab" href="tel:050714209904" aria-label="전화 상담 0507-1420-9904">☎ 전화 상담</a>
 
 <script src="three-r160.min.js"></script>
@@ -2352,10 +2358,11 @@ const PRESETS = {
   "하이엔드형":{work:"덧방", note:"덧방 · 600×1200 대리석 · 풀 젠다이 · 니치", size:"600×1200", tile:"calacatta", opts:{젠다이:"옆까지 풀 조적", 파티션:"풀 조적", "파티션 선반":true, 코너선반:"타일 수제", 졸리컷:["젠다이","파티션"]},
     prod:{toilet:"비데 일체형", basin:"타일 세면대", faucet:"벽부 매립", valve:"매립 플레이트", shower:"슬라이드바", drain:"트렌치 유가", mirror:"없음", cabinet:"와이드 플랩장", finish:"무광 블랙"}, 메지:"케라폭시", 간접등:true, 등:"2인치"}
 };
+const allGrade = g => Object.fromEntries(["toilet","basin","faucet","valve","shower","drain","mirror","cabinet"].map(k => [k, g]));
 function applyPreset(r, name){ const pz = PRESETS[name], x = S.spec[r]; if (!pz || !x) return; x.picked = null; S.pPicked = null;
   x.work = pz.work || "덧방"; x.demo = x.work === "철거 후 시공" ? [DM_ALL] : []; S.proc.demo.on = S.proc.wp.on = x.work === "철거 후 시공"; x.scope = []; x.scopeNote = ""; x.size = pz.size; x.fsize = FLOOR_AUTO[pz.size] || "300각";
   const t = TILES.find(v => v[0] === pz.tile); if (t){ x.tile = t[0]; x.color = t[3]; x.tpat = t[4]; x.tfin = t[5]; }
-  x.opts = JSON.parse(JSON.stringify(pz.opts)); x.prod = Object.assign(blankProd(), x.prod || {}, pz.prod, {model:{}}); if (!(x.prod.acc || []).length) x.prod.acc = [...ACC_DEF]; x.preset = x.grade = name; x.fix = "새로 사요";
+  x.opts = JSON.parse(JSON.stringify(pz.opts)); x.prod = Object.assign(blankProd(), x.prod || {}, pz.prod, {model:{}, grade:allGrade("기본")}); if (!(x.prod.acc || []).length) x.prod.acc = [...ACC_DEF]; x.preset = x.grade = name; x.fix = "새로 사요";
   S.proc.tile.메지 = pz.메지; S.proc.sani.on = true; S.proc.dome.on = true; S.proc.dome.매립등 = pz.등 || "6인치"; const a = S.proc.sani.항목.filter(v => v !== "간접등"); S.proc.sani.항목 = pz.간접등 ? [...new Set([...a, "간접등"])] : a; }
 const ACC_DEF = ["수건걸이","휴지걸이","비누대","로브 후크"]; // 기본: 샤워 선반 빼고 다 · 휴지걸이는 벽 밖으로
 const METHODS = ["에폭시","본드","드라이"];
@@ -2459,7 +2466,7 @@ function norm(r, x){
     if (P.cabinet === "슬라이드장" || P.cabinet === "와이드 플랩장") P.mirror = "없음"; /* 슬라이드장·와이드 플랩장은 거울 포함 */
     if (P.shower === "매립 레인샤워") P.shower = "해바라기"; /* 시공 안 함 */
     if (P.toilet === "벽걸이") P.toilet = "원피스"; /* 시공 안 함 */
-    P.model = P.model || {}; if (PRESETS[x.preset]) x.grade = x.preset; if (!P.drain) P.drain = "기본 유가";
+    P.model = P.model || {}; if (PRESETS[x.preset]) x.grade = x.preset; if (!P.drain) P.drain = "기본 유가"; P.like = P.like || {}; if (!P.grade) P.grade = allGrade("기본");
     if (PRESETS[x.preset]) for (const k of ["basin","mirror","cabinet","drain"]) if (!P.model[k + "#"]) P[k] = PRESETS[x.preset].prod[k]; /* 바뀐 기본 구성으로 */
     if (P.basin === "하부장 일체형") P.basin = "반다리"; if (P.mirror === "사각 거울") P.mirror = "원형 거울"; /* 없앤 제품이 저장돼 있으면 바꿈 */
     P.brand = "상관없음"; /* 브랜드 고르기 없앰 */
@@ -5938,26 +5945,27 @@ const TPAT = [["단색","깔끔한 기본"],["대리석","결무늬"],["테라�
 function blankProd(){ return {toilet:"원피스", basin:"긴다리", faucet:"원홀", valve:"단일 레버", shower:"슬라이드바", drain:"기본 유가", mirror:"없음", cabinet:"슬라이드장", finish:"크롬", brand:"상관없음", acc:[...ACC_DEF], accV:1, model:{}}; }
 function prodHTML(){
   const r = S.active, x = X();
-  let h = `<h2><span class="n">3</span>${esc(r)} 제품 고르기</h2><p class="sub">${isBath(r) ? "변기·세면대·수전·욕실장까지 골라 주세요. 모르는 건 그대로 두시면 904가 맞춰 드려요." : "타일 느낌을 골라 주세요."}</p>`;
+  let h = `<h2><span class="n">3</span>${esc(r)} 제품 고르기</h2><p class="sub">${isBath(r) ? "등급만 고르시면 그 안에서 904가 맞춰 드려요. 어떤 제품이 들어가는지는 눌러서 볼 수 있어요." : "타일 느낌을 골라 주세요."}</p>`;
   const on = S.rooms; if (on.length > 1) h += `<div class="ztabs">${on.map(z => `<button type="button" class="ztab" data-tab="${z}" aria-pressed="${z === r}">${z}</button>`).join("")}</div>`;
   if (!isBath(r)) return ""; /* 타일 마감(유광·무광)은 타일 고르면 정해져서 뺌 */
   const pMode = !!PRESETS[x.preset];
   h += q("도기·수전은요?", `<div class="opts">${[["새로 사요","고른 제품으로 새로"],["있던 거 다시 달아요","떼었다가 다시 설치"]].map(([v, n]) => ob(`data-fix="${v}"`, (x.preset === "직접" ? x.fix : (x.fix || "새로 사요")) === v, v, n)).join("")}</div>`, x.fix === "있던 거 다시 달아요" ? "아래는 3D 보기용이에요" : "", true);
   let first = false;
   const P = x.prod;
-  h += `<div class="pk9">${PROD.map(([k, l]) => { const off = k === "mirror" && MIRCAB.includes(P.cabinet), m = picked9(k, P), v = P[k];
-    return `<button type="button" class="pr0" data-open9="${k}" ${off ? "disabled" : ""}><span class="tx9"><small>${l}</small><b>${off ? "수납장에 거울 포함" : m ? esc(m.n) : v === "없음" ? "안 달아요" : esc(v)}</b><em>${off ? "" : m ? `${esc(v)}${m.b ? " · " + m.b : ""}` : v === "없음" ? "" : "904가 골라 드려요"}</em></span><span class="go9">${off ? "" : (m ? modelTag(m) : prodTag(k, v)) + "<i>제품 고르기 ›</i>"}</span></button>${off ? "" : link9(m, "row")}`; }).join("")}</div>`;
+  h += q("한 번에 고르기", `<div class="al9">${GR9.map(([g, n]) => `<button type="button" class="opt" data-all9="${g}" aria-pressed="${isAll9(x, g)}">${g}<small>${n}</small>${g === "기본" ? "" : amt9(allRng9(P, g))}</button>`).join("")}</div>`, "간단하게 하려면 이것만 눌러도 돼요");
+  h += `<div class="ql ea9">하나씩 고르기<small>양변기만 좋은 걸로, 이렇게도 돼요</small></div><div class="pk9">${PROD.map(([k, l]) => { const off = k === "mirror" && MIRCAB.includes(P.cabinet), v = P[k], g = grade9(k, P), n = likes9(k, P).length;
+    return `<button type="button" class="pr0" data-open9="${k}" ${off ? "disabled" : ""}><span class="tx9"><small>${l}</small><b>${off ? "수납장에 거울 포함" : v === "없음" ? "안 달아요" : `${esc(v)}${PNEGO[k] === v ? "" : ` · ${g}`}`}</b><em>${off || !n ? "" : `관심 제품 ${n}개`}</em></span><span class="go9">${off ? "" : gtag9(k, v, g) + "<i>바꾸기 ›</i>"}</span></button>`; }).join("")}</div>`;
   h += q("수전·악세사리 색", `<div class="opts">${FINISH.map(([v, c]) => ob(`data-prod="finish|${v}"`, P.finish === v, `<span class="fin" style="background:${c}"></span>${v}`)).join("")}</div>`, "수전·샤워기·악세사리 다 같이");
   if (S.proc.dome.on) h += q("매립등<small>천장에 묻히는 조명</small>", `<div class="opts">${[["6인치","기본"],["2인치","고급 · 여러 개 작게"],["없음",""]].map(([v, n]) => ob(`data-pv="dome|매립등|${v}"`, S.proc.dome.매립등 === v, v, n)).join("")}${ob(`data-pv="dome|환풍기|t"`, S.proc.dome.환풍기, "환풍기(휴젠트)", "냄새·벌레 역류 막는 환풍기" + work9("환풍기(휴젠트)"), false, "opt add")}</div>`);
   h += q("악세사리", `<div class="opts">${ACC.map(v => ob(`data-acc="${v}"`, P.acc.includes(v), v, ACCN[v] || "", false, "opt add")).join("")}</div>`, "여러 개");
   /* 원하는 브랜드는 나중에 정함 — 질문 뺌 */
   return pickGate(h, x);
 }
-const prodText = x => { const P = x.prod; if (!P) return ""; if (x.preset === "직접" && !x.fix) return "도기·수전 상담"; return [x.fix === "있던 거 다시 달아요" ? "도기·수전 재사용" : "도기·수전 새로", PROD.map(([k, l]) => `${l} ${P[k]}${P.model?.[k] ? `(${P.model[k]})` : ""}`).join(" · "), `${P.finish}`, P.acc.length ? `악세사리 ${P.acc.join("·")}` : "", P.brand !== "상관없음" ? `브랜드 ${P.brand}` : ""].filter(Boolean).join(" · "); };
+const prodText = x => { const P = x.prod; if (!P) return ""; if (x.preset === "직접" && !x.fix) return "도기·수전 상담"; return [x.fix === "있던 거 다시 달아요" ? "도기·수전 재사용" : "도기·수전 새로", PROD.map(([k, l]) => { const n = likes9(k, P).map(g => [g.b, g.n].filter(Boolean).join(" ")); return `${l} ${P[k]}${P[k] === "없음" || PNEGO[k] === P[k] ? "" : ` ${grade9(k, P)}`}${n.length ? `(관심: ${n.join(", ")})` : ""}`; }).join(" · "), `${P.finish}`, P.acc.length ? `악세사리 ${P.acc.join("·")}` : "", P.brand !== "상관없음" ? `브랜드 ${P.brand}` : ""].filter(Boolean).join(" · "); };
 
 /* 제품 목록 (products.json) */
 let GOODS = {items:[], 기준:{}};
-Promise.all(["products.json", "materials.json"].map(f => fetch(f + "?" + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null))).then(([j, m]) => { if (j) GOODS = j; if (m){ GOODS.items = GOODS.items.concat(m.items); GOODS.updated = m.updated; } renderAll(false); });
+Promise.all(["products.json", "materials.json"].map(f => fetch(f + "?" + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null))).then(([j, m]) => { if (j) GOODS = j; if (m){ GOODS.items = GOODS.items.concat(m.items); GOODS.updated = m.updated; } Object.values(S.spec || {}).forEach(x => { const P = x?.prod; if (!P?.model) return; for (const [k] of PROD){ const g = GOODS.items.find(i => i.id === P.model[k + "#"]); if (g && g.t === P[k]){ (P.like ||= {})[k] = [g.id]; const t = tier9(g); (P.grade ||= {})[k] = t === "상담" ? "고급" : t; } } P.model = {}; }); renderAll(false); });
 const won9 = g => { if (!g.p) return ""; const m = Math.floor(g.p / 10000); return m < 1 ? "1만원 아래" : `${m >= 100 ? Math.floor(m / 10) * 10 : m}만원대`; };
 const unit9 = g => (g.v || "").split(" · ").filter(s => !/판매가|부가세/.test(s)).join(" · ");
 /* 마감재 모아보기 */
@@ -5977,27 +5985,31 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-open
   if (d.mk){ mt9.k = d.mk; mt9.t = "전체"; } if (d.mt) mt9.t = d.mt;
   drawMat(); if (d.openmat) D.showModal(); D.querySelector(".ls9").scrollTop = 0; }, true);
 $("#mt9 input").addEventListener("input", e => { mt9.q = e.target.value; drawMat(); });
-const picked9 = (k, P) => { const id = (P.model || {})[k + "#"]; const g = id && GOODS.items.find(x => x.id === id); return g && g.t === P[k] ? g : null; };
 const modelAdd = g => { const b = GOODS.기준[`${g.k}|${g.t}`]; const p = /판매가/.test(g.v || "") ? Math.round(g.p / 1.1) : g.p; return !b || !g.p ? null : b[0] + Math.ceil(Math.max(0, p - b[1] - 10000) / 50000) * 5; };
-const modelRng = g => { const a = modelAdd(g); if (a === null) return null; const b0 = GOODS.기준[`${g.k}|${g.t}`][0]; return a === b0 ? [a, a] : [a, a + Math.ceil((g.p * 0.1 + 25000) / 50000) * 5]; };
-const gradeTag = g => { const a = modelAdd(g); if (a === null) return ""; const d = a - GOODS.기준[`${g.k}|${g.t}`][0]; return `<small class="wn9">${d === 0 ? "기본급" : d <= 15 ? "중급" : "고급"}</small>`; };
-const modelTag = g => { const a = modelRng(g); return a === null ? tag9("금액 상담", "u") : amt9(a); };
+/* 등급: 제품을 직접 고르지 않고 범위만 고름. 기본 제품보다 +10만원까지 중급, +35만원까지 고급, 그보다 비싸거나 가격을 모르면 상담 */
+const GR9 = [["기본","기본 금액에 포함"],["중급","브랜드·디자인 한 단계 위"],["고급","디자인·기능 좋은 제품"]];
+const base9 = (k, v) => PBASE[k].includes(v) ? [0, 0] : (PRICE?.["도기 바꿀 때 추가 (기본 도기·악세사리는 기본 금액에 포함)"] || {})[`${PKO[k]}|${v}`] || null;
+const tier9 = g => { const a = modelAdd(g), b = base9(g.k, g.t); if (a === null || !b) return "상담"; const d = a - b[0]; return d <= 0 ? "기본" : d <= 10 ? "중급" : d <= 35 ? "고급" : "상담"; };
+const in9 = (k, v, g) => GOODS.items.filter(i => i.k === k && i.t === v && tier9(i) === g).sort((a, b) => (a.b || "힣").localeCompare(b.b || "힣", "ko") || (a.p || 0) - (b.p || 0));
+const rng9 = (k, v, g) => { if (g === "기본") return base9(k, v); const a = in9(k, v, g).map(modelAdd); if (!a.length) return null; const lo = Math.min(...a), hi = Math.max(...a); return [lo, hi === lo ? lo + 5 : hi]; };
+const grade9 = (k, P) => { const w = GR9.findIndex(([g]) => g === (P.grade?.[k] || "기본")); for (let i = w; i > 0; i--) if (rng9(k, P[k], GR9[i][0])) return GR9[i][0]; return "기본"; }; /* 그 등급 제품이 없으면 바로 아래 등급 */
+const gtag9 = (k, v, g) => g === "기본" ? prodTag(k, v) : amt9(rng9(k, v, g));
+const likes9 = (k, P) => (P.like?.[k] || []).map(id => GOODS.items.find(i => i.id === id)).filter(g => g && g.t === P[k]);
+const allRng9 = (P, g) => { let lo = 0, hi = 0; for (const [k] of PROD){ if (P[k] === "없음" || PNEGO[k] === P[k]) continue; const a = rng9(k, P[k], grade9(k, {...P, grade:{[k]:g}})), b = base9(k, P[k]); if (a && b){ lo += a[0] - b[0]; hi += a[1] - b[0]; } } return hi ? [lo, hi] : null; };
+const isAll9 = (x, g) => PROD.every(([k]) => (x.prod.grade?.[k] || "기본") === g && (!x.picked || x.picked["prod:" + k]));
 const href9 = g => !g ? "" : g.h || (/^(cabinet|mirror)$/.test(g.k) && /^https:\/\/[^/]+\/product\//.test(g.u || "") ? g.u : ""); /* 수납장·거울은 판매처 제품 페이지만 */
 const link9 = (g, c = "") => href9(g) ? `<a class="ln9 ${c}" href="${esc(href9(g))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(g.n)} ${g.hl ? "제조사 제품 목록" : "실제 사진"} 새 창으로 보기">${g.hl ? "<i>제조사 제품 </i>목록" : "<i>실제 </i>사진<i> 보기</i>"} ↗</a>` : "";
 let pk9 = null;
-function draw9(){ const [k, l, list] = PROD.find(p => p[0] === pk9.k), P = X().prod, cur = picked9(k, P), w = pk9.q.trim().toLowerCase();
-  const types = list.filter(([v]) => v !== "없음");
-  $("#dl9 h2").textContent = `${l} 고르기`;
-  $("#dl9 .ch9").innerHTML = ["전체", ...types.map(([v]) => v)].map(v => `<button type="button" data-t9="${esc(v)}" aria-pressed="${pk9.t === v}">${esc(v)}</button>`).join("");
-  const bs9 = {}; GOODS.items.forEach(g => { if (g.k === k && g.b) bs9[g.b] = (bs9[g.b] || 0) + 1; });
-  $("#dl9 .br9").innerHTML = Object.keys(bs9).length > 1 ? ["전체", ...Object.keys(bs9).sort((a, b) => bs9[b] - bs9[a])].map(v => `<button type="button" data-b9="${esc(v)}" aria-pressed="${pk9.b === v}">${v === "전체" ? "모든 브랜드" : `${esc(v)} ${bs9[v]}`}</button>`).join("") : "";
-  const ok9 = (t, s) => (pk9.t === "전체" || pk9.t === t) && (!w || s.toLowerCase().includes(w));
-  const src9 = GOODS.items.filter(g => g.k === k && (pk9.b === "전체" || g.b === pk9.b) && ok9(g.t, `${g.n} ${g.b} ${g.t} ${g.s}`)).sort((a, b) => a.b.localeCompare(b.b, "ko") || (modelAdd(a) ?? 1e6) - (modelAdd(b) ?? 1e6) || (a.p || 0) - (b.p || 0));
-  const it = src9.map(g => `<div class="gw9"><button type="button" class="gd9" data-pick9="${g.id}|${esc(g.t)}" aria-pressed="${cur === g}"><b>${esc(g.n)}</b><small>${[pk9.b === "전체" ? g.b : "", g.s].filter(Boolean).map(esc).join(" · ") || esc(g.t)}</small>${gradeTag(g)}${modelTag(g)}</button>${link9(g)}</div>`);
-  const rec9 = (v, n) => pk9.b !== "전체" || !ok9(v, `${v} ${n}`) ? "" : `<div class="gw9"><button type="button" class="gd9" data-pick9="|${esc(v)}" aria-pressed="${!cur && P[k] === v}"><b>${v === "없음" ? "안 달아요" : "904가 골라 드려요"}</b><small>${v === "없음" ? "" : `${esc(v)} 중에서 알맞은 제품으로`}</small>${prodTag(k, v)}</button></div>`;
-  const none9 = list.find(([v]) => v === "없음");
-  $("#dl9 .gr9").innerHTML = types.map(([v, n]) => { const c = it.filter((_, i) => src9[i].t === v), h = rec9(v, n) + c.join(""); return h ? `<section><h3>${esc(v)}<span>${c.length ? c.length + "개" : ""}</span></h3>${h}</section>` : ""; }).join("") + (none9 && pk9.t === "전체" && !w && pk9.b === "전체" ? `<section><h3>필요 없어요</h3>${rec9(...none9)}</section>` : "") || `<p class="no9">찾는 제품이 없어요. 원하는 제품 이름을 견적 요청의 '더 알려주실 것'에 적어 주시면 확인해 드려요.</p>`; }
-$("#dl9 input").addEventListener("input", e => { pk9.q = e.target.value; draw9(); });
+function draw9(){ const [k, l, list] = PROD.find(p => p[0] === pk9.k), P = X().prod, v = P[k], g = grade9(k, P), D = $("#dl9");
+  D.querySelector("h2").textContent = `${l} 고르기`;
+  D.querySelector(".ch9").innerHTML = list.map(([t]) => `<button type="button" data-ty9="${esc(t)}" aria-pressed="${t === v}">${t === "없음" ? "안 달아요" : esc(t)}</button>`).join("");
+  const nego = PNEGO[k] === v, none = v === "없음";
+  D.querySelector(".gs9").innerHTML = nego || none ? "" : GR9.map(([n]) => { const r = rng9(k, v, n), no = n !== "기본" && !r; return `<button type="button" class="opt" data-gr9="${n}" aria-pressed="${n === g}" ${no ? "disabled" : ""}>${n}${no ? "<small>해당 제품 없음</small>" : gtag9(k, v, n)}</button>`; }).join("");
+  const row = i => { const on = (P.like?.[k] || []).includes(i.id); return `<div class="gw9"><div class="it9"><b>${esc(i.n)}</b><small>${[i.b, i.s].filter(Boolean).map(esc).join(" · ")}</small></div>${link9(i)}<button type="button" class="lk9" data-lk9="${i.id}" aria-pressed="${on}" aria-label="${esc(i.n)} 관심 표시">${on ? "♥" : "♡"}</button></div>`; };
+  const sec = (h, a) => a.length ? `<section><h3>${h}<span>${a.length}개</span></h3>${a.map(row).join("")}</section>` : "";
+  const mine = in9(k, v, g), ask = in9(k, v, "상담");
+  D.querySelector(".gr9").innerHTML = none ? `<p class="no9">${l}은 달지 않는 걸로 할게요.</p>` : nego ? `<p class="no9">${esc(v)}은 현장을 보고 금액을 따로 안내해 드려요.</p>` + sec("이런 제품이 있어요", ask)
+    : (sec(`${g}에 들어가는 제품`, mine) || `<p class="no9">904가 알맞은 제품으로 골라 드려요.</p>`) + sec("금액은 상담 때 안내해 드리는 제품", ask); }
 $("#dl9").addEventListener("click", e => { if (e.target.id === "dl9") $("#dl9").close(); });
 
 /* ═══════════ 실제 시공 사례 사진 (cases.json) ═══════════
@@ -6051,7 +6063,7 @@ function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add 
       for (const [n, v] of Object.entries(x.opts || {})){ if (Array.isArray(v) && !v.length) continue; const k = typeof v === "string" ? `${n}|${v}` : n; put(typeof v === "string" ? `${n} (${v})` : n, ot[k] || ot[n]); }
       if (P.tile.메지 === "케라폭시") put("케라폭시", pt["케라폭시 (욕실 칸마다)"]);
       { const ft = PRICE["도기 바꿀 때 추가 (기본 도기·악세사리는 기본 금액에 포함)"] || {}, X2 = x.prod || {}; // 기본 도기는 기본 금액에 포함 · 바꾼 것만 추가
-        if (x.fix !== "있던 거 다시 달아요") for (const [k, l] of [["toilet","양변기"],["basin","세면대"],["faucet","세면대 수전"],["valve","샤워 수전"],["shower","샤워기"],["drain","배수구"],["mirror","거울"],["cabinet","수납장"]]) if ((!dj || pk["prod:" + k]) && !(k === "drain" && x.opts?.욕조)){ const g = picked9(k, X2), a = g ? modelRng(g) : null; const v9 = a !== null ? a : k === "drain" && gradeTr(x) ? null : ft[`${l}|${X2[k]}`]; if (x.grade === "고급형" && ((k === "basin" && X2.basin === "반다리") || (k === "mirror" && X2.mirror === "원형 거울"))){ const b9 = k === "basin" ? 30 : 5; put(`${l} 고급형`, [b9, b9]); mat += b9; } put(g ? `${l} ${g.n}` : `${l} ${X2[k]}`, v9); if (v9) mat += v9[0] - (k === "basin" ? (GOODS.기준[`basin|${X2.basin}`] || [0])[0] : 0); /* 탑볼·언더볼 기본 추가는 상판 시공이라 시공비 쪽 */ }
+        if (x.fix !== "있던 거 다시 달아요") for (const [k, l] of [["toilet","양변기"],["basin","세면대"],["faucet","세면대 수전"],["valve","샤워 수전"],["shower","샤워기"],["drain","배수구"],["mirror","거울"],["cabinet","수납장"]]) if ((!dj || pk["prod:" + k]) && !(k === "drain" && x.opts?.욕조)){ const g = PNEGO[k] === X2[k] || X2[k] === "없음" ? "기본" : grade9(k, X2), a = g === "기본" ? null : rng9(k, X2[k], g); const v9 = a !== null ? a : k === "drain" && gradeTr(x) ? null : ft[`${l}|${X2[k]}`]; if (x.grade === "고급형" && ((k === "basin" && X2.basin === "반다리") || (k === "mirror" && X2.mirror === "원형 거울"))){ const b9 = k === "basin" ? 30 : 5; put(`${l} 고급형`, [b9, b9]); mat += b9; } put(`${l} ${X2[k]}${g === "기본" ? "" : ` · ${g}`}`, v9); if (v9) mat += v9[0] - (k === "basin" ? (GOODS.기준[`basin|${X2.basin}`] || [0])[0] : 0); /* 탑볼·언더볼 기본 추가는 상판 시공이라 시공비 쪽 */ }
         if (X2.faucet === "벽부 매립" || X2.valve === "매립 플레이트" || X2.basin === "타일 세면대") NEGO.add(r); }
       if (P.dome.on) put("돔천장", pt["돔천장 (칸마다)"]); }
     else { put(`${r} ${x.size === "300×600" ? "36" : x.size}`, zt[`${r}|${x.size}`] || zt[r]); /* 구역 × 타일 크기 */ const xt2 = PRICE["다른 구역 추가 항목"] || {}; for (const n of Object.keys(x.opts || {})) put(n, xt2[n]); }
@@ -6094,15 +6106,14 @@ document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t || t.disabled) return; const d = t.dataset, x = X(), r = S.active; let msg = "";
   if (x && x.preset === "직접"){ const pk = d.k || (d.prod && "prod:" + d.prod.split("|")[0]) || (d.dimp && "dim") || (d.scope && "scope") || (d.tile && "tile") || (d.dm && "demo"); if (pk && x.picked){ x.picked[pk] = true; if (pk === "size") x.picked.fsize = true; if (d.prod){ if (!x.fix) x.fix = "새로 사요"; if (x.fix === "새로 사요") S.proc.sani.on = true; } /* 새 제품 고르면 도기 세팅도 같이 */ if (pk === "tile") x.picked.color = true; } if (d.pv && x.picked){ S.pPicked = S.pPicked || {}; S.pPicked[d.pv.split("|")[1]] = true; } } /* 직접 고르기: 손님이 누른 것만 눌린 표시 */
   if (x && !d.preset && !d.custom && ((d.k && d.k !== "work") || d.opt || d.sub || d.tile || d.prod || d.acc) && PRESETS[x.preset]) x.preset = "직접"; // 하나씩 바꾸면 "직접 고르기"로
-  if (d.open9){ pk9 = {k:d.open9, t:"전체", b:"전체", q:""}; $("#dl9 input").value = ""; draw9(); $("#dl9").showModal(); $("#dl9 .gr9").scrollTop = 0; return; }
+  if (d.open9){ pk9 = {k:d.open9}; draw9(); $("#dl9").showModal(); $("#dl9 .gr9").scrollTop = 0; return; }
   if (d.close9){ $("#dl9").close(); return; }
-  if (d.b9){ pk9.b = d.b9; draw9(); $("#dl9 .gr9").scrollTop = 0; return; }
-  if (d.t9){ pk9.t = d.t9; draw9(); $("#dl9 .gr9").scrollTop = 0; return; }
-  if (d.pick9){ const [id, v] = d.pick9.split("|"), k = pk9.k, g = GOODS.items.find(q => q.id === id), P = x.prod; if (PRESETS[x.preset]) x.preset = "직접";
-    if (x.picked){ x.picked["prod:" + k] = true; if (!x.fix) x.fix = "새로 사요"; if (x.fix === "새로 사요") S.proc.sani.on = true; }
-    if (k === "cabinet" && !MIRCAB.includes(v) && P.mirror === "없음" && MIRCAB.includes(P.cabinet)) P.mirror = "원형 거울";
-    P[k] = v; P.model = P.model || {}; if (g){ P.model[k] = [g.b, g.n, g.s].filter(Boolean).join(" "); P.model[k + "#"] = id; } else { delete P.model[k]; delete P.model[k + "#"]; }
-    $("#dl9").close(); const sy = scrollY; renderAll(); scrollTo(0, sy); return; }
+  if (d.lk9){ const L = x.prod.like ||= {}, a = L[pk9.k] || []; L[pk9.k] = a.includes(d.lk9) ? a.filter(i => i !== d.lk9) : [...a, d.lk9]; const sy = scrollY; renderAll(); scrollTo(0, sy); draw9(); return; }
+  if (d.ty9 || d.gr9 || d.all9){ const P = x.prod, ks = d.all9 ? PROD.map(p => p[0]) : [pk9.k], v = d.ty9; if (PRESETS[x.preset]) x.preset = "직접";
+    if (x.picked){ ks.forEach(k => x.picked["prod:" + k] = true); if (!x.fix) x.fix = "새로 사요"; if (x.fix === "새로 사요") S.proc.sani.on = true; }
+    if (v){ if (pk9.k === "cabinet" && !MIRCAB.includes(v) && P.mirror === "없음" && MIRCAB.includes(P.cabinet)) P.mirror = "원형 거울"; P[pk9.k] = v; }
+    else ks.forEach(k => (P.grade ||= {})[k] = d.all9 || d.gr9);
+    const sy = scrollY; renderAll(); scrollTo(0, sy); if (!d.all9){ draw9(); if (v || d.gr9) $("#dl9 .gr9").scrollTop = 0; } return; }
   if (d.tf9){ S.tf = d.tf9; renderAll(false); return; }
   if (d.go){ const k = d.go, el = k.startsWith("ql:") ? [...document.querySelectorAll("#specCard>.q>.ql")].find(q => q.textContent.startsWith(k.slice(3)) || (k === "ql:크기" && q.textContent.startsWith("타일 양")))?.parentElement : k === "zpick" ? $("#zpick").parentElement : $("#" + k);
     (el && !el.hidden ? el : $("#specCard")).scrollIntoView({behavior:"smooth", block:"start"}); return; }
