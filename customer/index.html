@@ -695,11 +695,11 @@ body.s8start .dots9,body.s8start .more9,body.s8start .tip9,body.s8sheet .tip9,bo
     </div>
   </div>
 </div>
-<footer><b>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越</b><br>구공사(90.4BATH) · 공동사업자 · 대구<br><span id="ver">버전 12230645</span></footer>
+<footer><b>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越</b><br>구공사(90.4BATH) · 공동사업자 · 대구<br><span id="ver">버전 12230815</span></footer>
 
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12230645", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12230815", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -6450,6 +6450,9 @@ function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add 
     const put = (label, v) => { if (!v) return; sum = add(sum, v); if (v[0] || v[1]) items.push([label, v]); };
     if (isBath(r)){ const w = x.work || "잘 모르겠어요", dt = PRICE["철거 후 시공 추가"] || {}, dj = x.preset === "직접" && !!x.picked, pk = x.picked || {}; /* 직접 고르기: 손님이 고른 것만 금액에 넣음 (아무것도 안 고르면 0원) */
       if (!dj || pk.work || pk.size) { put("타일 시공", bt["타일 시공 (덧방·철거 후 시공 공통)"] || bt[w]); mat += MAT9[x.size] || 125; pt9.w += WASTE9; pt9.s += (SUB9[w === "철거 후 시공" ? 1 : 0])[x.size] || SUB9[w === "철거 후 시공" ? 1 : 0]["300×600"]; if (x.fix === "있던 거 다시 달아요"){ matOk = false; pt9.g -= 95; put("도기·수전 다시 달기", [-95, -95]); } } /* 도기를 다시 달면 자재값을 나눌 기준이 없어 총액만 보여 줌 */
+      /* 욕실 크기·모양: 작으면 타일이 덜 들고 크면 더 듦 (바닥 2.5㎡ 미만 / 4.5㎡ 초과) · 샤워 칸 없는 모양은 샤워 수전·샤워기를 뺌 */
+      if (!dj || pk.work || pk.size){ const z = PRICE["욕실 크기·모양 조정"] || {}, m2 = x.dim?.w && x.dim?.l ? x.dim.w * x.dim.l : x.lay === "x" ? 2 : 3, k = m2 < 2.5 ? "작은 욕실 타일" : m2 > 4.5 ? "큰 욕실 타일" : "";
+        for (const v of [k && (z[`${k}|${x.size}`] || z[k]), x.lay === "x" && x.fix !== "있던 거 다시 달아요" && z["샤워 칸 없음"]]) if (v){ sum = add(sum, v); mat += v[0]; } }
       if (!dj || pk.size) put(`타일 ${x.size === "300×600" ? "36" : x.size}`, tt[x.size]);
       if (dj && !pk.work){}
       else if (w === "철거 후 시공"){ if (P.demo.on) put("철거", dt[`철거 (폐기물 포함)|${x.size}`] || dt["철거 (폐기물 포함)"]); const wp = wpFor(r); if (P.wp.on && wp && wp.v.length) put("방수", wp.v.includes("액방") ? dt["방수 (액방·도막 1차·2차)"] : dt["방수 (욕조 자리 등 도막만)"]); }
@@ -6662,7 +6665,7 @@ const m9 = t => { const v = Number(String(t).replace(/,/g, ".").replace(/[^\d.]/
 document.addEventListener("change", e => { const t = e.target; if (t.dataset?.dim && t.value) t.value = m9(t.value) || ""; });
 document.addEventListener("input", e => { const t = e.target, x = X();
   if (t.dataset.dim){ x.dim = {...(x.dim || {}), pk:"custom", [t.dataset.dim]: m9(t.value)}; const a = $("#dimA"); if (a) a.textContent = dimTxt(S.active, x.dim);
-    document.querySelectorAll("[data-dimp]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dimp === "custom")); clearTimeout(dimT); dimT = setTimeout(() => { chips(); $("#sum").textContent = summary(); render3D(); save(); }, 350); }
+    document.querySelectorAll("[data-dimp]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dimp === "custom")); clearTimeout(dimT); dimT = setTimeout(() => { chips(); $("#sum").textContent = summary(); render3D(); save(); window.flow9?.sync?.(); }, 350); }
   else if (t.dataset.scopenote){ x.scopeNote = t.value.trim(); $("#sum").textContent = summary(); save(); }
   else if (t.dataset.pnote){ S.proc[t.dataset.pnote].note = t.value; if (t.dataset.pnote === "etc") S.proc.etc.on = !!t.value.trim(); $("#sum").textContent = summary(); save(); } });
 $("#reset").addEventListener("click", () => { view9 = view9 === "door" ? "front" : "door"; resetCam(); });
@@ -6914,7 +6917,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
   /* 받은 욕실의 작은 그림: 욕실마다 한 번씩 그려서 채움 (그 사이 손님이 다른 걸 누르면 멈춤) */
   async function draw1(){ for (const r of [...done].reverse()){ if (F.step !== "sheet" || cur(r)?.img) continue; if (S.active !== r) show(r); if (!await wait() || F.step !== "sheet" || S.active !== r) return; const im = shot(); if (im && cur(r)) cur(r).img = im; paint(); } }
   /* ── 보내기 ── */
-  window.flow9 = {F, C, sel, full, house, shot, one, show, open, paint, get done(){ return done; }, get busy(){ return building; },
+  window.flow9 = {sync(){ syncNow(); bar(); }, F, C, sel, full, house, shot, one, show, open, paint, get done(){ return done; }, get busy(){ return building; },
     check(){ return done.length || F.zones.length ? "" : "할 곳을 하나 이상 골라 주세요"; },
     extra(r){ const v = cur(r); return v ? {grout:v.p.tile.메지, dome:!!v.p.dome.on, fan:!!(v.p.dome.on && v.p.dome.환풍기)} : {}; },
     async mail(){ const h = house(done, F.zones), o = {금액나눔:`시공비 ${rg(h.c.lab, h.ask)}${rest9(h.c).map(([n, v]) => ` · ${n} ${nf(v)}`).join("")} (만원)`, 예상금액:h.lo ? `≒ ${rg(h.lo, h.ask)}만원 (부가세 별도${F.zones.length ? " · 다른 곳 타일값 별도" : ""})` : "전화 상담"}, M = done.filter(r => C[r].length > 1); if (done.length) o.고른안 = done.map(r => `${r} ${C[r].length > 1 ? `후보 ${sel[r] + 1} · ` : ""}${isPart0(cur(r)) ? "부분 보수" : title(cur(r))}`).join(" · ");
