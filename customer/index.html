@@ -608,6 +608,8 @@ body.s8start .dots9,body.s8start .more9,body.s8start .tip9,body.s8sheet .tip9,bo
 @media(min-width:1000px) and (max-height:860px){.sp8{padding:6px 22px}.nw h1{margin:4px 0 3px;font-size:25px}.nw .ld{margin-bottom:9px;font-size:14px}.nw h3.h8{margin:13px 0 7px}.wk8 button{min-height:54px;padding:6px 16px}.wk8{gap:6px}.sc8 .lay9 svg{height:42px}.st8 .c{min-height:112px}.st8{gap:9px}.pb8 img{aspect-ratio:1.7/1}}
 .b8 .vt8{font-size:12px;color:#a9a398;line-height:1.3}.b8 .vt8 button{border:0;background:none;padding:6px 4px;margin:-4px 0;color:#d6d1c7;font:600 12px var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .b8 .dl8{display:inline-block;background:var(--g);color:#111;border-radius:99px;padding:1px 8px;font-weight:800;margin-left:4px}.b8 .dl8.dn{background:#fff}
+@media(max-width:999px){body.s8edit .bd8{touch-action:pan-y;min-height:calc(100svh - var(--vh8) - 150px);overflow-x:clip}}
+.ob8 .mc9{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px}.ob8 .mc9 .opt{min-height:44px;padding:6px 10px;font-size:13.5px}.pg8 .dh9{margin-bottom:14px}
 .if8{border-radius:0!important}.if8 h4{margin:16px 0 8px;font-size:16px;font-weight:900}.if8 .sc9{padding:0}
 .bd8.in8{animation:s8 .2s ease-out}@media(prefers-reduced-motion:reduce){.bd8.in8,.pg8{animation:none!important}}
 .ho8 .ni,.st8 .ni,.pb8 .ni,.cm8 .ni{display:block;width:100%;height:100%;min-height:110px;background:#d8d3c8}
@@ -690,11 +692,11 @@ body.s8start .dots9,body.s8start .more9,body.s8start .tip9,body.s8sheet .tip9,bo
     </div>
   </div>
 </div>
-<footer><b>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越</b><br>구공사(90.4BATH) · 공동사업자 · 대구<br><span id="ver">버전 12230120</span></footer>
+<footer><b>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越</b><br>구공사(90.4BATH) · 공동사업자 · 대구<br><span id="ver">버전 12230140</span></footer>
 
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12230120";
+(function(){ var VER = "12230140";
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -6319,6 +6321,8 @@ function tileStep(){
   if (isPart(r)) return h + `<div class="partbox"><b>${esc(r)}은 부분 보수라 전화로 상담해요</b><span>연락처만 남겨 주시면 904가 바로 전화드릴게요.</span></div>`;
   h += q("크기", `<div class="opts sz9">${SIZES(r).map(v => ob(`data-k="size" data-v="${v}"`, x.size === v, v, sizeTag(r, v))).join("")}</div>`, "바닥 타일은 벽 크기에 맞춰 들어가요", true);
   if (x.size === "600×1200") h += q("바닥 크기", `<div class="opts sz9">${["600각","600×1200"].map(v => ob(`data-k="fsize" data-v="${v}"`, x.fsize === v, v)).join("")}</div>`);
+  if (x.size === "기타" && canOpt(x, "모자이크 포인트")){ const on = !!x.opts["모자이크 포인트"], K = `data-opt="모자이크 포인트"`; /* 기타 = 모자이크처럼 따로 정하는 타일 */
+    h += q("모자이크", `<div class="opts mo9">${ob(on ? K : "data-keep9", !on, "안 넣기")}${ob(on ? "data-keep9" : K, on, "넣기", "젠다이 위 벽에" + optTag("모자이크 포인트"))}</div>${on ? `<div class="opts mc9">${Object.entries(MCOLORS).map(([c, [nm, hex]]) => ob(`data-k="mcolor" data-v="${c}"`, x.mcolor === c, `<span class="fin" style="background:${hex}"></span>${nm}`)).join("")}</div>` : ""}`, "다른 크기 타일은 상담 때 같이 정해요"); }
   h += q("타일 고르기", `<div class="tf9">${TF9.map(([c, l]) => `<button type="button" data-tf9="${c}" aria-pressed="${(S.tf || "hot") === c}">${l}</button>`).join("")}</div><div class="tg9">${tileShow().map(t => `<button type="button" class="ti9" data-tile="${t[0]}" aria-pressed="${now?.[0] === t[0]}"><span style="background-image:url(${tileSw(x.size || "300×600", t)});background-color:${COLORS[t[3]][1]}"></span><b>${t[1]}</b></button>`).join("")}</div>`, now ? `지금 ${esc(now[1])}` : "");
   return pickGate(h, x);
 }
@@ -6746,7 +6750,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
     style(r){ const x = S.spec[r], o = done.find(z => z !== r && !isPart0(cur(z))), v0 = o && cur(o), cmp = F.back === "cmp", card = (n8, on, im, t, s, v) => `<button type="button" class="c" data-n8="${n8}" aria-pressed="${on}">${im}<span class="x8"><b class="t">${t}</b><small>${s}</small>${w1(v)}</span></button>`;
       let same = "", eq = false; if (v0 && !cmp){ const v = alike(r, v0); eq = JSON.stringify(facts(v)) === JSON.stringify(facts(cur(r))); same = card("same", eq, pic(v0), `${o}이랑 똑같이`, esc(title(v0)), one(r, v)); }
       return `<h1>${cmp ? `${r} 후보 ${sel[r] + 1}, 어떤 느낌으로?` : `${r}은 어떤 느낌이 좋으세요?`}</h1><p class="ld">가까운 걸 고르고, 나중에 바꿔도 돼요.${x.work === "철거 후 시공" ? " 철거 후 시공 금액이에요." : x.work ? " 덧방 금액이에요." : ""}</p><div class="st8">${same}${Object.keys(PRESETS).map(n => card("style:" + n, !eq && x.preset === n, `<img src="${PIC[n]}" alt="${n} 3D">`, n, PN[n], swap(() => { restyle(r, n); return calc(r); }))).join("")}</div>${PRESETS[x.preset] ? "" : `<p class="wh8">지금은 <b>${esc(title(cur(r)))}</b> 구성이에요. 위에서 고르면 그 스타일로 바뀌어요.</p>`}<button type="button" class="lk8" data-n8="edit">타일·도기 조금 바꿔 볼래요 ›</button>`; },
-    edit(r){ const T = F.tab, n = TABS[T + 1], b = TABS[T - 1], X1 = X(), k9 = T === 0 ? `<div id="tileCard">${tileStep()}</div>${prodHTML("tile")}` : T === 1 ? prodHTML("opt") : prodHTML("prod") + `<div class="dh9">${procHTML()}</div>`;
+    edit(r){ const T = F.tab, n = TABS[T + 1], b = TABS[T - 1], X1 = X(), k9 = T === 0 ? `<div id="tileCard">${tileStep()}</div>` : T === 1 ? prodHTML("opt") : prodHTML("prod") + `<div class="dh9">${procHTML()}</div>${prodHTML("tile")}`;
       return `<h1>${r}, 바꾸고 싶은 것만</h1><p class="ld">3D 속 물건을 눌러도 바뀌어요.</p><div class="tb8">${TABS.map((t, k) => `<button type="button" data-n8="tab:${k}" aria-pressed="${k === T}">${t}</button>`).join("")}</div><div class="pg8 ob8 ${anim}">${pickGate(k9, X1)}</div><div class="nv8">${b ? `<button type="button" class="lk8" data-n8="tab:${T - 1}">‹ ${b}</button>` : ""}${n ? `<button type="button" class="lk8 f" data-n8="tab:${T + 1}">${n} ›</button>` : ""}</div><button type="button" class="zr8" data-n8="reset">↺ ${r}만 처음부터</button>`; },
     cmp(r){ const L = C[r], fs = L.map(facts), ks = [...new Set(fs.flatMap(f => Object.keys(f)))].filter(k => new Set(fs.map(f => f[k] || "없음")).size > 1), g = `style="grid-template-columns:repeat(${Math.max(2, L.length)},minmax(0,1fr))"`, W = L.map(v => one(r, v));
       return `<h1>${r}, 뭘로 할까요?</h1><p class="ld">누르면 3D와 합계가 바로 바뀌어요.${done.length > 1 ? " 다른 욕실은 그대로예요." : ""}</p><div class="cm8" ${g}>${L.map((v, k) => `<div class="w8"><button type="button" class="c" data-n8="sel:${k}" aria-pressed="${k === sel[r]}">${pic(v, `후보 ${k + 1} 3D`)}<span><b class="t">후보 ${k + 1}${k === sel[r] ? "<em>선택</em>" : ""}</b><small style="display:block;font-size:13px;color:var(--muted);margin-bottom:4px">${esc(title(v))}</small><span class="pr8">총 ${rg(W[k].lo, W[k].ask)}만원${W[k].mat ? `<i>시공비 ${rg(W[k].lo - W[k].mat, W[k].ask)}</i>` : ""}</span></span></button>${L.length > 1 ? `<button type="button" class="xx" data-n8="del:${k}" aria-label="후보 ${k + 1} 빼기"><span>✕</span></button>` : ""}</div>`).join("")}${L.length < 2 ? `<button type="button" class="ad8" data-n8="cand">+ 다른 걸로<br>하나 더</button>` : ""}</div>${L.length > 1 ? `<div class="df8">${ks.map(k => `<div class="l">${esc(k)}</div><div class="v" ${g}>${fs.map(f => `<span>${esc(f[k] || "없음")}</span>`).join("")}</div>`).join("") || `<p>아직 똑같아요. 후보 하나를 바꿔 보세요.</p>`}</div>` : ""}<div class="nv8"><button type="button" class="lk8" data-n8="edit">후보 ${sel[r] + 1} 바꾸기</button>${L.length === 2 ? `<button type="button" class="lk8" data-n8="cand">+ 하나 더</button>` : ""}</div>`; },
@@ -6816,8 +6820,14 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
     else if (a === "zone"){ F.zones = F.zones.includes(v) ? F.zones.filter(z => z !== v) : order([...F.zones, v]); rooms9(); renderAll(false); return; }
     else if (a === "reset"){ if (!b.classList.contains("arm")){ b.classList.add("arm"); b.textContent = `한 번 더 누르면 ${r}만 처음으로 돌아가요`; return; } const o = own(cur(r).x), n = fresh(r); fit(n.x, o); C[r][sel[r]] = n; n.w = {}; show(r); toast(`${r}만 처음으로 돌렸어요`); return; }
     paint(); if (p0 !== JSON.stringify([F.step, F.room, F.tab])){ if (a !== "tab") land(); else if (innerWidth < 1000) scrollTo(0, 0); push(); } });
-  let tx = null, ty = 0; P8.addEventListener("touchstart", e => { const s = e.target.closest(".pg8"); tx = s && e.touches.length === 1 && !e.target.closest(".tf9,input") ? e.touches[0].clientX : null; ty = e.touches[0].clientY; }, {passive:true});
-  P8.addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null; if (Math.abs(dx) < 70 || Math.abs(dy) > 50) return; const n = F.tab + (dx < 0 ? 1 : -1); if (!TABS[n]) return; anim = dx < 0 ? "r" : "l"; F.tab = n; paint(); scrollTo(0, 0); push(); }, {passive:true}); /* 바꾸기: 옆으로 밀어서 묶음 넘기기 */
+  /* 바꾸기: 옆으로 밀면 손가락을 따라오며 묶음이 넘어감 (제목·탭·카드 어디서 밀어도 됨 · 옆으로 넘기는 색 줄과 글 칸만 제외) */
+  { let d = null; const pg = () => BD.querySelector(".pg8"), end = go => { const D = d, el = pg(); d = null; if (!D || !D.on || !el) return; const n = F.tab + (D.x < 0 ? 1 : -1), hit = go && TABS[n] && (Math.abs(D.x) > 32 || Math.abs(D.x) > 18 && Math.abs(D.x) / Math.max(1, performance.now() - D.t) > .35);
+      if (hit){ anim = D.x < 0 ? "r" : "l"; F.tab = n; paint(); scrollTo(0, 0); push(); } else { el.style.transition = "transform .18s ease-out"; el.style.transform = ""; } };
+    P8.addEventListener("touchstart", e => { if (d) end(false); const q = e.target.closest(".tf9,input,textarea"); d = F.step === "edit" && e.touches.length === 1 && !(q && (q.matches("input,textarea") || q.scrollWidth > q.clientWidth + 2)) ? {sx:e.touches[0].clientX, sy:e.touches[0].clientY, x:0, t:performance.now(), on:false} : null; }, {passive:true});
+    P8.addEventListener("touchmove", e => { if (!d) return; if (e.touches.length > 1) return end(false); const x = e.touches[0].clientX - d.sx, y = e.touches[0].clientY - d.sy;
+      if (!d.on){ if (Math.max(Math.abs(x), Math.abs(y)) < 6) return; if (Math.abs(y) > Math.abs(x) * 1.2){ d = null; return; } d.on = true; }
+      if (e.cancelable) e.preventDefault(); d.x = x; const el = pg(); if (el){ el.style.animation = el.style.transition = "none"; el.style.transform = `translateX(${TABS[F.tab + (x < 0 ? 1 : -1)] ? x : x * .2}px)`; } }, {passive:false});
+    P8.addEventListener("touchend", () => end(true), {passive:true}); P8.addEventListener("touchcancel", () => end(Math.abs(d?.x || 0) > 45), {passive:true}); }
   let w0 = innerWidth < 1000; addEventListener("resize", () => { if (w0 !== innerWidth < 1000){ w0 = !w0; paint(); } });
   function info(){ const D = F.step === "start" ? BR.filter(z => F.pk.includes(z)) : BR.filter(z => done.includes(z)), L = (D.length || F.pk.length || F.zones.length ? D : ["외욕실"]).map(r => ({r, v:one(r, cur(r) || fresh(r), true)})), Z = F.step === "start" ? F.pk.filter(z => !isBath(z)) : F.zones;
     pop9("금액 안내", `<div class="ho8 if8">${L.map(({r, v}) => `<h4>${r}${v.part ? " · 부분 보수는 전화로 상담해요" : ` · 총 ${rg(v.lo, v.ask)}만원`}</h4>${v.part ? "" : v.sc}`).join("")}${Z.length ? `<h4>${Z.join("·")}</h4><p class="sm9">타일 시공비만이에요. 타일값은 따로예요.</p>` : ""}</div><p class="sm9">부가세 별도예요. ≒ 는 대략이라는 뜻이고, 정확한 금액은 현장을 보고 2차 견적서로 드려요.</p>`); }
