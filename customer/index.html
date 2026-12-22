@@ -619,11 +619,11 @@ body.v3dfull .tap9{position:fixed;top:auto!important;bottom:calc(14px + env(safe
     </div>
   </div>
 </div>
-<footer><b>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越</b><br>구공사(90.4BATH) · 공동사업자 · 대구<br><span id="ver">버전 12223800</span></footer>
+<footer><b>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越</b><br>구공사(90.4BATH) · 공동사업자 · 대구<br><span id="ver">버전 12223900</span></footer>
 
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12223800";
+(function(){ var VER = "12223900";
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -2669,23 +2669,23 @@ const sharedBathFinish=surfaceFinish && renderVersion!=="mode-finish-before";
 const stoneFinish = surfaceFinish && renderVersion !== "stone-before";
 const USE3D = true; // 3D 미리보기 · 3D가 안 열리는 기기에서만 비슷한 실제 사진으로 대신 보여줌
 let renderer, scene, camera, controls, ok = true;
-/* 폰에서 메모리가 모자라 3D가 꺼지면(깨진 그림 표시) 가볍게 낮춰서 스스로 다시 켬: 0 실사 조명까지 · 1 실사 조명 끔 · 2 더 가볍게 · 3 글로 안내 */
-let GL9 = 0; try { const v = JSON.parse(localStorage.getItem("904-gl") || "null"); if (v && Date.now() - v.t < 3 * 864e5) GL9 = v.n; } catch(_){}
-const PHONE9 = matchMedia("(pointer:coarse)").matches; if (PHONE9) GL9 = Math.max(1, GL9); /* 폰은 처음부터 실사 조명 없이 가볍게 (무거우면 3D가 꺼지고 브라우저가 3D를 막아 버림) */
+/* 폰에서 메모리가 모자라 3D가 꺼지면(깨진 그림 표시) 가볍게 낮춰서 스스로 다시 켬: 0 그대로 · 1 조금 가볍게 · 2 더 가볍게 · 3 글로 안내 (창을 닫으면 처음 화질로) */
+let GL9 = 0; try { localStorage.removeItem("904-gl"); GL9 = Math.min(3, +sessionStorage.getItem("904-gl") || 0); } catch(_){}
+const PHONE9 = matchMedia("(pointer:coarse)").matches; /* 폰은 실사 조명 계산만 빼고 선명도·음영은 그대로 */
 let glWhy = "";
 function glMsg(t, b){ let d = $("#gl9"); if (!d){ d = document.createElement("div"); d.id = "gl9"; d.className = "gl9"; $("#view").append(d); } d.innerHTML = `<b>${t}</b><span>${b}</span>`; }
 const glFail = () => { glMsg("3D가 잠깐 막혔어요", `브라우저가 3D를 꺼 둔 상태예요. <b class="g9">이 앱을 완전히 닫았다가</b> 다시 열면 대부분 켜져요.<br>고르는 것과 예상 금액, 견적 받기는 지금도 그대로 돼요.<button type="button" id="glgo">다시 켜기</button><small>${esc(glWhy || "꺼짐")} · ${GL9}</small>`); };
-document.addEventListener("click", e => { if (!e.target.closest("#glgo")) return; try { save(); sessionStorage.setItem("904-step", step9); localStorage.setItem("904-gl", JSON.stringify({n:2, t:Date.now()})); } catch(_){} location.reload(); });
+document.addEventListener("click", e => { if (!e.target.closest("#glgo")) return; try { save(); sessionStorage.setItem("904-step", step9); sessionStorage.setItem("904-gl", 2); } catch(_){} location.reload(); });
 function glLost(e){ e.preventDefault(); const sleep = document.hidden; try { save(); } catch(_){}
-  if (!sleep) try { localStorage.setItem("904-gl", JSON.stringify({n:Math.min(3, GL9 + 1), t:Date.now()})); } catch(_){}
+  if (!sleep) try { sessionStorage.setItem("904-gl", Math.min(3, GL9 + 1)); } catch(_){}
   try { sessionStorage.setItem("904-step", step9); } catch(_){} renderer.domElement.style.visibility = "hidden"; if (!sleep && GL9 >= 2) return glFail();
   glMsg("3D를 다시 켜는 중이에요", "고르신 내용은 그대로 있어요."); const go = () => setTimeout(() => location.reload(), 900); if (sleep) document.addEventListener("visibilitychange", go, {once:true}); else go(); }
 try { if (!USE3D) throw 0;
   { const why = e => { glWhy = String(e.statusMessage || "").slice(0, 90); }; document.addEventListener("webglcontextcreationerror", why, true);
     const make = o => { const c = document.createElement("canvas"); c.addEventListener("webglcontextcreationerror", why); return new THREE.WebGLRenderer({canvas:c, alpha:true, ...o}); };
-    try { renderer = make({antialias:GL9 < 2}); } catch(e){ glWhy ||= String(e.message || e).slice(0, 90); renderer = make({antialias:false, powerPreference:"low-power"}); GL9 = Math.max(2, GL9); } }
+    try { renderer = make({antialias:true}); } catch(e){ glWhy ||= String(e.message || e).slice(0, 90); renderer = make({antialias:false, powerPreference:"low-power"}); GL9 = Math.max(2, GL9); } }
   renderer.setClearColor(0x000000, 0);
-  renderer.setPixelRatio(Math.min(devicePixelRatio, GL9 >= 2 ? 1 : GL9 ? 1.25 : 1.5));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, GL9 >= 2 ? 1.25 : GL9 ? 1.5 : PHONE9 ? 2 : 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace("color = agxDefaultContrastApprox( color );", "color = agxDefaultContrastApprox( color ); color = pow(max(color, vec3(0.0)), vec3(1.26)); color = mix(vec3(dot(color, vec3(0.2126, 0.7152, 0.0722))), color, 1.12);"); /* 뿌연 느낌 줄이고 대비 살림 */
   renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = photoLighting ? 1.32 : thirdPass ? 0.97 : improved ? 1.12 : 1.25;
@@ -2955,7 +2955,7 @@ const grout9 = hex => { const c = new THREE.Color(hex), l = c.getHSL({h:0, s:0, 
 let zealAvg = null; // 실제 사진 타일의 평균 색 (다른 크기를 골라도 같은 타일로 보이게)
 function photoHex(id, hex){ if (id !== "lgstone" || !zealSurface) return hex; if (!zealAvg){ const c = document.createElement("canvas"); c.width = c.height = 8; const g = c.getContext("2d"); g.drawImage(zealSurface.tex.image, 0, 0, 8, 8); const d = g.getImageData(0, 0, 8, 8).data; let a = [0, 0, 0]; for (let i = 0; i < d.length; i += 4) for (let j = 0; j < 3; j++) a[j] += d[i + j] / 64; zealAvg = "#" + a.map(v => Math.round(Math.min(255, v * 1.03)).toString(16).padStart(2, "0")).join(""); } return zealAvg; }
 function sheet9(size, hex, pat){ if (TCUR.zeal && hex === COLORS.lgray[1]) hex = photoHex("lgstone", hex); const k = "n9" + size + hex + pat; if (texCache.has(k)) return texCache.get(k);
-  const [tw, th, nx0, ny0] = TILE[size] || TILE["기타"], nx = nx0 * 2, ny = ny0 * 2, ppm = GL9 >= 2 ? 300 : PHONE9 ? 400 : 680, cw = Math.round(tw * nx * ppm), ch = Math.round(th * ny * ppm), c = document.createElement("canvas"); c.width = cw; c.height = ch;
+  const [tw, th, nx0, ny0] = TILE[size] || TILE["기타"], nx = nx0 * 2, ny = ny0 * 2, ppm = GL9 >= 2 ? 360 : PHONE9 ? 520 : 680, cw = Math.round(tw * nx * ppm), ch = Math.round(th * ny * ppm), c = document.createElement("canvas"); c.width = cw; c.height = ch;
   const g = c.getContext("2d"), long = size.startsWith("600×1200"), gt = Math.max(1.9, (long ? .0048 : .0038) * ppm), pw = cw / nx, ph = ch / ny; g.fillStyle = grout9(hex); g.fillRect(0, 0, cw, ch);
   for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) paintTile9(g, x * pw + gt / 2, y * ph + gt / 2, pw - gt, ph - gt, hex, pat, y * nx + x + 1, ppm, long ? 11 : 0);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = ok ? renderer.capabilities.getMaxAnisotropy() : 1;
@@ -4259,9 +4259,9 @@ function buildBath(r, x){
         face.quadraticCurveTo(-a,-b,-a+r,-b);
         geometry = new THREE.ShapeGeometry(face,8);
       } else geometry = new THREE.PlaneGeometry(w,h);
-      const resolution = surfaceFinish ? (renderer.getPixelRatio()>=1.4 ? 960 : 896)
+      const resolution = PHONE9 ? (GL9 ? 512 : 768) : surfaceFinish ? (renderer.getPixelRatio()>=1.4 ? 960 : 896)
         : teamFinish ? 512 : refined ? 448 : 256;
-      const m = improved ? new Reflector(geometry, {textureWidth:resolution, textureHeight:resolution, color:surfaceFinish ? 0xd6d6d6 : fittingsPass ? 0xc4c6c6 : teamFinish ? 0xe9eeef : refined ? 0xf0efed : 0xe8e8e8, clipBias:0.003, shader:surfaceFinish ? bathroomSilverMirror : Reflector.ReflectorShader}) : new THREE.Mesh(geometry, mirMat);
+      const m = improved ? new Reflector(geometry, {textureWidth:resolution, textureHeight:resolution, color:surfaceFinish ? 0xd6d6d6 : fittingsPass ? 0xc4c6c6 : teamFinish ? 0xe9eeef : refined ? 0xf0efed : 0xe8e8e8, clipBias:0.003, multisample:PHONE9 ? 2 : 4, shader:surfaceFinish ? bathroomSilverMirror : Reflector.ReflectorShader}) : new THREE.Mesh(geometry, mirMat);
       if (improved) m.layers.set(1);
       m.position.set(rx, ry, rz);
       g.add(m); }; // 흰빛 은색 유리 + 빛 줄기 (비치는 반사 없음)
@@ -4302,12 +4302,13 @@ function buildBath(r, x){
             const doorX = cx + side*(panelWidth/2+0.0016);
             const doorZ = fz + (side > 0 ? 0.014 : 0.005);
             g.add(at(rbox(panelWidth+.004,ch-.021,.009,.003,fittingsPass ? glassBacking : cabinetRail),doorX,cy,doorZ-.005));
-            refl(panelWidth,ch-.024,doorX,cy,doorZ,false,fittingsPass ? .004 : .008);
             if(fittingsPass){
               box(panelWidth-.025,.004,.012,cabinetRail,doorX,bot+.021,doorZ+.001);
               box(.051,.012,.009,cabinetRail,doorX+side*(panelWidth/2-.049),bot+.030,doorZ+.003);
             }else g.add(at(rbox(.018,.026,.009,.003,cabinetRail),doorX+side*(panelWidth/2-.024),bot+.004,doorZ-.004));
           }
+          refl(cw-.010,ch-.024,cx,cy,fz+.015,false,fittingsPass ? .004 : .008); /* 거울 한 장 + 가운데 문 경계선 */
+          box(.0045,ch-.024,.003,cabinetRail,cx,cy,fz+.0165); box(.0015,ch-.024,.003,chrome,cx+.003,cy,fz+.0165);
           for (const yy of [bot+0.010,bot+ch-0.010]) {
             box(cw-0.016,0.004,0.015,cabinetRail,cx,yy,fz+0.003);
             box(cw-0.028,0.002,0.005,chrome,cx,yy+0.003,fz+0.009);
@@ -4894,7 +4895,7 @@ function buildBath(r, x){
           points.push(point);
         }
         const spiral=new THREE.CatmullRomCurve3(points);
-        g.add(mesh(new THREE.TubeGeometry(spiral,steps,.00062,4),polishedHardware,false));
+        if (!PHONE9) g.add(mesh(new THREE.TubeGeometry(spiral,steps,.00062,4),polishedHardware,false)); /* 폰 화면에선 안 보이는 가는 선 */
       }else g.add(mesh(new THREE.TubeGeometry(curve,fixtureRemodel ? 76 : 30,.006,10),sMat,false));
       if(fittingsPass && !surfaceFinish){
         const ribs=new THREE.InstancedMesh(new THREE.TorusGeometry(.0061,.00055,5,12),sMat,132);
@@ -5476,6 +5477,35 @@ function compileFor(all,bath){ // 화면·반사·실사 밑그림에서 쓰는 
     if(built)built.all.visible=shown;
   }
 }
+/* 같은 재질의 작은 부품을 한 덩어리로 합침: 모양은 그대로, 그리는 횟수만 줄어듦 */
+function mergeParts(all){
+  const keep = WALLACC ? [WALLACC.L, WALLACC.R] : [], m4 = new THREE.Matrix4(), inv = new THREE.Matrix4(), n3 = new THREE.Matrix3(), v = new THREE.Vector3();
+  all.updateMatrixWorld(true);
+  for (const root of [...all.children].flatMap(g => [g, ...keep.filter(k => { let p = k.parent; while (p && p !== g) p = p.parent; return p === g; })])){
+    const sets = new Map(), walk = o => { for (const c of o.children){ if (keep.includes(c) || !c.visible) continue;
+      if (c.isMesh && !c.isInstancedMesh && !(c instanceof Reflector) && !Array.isArray(c.material) && !c.material.transparent && !Object.keys(c.userData).length && c.onBeforeRender === THREE.Object3D.prototype.onBeforeRender && !c.children.length && c.geometry.attributes.position && !c.geometry.morphAttributes.position && c.geometry.drawRange.count === Infinity){
+        const k = [c.material.uuid, c.castShadow, c.receiveShadow, c.renderOrder, c.layers.mask, c.geometry.type === "BufferGeometry", Object.keys(c.geometry.attributes).sort().map(a => a + c.geometry.attributes[a].itemSize)].join(); (sets.get(k) || sets.set(k, []).get(k)).push(c); }
+      else walk(c); } };
+    walk(root); inv.copy(root.matrixWorld).invert();
+    for (const list of sets.values()){ if (list.length < 2) continue;
+      const names = Object.keys(list[0].geometry.attributes), nv = list.reduce((a, c) => a + c.geometry.attributes.position.count, 0), ni = list.reduce((a, c) => a + (c.geometry.index || c.geometry.attributes.position).count, 0);
+      const out = Object.fromEntries(names.map(a => [a, new Float32Array(nv * list[0].geometry.attributes[a].itemSize)])), idx = new Uint32Array(ni); let vo = 0, io = 0;
+      for (const c of list){ const g = c.geometry, cnt = g.attributes.position.count; m4.multiplyMatrices(inv, c.matrixWorld); n3.getNormalMatrix(m4); const mir = m4.determinant() < 0;
+        for (const a of names){ const at0 = g.attributes[a], sz = at0.itemSize, t = out[a]; for (let i = 0; i < cnt; i++){ const o = (vo + i) * sz;
+          if (a === "position" || a === "normal"){ v.fromBufferAttribute(at0, i); if (a === "position") v.applyMatrix4(m4); else v.applyMatrix3(n3).normalize(); t[o] = v.x; t[o+1] = v.y; t[o+2] = v.z; }
+          else for (let q = 0; q < sz; q++) t[o+q] = at0.getComponent(i, q); } }
+        const src = g.index, n = src ? src.count : cnt; for (let i = 0; i < n; i += 3){ const A = src ? src.getX(i) : i, B = src ? src.getX(i+1) : i + 1, C = src ? src.getX(i+2) : i + 2; idx[io++] = vo + A; idx[io++] = vo + (mir ? C : B); idx[io++] = vo + (mir ? B : C); }
+        vo += cnt; }
+      const geo = new THREE.BufferGeometry(); for (const a of names) geo.setAttribute(a, new THREE.BufferAttribute(out[a], list[0].geometry.attributes[a].itemSize)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
+      if (list[0].geometry.type !== "BufferGeometry") geo.type = "MergedGeometry";
+      geo.computeBoundingBox(); const mid = geo.boundingBox.getCenter(new THREE.Vector3()); geo.translate(-mid.x, -mid.y, -mid.z); geo.computeBoundingSphere(); geo.computeBoundingBox();
+      const f = list[0], big = new THREE.Mesh(geo, f.material); big.position.copy(mid); big.castShadow = f.castShadow; big.receiveShadow = f.receiveShadow; big.renderOrder = f.renderOrder; big.layers.mask = f.layers.mask;
+      for (const c of list){ c.removeFromParent(); c.geometry.dispose(); } root.add(big); } }
+}
+/* 화면에서 빠진 타일 그림은 그래픽 메모리에서 바로 지움 (안 지우면 타일을 바꿀 때마다 쌓여서 폰에서 3D가 꺼짐) */
+const TEXK = ["map","normalMap","roughnessMap","bumpMap","metalnessMap","aoMap","clearcoatMap","clearcoatNormalMap","clearcoatRoughnessMap"];
+const texOf = root => { const u = new Set(); root.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) for (const k of TEXK){ const t = m?.[k]; if (t && !t.isRenderTargetTexture) u.add(t); } }); return u; };
+function freeTiles(old){ const now = texOf(built.all); for (const t of old) if (!now.has(t)) t.dispose(); while (texCache.size > 5) texCache.delete(texCache.keys().next().value); }
 function build3D(){
   if (!ok) return;
   const token=buildToken;
@@ -5495,6 +5525,7 @@ function build3D(){
   const all = new THREE.Group(); for (const [k, g] of Object.entries(nb.parts)){ g.name = k; all.add(g); }
   all.traverse(o => { const g = o.isMesh && o.geometry; if (g && o.material.vertexColors && !g.getAttribute("color")) g.setAttribute("color", new THREE.BufferAttribute(new Float32Array(g.getAttribute("position").count * 3).fill(1), 3)); });
   if (improved) all.traverse(object => { if (object.isMesh && object.material.transparent) object.castShadow = false; });
+  try { mergeParts(all); } catch (error){ console.warn("부품 합치기 생략", error); }
   const walls=WALLACC, started=performance.now();
   try{compileFor(all,isBath(r));}catch(error){console.warn("미리 준비 생략",error);}
   const swap=()=>{
@@ -5504,7 +5535,8 @@ function build3D(){
     }
     if(!programsReady() && performance.now()-started<45000){setTimeout(swap,40);return;}
     WALLACC=walls;
-    try{commit3D(r,x,nb,all);keepPrograms();anchorDots();}finally{building=false;}
+    const oldTex=built ? texOf(built.all) : [];
+    try{commit3D(r,x,nb,all);freeTiles(oldTex);keepPrograms();anchorDots();}finally{building=false;}
     lastInput=Math.max(lastInput,performance.now()-500);
   };
   swap();
@@ -5596,7 +5628,7 @@ function clearPhysicalScene(){
   physicalScene=null;
 }
 async function switchPhysicalView(){
-  if(GL9 || physicalMode || physicalPending || physicalTried)return;
+  if(PHONE9 || GL9 || physicalMode || physicalPending || physicalTried)return;
   if(isBath(S.active))physicalTried=true; // 안 되는 기기는 한 번만 시도하고 기본 3D로
   if(!ok || !renderer.capabilities.isWebGL2 || !renderer.extensions.has("EXT_color_buffer_float")){
     physicalStatus.textContent="이 브라우저에서는 기본 3D와 정면 렌더링을 볼 수 있어요.";
