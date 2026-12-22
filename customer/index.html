@@ -535,6 +535,7 @@ body.v3dfull .tap9{position:fixed;top:auto!important;bottom:calc(14px + env(safe
 }
 .gl9{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;background:#26241f;color:#fff}.gl9 b{font-size:18px}.gl9 span{font-size:14px;line-height:1.6;opacity:.85}.view:has(.gl9) .tip9,.view:has(.gl9) .more9,.view:has(.gl9) .dots9{display:none}
 .ic9{width:1em;height:1em;vertical-align:-.12em}
+.gl9 .g9{font-size:inherit;color:var(--g)}.gl9 button{display:block;margin:12px auto 0;height:44px;padding:0 22px;border:0;border-radius:99px;background:var(--g);color:#111;font:800 15px var(--font);cursor:pointer}.gl9 small{display:block;margin-top:8px;font-size:11px;opacity:.55;word-break:break-word}
 </style>
 </head>
 <body>
@@ -618,11 +619,11 @@ body.v3dfull .tap9{position:fixed;top:auto!important;bottom:calc(14px + env(safe
     </div>
   </div>
 </div>
-<footer><b>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越</b><br>구공사(90.4BATH) · 공동사업자 · 대구<br><span id="ver">버전 12223700</span></footer>
+<footer><b>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越</b><br>구공사(90.4BATH) · 공동사업자 · 대구<br><span id="ver">버전 12223800</span></footer>
 
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12223700";
+(function(){ var VER = "12223800";
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -2670,14 +2671,19 @@ const USE3D = true; // 3D 미리보기 · 3D가 안 열리는 기기에서만 �
 let renderer, scene, camera, controls, ok = true;
 /* 폰에서 메모리가 모자라 3D가 꺼지면(깨진 그림 표시) 가볍게 낮춰서 스스로 다시 켬: 0 실사 조명까지 · 1 실사 조명 끔 · 2 더 가볍게 · 3 글로 안내 */
 let GL9 = 0; try { const v = JSON.parse(localStorage.getItem("904-gl") || "null"); if (v && Date.now() - v.t < 3 * 864e5) GL9 = v.n; } catch(_){}
+const PHONE9 = matchMedia("(pointer:coarse)").matches; if (PHONE9) GL9 = Math.max(1, GL9); /* 폰은 처음부터 실사 조명 없이 가볍게 (무거우면 3D가 꺼지고 브라우저가 3D를 막아 버림) */
+let glWhy = "";
 function glMsg(t, b){ let d = $("#gl9"); if (!d){ d = document.createElement("div"); d.id = "gl9"; d.className = "gl9"; $("#view").append(d); } d.innerHTML = `<b>${t}</b><span>${b}</span>`; }
-const glFail = () => glMsg("이 기기에서는 3D를 켤 수 없어요", "고르는 것과 예상 금액, 견적 받기는 그대로 할 수 있어요.<br>카카오톡이나 인스타 안에서 열었다면 크롬·사파리로 열어 보세요.");
+const glFail = () => { glMsg("3D가 잠깐 막혔어요", `브라우저가 3D를 꺼 둔 상태예요. <b class="g9">이 앱을 완전히 닫았다가</b> 다시 열면 대부분 켜져요.<br>고르는 것과 예상 금액, 견적 받기는 지금도 그대로 돼요.<button type="button" id="glgo">다시 켜기</button><small>${esc(glWhy || "꺼짐")} · ${GL9}</small>`); };
+document.addEventListener("click", e => { if (!e.target.closest("#glgo")) return; try { save(); sessionStorage.setItem("904-step", step9); localStorage.setItem("904-gl", JSON.stringify({n:2, t:Date.now()})); } catch(_){} location.reload(); });
 function glLost(e){ e.preventDefault(); const sleep = document.hidden; try { save(); } catch(_){}
   if (!sleep) try { localStorage.setItem("904-gl", JSON.stringify({n:Math.min(3, GL9 + 1), t:Date.now()})); } catch(_){}
   try { sessionStorage.setItem("904-step", step9); } catch(_){} renderer.domElement.style.visibility = "hidden"; if (!sleep && GL9 >= 2) return glFail();
   glMsg("3D를 다시 켜는 중이에요", "고르신 내용은 그대로 있어요."); const go = () => setTimeout(() => location.reload(), 900); if (sleep) document.addEventListener("visibilitychange", go, {once:true}); else go(); }
 try { if (!USE3D) throw 0;
-  renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  { const why = e => { glWhy = String(e.statusMessage || "").slice(0, 90); }; document.addEventListener("webglcontextcreationerror", why, true);
+    const make = o => { const c = document.createElement("canvas"); c.addEventListener("webglcontextcreationerror", why); return new THREE.WebGLRenderer({canvas:c, alpha:true, ...o}); };
+    try { renderer = make({antialias:GL9 < 2}); } catch(e){ glWhy ||= String(e.message || e).slice(0, 90); renderer = make({antialias:false, powerPreference:"low-power"}); GL9 = Math.max(2, GL9); } }
   renderer.setClearColor(0x000000, 0);
   renderer.setPixelRatio(Math.min(devicePixelRatio, GL9 >= 2 ? 1 : GL9 ? 1.25 : 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -2687,7 +2693,7 @@ try { if (!USE3D) throw 0;
   view.prepend(renderer.domElement); renderer.domElement.addEventListener("webglcontextlost", glLost);
   for (const type of ["pointerdown","pointermove","pointerup"]) view.addEventListener(type, e => { if (!e.isTrusted || e.target !== renderer.domElement || !view.classList.contains("flip9")) return; e.stopImmediatePropagation(); const b = view.getBoundingClientRect();
     renderer.domElement.dispatchEvent(new PointerEvent(type, {bubbles:true, cancelable:true, composed:true, pointerId:e.pointerId, pointerType:e.pointerType, isPrimary:e.isPrimary, button:e.button, buttons:e.buttons, clientX:2 * b.left + b.width - e.clientX, clientY:e.clientY, ctrlKey:e.ctrlKey, shiftKey:e.shiftKey, metaKey:e.metaKey})); }, true);
-} catch(e){ ok = false; }
+} catch(e){ ok = false; glWhy ||= String(e?.message || e).slice(0, 90); }
 // Room reflections use broad indoor sources at an appropriate scale for chrome and glazed ceramic.
 function bathroomEnvironment(){
   const env = new THREE.Scene();
@@ -2949,7 +2955,7 @@ const grout9 = hex => { const c = new THREE.Color(hex), l = c.getHSL({h:0, s:0, 
 let zealAvg = null; // 실제 사진 타일의 평균 색 (다른 크기를 골라도 같은 타일로 보이게)
 function photoHex(id, hex){ if (id !== "lgstone" || !zealSurface) return hex; if (!zealAvg){ const c = document.createElement("canvas"); c.width = c.height = 8; const g = c.getContext("2d"); g.drawImage(zealSurface.tex.image, 0, 0, 8, 8); const d = g.getImageData(0, 0, 8, 8).data; let a = [0, 0, 0]; for (let i = 0; i < d.length; i += 4) for (let j = 0; j < 3; j++) a[j] += d[i + j] / 64; zealAvg = "#" + a.map(v => Math.round(Math.min(255, v * 1.03)).toString(16).padStart(2, "0")).join(""); } return zealAvg; }
 function sheet9(size, hex, pat){ if (TCUR.zeal && hex === COLORS.lgray[1]) hex = photoHex("lgstone", hex); const k = "n9" + size + hex + pat; if (texCache.has(k)) return texCache.get(k);
-  const [tw, th, nx0, ny0] = TILE[size] || TILE["기타"], nx = nx0 * 2, ny = ny0 * 2, ppm = GL9 >= 2 ? 300 : matchMedia("(pointer:coarse)").matches ? 520 : 680, cw = Math.round(tw * nx * ppm), ch = Math.round(th * ny * ppm), c = document.createElement("canvas"); c.width = cw; c.height = ch;
+  const [tw, th, nx0, ny0] = TILE[size] || TILE["기타"], nx = nx0 * 2, ny = ny0 * 2, ppm = GL9 >= 2 ? 300 : PHONE9 ? 400 : 680, cw = Math.round(tw * nx * ppm), ch = Math.round(th * ny * ppm), c = document.createElement("canvas"); c.width = cw; c.height = ch;
   const g = c.getContext("2d"), long = size.startsWith("600×1200"), gt = Math.max(1.9, (long ? .0048 : .0038) * ppm), pw = cw / nx, ph = ch / ny; g.fillStyle = grout9(hex); g.fillRect(0, 0, cw, ch);
   for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) paintTile9(g, x * pw + gt / 2, y * ph + gt / 2, pw - gt, ph - gt, hex, pat, y * nx + x + 1, ppm, long ? 11 : 0);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = ok ? renderer.capabilities.getMaxAnisotropy() : 1;
