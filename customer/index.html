@@ -395,6 +395,8 @@ footer b{color:#fff}.fab{display:none}.toast{background:#121212;color:#fff;borde
 .mr9{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--bg2)}
 .mr9 b{display:block;font-size:16px;line-height:1.35}.mr9 small{display:block;font-size:13px;color:#6b655a;margin-top:2px}.mp9{flex:none;text-align:right}.mp9 b{font-variant-numeric:tabular-nums}
 @media(max-width:600px){#mt9{width:100vw;height:100dvh;border-radius:0}#mt9 .ls9{padding:4px 14px 14px}}
+
+@media(min-width:1000px) and (max-width:1399px){.est:not([hidden]){display:block}.est .emore{display:inline-block}.est:not(.open) .ebody{display:none}.est .ebody{border-left:0;border-top:1px solid #38352f;padding:10px 0 0;margin-top:10px}}
 </style>
 </head>
 <body>
@@ -471,11 +473,11 @@ footer b{color:#fff}.fab{display:none}.toast{background:#121212;color:#fff;borde
     </div>
   </div>
 </div>
-<footer><b>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越</b><br>구공사(90.4BATH) · 공동사업자 · 대구<br><span id="ver">버전 12221730</span></footer>
+<footer><b>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越</b><br>구공사(90.4BATH) · 공동사업자 · 대구<br><span id="ver">버전 12221805</span></footer>
 
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12221800";
+(function(){ var VER = "12221805";
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -5573,10 +5575,13 @@ async function switchPhysicalView(){
     physicalInput=null;
     frameDirty=true;
   }catch(_){
+    retryPhysical(_);
     physicalStatus.textContent="실사 조명을 열 수 없어 기본 3D를 표시합니다.";
   }finally{physicalPending=false;}
 }
 physicalButton.addEventListener("click",switchPhysicalView);
+let physicalFails=0;
+function retryPhysical(e){ console.warn("실사 조명 다시 시도", e); if(++physicalFails>2)return; try{ physicalTracer?.dispose?.(); }catch(_){} clearPhysicalScene(); physicalTracer=null; physicalInput=null; physicalSources=null; setTimeout(()=>{ physicalTried=false; frameDirty=true; },900); }
 let slowLast=0,slowSum=0,slowN=0;
 const RING=40;
 function preparePhysicalScene(){
@@ -5722,6 +5727,7 @@ function drawPhysical(cameraMoving,now){
   try{
     if(physicalInput!==built){
       const next=preparePhysicalScene();
+      { const G=physicalTracer._generator; if(G){ physicalTracer._generator=new G.constructor(); G.geometry?.dispose?.(); } } // 욕실을 바꿀 때 계산 메모리를 새로 잡음
       physicalTracer.setScene(next,camera);
       clearPhysicalScene();
       physicalScene=next;
@@ -5755,6 +5761,7 @@ function drawPhysical(cameraMoving,now){
     if(physicalStatus.textContent!==status)physicalStatus.textContent=status;
     return true;
   }catch(_){
+    retryPhysical(_);
     physicalMode=false;
     physicalButton.textContent="실사 조명 켜기";
     physicalButton.setAttribute("aria-pressed","false");
