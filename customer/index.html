@@ -269,7 +269,7 @@ body::before{display:none}
 :focus-visible{outline:3px solid #1c9c10;outline-offset:2px}
 .grid{gap:0;padding:0}
 .stage{background:#121212;color:#fff}
-.view{border:0;border-radius:0;background:#121212}
+.view{border:0;border-radius:0;background:#121212}body[data-ready="1"] .view canvas{background:#a5a29d}
 /* 홈페이지 첫 화면의 레이저 기준선을 3D 뒤에 */
 .view::before{content:"";position:absolute;inset:0;pointer-events:none;background:
  linear-gradient(90deg,transparent calc(50% - 1px),rgba(77,255,58,.6) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),
@@ -699,7 +699,7 @@ body.s8start .dots9,body.s8start .more9,body.s8start .tip9,body.s8sheet .tip9,bo
 
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12231015", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12231620", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
