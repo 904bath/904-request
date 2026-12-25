@@ -782,7 +782,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12260220", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12260230", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -7437,7 +7437,7 @@ document.addEventListener("click", e => {
   if (d.open9){ pk9 = {k:d.open9}; draw9(); $("#dl9").showModal(); $("#dl9 .gr9").scrollTop = 0; return; }
   if (d.close9){ $("#dl9").close(); return; }
   if (d.lk9){ const L = x.prod.like ||= {}, a = L[pk9.k] || []; L[pk9.k] = a.includes(d.lk9) ? a.filter(i => i !== d.lk9) : [...a, d.lk9]; const sy = scrollY; renderAll(); scrollTo(0, sy); draw9(); return; }
-  if (d.more9){ more9 = d.more9; if (more9 === "tile"){ S.tm9 = tsKey9(X().size) + (S.tf || ""); renderAll(false); } drawTap(); return; }
+  if (d.more9){ more9 = d.more9; if (more9 === "tile"){ S.tm9 = tsKey9(X().size) + (S.tf || ""); renderAll(false); } else if (inEdit9()){ const sy = scrollY; renderAll(false); scrollTo(0, sy); } drawTap(); return; }
   if (d.gi9){ const i = d.gi9.indexOf("|"), k = d.gi9.slice(0, i), id = d.gi9.slice(i + 1); if (PRESETS[x.preset]) x.preset = "직접"; delete x.cut9; if (x.picked){ x.picked["prod:" + k] = true; if (!x.fix) x.fix = "새로 사요"; if (x.fix === "새로 사요") S.proc.sani.on = true; } x.prod.pick ||= {}; const cb = !!KINDS9[k] || k === "basin", ty = KINDS9[k] && (id.startsWith("t:") ? id.slice(2) : GOODS.items.find(g => g.id === id)?.t); if (ty) k === "cabinet" ? setCab9(x.prod, ty) : x.prod[k] = ty; if (id && !id.startsWith("t:")) x.prod.pick[k] = id; else delete x.prod.pick[k]; (x.prod.grade ||= {})[k] = "기본"; const sy = scrollY; renderAll(true); scrollTo(0, sy); return; }
   if (d.g9){ const [k, g] = d.g9.split("|"); if (PRESETS[x.preset]) x.preset = "직접"; if (x.picked){ x.picked["prod:" + k] = true; if (!x.fix) x.fix = "새로 사요"; if (x.fix === "새로 사요") S.proc.sani.on = true; } (x.prod.grade ||= {})[k] = g; delete x.prod.pick?.[k]; const sy = scrollY; renderAll(true); scrollTo(0, sy); return; }
   if (d.ty9 || d.gr9 || d.all9){ const P = x.prod, ks = d.all9 ? PROD.map(p => p[0]) : [pk9.k], v = d.ty9; if (P.pick && (!v || P[pk9.k] !== v)) ks.forEach(k => delete P.pick[k]); if (PRESETS[x.preset]) x.preset = "직접";
