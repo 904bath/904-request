@@ -23,6 +23,7 @@ fetch("prices.json?" + Date.now(), {cache:"no-store"}).then(r => r.json()).then(
   let h = "";
   for (const [k, v] of Object.entries(j)){
     if (k === "_설명") continue;
+    if (k === "포인트 타일 단가"){ h += `<section><h2>${esc(k)}</h2><div class="note">필요한 넓이만큼 장수로 계산해서 기본 타일값에 더해요. (한 장·한 박스 판매가)</div><table>${Object.entries(v).filter(([, g]) => typeof g === "object").map(([n, g]) => { const c = Object.values(g).map(x => x[0]); return `<tr><td>${esc(n)}</td><td class="v">${Math.min(...c).toLocaleString()}~${Math.max(...c).toLocaleString()}원</td></tr>`; }).join("")}</table></section>`; continue; }
     if (typeof v === "string"){ h += `<section><h2>${esc(k)}</h2><div class="note">${esc(v)}</div></section>`; continue; }
     h += `<section><h2>${esc(k)}</h2><table>${Object.entries(v).map(([n, a]) => `<tr><td>${esc(n.replace("|", " · "))}</td><td class="v">${rng(a)}</td></tr>`).join("")}</table></section>`;
   }
