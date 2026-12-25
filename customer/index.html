@@ -590,6 +590,7 @@ body.s8edit:not(.v3dfull) .more9{display:none!important}body.s8edit .tip9{bottom
 .rb8{padding:0 14px 15px}.rb8>*+*{margin-top:9px}.rb8 .nt9{font-size:13.5px;line-height:1.5;color:var(--muted);margin:9px 0 0}.rb8 .opts .tl9{font-size:14px;font-weight:800;color:#121212;margin:4px 0 0}.rb8 .opts .tl9 br{display:none}
 .rb8 .opts.i9{grid-template-columns:repeat(3,minmax(0,1fr))}.rb8 .opts .opt.oc9{padding:4px 4px 8px;text-align:center;font-size:13.5px;line-height:1.3;letter-spacing:-.04em;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:0;align-self:stretch;word-break:keep-all}.oc9 img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:6px}.rb8 .oc9 small{font-size:12px;letter-spacing:-.05em}.rb8 .oc9 .pr9{display:inline-block;margin:3px auto 0!important;font-size:12px}
 .rb8 .gi9 b,.rb8 .gi9 i{display:block;font-style:normal}.rb8 .gi9 b{font-size:14px;line-height:1.3;font-weight:700}.rb8 .gi9 i{font-size:12.5px;font-weight:500;color:var(--muted);margin-top:1px;line-height:1.35}.rb8 .gi9[aria-pressed=true] i{color:#d6d1c7}.rb8 .oc9.gi9 b{font-size:13.5px}.rb8 .oc9.gi9 i{display:none}
+.rw8.one9 .rh8{display:none}.one9 .rb8{padding-top:14px}.rb8 .opts.kd9{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}.rb8 .kd9 .opt.oc9{font-size:13px}.rb8 .kd9 .oc9 .pr9{padding-left:6px;padding-right:6px}@media(max-width:999px){.rb8 .kd9 .oc9 img{aspect-ratio:7/5;margin-bottom:4px}.rb8 .kd9.s59{gap:4px}.rb8 .kd9.s59 .opt.oc9{font-size:12px;letter-spacing:-.06em}.rb8 .kd9.s59 .pr9{font-size:11px;padding-left:4px;padding-right:4px}}
 .rb8 .mr99{box-shadow:inset 0 0 0 1.5px #c9c2b4;background:none}.pg9{border:0;background:none;padding:0 2px;min-height:44px;font:700 14px var(--font);color:#121212;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .rb8 .sz9{grid-template-columns:repeat(4,minmax(0,1fr))!important}.rb8 .sz9 .opt{padding:9px 3px!important;text-align:center;letter-spacing:-.04em}.rb8 .sz9 .pr9{display:block;padding:0;background:none!important;color:inherit!important;font-size:12px;letter-spacing:-.04em}
 .rb8 .tf9{display:flex;flex-wrap:wrap;gap:7px}.rb8 .tf9 button{flex:none;height:44px;padding:0 15px;border:0;border-radius:99px;background:var(--bg);color:#121212;font:700 14px var(--font);cursor:pointer}.rb8 .tf9 button[aria-pressed=true]{background:#121212;color:#fff}
@@ -782,7 +783,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12260320", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12260330", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -7670,8 +7671,8 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
     const at = L.findIndex(v => v[0] === on), end = at < 0 ? -1 : Math.min(at | 1, L.length - 1);
     return `${bs}<button type="button" class="bg9" data-n8="bud">예산으로 찾기 ›</button><div class="gk9">${L.map((v, k) => card(v, k) + (k === end ? more(at % 2 ? "75%" : "25%") : "")).join("")}</div>`; };
   const OIMG = {"젠다이":{"":"j0","기존 젠다이":"j1","세면대까지 조적":"j2","옆까지 풀 조적":"j3"},"파티션":{"":"p0","하프 조적":"p1","풀 조적":"p2","하프 폼":"p3","풀 폼":"p4","유리":"p5","샤워부스":"p6"},"욕조":{"치마 타일":"u0","플라스틱":"u1"},"코너선반":{"기성 제품":"c0","타일 수제":"c1"},"toilet":{"원피스":"ti0","투피스":"ti1","비데 일체형":"ti2"},"basin":{"반다리":"bs0","탑볼":"bs1","언더볼":"bs2","타일 세면대":"bs3"},"faucet":{"원홀":"fu0","높은 원홀":"fu1","벽부 매립":"fu2"},"valve":{"단일 레버":"vl0","온도조절(써모)":"vl1","매립 플레이트":"vl2"},"shower":{"슬라이드바":"so0","해바라기":"so1"},"mirror":{"원형 거울":"mr0","세로 타원 거울":"mr1","가로 타원 거울":"mr2","아치 거울":"mr3","곡선 거울":"mr4","LED 원형 거울":"mr5","LED 사각 거울":"mr6","네모 거울":"mr7","팔각 거울":"mr8","스트랩 거울":"mr9","LED 곡선 거울":"mr10","LED 꽃테 거울":"mr11","LED 둥근네모 거울":"mr12"},"cabinet":{"슬라이드장":"cb0","여닫이장":"cb1","플랩장":"cb2","우드톤 여닫이장":"cb3","둥근 모서리장":"cb4","좁은 여닫이장":"cb5","와이드 플랩장":"cb6","거울 여닫이장":"cb7","키큰장":"cb8"},"drain":{"기본 유가":"dr0","트렌치 유가":"dr1"},"샤워 간접등":{"":"l0","넣기":"l1"},"벽 매립 선반":{"":"nc0","세로형":"nc1","가로형":"nc2"},"point":{"모자이크":"w0","쪽타일":"w1","우드":"w2"}};
-  const TABS = [, "타일","젠다이·파티션","세면대·변기","수전·샤워기","수납장·거울","그 밖에"], ROW0 = [, ["벽"],["젠다이","파티션"],["세면대"],["색"],["수납장"],[]];
-  const SEC9 = {tile:[1,"벽"], "모자이크 포인트":[1,"포인트 벽"], 젠다이:[2,"젠다이"], 파티션:[2,"파티션"], 욕조:[2,"욕조"], more:[2,""], basin:[3,"세면대"], toilet:[3,"변기"], faucet:[4,"세면대 수전"], shower:[4,"샤워기"], valve:[4,"샤워 수전"], cabinet:[5,"수납장"], mirror:[5,"거울"], drain:[6,"배수구"], 코너선반:[6,"코너선반"], "벽 매립 선반":[6,"벽 매립 선반"], "샤워 간접등":[6,"샤워 간접등"], acc:[6,"악세사리"]};
+  const TABS = [, "타일","젠다이·파티션","세면대·변기","수전·샤워기","수납장","거울","그 밖에"], ROW0 = [, ["벽"],["젠다이","파티션"],["세면대"],["색"],["수납장"],["거울"],[]];
+  const SEC9 = {tile:[1,"벽"], "모자이크 포인트":[1,"포인트 벽"], 젠다이:[2,"젠다이"], 파티션:[2,"파티션"], 욕조:[2,"욕조"], more:[2,""], basin:[3,"세면대"], toilet:[3,"변기"], faucet:[4,"세면대 수전"], shower:[4,"샤워기"], valve:[4,"샤워 수전"], cabinet:[5,"수납장"], mirror:[6,"거울"], drain:[7,"배수구"], 코너선반:[7,"코너선반"], "벽 매립 선반":[7,"벽 매립 선반"], "샤워 간접등":[7,"샤워 간접등"], acc:[7,"악세사리"]};
   let rowT = 0, rowO = []; /* 펼쳐 둔 줄 */
   const oi9 = (k, v) => OIMG[k]?.[v] ? `<img src="opt/${OIMG[k][v]}.jpg" alt="" decoding="async">` : "";
   /* 버튼에 3D 그림을 붙이고, 그림 있는 것끼리·글만 있는 것끼리 줄을 나눔 */
@@ -7680,6 +7681,10 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
     for (let b of L){ if (b.startsWith("<span")){ cut(); now = null; buf.push(b); continue; }
       const m = b.match(/data-(prod|sub|gi9|pk9|im)="([^"]*)"/); let im = ""; if (m){ const [a, c] = m[1] === "pk9" ? ["point", m[2]] : m[2].split("|"); im = m[1] === "gi9" ? (c?.startsWith("t:") ? oi9(a, c.slice(2)) : "") : a === "졸리컷" ? "" : oi9(a, c); }
       if (im) b = b.replace('class="opt', 'class="opt oc9').replace(/>/, `>${im}`); if (now !== null && now !== !!im) cut(); now = !!im; buf.push(b); } cut(); return o; }).join("");
+  /* 도기·수전·장·거울: 종류는 한 줄로 작게, 제품은 바로 밑에, "안 달아요"는 맨 아래 */
+  const kd9 = (h, k) => { const [a, b = "", ...z] = h.split("\u0001"), B = a.match(/<button[\s\S]*?<\/button>/g) || [], no = B.filter(v => v.includes(`data-prod="${k}|없음"`)), K = B.filter(v => !no.includes(v)), n = K.length;
+    const top = pics9(K.join("")).replace(/<\/div><div class="opts[^"]*">/g, "").replace(/^<div class="opts[^"]*">/, `<div class="opts i9 kd9${n > 4 ? " s59" : ""}" style="--n:${Math.max(3, n)}">`).replace(/젠다이가 없을 때만[^<]*/g, "젠다이 없을 때");
+    return top + (/<button/.test(b) ? `<div class="opts kl9">${b.replace(/<span class="tl9">[\s\S]*?<\/span>/, "").replace("<b>904 추천</b></button>", "<b>904 추천</b><i>알아서 골라 드려요</i></button>")}</div>` : "") + pics9(z.join("\u0001")) + (no.length ? `<div class="opts">${no.join("")}</div>` : ""); };
   const none9 = (n, t, dis, s) => ob(`${X().opts[n] ? `data-opt="${n}"` : "data-keep9"} data-im="${n}|"`, !X().opts[n], t || "없음", s || "", dis);
   const tap9 = k => { inl9 = true; try { return tapHTML(k); } finally { inl9 = false; } };
   const tgrid9 = fl => { const x = X(), on = fl ? x.flT : x.lowT && S.side9 === "lo" ? x.lowT : tileOf(x)?.[0];
@@ -7690,7 +7695,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
   const pt9n = o => o.샤워부스 ? "샤워부스" : !o.파티션 ? "파티션 없음" : o.파티션 === "유리" ? "유리 파티션" : `${o.파티션.split(" ").reverse().join(" ")} 파티션`;
   /* 줄 목록: [이름, 지금 고른 것, 펼친 내용] */
   function rows9(T){ const r = S.active, x = X(), o = x.opts, P = x.prod, lo = lowOf(x), now = tileOf(x), fl = flOf(x), on9 = !!o["모자이크 포인트"];
-    const g = h => `<div class="opts">${h}</div>`, prod = k => pics9(tap9(k)), sub = (n, t) => pics9(none9(n, t) + tap9(n)), tn = T === 1 && x.fsize;
+    const g = h => `<div class="opts">${h}</div>`, prod = k => kd9(tap9(k), k), sub = (n, t) => pics9(none9(n, t) + tap9(n)), tn = T === 1 && x.fsize;
     if (T === 1) return [
       ["크기", x.size, `<div class="opts sz9">${SIZES(r).map(v => ob(`data-k="size" data-v="${v}"`, x.size === v, v, sizeTag(r, v))).join("")}</div>`],
       ["벽", lo ? `위 ${esc(now?.[1] || "")} · 아래 ${esc(lo[1])}` : esc(now?.[1] || ""), g(ob(`data-two9="off"`, !lo, "한 가지로") + ob(`data-two9="on"`, !!lo, "위아래 다르게", "젠다이 높이에서 나눠요")) + (lo ? `<div class="opts two9">${pair9(x).map(([a, b, n]) => ob(`data-pair9="${a}|${b}"`, x.tile === a && x.lowT === b, `<span class="pr2"><i style="background:${COLORS[TILES.find(t => t[0] === a)[3]][1]}"></i><i style="background:${COLORS[TILES.find(t => t[0] === b)[3]][1]}"></i></span>${n}`)).join("")}</div><div class="opts sd9">${ob(`data-side9="hi"`, S.side9 !== "lo", "위쪽 타일", esc(now?.[1] || ""))}${ob(`data-side9="lo"`, S.side9 === "lo", "아래쪽 타일", esc(lo[1]))}</div>` : "") + tgrid9()],
@@ -7703,7 +7708,8 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
       ...(canDrop9(x) ? [["샤워 바닥", o["샤워 단내림"] ? "단내림" : "평평하게", g(drop9(x)) + `<p class="nt9">샤워 칸만 낮추면 밖은 덜 젖어요</p>`]] : [])];
     if (T === 3) return [["세면대", pn9("basin", P), prod("basin")], ["변기", pn9("toilet", P), prod("toilet")]];
     if (T === 4) return [["색", P.finish, g(finBtns(P)) + `<p class="nt9">수전·샤워기·악세사리 색이 같이 바뀌어요</p>`], ...(x.lay === "x" ? [] : [["샤워기", pn9("shower", P), prod("shower")]]), ["세면대 수전", pn9("faucet", P), prod("faucet")], ...(x.lay === "x" ? [] : [["샤워 수전", pn9("valve", P), prod("valve")]])];
-    if (T === 5) return [["수납장", pn9("cabinet", P), prod("cabinet")], ["거울", MIRCAB.includes(P.cabinet) ? "수납장에 달려 있어요" : pn9("mirror", P), (MIRCAB.includes(P.cabinet) ? `<p class="nt9">거울을 따로 고르면 수납장은 플랩장으로 바뀌어요</p>` : "") + prod("mirror")]];
+    if (T === 5) return [["수납장", pn9("cabinet", P), prod("cabinet"), 1]];
+    if (T === 6) return [["거울", MIRCAB.includes(P.cabinet) ? "수납장에 달려 있어요" : pn9("mirror", P), (MIRCAB.includes(P.cabinet) ? `<p class="nt9">거울을 따로 고르면 수납장은 플랩장으로 바뀌어요</p>` : "") + (MIRCAB.includes(P.cabinet) ? prod("mirror").replace(/<div class="opts"><button[^>]*data-prod="mirror\|없음"[\s\S]*?<\/button><\/div>/, "") : prod("mirror")), 1]];
     return [["악세사리", `${P.acc.length}개`, pics9(tap9("acc").replace(/^[\s\S]*?\u0001/, "")) + `<p class="nt9">수건걸이·휴지걸이·비누대는 기본 포함</p>`],
       ...(o.코너선반 || canOpt(x, "코너선반") ? [["코너선반", o.코너선반 || "없음", sub("코너선반")]] : []),
       ...(canOpt(x, "샤워 간접등") ? [["샤워 간접등", o["샤워 간접등"] ? "넣기" : "없음", g(none9("샤워 간접등") + ob((o["샤워 간접등"] ? "data-keep9" : `data-opt="샤워 간접등"`) + ` data-im="샤워 간접등|넣기"`, !!o["샤워 간접등"], "넣기", "천장선을 따라 은은하게" + optTag("샤워 간접등")))]] : []),
@@ -7711,19 +7717,20 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
       ...(buy9(x) ? [["배수구", pn9("drain", P), prod("drain")]] : []),
       ...(S.proc.dome.on ? [["환풍기", S.proc.dome.환풍기 ? "휴젠뜨" : "기본 환풍기", g(ob(S.proc.dome.환풍기 ? `data-pv="dome|환풍기|t"` : "data-keep9", !S.proc.dome.환풍기, "기본 환풍기", "환기만" + tag9("포함", "z")) + ob(S.proc.dome.환풍기 ? "data-keep9" : `data-pv="dome|환풍기|t"`, !!S.proc.dome.환풍기, "휴젠뜨", "환기 · 온풍 · 제습 · 드라이" + work9("환풍기(휴젠트)")))]] : []),
       ["줄눈", S.proc.tile.메지, g(ob(`data-pv="tile|메지|일반 메지"`, S.proc.tile.메지 === "일반 메지", "일반 메지", "기본") + ob(`data-pv="tile|메지|케라폭시"`, S.proc.tile.메지 === "케라폭시", "케라폭시", "곰팡이·오염에 강해요" + work9("케라폭시 (욕실 칸마다)")))]]; }
-  /* 첫 화면: 지금 고른 것 여섯 줄 */
+  /* 첫 화면: 지금 고른 것 일곱 줄 */
   const menu9 = () => { const x = X(), o = x.opts, P = x.prod, t = tileOf(x), lo = lowOf(x), fl = flOf(x), re = buy9(x) ? "" : "있던 거 다시 달아요", mc = MIRCAB.includes(P.cabinet);
     const I = v => v || `<img src="opt/${OIMG.젠다이[""]}.jpg" alt="">`, L = [
       [t ? `<span style="${swSt9(x.size, t)}"></span>` : "", `${x.size} · ${lo ? `${t?.[1] || ""} + ${lo[1]}` : t?.[1] || ""}${on9t(x)}${fl ? ` · 바닥 ${fl[1]}` : ""}`],
       [o.파티션 && !o.젠다이 ? oi9("파티션", o.파티션) : oi9("젠다이", o.젠다이 || ""), `${jn9(o)}${x.lay === "x" ? "" : ` · ${pt9n(o)}`}${o.욕조 ? " · 욕조" : ""}`],
       [oi9("basin", P.basin), re || `${pn9("basin", P)} · ${pn9("toilet", P)}`],
       [oi9(x.lay === "x" ? "faucet" : "shower", x.lay === "x" ? P.faucet : P.shower), re || `${P.finish} · ${x.lay === "x" ? pn9("faucet", P) : pn9("shower", P)}`],
-      [oi9("cabinet", P.cabinet) || oi9("mirror", P.mirror), re || `${pn9("cabinet", P)} · ${mc ? "거울 포함" : pn9("mirror", P)}`],
+      [oi9("cabinet", P.cabinet), re || pn9("cabinet", P)],
+      [mc ? oi9("cabinet", P.cabinet) : oi9("mirror", P.mirror), re || (mc ? "수납장에 달려 있어요" : pn9("mirror", P))],
       [oi9("코너선반", o.코너선반 || "타일 수제"), "악세사리·선반·환풍기·줄눈·배수구"]];
-    return `<div class="mn8">${L.map(([im, v], i) => `<button type="button" data-n8="tab:${i + 1}">${I(im)}<span><b>${TABS[i + 1]}</b><small>${esc(v)}</small></span><i>${i < 5 ? "바꾸기 " : ""}›</i></button>`).join("")}</div>`; };
+    return `<div class="mn8">${L.map(([im, v], i) => `<button type="button" data-n8="tab:${i + 1}">${I(im)}<span><b>${TABS[i + 1]}</b><small>${esc(v)}</small></span><i>${i < 6 ? "바꾸기 " : ""}›</i></button>`).join("")}</div>`; };
   const on9t = x => x.opts["모자이크 포인트"] ? ` · ${ptn9(x)}` : "";
   const open8 = (T, row) => { F.tab = T; rowT = T; rowO = row ? (T === 2 && ROW0[2].includes(row) ? [...ROW0[2]] : [row]) : [...ROW0[T] || []]; };
-  const see8 = row => { const el = BD.querySelector(`[data-n8="row:${row}"]`); if (!el) return; const top = innerWidth < 1000 ? SP.getBoundingClientRect().bottom + 6 : 90, y = el.getBoundingClientRect().top; if (y < top || y > innerHeight - 260) scrollBy(0, y - top - 2); };
+  const see8 = row => { const el = BD.querySelector(`[data-n8="row:${row}"]`); if (!el) return; const top = innerWidth < 1000 ? SP.getBoundingClientRect().bottom + 6 : 90, y = el.getBoundingClientRect().top; if (y < top || y > (innerWidth < 1000 && el.parentElement.querySelector(".kl9") ? top + 70 : innerHeight - 260)) scrollBy(0, y - top - 2); };
   goSec = k => { const s = SEC9[k]; if (!s) return; const was = F.tab; open8(s[0], s[1]); anim = ""; paint(); if (was !== F.tab) push(); if (innerWidth < 1000 && was !== F.tab) scrollTo(0, 0); see8(s[1]); };
   let anim = "", seen = "";
   const draws = {
@@ -7743,7 +7750,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
       return `<h1>${cmp ? `${r} 후보 ${sel[r] + 1}, 어떤 느낌으로?` : `${F.want.length > 1 || done.length > 1 ? r + " · " : ""}${LAYN[x.lay][0]} 추천`}</h1><p class="ld">어떤 느낌이 좋으세요? · ${x.work ? x.work + " " : ""}총 예상 금액이에요</p>${same ? `<div class="st8 sm9">${same}</div>` : ""}${grid9(r, eq)}${PRESETS[x.preset] || x.cut9 ? "" : `<p class="wh8">지금은 <b>${esc(title(cur(r)))}</b> 구성이에요. 위에서 고르면 그 스타일로 바뀌어요.</p>`}<button type="button" class="lk8" data-n8="edit">타일·도기 직접 꾸미기 ›</button>`; },
     edit(r){ const T = F.tab; if (!T) return `<h1>바꾸고 싶은 것만 누르세요</h1>${menu9()}<button type="button" class="zr8" data-n8="reset">↺ ${r}만 처음부터</button>`;
       if (rowT !== T) open8(T); const n = TABS[T + 1];
-      return `<div class="sh9"><button type="button" data-n8="tab:0">‹ 목록</button><h1>${TABS[T]}</h1></div><div class="pg8 ob8 rw8 ${anim}">${pickGate(rows9(T).map(([k, v, h, all]) => { const on = all || rowO.includes(k); return `<section class="${on ? "on" : ""}"><button type="button" class="rh8" data-n8="row:${k}" aria-expanded="${on}"><b>${k}</b><span>${v}</span><i></i></button>${on ? `<div class="rb8">${h}</div>` : ""}</section>`; }).join(""), X())}</div><div class="nv8"><button type="button" class="lk8" data-n8="tab:0">‹ 목록</button>${n ? `<button type="button" class="lk8 f" data-n8="tab:${T + 1}">${n} ›</button>` : ""}</div>`; },
+      return `<div class="sh9"><button type="button" data-n8="tab:0">‹ 목록</button><h1>${TABS[T]}</h1></div><div class="pg8 ob8 rw8${T === 5 || T === 6 ? " one9" : ""} ${anim}">${pickGate(rows9(T).map(([k, v, h, all]) => { const on = all || rowO.includes(k); return `<section class="${on ? "on" : ""}"><button type="button" class="rh8" data-n8="row:${k}" aria-expanded="${on}"><b>${k}</b><span>${v}</span><i></i></button>${on ? `<div class="rb8">${h}</div>` : ""}</section>`; }).join(""), X())}</div><div class="nv8"><button type="button" class="lk8" data-n8="tab:0">‹ 목록</button>${n ? `<button type="button" class="lk8 f" data-n8="tab:${T + 1}">${n} ›</button>` : ""}</div>`; },
     cmp(r){ const L = C[r], fs = L.map(facts), ks = [...new Set(fs.flatMap(f => Object.keys(f)))].filter(k => new Set(fs.map(f => f[k] || "없음")).size > 1), g = `style="grid-template-columns:repeat(${Math.max(2, L.length)},minmax(0,1fr))"`, W = L.map(v => one(r, v));
       return `<h1>${r}, 뭘로 할까요?</h1><p class="ld">누르면 3D와 합계가 바로 바뀌어요.${done.length > 1 ? " 다른 욕실은 그대로예요." : ""}</p><div class="cm8" ${g}>${L.map((v, k) => `<div class="w8"><button type="button" class="c" data-n8="sel:${k}" aria-pressed="${k === sel[r]}">${pic(v, `후보 ${k + 1} 3D`)}<span><b class="t">후보 ${k + 1}${k === sel[r] ? "<em>선택</em>" : ""}</b><small style="display:block;font-size:13px;color:var(--muted);margin-bottom:4px">${esc(title(v))}</small><span class="pr8">총 ${rg(W[k].lo, W[k].ask)}만원<i>시공비 ${rg(cut9(W[k].lo, W[k].pt).lab, W[k].ask)}</i></span></span></button>${L.length > 1 ? `<button type="button" class="xx" data-n8="del:${k}" aria-label="후보 ${k + 1} 빼기"><span>✕</span></button>` : ""}</div>`).join("")}${L.length < 2 ? `<button type="button" class="ad8" data-n8="cand">+ 다른 걸로<br>하나 더</button>` : ""}</div>${L.length > 1 ? `<div class="df8">${ks.map(k => `<div class="l">${esc(k)}</div><div class="v" ${g}>${fs.map(f => `<span>${esc(f[k] || "없음")}</span>`).join("")}</div>`).join("") || `<p>아직 똑같아요. 후보 하나를 바꿔 보세요.</p>`}</div>` : ""}<div class="nv8"><button type="button" class="lk8" data-n8="edit">후보 ${sel[r] + 1} 꾸미기</button>${L.length === 2 ? `<button type="button" class="lk8" data-n8="cand">+ 하나 더</button>` : ""}</div>`; },
     sheet(){ const h = house(done, F.zones, true), miss = BR.filter(z => !done.includes(z)), zt = F.zones.join("·");
