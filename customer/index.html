@@ -732,7 +732,7 @@ body.s8start .dots9,body.s8start .more9,body.s8start .tip9,body.s8sheet .tip9,bo
 
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12252105", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12252110", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -2686,6 +2686,14 @@ Object.assign(PRESETS, {
   "작은 모던 화이트":{work:"덧방", note:"600각 흰 대리석 · 거울 달린 슬라이드장", size:"600각", tile:"p72", opts:{젠다이:"세면대까지 조적", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
   "작은 크림 모자이크":{work:"덧방", note:"600각 아이보리 · 세면대 뒤 크림 모자이크 · 세로 타원 거울", size:"600각", tile:"n01", point:["모자이크","cream9"], opts:{젠다이:"세면대까지 조적", "모자이크 포인트":"거울장 쪽 벽", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"세로 타원 거울", cabinet:"플랩장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"}
 });
+/* 스타일마다 다른 수납장·거울: [수납장 종류, 제품, 거울 종류, 제품] · 제품이 비면 904 추천 모양 */
+for (const [n, c, ci, m, mi] of [
+  ["실속 베이지","여닫이장","c12","네모 거울",""],["실속 그레이","플랩장","c19","원형 거울",""],["실속 대리석","거울 여닫이장","c16","없음",""],["실속 차콜","슬라이드장","c01","없음",""],
+  ["밝은 베이지","플랩장","c21","원형 거울",""],["기본 모자이크","플랩장","c19","스트랩 거울","g06"],["기본 화이트 유리","여닫이장","c10","네모 거울","g03"],["기본 대리석","슬라이드장","c04","없음",""],["라이트그레이","슬라이드장","c03","없음",""],["기본 그레이 유리","플랩장","c20","원형 거울",""],["블루 쪽타일","플랩장","c19","원형 거울",""],
+  ["따뜻한 베이지","여닫이장","c13","세로 타원 거울",""],["크림 모자이크","플랩장","c23","세로 타원 거울",""],["인기 베이지","슬라이드장","c02","없음",""],["투톤","플랩장","c22","곡선 거울",""],["모던 그레이","슬라이드장","c05","없음",""],["그레이 투톤","여닫이장","c15","아치 거울",""],["블랙 모던","슬라이드장","c01","없음",""],["그린 쪽타일","플랩장","c20","원형 거울",""],
+  ["큰 타일 베이지","거울 여닫이장","c16","없음",""],["대리석 호텔","와이드 플랩장","c18","없음",""],["큰 타일 그레이","플랩장","c20","세로 타원 거울",""],["큰 타일 화이트","와이드 플랩장","c17","없음",""],["큰 타일 투톤","플랩장","c21","아치 거울",""],["큰 타일 모자이크","플랩장","c23","팔각 거울","g09"],
+  ["작은 실속 베이지","슬라이드장","c06","없음",""],["작은 실속 그레이","슬라이드장","c05","없음",""],["작은 라이트그레이","슬라이드장","c03","없음",""],["작은 모던 화이트","슬라이드장","c04","없음",""],["작은 블랙 모던","슬라이드장","c01","없음",""],["작은 크림 모자이크","플랩장","c23","세로 타원 거울",""]
+]){ const P = PRESETS[n]; P.prod.cabinet = c; P.prod.mirror = m; P.pick = {...(ci && {cabinet:ci}), ...(mi && {mirror:mi})}; }
 /* 고르는 화면: 급마다 앞 세 개는 한팀장·오팀장·김팀장 추천(pick 순서), 나머지는 색 순서 */
 const TIER9 = {
   "실속":{b:["오팀장","김팀장","한팀장"], s:"젠다이 없이", l:["실속 화이트","실속 베이지","실속 그레이","실속 대리석","실속 차콜"], w:["제일 부담 없는 구성","따뜻한 느낌으로 깔끔하게","때가 덜 보이는 그레이"]},
@@ -2714,7 +2722,7 @@ function applyPreset(r, name){ if (PRESETS[name]) name = fitName9(name, S.spec[r
   x.work = pz.work || "덧방"; x.demo = x.work === "철거 후 시공" ? [DM_ALL] : []; S.proc.demo.on = S.proc.wp.on = x.work === "철거 후 시공"; x.scope = []; x.scopeNote = ""; x.size = pz.size; x.fsize = FLOOR_AUTO[pz.size] || "300각";
   const t = TILES.find(v => v[0] === pz.tile); if (t){ x.tile = t[0]; x.color = t[3]; x.tpat = t[4]; x.tfin = t[5]; }
   x.lowT = pz.low || ""; S.side9 = "hi"; if (pz.point){ x.pkind = pz.point[0]; x[PT9[x.pkind].k] = pz.point[1]; } else x.pkind = "모자이크";
-  x.opts = JSON.parse(JSON.stringify(pz.opts)); if (x.lay === "t") x.opts.욕조 = "치마 타일"; for (const n of ["파티션","코너선반","벽 매립 선반","욕조"]) if (!canOpt(x, n)){ delete x.opts[n]; if (n === "파티션") delete x.opts["파티션 선반"]; } x.prod = Object.assign(blankProd(), x.prod || {}, pz.prod, {model:{}, pick:{}, glass:"", grade:allGrade("기본")}); if (!(x.prod.acc || []).length) x.prod.acc = [...ACC_DEF]; x.preset = x.grade = name; x.fix = "새로 사요";
+  x.opts = JSON.parse(JSON.stringify(pz.opts)); if (x.lay === "t") x.opts.욕조 = "치마 타일"; for (const n of ["파티션","코너선반","벽 매립 선반","욕조"]) if (!canOpt(x, n)){ delete x.opts[n]; if (n === "파티션") delete x.opts["파티션 선반"]; } x.prod = Object.assign(blankProd(), x.prod || {}, pz.prod, {model:{}, pick:{...(pz.pick || {})}, glass:"", grade:allGrade("기본")}); if (!(x.prod.acc || []).length) x.prod.acc = [...ACC_DEF]; x.preset = x.grade = name; x.fix = "새로 사요";
   S.proc.tile.메지 = pz.메지; S.proc.sani.on = true; S.proc.dome.on = true; S.proc.dome.매립등 = "2인치"; const a = S.proc.sani.항목.filter(v => v !== "간접등"); S.proc.sani.항목 = pz.간접등 ? [...new Set([...a, "간접등"])] : a; }
 const ACC_DEF = ["수건걸이","휴지걸이","비누대"]; // 기본: 샤워 선반 빼고 다 · 휴지걸이는 벽 밖으로
 const METHODS = ["에폭시","본드","드라이"];
