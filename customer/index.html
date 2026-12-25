@@ -689,6 +689,7 @@ body.s8edit:not(.v3dfull) .more9{display:none!important}body.s8edit .tip9{bottom
 .mn8{grid-template-columns:minmax(0,1fr)}
 /* 좁은 폰: 카톡·전화 버튼 둘 다 보이게 (번호 글자는 PC만) · 공간 설명이 + 버튼에 안 붙게 */
 .nav9 .tc9{display:none}
+.sz8{margin:14px 0 10px}.sz8>b{display:block;font-size:16px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}.sz8>b small{font-size:13px;font-weight:500;color:var(--muted);margin-left:7px;letter-spacing:-.03em}.sz8>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.sz8>div button{border:0;border-radius:18px;background:#fff;color:#121212;padding:11px 4px;font:900 16px/1.3 var(--font);letter-spacing:-.03em;cursor:pointer}.sz8>div small{display:block;font-size:13px;font-weight:600;color:var(--muted)}.sz8>div [aria-pressed=true]{background:#121212;color:#fff}.sz8>div [aria-pressed=true] small{color:#c9c4ba}.sz8 .cu8{display:block;margin:6px auto 0;border:0;background:none;padding:9px 8px;min-height:44px;font:700 14px var(--font);color:#121212;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.sz8 button:focus-visible{outline:3px solid #121212;outline-offset:2px}
 @media(max-width:999px){.rm8{top:16px!important;height:40px!important}}
 @media(max-width:999px){.nav9 .b.t{display:inline-flex!important}.nav9 .tn9{display:none}.nav9 .tc9{display:inline}}
 @media(max-width:340px){.nav9 .b{padding:0 11px;font-size:13px}.nav9 .logo{font-size:18px}}
@@ -781,7 +782,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12260005", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12260050", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -2654,7 +2655,7 @@ const hasWork = r => isBath(r) || /베란다|세탁실/.test(r);
 const kindOf = r => isBath(r) ? (/내욕실/.test(r) ? "inBath" : "outBath") : /현관/.test(r) ? "entry" : /세탁실/.test(r) ? "laundry" : /거실베란다/.test(r) ? "livVer" : /베란다/.test(r) ? "bedVer" : "";
 const ZDIM_STD = {
   /* 욕실은 평형이 아니라 모양으로 고름: 변기·세면대는 한 벽에 나란히, 끝에 욕조나 샤워 (평면도·시공 사진·욕실 치수 자료 기준) */
-  outBath:{t:[1.6,2.2],s:[1.5,2.1],d:[1.5,2.4],x:[1.3,1.5]}, inBath:{t:[1.6,2.2],s:[1.5,2.1],d:[1.5,2.4],x:[1.3,1.5]},
+  outBath:{t:[1.6,2.3],s:[1.6,2.3],d:[1.6,2.5],x:[1.5,1.5],tS:[1.5,2.0],sS:[1.5,2.0],dS:[1.5,2.2],tL:[1.7,2.7],sL:[1.7,2.7],dL:[1.7,2.9]}, inBath:{t:[1.6,2.3],s:[1.6,2.3],d:[1.6,2.5],x:[1.5,1.5],tS:[1.5,2.0],sS:[1.5,2.0],dS:[1.5,2.2],tL:[1.7,2.7],sL:[1.7,2.7],dL:[1.7,2.9]},
   entry:{20:[1.2,1.0],30:[1.5,1.2],40:[2.0,1.5],50:[2.4,1.8]}, laundry:{20:[1.3,2.0],30:[1.5,2.5],40:[1.8,3.0],50:[2.0,3.2]},
   bedVer:{20:[1.2,3.0],30:[1.3,3.5],40:[1.5,4.0],50:[1.6,4.5]}, livVer:{20:[1.4,4.5],30:[1.5,5.5],40:[1.6,6.5],50:[1.7,7.5]}};
 const LAYN = {t:["욕조 있는 욕실","끝에 욕조"], s:["샤워만 있는 욕실","욕조 없음"], d:["샤워가 안쪽인 욕실","배관 벽 옆에 샤워 칸"], x:["작은 욕실","샤워 칸 없음"]};
@@ -2822,7 +2823,7 @@ const canDrop9 = x => !!x.opts?.파티션 && !x.opts.욕조 && x.lay !== "x";
 const ptFull9 = x => !!x.opts?.["모자이크 포인트"] && !x.opts.파티션 && (x.lay === "s" || x.lay === "t"); /* 파티션 없이 포인트 벽이면 젠다이도 샤워 쪽 끝까지 */
 /* 포인트 벽 금액: 시공비(파티션까지 / 벽 전체) + 기본 타일값에 포인트 타일값을 더함 */
 const ptWhole9 = x => ptFull9(x) || x.lay === "x", ptLab9 = x => ((typeof PRICE === "object" && PRICE?.["욕실 추가 항목"]) || {})[`모자이크 포인트|${ptWhole9(x) ? "벽 전체" : "파티션까지"}`] || null;
-const ptArea9 = x => { const a = Math.max(1.1, x.dim?.w || 1.6), b = Math.max(1.1, x.dim?.l || 2.3), W = Math.max(a, b), SZ = x.opts?.욕조 ? .75 : Math.max(.62, Math.min(1, Math.max(.8, W * .36), W - 1.14)), w = ptWhole9(x) ? W : x.opts?.욕조 ? W - SZ : W - SZ - .1; return w * (x.opts?.젠다이 ? 1.2 : 2.2); };
+const ptArea9 = x => { const a = Math.max(1.1, x.dim?.w || 1.6), b = Math.max(1.1, x.dim?.l || 2.3), W = Math.max(a, b), SZ = x.opts?.욕조 ? W >= 2.6 ? .8 : .75 : Math.max(.62, Math.min(1, Math.max(.8, W * .36), W - 1.14)), w = ptWhole9(x) ? W : x.opts?.욕조 ? W - SZ : W - SZ - .1; return w * (x.opts?.젠다이 ? 1.2 : 2.2); };
 const ptMat9 = x => { const q = ptQty9(x); return q ? Math.max(1, Math.round(q.n * q.won / 10000)) : 0; };
 const ptQty9 = x => { const k = pkd9(x), T = (PRICE?.["포인트 타일 단가"] || {})[k]; if (!T) return null; const c = x[PT9[k].k] || PT9[k].d, [won, m2, unit] = T[c] || T.기타; return {n:Math.ceil(ptArea9(x) * 1.1 / m2), won, unit}; }; /* 10% 여유 넣고 장·박스 단위로 올림 */
 const wood36 = x => x.size === "300×600"; /* 우드톤 타일은 300×600만 */
@@ -2970,7 +2971,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const X = () => S.spec[S.active];
 // 고른 값 중 더는 안 맞는 것 정리 (업체용 zsNorm과 같은 규칙)
 function norm(r, x){ if (x?.opts?.창틀 || x?.opts?.졸리컷?.includes?.("창틀")){ delete x.opts.창틀; if (Array.isArray(x.opts.졸리컷)){ x.opts.졸리컷 = x.opts.졸리컷.filter(v => v !== "창틀"); if (!x.opts.졸리컷.length) delete x.opts.졸리컷; } } /* 창틀은 이제 안 고름 */
-  if (isBath(r) && x){ if (!LAYN[x.lay]){ x.lay = x.opts?.욕조 ? "t" : "s"; if (x.dim?.pk !== "custom") x.dim = null; } if (!x.dim || (x.dim.pk !== "custom" && x.dim.pk !== x.lay)){ const v = ZDIM_STD[kindOf(r)][x.lay]; x.dim = {pk:x.lay, w:v[0], l:v[1]}; } /* 예전 평대 저장값 → 모양으로 */
+  if (isBath(r) && x){ if (!LAYN[x.lay]){ x.lay = x.opts?.욕조 ? "t" : "s"; if (x.dim?.pk !== "custom") x.dim = null; } if (!x.dim || (x.dim.pk !== "custom" && x.dim.pk?.[0] !== x.lay)){ const v = ZDIM_STD[kindOf(r)][x.lay]; x.dim = {pk:x.lay, w:v[0], l:v[1]}; } /* 예전 평대 저장값 → 모양으로 */
     if (x.opts) for (const n of ["욕조","파티션","코너선반","벽 매립 선반"]) if (!canOpt(x, n)){ delete x.opts[n]; if (n === "파티션") delete x.opts["파티션 선반"]; } }
   if (isBath(r) && x?.opts){ const o = x.opts; if (o.젠다이 !== "기존 젠다이") delete o["젠다이 조적 추가"];
     if (x.lay === "t"){ if (!o.욕조 && x.work !== "철거 후 시공") o.욕조 = "치마 타일"; else if (!o.욕조 && x.demo?.length && !x.demo.includes(DM_ALL) && !x.demo.includes("욕조 철거")) x.demo = [...x.demo, "욕조 철거"]; } if (o.욕조) delete o["샤워 단내림"]; }
@@ -4225,10 +4226,10 @@ const extFx = (s, d, n = 14) => new THREE.ExtrudeGeometry(s, {depth:d, bevelEnab
 const rimFx = (P, f, mat) => { const s = new THREE.Shape(P); s.holes.push(new THREE.Path(insFx(P, f[0]).reverse())); return mesh(extFx(s, f[2]), mat, true); };
 const colFx = (c, metal = 0, r = .5) => metal ? new THREE.MeshStandardMaterial({color:c, metalness:.88, roughness:.24, envMapIntensity:1.5}) : new THREE.MeshPhysicalMaterial({color:c, roughness:r, clearcoat:.12, clearcoatRoughness:.3});
 /* 벽에 번지는 뒤 조명 */
-function haloFx(g, line, mw, mhh, mcx, myy, back, wc){ const pad = .30, cw9 = mw + pad * 2, ch9 = mhh + pad * 2, px9 = 420, c = document.createElement("canvas"); c.width = cw9 * px9; c.height = ch9 * px9; const q = c.getContext("2d"), lum = new THREE.Color(wc).getHSL({h:0, s:0, l:0}).l, pk = THREE.MathUtils.clamp(1.1 - lum * 1.4, .13, .9);
+function haloFx(g, line, mw, mhh, mcx, myy, back, wc){ const pad = .30, cw9 = mw + pad * 2, ch9 = mhh + pad * 2, px9 = 420, c = document.createElement("canvas"); c.width = cw9 * px9; c.height = ch9 * px9; const q = c.getContext("2d"), lum = new THREE.Color(wc).getHSL({h:0, s:0, l:0}).l, pk = glowK9(lum);
   q.fillStyle = "#000"; q.fillRect(0, 0, c.width, c.height); q.lineJoin = "round"; q.beginPath(); line.forEach((v, i) => q[i ? "lineTo" : "moveTo"]((v.x + cw9/2) * px9, (ch9/2 - v.y) * px9)); q.closePath();
   for (let i = 48; i >= 0; i--){ const t = i / 48, v = Math.pow(1 - t, 2.4) * pk; q.strokeStyle = q.fillStyle = `rgb(${Math.round(255 * v)},${Math.round(226 * v)},${Math.round(178 * v)})`; q.lineWidth = Math.max(1, t * (pad - .02) * 2 * px9); q.stroke(); } q.fill();
-  const halo = new THREE.Mesh(new THREE.PlaneGeometry(cw9, ch9), new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c), toneMapped:false, transparent:true, depthWrite:false, blending:THREE.CustomBlending, blendSrc:THREE.DstColorFactor, blendDst:THREE.OneFactor, blendSrcAlpha:THREE.ZeroFactor, blendDstAlpha:THREE.OneFactor}));
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(cw9, ch9), new THREE.MeshBasicMaterial({map:glowTex9(c), toneMapped:false, transparent:true, depthWrite:false, blending:THREE.CustomBlending, blendSrc:THREE.DstColorFactor, blendDst:THREE.OneFactor, blendSrcAlpha:THREE.ZeroFactor, blendDstAlpha:THREE.OneFactor}));
   halo.userData.ringLight = {r:Math.min(mw, mhh) / 2, back:.004, pk, pts:line.filter((_, i) => i % Math.ceil(line.length / 12) === 0).map(v => [v.x, v.y])}; g.add(at(halo, mcx, myy, back + .006)); }
 /* 거울 한 개 (가운데 mcx, myy · 최대 폭·높이 안에서 같은 비율로) */
 function mirFx({g, refl, back, wc, dark}, s, mcx, myy, maxW, maxH, lowY){
@@ -4335,6 +4336,7 @@ function accFx(c, A){ const {gL, gR, gB, sMat, LX, RX, W, D, back, DU, JH, jd, j
       for (const [dx, dz] of [[r - .014, .006],[.006, r - .014],[(r - .014) * .707, (r - .014) * .707]]) ad(gR, cy(.0035, .0035, .034 + (/2단/.test(k) ? .030 : 0), M), X9 - dx, y + (/2단/.test(k) ? 0 : .014), zb + dz); }
     for (const [dx, dz, w, d] of [[.075, .010, .034, .020],[.010, .075, .020, .034]]) ad(gR, rbox(w, .020, d, .004, M, false), X9 - dx, y + .002, zb + dz); } }
 let MIRXFX = null;
+const glowTex9 = c => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }, glowK9 = lum => THREE.MathUtils.clamp(1.15 - lum * 1.12, .13, .66); /* 간접등 세기: 밝은 타일은 약하게(하얗게 안 날아가게), 어두운 타일은 세게 */
 const dark9Fx = new THREE.MeshStandardMaterial({color:0x2c2c2e, roughness:.45});
 
 function buildBath(r, x){
@@ -4358,21 +4360,21 @@ function buildBath(r, x){
   if (LT){ const g = P("room"), e = .0025; side9(true); /* 투톤: 벽 네 면의 1m 아래 */
     const p = (w, ou, y, px, pz) => { const m = plane(w, 1, tileMat(x.size, wc, w, 1, .42, ou, 0)); m.rotation.y = y; g.add(at(m, px, .5, pz)); };
     p(W, 0, 0, 0, -D/2 + e); p(D, 0, Math.PI/2, -W/2 + e, 0); p(D, D, -Math.PI/2, W/2 - e, 0); side9(false); }
-  const tub = !!o.욕조, TUBW = 0.75, dry = x.lay === "x", duct = x.lay === "d" && !tub, DU = duct ? 0.45 : 0 /* 배관 벽 깊이 */, SZ = dry ? 0 : tub ? TUBW : Math.max(0.62, Math.min(1.0, Math.max(0.8, W * 0.36), W - 1.14)) /* 좁으면 샤워 자리를 줄여 세면대가 유리에 안 걸리게 */; // 오른쪽 샤워·욕조 구역 폭
+  const BIG9 = W >= 2.6 /* 큰 편 */, tub = !!o.욕조, TUBW = BIG9 ? 0.80 : 0.75, dry = x.lay === "x", duct = x.lay === "d" && !tub, DU = duct ? 0.45 : 0 /* 배관 벽 깊이 */, SZ = dry ? 0 : tub ? TUBW : Math.max(0.62, Math.min(1.0, Math.max(0.8, W * 0.36), W - 1.14)) /* 좁으면 샤워 자리를 줄여 세면대가 유리에 안 걸리게 */; // 오른쪽 샤워·욕조 구역 폭
   const back = -D/2, JD = 0.13 /* 젠다이는 벽에서 13cm */, JH = 1.0, /* 젠다이 높이 1m */ jd = !!o.젠다이, jfull = o.젠다이 === "옆까지 풀 조적" && !duct;
   const jx0 = -W/2, jx1 = jfull || dry ? W/2 : tub ? W/2 - TUBW : W/2 - SZ - 0.1; /* 욕조가 있으면 젠다이 끝이 욕조 끝에 맞닿음 */ /* 옆까지 풀 조적은 욕조가 있어도 샤워 수전(물 조절) 쪽 끝 벽까지 */
   const clinsBasin = productDetail && (x.prod?.basin || "긴다리") === "긴다리";
   const wallZ = xx => back + (duct && xx >= W/2 - SZ - 0.101 ? DU : jd && xx >= jx0 - 0.01 && xx <= jx1 + 0.01 ? JD : 0);
   const fxT = fxFx("toilet", x.prod), fxB = fxFx("basin", x.prod), fxF = fxFx("faucet", x.prod), fxS = fxFx("shower", x.prod), fxV = (x.prod?.valve || "단일 레버") === "단일 레버" ? fxFx("valve", x.prod) || (fxS?.v ? {f:fxS.v} : null) : null;
   const Bn = x.prod?.basin || "긴다리", smallB = /^(긴다리|반다리)$/.test(Bn), TW = 0.40; // 변기 폭 400 · 긴·반다리 세면대 폭 560
-  const fx0 = -W/2 + (o.비드벽 ? 0.14 : 0), fSpan = W/2 - SZ - 0.05 - (dry ? 0 : 0.05) - fx0; // 왼쪽 벽(비드벽) ~ 파티션까지
-  const vw = Math.min(Bn === "반다리" ? fxB ? Math.min(.60, fxB.z[0]) : 0.52 : smallB ? 0.56 : /^(타일 세면대|언더볼)$/.test(Bn) ? 1.0 : 0.8, Math.max(0.48, fSpan - TW - 0.42)); // 방이 좁으면 세면대를 줄임 (최소 480)
-  const fGap = (fSpan - TW - vw) / 3, gapL = Math.max(fGap, 0.17), gapM = Math.max(0.03, (fSpan - TW - vw - gapL) / 2); // 세 간격 같게 · 좁은 방은 변기 옆 벽 간격 먼저 확보
-  const sw = !!x.swap, gB9 = Math.max(0.03, Math.min(fGap, 0.2)), gT9 = Math.max(0.03, (fSpan - TW - vw - gB9) / 2); // sw: 세면대가 왼쪽 벽 쪽 · 변기가 샤워 옆
+  const fx0 = -W/2 + (o.비드벽 ? 0.14 : 0), inb9 = !!o.젠다이 && !jfull && o.젠다이 !== "기존 젠다이" && x.prod?.toilet !== "벽걸이", fSpan = (inb9 ? jx1 : W/2 - SZ - 0.05 - (dry ? 0 : 0.05)) - fx0; // 왼쪽 벽(비드벽) ~ 파티션까지
+  const vw = Math.min(Bn === "반다리" ? fxB ? Math.min(BIG9 ? .66 : .60, fxB.z[0] + (BIG9 ? .06 : 0)) : BIG9 ? 0.60 : 0.52 : smallB ? BIG9 ? 0.62 : 0.56 : /^(타일 세면대|언더볼)$/.test(Bn) ? BIG9 ? 1.2 : 1.0 : BIG9 ? 1.0 : 0.8, Math.max(0.48, fSpan - TW - 0.42)); // 방이 좁으면 세면대를 줄임 (최소 480)
+  const fGap = (fSpan - TW - vw) / 3, gapL = Math.max(inb9 ? fGap * .9 : fGap, 0.17), gapM = Math.max(0.03, (fSpan - TW - vw - gapL) * (inb9 ? .58 : .5)), gapR = Math.max(0, fSpan - TW - vw - gapL - gapM); // 세 간격 같게 · 좁은 방은 변기 옆 벽 간격 먼저 확보
+  const sw = !!x.swap, gB9 = Math.max(0.03, Math.min(inb9 ? fGap * .85 : fGap, 0.2)), gT9 = Math.max(0.03, (fSpan - TW - vw - gB9) / 2); // sw: 세면대가 왼쪽 벽 쪽 · 변기가 샤워 옆
   const xt = sw ? fx0 + gB9 + vw + gT9 + TW/2 : fx0 + gapL + TW/2, xv = sw ? fx0 + gB9 + vw/2 : fx0 + gapL + TW + gapM + vw/2; FIXX = [xt, xv];
   const xp = W/2 - SZ - 0.05, GX = W/2 - SZ - 0.1 + 0.006; // 파티션 자리 · GX: 유리는 젠다이 끝(배관 벽) 모서리 선에 맞춤
   /* 인방: 세면대 뒤만 조적으로 막고 변기 위로는 턱(12cm)만 지나감 → 변기가 뒤 벽까지 들어가 문과 안 걸림 */
-  const inb = jd && !jfull && o.젠다이 !== "기존 젠다이" && x.prod?.toilet !== "벽걸이", IH = 0.12, xs = sw ? (xv + vw/2 + xt - TW/2) / 2 : (xt + TW/2 + xv - vw/2) / 2, zToilet = inb ? back : wallZ(xt);
+  const inb = jd && !jfull && o.젠다이 !== "기존 젠다이" && x.prod?.toilet !== "벽걸이", IH = 0.12, xs = sw ? Math.min(xv + vw/2 + gB9, xt - TW/2 - .01) : Math.max(xv - vw/2 - gapR, xt + TW/2 + .01) /* 세면대가 뒤 조적 벽 한가운데 오게 */, zToilet = inb ? back : wallZ(xt);
   const white = porcelain, sMat = (f => f === "니켈" ? new THREE.MeshStandardMaterial({color:0xb3ada2, roughness:0.36, metalness:0.92, envMapIntensity:1.5}) : f === "무광 블랙" ? new THREE.MeshStandardMaterial({color:0x26262a, roughness:0.55, metalness:0.3}) : f === "건메탈" ? new THREE.MeshStandardMaterial({color:0x5d6166, roughness:materialPass ? 0.23 : 0.3, metalness:0.85, envMapIntensity:1.6}) : f === "브러시드 골드" ? new THREE.MeshStandardMaterial({color:0xC8A66A, roughness:0.3, metalness:0.9, envMapIntensity:1.8}) : new THREE.MeshStandardMaterial({color:surfaceFinish ? 0xacb4b9 : referenceWhite ? 0xd8dce0 : 0xf2f4f6, roughness:surfaceFinish ? .093 : referenceWhite ? .17 : .18, metalness:surfaceFinish ? .98 : referenceWhite ? .94 : .8, envMapIntensity:referenceWhite ? 1.35 : 2.2}))(x.prod?.finish);
   const g0 = P("room");
   if (DROP){ side9(true); const x0 = DROP[0], w = W/2 - x0, zf = wallZ(W/2 - .05), th9 = (TILE[x.size === "600×1200" ? "600×1200세로" : x.size] || TILE["기타"])[1], jy = (((GRIDY % th9) + th9) % th9) || th9, hh = jy + DY, m = (a, ou) => tileMat(x.size, wc, a, hh, .42, ou, -DY), a = plane(w, hh, m(w, x0 + W/2)), b = plane(D, hh, m(D, D)); /* 낮아진 만큼 벽 타일도 아래로 */
@@ -4489,7 +4491,7 @@ function buildBath(r, x){
 
   let TUBZ = null;
   // 욕조 (오른쪽 벽 따라, 깊이 전체)
-  if (tub){ const g = P("욕조"), th = 0.56, tx = W/2 - TUBW/2, tj = jd && jfull ? JD : 0, tl = Math.min(tj ? 1.5 : 1.6, D - tj), tz = back + tj + tl/2; // 욕조 규격 1600×750(풀 젠다이면 1500) · 안쪽 벽(젠다이가 있으면 젠다이 앞)에 붙여 시작
+  if (tub){ const g = P("욕조"), th = 0.56, tx = W/2 - TUBW/2, tj = jd && jfull ? JD : 0, tl = Math.min((tj ? 1.5 : 1.6) + (BIG9 ? .1 : 0), D - tj), tz = back + tj + tl/2; // 욕조 규격 1600×750(풀 젠다이면 1500) · 안쪽 벽(젠다이가 있으면 젠다이 앞)에 붙여 시작
     if (o.욕조 === "플라스틱"){ for (const [w, d, px, pz] of [[0.07, tl, -TUBW/2 + 0.035, 0],[0.07, tl, TUBW/2 - 0.035, 0],[TUBW, 0.08, 0, tl/2 - 0.04],[TUBW, 0.08, 0, -tl/2 + 0.04]]) g.add(at(rbox(w, th, d, 0.02, white), tx + px, th/2, tz + pz)); }
     else { side9(true); const gy = GRIDY; GRIDY = 0; /* 욕조 치마는 아래위 경계가 정해져 있고 600이 안 돼서 보통 한 장으로 붙임 → 젠다이 메지와 따로, 바닥부터 */ const sk = tiledBox(TUBW, th, tl, x.size, wc, ["left","front"], marbleTop, [tx, tz]); for (const [w, d, px, pz] of [[0.045, tl, -TUBW/2 + 0.0225, 0],[0.045, tl, TUBW/2 - 0.0225, 0],[TUBW - 0.09, 0.055, 0, tl/2 - 0.0275],[TUBW - 0.09, 0.055, 0, -tl/2 + 0.0275]]){ const rim = plane(w, d, marbleTop ? marbleMat(w, d) : tileMat(x.size, wc, w, d, 0.5)); rim.rotation.x = -Math.PI/2; sk.add(at(rim, px, th, pz)); } GRIDY = gy; side9(false); sk.position.set(tx, 0, tz); g.add(sk);
       const onP = o.파티션 && o.파티션 !== "유리"; TUBZ = [tz - tl/2, tz + tl/2];
@@ -5043,9 +5045,9 @@ function buildBath(r, x){
         box(length+0.018,0.009,0.025,cabinetRail,cx,underside-0.004,channelZ);
         box(length,0.002,0.016,ledDiffuser,cx,underside-0.009,channelZ);
         /* 벽에 비치는 빛: 가로로는 고르고 아래로 갈수록 옅어짐 */
-        const wh = .52, ww = length + .20, lum = new THREE.Color(o["모자이크 포인트"] ? ptv9(x)[1] : wc).getHSL({h:0,s:0,l:0}).l, pk = THREE.MathUtils.clamp(1.15 - lum * 1.05, .2, .9), c = document.createElement("canvas"); c.width = 256; c.height = 128;
-        const q = c.getContext("2d"), im = q.createImageData(256, 128); for (let j = 0; j < 128; j++) for (let i = 0; i < 256; i++){ const X9 = (i + .5) / 256 * ww, y9 = (j + .5) / 128, e = THREE.MathUtils.smoothstep(Math.min(X9, ww - X9), 0, .10 + .10 * y9), v = Math.exp(-3.3 * y9) * (1 - y9) * e * pk, k = (j * 256 + i) * 4; im.data[k] = 255 * v; im.data[k+1] = 226 * v; im.data[k+2] = 178 * v; im.data[k+3] = 255; } q.putImageData(im, 0, 0);
-        const wash = new THREE.Mesh(new THREE.PlaneGeometry(ww, wh), new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c), toneMapped:false, transparent:true, depthWrite:false, blending:THREE.CustomBlending, blendSrc:THREE.DstColorFactor, blendDst:THREE.OneFactor, blendSrcAlpha:THREE.ZeroFactor, blendDstAlpha:THREE.OneFactor}));
+        const wh = .52, ww = length + .60, lum = new THREE.Color(o["모자이크 포인트"] ? ptv9(x)[1] : wc).getHSL({h:0,s:0,l:0}).l, pk = glowK9(lum), c = document.createElement("canvas"); c.width = 256; c.height = 128;
+        const q = c.getContext("2d"), im = q.createImageData(256, 128); for (let j = 0; j < 128; j++) for (let i = 0; i < 256; i++){ const X9 = (i + .5) / 256 * ww, y9 = (j + .5) / 128, e = THREE.MathUtils.smootherstep(Math.min(X9, ww - X9), 0, .42 + .12 * y9), v = Math.exp(-2.6 * y9) * (1 - y9) * (1 - y9 * .4) * e * pk, k = (j * 256 + i) * 4; im.data[k] = 255 * v; im.data[k+1] = 226 * v; im.data[k+2] = 178 * v; im.data[k+3] = 255; } q.putImageData(im, 0, 0);
+        const wash = new THREE.Mesh(new THREE.PlaneGeometry(ww, wh), new THREE.MeshBasicMaterial({map:glowTex9(c), toneMapped:false, transparent:true, depthWrite:false, blending:THREE.CustomBlending, blendSrc:THREE.DstColorFactor, blendDst:THREE.OneFactor, blendSrcAlpha:THREE.ZeroFactor, blendDstAlpha:THREE.OneFactor}));
         wash.userData.lineLight = {len:length, pk, z:channelZ - back}; g.add(at(wash, cx, underside - wh/2, back + .0065));
       };
       // 거울·수납장은 방 크기에 맞춰 주문하는 것 — 변기 위 수납장과 세면대 위 거울이 안 겹치게 폭을 나눠 정함
@@ -5057,7 +5059,7 @@ function buildBath(r, x){
       const wx0 = -W/2 + .03, wx1 = (tub ? W/2 - TUBW : dry ? W/2 : xp - .05) - .03, /* 왼쪽 벽 ~ 파티션(유리·욕조) 사이 한가운데 */ [wcMW, wcMH] = wide9(x.prod).split("×").map(v => v / 1000), wcW = Math.min(wcMW, Math.max(0.6, wx1 - wx0)), wcH = wcMH, wcBot = 1.95 - wcH, wcTop = wcBot + wcH, /* 거울 달린 장이라 눈높이로 */ low = (jd ? JH : top) + 0.12;
       const mh = wide ? Math.max(0.35, Math.min(0.8, wcBot - 0.05 - low)) : 0.8, myy = wide ? wcBot - 0.05 - mh/2 : my;
       const cfx = cabPickFx(x.prod), mfx = mirPickFx(x.prod), cxt = {g, refl, sMat, dark, back, sw, wc}; MIRXFX = null;
-      if (cfx && (Pc === "슬라이드장" || Pc === "거울 여닫이장")){ const CW = Math.min(cfx.w, Math.max(.5, wx1 - wx0)), CX = (wx0 + wx1) / 2, BOT = Math.min((jd ? JH : top) + .25 + (.8 - cfx.h)/2, 2.05 - cfx.h); cabFx(cxt, cfx, CX, BOT + cfx.h/2, CW, cfx.h); if (sani.includes("간접등")) cabinetLED(CW - (cfx.r || 0) * 2, CX, BOT, back + cfx.d); }
+      if (cfx && (Pc === "슬라이드장" || Pc === "거울 여닫이장")){ const CW = Math.min(BIG9 ? Math.max(cfx.w, 1.5) : cfx.w, Math.max(.5, wx1 - wx0)), CX = (wx0 + wx1) / 2, BOT = Math.min((jd ? JH : top) + .25 + (.8 - cfx.h)/2, 2.05 - cfx.h); cabFx(cxt, cfx, CX, BOT + cfx.h/2, CW, cfx.h); if (sani.includes("간접등")) cabinetLED(CW - (cfx.r || 0) * 2, CX, BOT, back + cfx.d); }
       else if (Pc === "슬라이드장"){
         const x0 = wx0, x1 = wx1, CW = Math.min(G9?.w || 1.5, Math.max(0.5, x1 - x0)), CX = (x0 + x1) / 2, CH = G9?.h || 0.8, dp = G9?.d || 0.19, os = G9?.open === "side" ? CW * .18 : 0, ou = G9?.open === "under" ? .17 : 0, cw = CW - os, cx = CX + (sw ? -os/2 : os/2), ch = CH - ou; /* 실제 규격 W1200~1500 · H800 · D190 · 변기+세면대 자리 가운데, 천장 가까이 */
         const BOT = Math.min((jd ? JH : top) + .25 + (.8 - CH)/2, 2.05 - CH), bot = BOT + ou, cy = bot + ch/2, fz = back + dp, dw = cw * 0.54;
@@ -5125,10 +5127,10 @@ function buildBath(r, x){
           if (lit){
             const bk = mesh(new THREE.CylinderGeometry(rr - 0.002, rr - 0.002, 0.02, 72), dark); bk.rotation.x = Math.PI/2; g.add(at(bk, mcx, myy, mz - 0.013));
             g.add(at(mesh(new THREE.TorusGeometry(rr - 0.018, 0.005, 10, 96), new THREE.MeshStandardMaterial({color:0xffffff, emissive:0xffd9a6, emissiveIntensity:6}), false), mcx, myy, mz - 0.03)); // 거울 뒤 LED 띠
-            const R = rr * 1.95, c = document.createElement("canvas"); c.width = c.height = 512; const q = c.getContext("2d"), gr = q.createRadialGradient(256, 256, 0, 256, 256, 256), e = rr / R, lum = new THREE.Color(wc).getHSL({h:0, s:0, l:0}).l, pk = THREE.MathUtils.clamp(1.1 - lum * 1.4, 0.13, 0.9); // 벽에 퍼지는 빛 (밝은 타일은 약하게)
+            const R = rr * 1.95, c = document.createElement("canvas"); c.width = c.height = 512; const q = c.getContext("2d"), gr = q.createRadialGradient(256, 256, 0, 256, 256, 256), e = rr / R, lum = new THREE.Color(wc).getHSL({h:0, s:0, l:0}).l, pk = glowK9(lum); // 벽에 퍼지는 빛 (밝은 타일은 약하게)
             for (const [k, v0] of [[0, 1], [e, 1], [e + (1 - e) * .10, .80], [e + (1 - e) * .25, .52], [e + (1 - e) * .45, .27], [e + (1 - e) * .70, .09], [1, 0]]){ const v = v0 * pk; gr.addColorStop(k, `rgb(${Math.round(255 * v)},${Math.round(226 * v)},${Math.round(178 * v)})`); }
             q.fillStyle = "#000"; q.fillRect(0, 0, 512, 512); q.fillStyle = gr; q.fillRect(0, 0, 512, 512);
-            const halo = new THREE.Mesh(new THREE.CircleGeometry(R, 72), new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c), toneMapped:false, transparent:true, depthWrite:false, blending:THREE.CustomBlending, blendSrc:THREE.DstColorFactor, blendDst:THREE.OneFactor, blendSrcAlpha:THREE.ZeroFactor, blendDstAlpha:THREE.OneFactor}));
+            const halo = new THREE.Mesh(new THREE.CircleGeometry(R, 72), new THREE.MeshBasicMaterial({map:glowTex9(c), toneMapped:false, transparent:true, depthWrite:false, blending:THREE.CustomBlending, blendSrc:THREE.DstColorFactor, blendDst:THREE.OneFactor, blendSrcAlpha:THREE.ZeroFactor, blendDstAlpha:THREE.OneFactor}));
             halo.userData.ringLight = {r:rr, back:0.004, pk}; g.add(at(halo, mcx, myy, back + 0.004));
             for (let i = 0; i < 6; i++){ const t = Math.PI/6 + i * Math.PI/3; g.add(at(new THREE.PointLight(0xffc98c, 0.035, 0.7, 2), mcx + Math.cos(t) * (rr + 0.03), myy + Math.sin(t) * (rr + 0.03), back + 0.07)); } } }
         else if (MSHAPE9[Pm]){ /* 세로 타원 · 가로 타원 · 아치 · 곡선: 방 폭에 맞춰 줄이고, 뒤로 간접등 */
@@ -5138,10 +5140,10 @@ function buildBath(r, x){
           g.add(at(mesh(new THREE.TubeGeometry(ring3(.003), 160, .005, 8, true), dark, false), mcx, myy, mz - .004));
           if (lit){ const bk = mesh(new THREE.ExtrudeGeometry(shp, {depth:.018, bevelEnabled:false}), dark, false); g.add(at(bk, mcx, myy, mz - .023));
             g.add(at(mesh(new THREE.TubeGeometry(ring3(-.016), 160, .005, 8, true), new THREE.MeshStandardMaterial({color:0xffffff, emissive:0xffd9a6, emissiveIntensity:6}), false), mcx, myy, mz - .03));
-            const pad = .30, cw9 = mw + pad * 2, ch9 = mhh + pad * 2, px9 = 420, c = document.createElement("canvas"); c.width = cw9 * px9; c.height = ch9 * px9; const q = c.getContext("2d"), lum = new THREE.Color(wc).getHSL({h:0, s:0, l:0}).l, pk = THREE.MathUtils.clamp(1.1 - lum * 1.4, .13, .9);
+            const pad = .30, cw9 = mw + pad * 2, ch9 = mhh + pad * 2, px9 = 420, c = document.createElement("canvas"); c.width = cw9 * px9; c.height = ch9 * px9; const q = c.getContext("2d"), lum = new THREE.Color(wc).getHSL({h:0, s:0, l:0}).l, pk = glowK9(lum);
             q.fillStyle = "#000"; q.fillRect(0, 0, c.width, c.height); q.lineJoin = "round"; q.beginPath(); line.forEach((v, i) => q[i ? "lineTo" : "moveTo"]((v.x + cw9/2) * px9, (ch9/2 - v.y) * px9)); q.closePath();
             for (let i = 48; i >= 0; i--){ const t = i / 48, v = Math.pow(1 - t, 2.4) * pk; q.strokeStyle = q.fillStyle = `rgb(${Math.round(255 * v)},${Math.round(226 * v)},${Math.round(178 * v)})`; q.lineWidth = Math.max(1, t * (pad - .02) * 2 * px9); q.stroke(); } q.fill();
-            const halo = new THREE.Mesh(new THREE.PlaneGeometry(cw9, ch9), new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c), toneMapped:false, transparent:true, depthWrite:false, blending:THREE.CustomBlending, blendSrc:THREE.DstColorFactor, blendDst:THREE.OneFactor, blendSrcAlpha:THREE.ZeroFactor, blendDstAlpha:THREE.OneFactor}));
+            const halo = new THREE.Mesh(new THREE.PlaneGeometry(cw9, ch9), new THREE.MeshBasicMaterial({map:glowTex9(c), toneMapped:false, transparent:true, depthWrite:false, blending:THREE.CustomBlending, blendSrc:THREE.DstColorFactor, blendDst:THREE.OneFactor, blendSrcAlpha:THREE.ZeroFactor, blendDstAlpha:THREE.OneFactor}));
             halo.userData.ringLight = {r:Math.min(mw, mhh) / 2, back:.004, pk, pts:line.filter((_, i) => i % Math.ceil(line.length / 12) === 0).map(v => [v.x, v.y])}; g.add(at(halo, mcx, myy, back + .006)); } }
         else if (Pm === "LED 사각 거울"){ const lw = Math.max(0.3, mwF - 0.04), lh = mh;
           box(lw + 0.04, lh + 0.04, 0.02, body, mcx, myy, back + 0.01); refl(lw, lh, mcx, myy, back + 0.025);
@@ -5324,6 +5326,7 @@ function buildBath(r, x){
       !(teamFinish && ["와이드 플랩장","거울 여닫이장"].includes(x.prod?.cabinet))){ g.add(at(new THREE.Mesh(new THREE.BoxGeometry(vw - 0.1, 0.008, 0.02), glow), xv, tb ? 0.716 : cabin ? 0.150 : top - 0.145, z0 + (cabin && !tb ? 0.05 : dep - (cabin ? 0.05 : 0.1))));
       const gl = new THREE.PointLight(0xffdcab, cabin && !tb ? 0.16 : 1.4, 1.6); gl.position.set(xv, tb ? 0.62 : cabin ? 0.08 : top - 0.2, z0 + dep/2); g.add(gl);
        }
+    if (sani.includes("간접등")){ g.updateMatrixWorld(true); const b9 = new THREE.Box3(); g.traverse(o => { if (o.isMesh && o.castShadow && b9.setFromObject(o).min.y > JH + .03) o.castShadow = false; }); } /* 간접등이 켜진 장 밑 벽에는 장 그림자가 층지지 않게 */
     if (photoLighting && sani.includes("간접등") && !["슬라이드장","없음","원형 거울","LED 원형 거울",...Object.keys(MSHAPE9)].includes(x.prod?.mirror || "") &&
       !(teamFinish && MIRCAB.includes(x.prod?.cabinet || "")) && !mirPickFx(x.prod)) {
       const len = Math.min(0.75, vw + 0.16), height = my - 0.41;
@@ -6845,7 +6848,7 @@ function renderPhysicalGuide(){
   const previousTarget=renderer.getRenderTarget();
   const restoreLighting=guideLighting(built.all);
   const halos=[], guideBackground=scene.background;
-  built.all.traverse(o=>{ const L9=o.userData.ringLight||o.userData.lineLight; if(!L9)return; const pk=L9.pk; halos.push(o); o.material.color.setScalar(3*(Math.pow(1+pk,2.2)-1)/pk); });
+  built.all.traverse(o=>{ const L9=o.userData.ringLight||o.userData.lineLight; if(!L9)return; const pk=L9.pk; halos.push(o); o.material.color.setScalar(2.2*(Math.pow(1+pk,2.2)-1)/Math.pow(pk,2.2)); });
   scene.background=new THREE.Color(0x121212);
   renderer.setRenderTarget(physicalGuide);
   try {
@@ -7011,7 +7014,7 @@ function specHTML(){
   // 크기 · 양
   if (isKitchen(r)) h += q("타일 양", `<div class="opts">${KQTY.map(v => ob(`data-k="qty" data-v="${v}"`, x.qty === v, v)).join("")}${ob(`data-k="qty" data-v=""`, !x.qty, "잘 모르겠어요")}</div>`, "주방 벽 타일 장수", true);
   else { const std = ZDIM_STD[kindOf(r)], d = x.dim || {};
-    h += q("욕실 모양", `<div class="lay9${x.flip ? " flip" : ""}">${Object.entries(LAYN).map(([k, [n, m]]) => ob(`data-lay="${k}"`, x.lay === k, planSvg(k, doorOf(x), !!x.swap) + n, `${std[k][0]}×${std[k][1]}m · ${m}`)).join("")}</div><div class="lb9"><button type="button" data-flip="1" aria-pressed="${!!x.flip}"><svg class="ic9" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5h11M10 2.5l3 3-3 3M14 10.5H3M6 7.5l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 좌우 바꾸기</button><button type="button" data-dimp="custom" aria-pressed="${d.pk === "custom"}">크기 직접 입력</button></div><div class="dr9"><span>${x.lay === "x" ? "오른쪽에" : "샤워 옆에"}</span><div class="lb9">${[["0","세면대"],["1","변기"]].map(([v, t]) => `<button type="button" data-swap="${v}" aria-pressed="${(x.swap ? "1" : "0") === v}">${t}</button>`).join("")}</div></div><div class="dr9"><span>욕실 문을 열면</span><div class="lb9">${[["s", x.lay === "x" ? "안쪽 벽이 정면" : x.opts.욕조 ? "욕조가 정면" : "샤워가 정면"], ["l", x.swap ? "세면대가 정면" : "변기가 정면"]].map(([v, t]) => `<button type="button" data-door="${v}" aria-pressed="${doorOf(x) === v}">${t}</button>`).join("")}</div></div>
+    h += q("욕실 모양", `<div class="lay9${x.flip ? " flip" : ""}">${Object.entries(LAYN).map(([k, [n, m]]) => ob(`data-lay="${k}"`, x.lay === k, planSvg(k, doorOf(x), !!x.swap) + n, `${std[k][0]}×${std[k][1]}m · ${m}`)).join("")}</div><div class="sz8"><b>크기는 어느 정도예요?<small>대충 골라도 돼요</small></b>${x.lay === "x" ? "" : `<div>${[["S","작은 편"],["","보통"],["L","큰 편"]].map(([k, t]) => { const v = std[x.lay + k]; return `<button type="button" data-dimp="${x.lay + k}" aria-pressed="${d.pk === x.lay + k}">${t}<small>${v[0].toFixed(1)}×${v[1].toFixed(1)}m</small></button>`; }).join("")}</div>`}<button type="button" class="cu8" data-dimp="custom" aria-pressed="${d.pk === "custom"}">${x.lay === "x" ? "보통 1.5×1.5m · " : ""}재 본 치수가 있어요 ›</button></div><div class="lb9"><button type="button" data-flip="1" aria-pressed="${!!x.flip}"><svg class="ic9" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5h11M10 2.5l3 3-3 3M14 10.5H3M6 7.5l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 좌우 바꾸기</button></div><div class="dr9"><span>${x.lay === "x" ? "오른쪽에" : "샤워 옆에"}</span><div class="lb9">${[["0","세면대"],["1","변기"]].map(([v, t]) => `<button type="button" data-swap="${v}" aria-pressed="${(x.swap ? "1" : "0") === v}">${t}</button>`).join("")}</div></div><div class="dr9"><span>욕실 문을 열면</span><div class="lb9">${[["s", x.lay === "x" ? "안쪽 벽이 정면" : x.opts.욕조 ? "욕조가 정면" : "샤워가 정면"], ["l", x.swap ? "세면대가 정면" : "변기가 정면"]].map(([v, t]) => `<button type="button" data-door="${v}" aria-pressed="${doorOf(x) === v}">${t}</button>`).join("")}</div></div>
       <div class="dim"><input data-dim="w" inputmode="decimal" value="${d.w || ""}" aria-label="가로(m)">×<input data-dim="l" inputmode="decimal" value="${d.l || ""}" aria-label="세로(m)">m<span class="a" id="dimA">${dimTxt(r, d)}</span></div>`, "제일 비슷한 걸로 골라 주세요", true); }
   // 욕실: 시공 범위 (난방은 상담 때 확인)
   if (isBath(r)){
@@ -7246,7 +7249,7 @@ function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add 
       if (!dj || pk.work || pk.size) { put("타일 시공", bt["타일 시공 (덧방·철거 후 시공 공통)"] || bt[w]); mat += MAT9[x.size] || 125; pt9.w += WASTE9; pt9.s += (SUB9[w === "철거 후 시공" ? 1 : 0])[x.size] || SUB9[w === "철거 후 시공" ? 1 : 0]["300×600"]; if (x.fix === "있던 거 다시 달아요"){ matOk = false; pt9.g -= 95; put("도기·수전 다시 달기", [-95, -95]); } } /* 도기를 다시 달면 자재값을 나눌 기준이 없어 총액만 보여 줌 */
       /* 욕실 크기·모양: 작으면 타일이 덜 들고 크면 더 듦 (바닥 2.5㎡ 미만 / 4.5㎡ 초과) · 샤워 칸 없는 모양은 샤워 수전·샤워기를 뺌 */
       if (!dj || pk.work || pk.size){ const z = PRICE["욕실 크기·모양 조정"] || {}, m2 = x.dim?.w && x.dim?.l ? x.dim.w * x.dim.l : x.lay === "x" ? 2 : 3, k = m2 < 2.5 ? "작은 욕실 타일" : m2 > 4.5 ? "큰 욕실 타일" : "";
-        for (const v of [k && (z[`${k}|${x.size}`] || z[k]), x.lay === "x" && x.fix !== "있던 거 다시 달아요" && z["샤워 칸 없음"]]) if (v){ sum = add(sum, v); mat += v[0]; } }
+        for (const v of [k && (z[`${k}|${x.size}`] || z[k]), x.lay === "x" && x.fix !== "있던 거 다시 달아요" && z["샤워 칸 없음"]]) if (v){ sum = add(sum, v); mat += v[0]; } if (m2 > 4.5 && z["큰 욕실 시공"]) put("큰 욕실 시공", z["큰 욕실 시공"]); }
       if (!dj || pk.size) put(`타일 ${x.size === "300×600" ? "36" : x.size}`, jol9(x.size));
       if (dj && !pk.work){}
       else if (w === "철거 후 시공"){ if (P.demo.on) put("철거", dt[`철거 (폐기물 포함)|${x.size}`] || dt["철거 (폐기물 포함)"]); const wp = wpFor(r); if (P.wp.on && wp && wp.v.length) put("방수", wp.v.includes("액방") ? dt["방수 (액방·도막 1차·2차)"] : dt["방수 (욕조 자리 등 도막만)"]); }
@@ -7425,7 +7428,7 @@ document.addEventListener("click", e => {
     if (v){ if (pk9.k === "cabinet" && !MIRCAB.includes(v) && P.mirror === "없음" && MIRCAB.includes(P.cabinet)) P.mirror = "원형 거울"; P[pk9.k] = v; }
     else ks.forEach(k => (P.grade ||= {})[k] = d.all9 || d.gr9);
     const sy = scrollY; renderAll(); scrollTo(0, sy); if (!d.all9){ draw9(); if (v || d.gr9) $("#dl9 .gr9").scrollTop = 0; } return; }
-  if (d.lay){ const was = x.lay, v = ZDIM_STD[kindOf(r)][d.lay]; x.lay = d.lay; x.dim = {pk:d.lay, w:v[0], l:v[1]}; if (d.lay === "t") x.opts.욕조 = x.opts.욕조 || "치마 타일"; else if (was === "t" || !canOpt(x, "욕조")) delete x.opts.욕조; if (was === "x" && d.lay !== "x" && PRESETS[x.preset]) x.opts.코너선반 = PRESETS[x.preset].opts.코너선반; if ((was === "x") !== (d.lay === "x")){ const b = PRESETS[x.preset] ? x.preset : x.cut9?.n; if (b){ const w = [x.work, x.demo, x.scope, x.scopeNote], q = [S.proc.demo.on, S.proc.wp.on]; applyPreset(r, b); [x.work, x.demo, x.scope, x.scopeNote] = w; [S.proc.demo.on, S.proc.wp.on] = q; } } /* 작은 욕실로 오가면 같은 느낌의 맞는 조합으로 */
+  if (d.lay){ const was = x.lay, k9 = d.lay + (d.lay !== "x" && x.dim?.pk !== "custom" && /^[tsd][SL]$/.test(x.dim?.pk || "") ? x.dim.pk[1] : "") /* 고른 크기는 모양을 바꿔도 그대로 */, v = ZDIM_STD[kindOf(r)][k9]; x.lay = d.lay; x.dim = {pk:k9, w:v[0], l:v[1]}; if (d.lay === "t") x.opts.욕조 = x.opts.욕조 || "치마 타일"; else if (was === "t" || !canOpt(x, "욕조")) delete x.opts.욕조; if (was === "x" && d.lay !== "x" && PRESETS[x.preset]) x.opts.코너선반 = PRESETS[x.preset].opts.코너선반; if ((was === "x") !== (d.lay === "x")){ const b = PRESETS[x.preset] ? x.preset : x.cut9?.n; if (b){ const w = [x.work, x.demo, x.scope, x.scopeNote], q = [S.proc.demo.on, S.proc.wp.on]; applyPreset(r, b); [x.work, x.demo, x.scope, x.scopeNote] = w; [S.proc.demo.on, S.proc.wp.on] = q; } } /* 작은 욕실로 오가면 같은 느낌의 맞는 조합으로 */
     if (x.picked) x.picked.dim = true; const sy = scrollY; renderAll(); scrollTo(0, sy); return; }
   if (d.swap){ x.swap = d.swap === "1"; const sy = scrollY; renderAll(); scrollTo(0, sy); return; }
   if (d.door){ x.door = d.door; const sy = scrollY; renderAll(); scrollTo(0, sy); return; }
@@ -7644,7 +7647,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
   const grid9 = (r, eq) => { const x = S.spec[r], T9 = tiers9(x), all = list9(x), fr = cur(r)?.from, cus = !eq && !x.cut9 && !PRESETS[x.preset] && all.includes(fr), on = eq ? "" : x.cut9?.n || (PRESETS[x.preset] ? x.preset : cus ? fr : ""), ks = x.cut9?.k || [], BN = fitName9("기본형", x), tn9 = tiny9(x), tr = F.tier = Object.keys(T9).find(k => T9[k].l.includes(on)) || (T9[F.tier] ? F.tier : "기본"), PK = T9[tr].w, L = T9[tr].l.map(n => [n, at9(r, n).lo]), base = at9(r, BN).lo;
     const bs = `<div class="tier9" role="group" aria-label="구성">${Object.entries(T9).map(([k, v]) => `<button type="button" data-n8="tier:${k}" aria-pressed="${tr === k}"><b>${k}</b><small>${v.s}</small></button>`).join("")}</div>`;
     const more = () => ""; /* 항목별 차액·줄이기 금액은 확정 단가처럼 보여서 뺌 (바꾸는 건 꾸미기에서) */
-    const card = ([n, lo], k) => { const pk = k < PK.length; return `<button type="button" class="c${pk ? " pk9" : ""}" data-n8="style:${n}" aria-pressed="${n === on}"><img src="${picOf(n, x)}" alt="${nm9(n)} 3D" loading="lazy">${pk ? `<i class="by9">${T9[tr].b[k]} 추천</i>` : ""}<span><b class="t">${nm9(n)}</b>${pk ? `<q>${PK[k]}</q>` : tn9 && easy9(n) ? `<u>작은 욕실에 잘 맞아요</u>` : ""}<em>약 ${nf(lo)}만원</em></span></button>`; };
+    const card = ([n, lo], k) => { const pk = k < PK.length; return `<button type="button" class="c" data-n8="style:${n}" aria-pressed="${n === on}"><img src="${picOf(n, x)}" alt="${nm9(n)} 3D" loading="lazy">${pk ? `<i class="by9">${T9[tr].b[k]} 추천</i>` : ""}<span><b class="t">${nm9(n)}</b>${pk ? `<q>${PK[k]}</q>` : tn9 && easy9(n) ? `<u>작은 욕실에 잘 맞아요</u>` : `<q>${PRESETS[n].opts["모자이크 포인트"] ? "포인트 벽이 있는" : PRESETS[n].opts.파티션 ? "파티션이 있는" : PRESETS[n].opts.젠다이 ? "파티션 없이 트인" : "젠다이 없이 깔끔한"} 구성</q>`}<em>약 ${nf(lo)}만원</em></span></button>`; };
     const at = L.findIndex(v => v[0] === on), end = at < 0 ? -1 : Math.min(at | 1, L.length - 1);
     return `${bs}<button type="button" class="bg9" data-n8="bud">예산으로 찾기 ›</button><div class="gk9">${L.map((v, k) => card(v, k) + (k === end ? more(at % 2 ? "75%" : "25%") : "")).join("")}</div>`; };
   const OIMG = {"젠다이":{"":"j0","기존 젠다이":"j1","세면대까지 조적":"j2","옆까지 풀 조적":"j3"},"파티션":{"":"p0","하프 조적":"p1","풀 조적":"p2","하프 폼":"p3","풀 폼":"p4","유리":"p5"},"욕조":{"치마 타일":"u0","플라스틱":"u1"},"코너선반":{"기성 제품":"c0","타일 수제":"c1"},"toilet":{"원피스":"ti0","투피스":"ti1","비데 일체형":"ti2"},"basin":{"반다리":"bs0","탑볼":"bs1","언더볼":"bs2","타일 세면대":"bs3"},"faucet":{"원홀":"fu0","높은 원홀":"fu1","벽부 매립":"fu2"},"valve":{"단일 레버":"vl0","온도조절(써모)":"vl1","매립 플레이트":"vl2"},"shower":{"슬라이드바":"so0","해바라기":"so1"},"mirror":{"원형 거울":"mr0","세로 타원 거울":"mr1","가로 타원 거울":"mr2","아치 거울":"mr3","곡선 거울":"mr4","LED 원형 거울":"mr5","LED 사각 거울":"mr6","네모 거울":"mr7","팔각 거울":"mr8","스트랩 거울":"mr9","LED 곡선 거울":"mr10","LED 꽃테 거울":"mr11","LED 둥근네모 거울":"mr12"},"cabinet":{"슬라이드장":"cb0","여닫이장":"cb1","플랩장":"cb2","우드톤 여닫이장":"cb3","둥근 모서리장":"cb4","좁은 여닫이장":"cb5","와이드 플랩장":"cb6","거울 여닫이장":"cb7","키큰장":"cb8"},"drain":{"기본 유가":"dr0","트렌치 유가":"dr1"},"point":{"모자이크":"w0","쪽타일":"w1","우드":"w2"}};
@@ -7764,7 +7767,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
   addEventListener("scroll", barTxt9, {passive:true}); new MutationObserver(barTxt9).observe($("#form"), {attributes:true, attributeFilter:["class"]});
   let was9 = null, dT = 0;
   function bar(){ const el = $("#estBox"); el.hidden = false; if (!PRICE){ el.innerHTML = ""; return; } const st = F.step === "start", B = BR.filter(z => F.pk.includes(z)), Z = F.pk.filter(z => !isBath(z)), none = st && !F.pk.length, h = none ? one0() : st ? house(B, order(Z)) : house(), many = h.R.length + h.zs.length > 1, r = F.room, i = F.want.indexOf(r), nr = nextOf(r), part = !st && !F.only && isPart(r);
-    const nx = st ? "다음" : F.step === "sheet" ? "견적 요청하기" : F.step === "cmp" ? "이걸로 할게요" : F.back === "cmp" ? "비교하기" : F.back ? "견적서로" : F.step === "work" && !part ? "구조 고르기" : F.step === "home" ? "스타일 고르기" : nr && !part ? (innerWidth < 1000 ? `${nr}로` : `${nr} 하러 가기`) : "견적서 보기";
+    const nx = st ? "다음" : F.step === "sheet" ? "견적 요청하기" : F.step === "cmp" ? "이걸로 할게요" : F.back === "cmp" ? "비교하기" : F.back ? "견적서로" : F.step === "work" && !part ? "구조 고르기" : F.step === "home" ? "스타일 고르기" : F.step === "style" ? "꾸미기로" : nr && !part ? (innerWidth < 1000 ? `${nr}로` : `${nr} 하러 가기`) : "견적서 보기";
     /* 고치는 동안엔 그 욕실 금액만 크게, 다른 곳은 아래 줄에 따로 (다 더한 금액은 견적 단계에서) */
     const one = !st && F.step !== "sheet" && !F.only && many && h.R.find(v => v.r === r), lo = one ? one.lo : h.lo, c = one ? cut9(one.lo, one.pt) : h.c, ask = one ? one.ask : h.ask, dd = one && one.d || h.d;
     const k = [st, one ? r : "", h.R.map(v => v.r), h.zs.length, F.step === "cmp"].join(), d = was9 && was9.k === k ? lo - was9.lo : 0; was9 = {k, lo};
@@ -7823,7 +7826,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
     else if (a === "tab"){ anim = +v > F.tab ? "r" : "l"; open8(+v); }
     else if (a === "row"){ const on = rowO.includes(v); rowO = on ? rowO.filter(k => k !== v) : F.tab === 2 ? [...rowO, v] : [v]; const sy = scrollY; paint(); scrollTo(0, sy); if (!on) see8(v); return; }
     else if (a === "next"){ if (F.step === "sheet"){ if (F.only && !F.zones.length) return toast("할 곳을 하나 이상 골라 주세요"); atForm9() ? sendBar9() : $("#form").scrollIntoView({behavior:"smooth", block:"start"}); return; }
-      if (F.back === "cmp" && F.step !== "cmp"){ F.step = "cmp"; F.back = "sheet"; } else if (F.step === "work" && !F.back && !isPart(r)) F.step = "home"; else if (F.step === "home" && !F.back) F.step = "style"; else if (F.step === "work" && !F.back){ for (const z of F.want) if (!done.includes(z)) open(z); F.step = "sheet"; } else if (F.step === "cmp" || F.back || !next){ F.step = "sheet"; F.back = ""; if (cur(r) && !cur(r).img) snap(); } else { F.step = "home"; open(next); } }
+      if (F.back === "cmp" && F.step !== "cmp"){ F.step = "cmp"; F.back = "sheet"; } else if (F.step === "work" && !F.back && !isPart(r)) F.step = "home"; else if (F.step === "home" && !F.back) F.step = "style"; else if (F.step === "style" && !F.back){ F.step = "edit"; F.tab = 0; } else if (F.step === "work" && !F.back){ for (const z of F.want) if (!done.includes(z)) open(z); F.step = "sheet"; } else if (F.step === "cmp" || F.back || !next){ F.step = "sheet"; F.back = ""; if (cur(r) && !cur(r).img) snap(); } else { F.step = "home"; open(next); } }
     else if (a === "re" || a === "work" || a === "home" || a === "cmp"){ F.step = a === "re" ? "edit" : a; F.tab = 0; F.back = "sheet"; show(v, v !== r || !ok); }
     else if (a === "cand"){ C[r].push({...cl(cur(r))}); sel[r] = C[r].length - 1; F.step = "style"; F.back = "cmp"; show(r, false); toast(`후보 ${sel[r] + 1}${sel[r] === 1 ? "를" : "을"} 만들어요. 앞에 고른 건 그대로 있어요`); }
     else if (a === "sel"){ sel[r] = +v; show(r); return; }
