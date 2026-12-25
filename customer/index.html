@@ -732,7 +732,7 @@ body.s8start .dots9,body.s8start .more9,body.s8start .tip9,body.s8sheet .tip9,bo
 
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12251950", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12252030", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -3494,7 +3494,7 @@ function tileMat(size, hex, w, h, rough = 0.5, ouRaw = 0, yb = null){
     const glazed = TCUR.fin !== "무광" && rough < 0.55;
     return mk9(new THREE.MeshPhysicalMaterial({
       map: cl(s.tex),
-      ...(s.big ? {color:(TCUR.pat.startsWith("판:") ? tint9(hex, rough >= .75 ? .80 : .90) : new THREE.Color().setScalar(rough >= .75 ? .80 : .90))} : {}),
+      ...(s.big ? {color:(TCUR.pat.startsWith("판:") ? tint9(hex, rough >= .75 ? .80 : .90) : new THREE.Color().setScalar(rough >= .75 ? .80 : .90)).multiplyScalar(lift9(hex, rough))} : lift9(hex, rough) > 1 ? {color:new THREE.Color().setScalar(lift9(hex, rough))} : {}),
       ...(photoProportions && catalog ? {color:new THREE.Color().setScalar(rough>=.75 ? .83 : .69)} : {}),
       ...(s.bump ? {bumpMap:cl(s.bump), bumpScale:0.0012} : {
         normalMap:cl(m.n),
@@ -3513,6 +3513,9 @@ function tileMat(size, hex, w, h, rough = 0.5, ouRaw = 0, yb = null){
   }
   return mk9(new THREE.MeshStandardMaterial({map:cl(s.tex), normalMap:cl(m.n), normalScale:new THREE.Vector2(1.6, 1.6), roughnessMap:cl(m.r), roughness:Math.min(1, rough * ({"유광":0.8, "무광":1.7, "폴리싱":0.3}[size === "모자이크" ? "유광" : TCUR.fin] || 1)), envMapIntensity:({"유광":0.75, "무광":0.4, "폴리싱":1.15}[size === "모자이크" ? "유광" : TCUR.fin] || 0.75)}));
 }
+/* 어두운 타일일수록 벽이 견본보다 어둡게 보여서 그만큼 밝힘 (바닥은 그대로). [견본 밝기, 곱하는 값] · 3D 벽을 재서 맞춘 값 */
+const LIFT9 = [[0,1.9],[.06,1.9],[.12,1.7],[.287,1.32],[.352,1.25],[.54,1.17],[.74,1.06],[.86,1],[1.01,1]];
+function lift9(hex, rough){ if (rough >= .75 || !isBath(S.active)) return 1; const c = new THREE.Color(hex), l = .2126*c.r + .7152*c.g + .0722*c.b, k = LIFT9.findIndex(v => v[0] > l), a = LIFT9[k - 1], b = LIFT9[k]; return a && b ? a[1] + (b[1] - a[1])*(l - a[0])/(b[0] - a[0]) : 1; }
 // 둥근 모서리 박스 (가운데 기준)
 function rbox(w, h, d, r, mat, cast = true){
   r = Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001);
@@ -5980,7 +5983,7 @@ function buildBath(r, x){
       for (const [dz, c, hh] of [[-0.11, 0xF1EEE7, 0.19], [0, 0x4E5A63, 0.17], [0.11, 0xD9CBB4, 0.15]]) gR.add(at(mesh(new THREE.CylinderGeometry(0.03, 0.03, hh, 18), new THREE.MeshStandardMaterial({color:c, roughness:0.3}), false), RX - 0.06, sy + 0.006 + hh/2, shz + dz)); }
     accFx({gL, gR, gB, sMat, LX, RX, W, D, back, DU, JH, jd, jx0, jx1, JD, xt, xv, vw, sw, shz, tub, dry, bw, xp, dark:dark9Fx, door:doorOf(x)}, A);
     if (A.includes("비누대")){ // 비누대는 세면대 옆: 젠다이가 있으면 그 위에, 없으면 세면대 옆 벽에
-      const soap = new THREE.MeshStandardMaterial({color:0xE9D9C4, roughness:0.6}), onTop = jd && xv >= jx0 && xv <= jx1, bx = xv + (onTop ? 0.16 : sw ? -Math.min(vw/2 - 0.03, 0.4) : Math.min(vw/2 + 0.09, 0.4)), by = onTop ? JH + 0.012 : 0.98, bz = onTop ? back + JD * 0.5 : back + 0.062;
+      const soap = new THREE.MeshStandardMaterial({color:0xE9D9C4, roughness:0.6}), onTop = jd && xv >= jx0 && xv <= jx1, bx = xv + (onTop ? 0.16 : sw ? -Math.min(vw/2 - 0.03, 0.4) : Math.min(vw/2 + 0.09, 0.36)), by = onTop ? JH + 0.012 : 0.89, bz = onTop ? back + JD * 0.5 : back + 0.062;
       if (!onTop) gB.add(at(rbox(0.05, 0.04, 0.012, 0.006, sMat, false), bx, by + 0.008, back + 0.007));
       gB.add(at(rbox(0.125, 0.012, 0.088, 0.006, sMat, false), bx, by, bz)); gB.add(at(rbox(0.082, 0.026, 0.054, 0.012, soap, false), bx, by + 0.019, bz)); } g0a.add(gL, gR, gB); if (gW !== gL) g0a.add(gW); WALLACC = {L:gL, R:gR, F:gW !== gL ? gW : null, W, D}; }
 
