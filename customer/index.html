@@ -782,7 +782,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12260130", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12260140", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -5415,7 +5415,7 @@ function buildBath(r, x){
     const lit9 = (w, h, fe) => { const c = document.createElement("canvas"); c.width = 128; c.height = 256; const q = c.getContext("2d"), im = q.createImageData(128, 256);
       for (let j = 0; j < 256; j++) for (let i = 0; i < 128; i++){ const y9 = (j + .5)/256 * h, v = Math.min(1, (.72 * Math.exp(-y9 * 5.2) + .34 * Math.exp(-y9 * 1.7)) * (1 - THREE.MathUtils.smoothstep(y9, h * .45, h)) * fe((i + .5)/128 * w)) * pk, k = (j * 128 + i) * 4; im.data[k] = 255 * v; im.data[k+1] = 216 * v; im.data[k+2] = 162 * v; im.data[k+3] = 255; } q.putImageData(im, 0, 0);
       return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map:glowTex9(c), toneMapped:false, transparent:true, depthWrite:false, blending:THREE.CustomBlending, blendSrc:THREE.DstColorFactor, blendDst:THREE.OneFactor, blendSrcAlpha:THREE.ZeroFactor, blendDstAlpha:THREE.OneFactor})); };
-    const wash = lit9(ww, wh, X9 => open9 ? THREE.MathUtils.smootherstep(X9, 0, .34) : 1); wash.userData.lineLight = {len, pk, z:.03, h:wh/2}; wash.userData.k9 = lum > .72 ? 1.9 : 3.6; wash.material.color.setScalar(wash.userData.k9); g.add(at(wash, cx, top - wh/2, zb + .0065));
+    const wash = lit9(ww, wh, X9 => open9 ? THREE.MathUtils.smootherstep(X9, 0, .34) : 1); wash.userData.lineLight = {len, pk, z:.03, h:wh/2}; wash.userData.k9 = (lum > .72 ? 1.9 : 3.6) * (duct ? .32 : 1) /* 샤워가 안쪽이면 천장 조명이 바로 앞이라 약하게 */; wash.material.color.setScalar(wash.userData.k9); g.add(at(wash, cx, top - wh/2, zb + .0065));
     const sw9 = Math.min(.9, D/2 - zb), side = lit9(sw9, wh, X9 => .55 * Math.exp(-X9 * 3.4) * (1 - X9/sw9)); side.material.color.setScalar(wash.userData.k9 * .8); side.rotation.y = -Math.PI/2; g.add(at(side, W/2 - .0065, top - wh/2, zb + sw9/2)); /* 옆벽으로 번지는 빛 */ }
   if (!dry){ const g = P("shower"), onRight = false /* 샤워 수전은 욕조가 있어도 젠다이 있는 안쪽 벽에 */, sx = onRight ? W/2 - 0.03 : (tub ? W/2 - TUBW/2 : (xp + W/2) / 2), sz = onRight ? back + 0.45 : wallZ(sx) + 0.035; // 샤워 구역 한가운데, 배수구 바로 위
     const Ps = x.prod?.shower || "슬라이드바", Pv = x.prod?.valve || "단일 레버", vy = tub ? 0.8 : 0.85 /* 샤워 수전 높이: 바닥에서 약 85cm · 욕조가 있으면 욕조 턱 위 80cm */, vz = sz;
