@@ -782,7 +782,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12260140", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12260200", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -2823,7 +2823,7 @@ const canDrop9 = x => !!x.opts?.파티션 && !x.opts.욕조 && x.lay !== "x";
 const ptFull9 = x => !!x.opts?.["모자이크 포인트"] && !x.opts.파티션 && (x.lay === "s" || x.lay === "t"); /* 파티션 없이 포인트 벽이면 젠다이도 샤워 쪽 끝까지 */
 /* 포인트 벽 금액: 시공비(파티션까지 / 벽 전체) + 기본 타일값에 포인트 타일값을 더함 */
 const ptWhole9 = x => ptFull9(x) || x.lay === "x", ptLab9 = x => ((typeof PRICE === "object" && PRICE?.["욕실 추가 항목"]) || {})[`모자이크 포인트|${ptWhole9(x) ? "벽 전체" : "파티션까지"}`] || null;
-const ptArea9 = x => { const a = Math.max(1.1, x.dim?.w || 1.6), b = Math.max(1.1, x.dim?.l || 2.3), W = Math.max(a, b), SZ = x.opts?.욕조 ? W >= 2.6 ? .8 : .75 : Math.max(.62, Math.min(1, Math.max(.8, W * .36), W - 1.14)), w = ptWhole9(x) ? W : x.opts?.욕조 ? W - SZ : W - SZ - .1; return w * (x.opts?.젠다이 ? 1.2 : 2.2); };
+const ptArea9 = x => { const a = Math.max(1.1, x.dim?.w || 1.6), b = Math.max(1.1, x.dim?.l || 2.3), W = Math.max(a, b), SZ = x.opts?.욕조 ? W >= 2.6 ? .8 : .75 : Math.max(.62, Math.min(.83, Math.max(.8, W * .36), W - 1.14)), w = ptWhole9(x) ? W : x.opts?.욕조 ? W - SZ : W - SZ - .1; return w * (x.opts?.젠다이 ? 1.2 : 2.2); };
 const ptMat9 = x => { const q = ptQty9(x); return q ? Math.max(1, Math.round(q.n * q.won / 10000)) : 0; };
 const ptQty9 = x => { const k = pkd9(x), T = (PRICE?.["포인트 타일 단가"] || {})[k]; if (!T) return null; const c = x[PT9[k].k] || PT9[k].d, [won, m2, unit] = T[c] || T.기타; return {n:Math.ceil(ptArea9(x) * 1.1 / m2), won, unit}; }; /* 10% 여유 넣고 장·박스 단위로 올림 */
 const wood36 = x => x.size === "300×600"; /* 우드톤 타일은 300×600만 */
@@ -4308,7 +4308,7 @@ const accTagFx = (x, v) => { const w = accWhyFx(x, v); if (w) return w; if (!PRI
 const cabPickFx = P => { const s = shape9(P); return s?.m ? s : null; };
 Object.assign(SHP9, CABFX);
 /* 키큰장 자리: 젠다이가 없고(높이 120cm), 거울을 50cm로 줄여도 변기 쪽 벽이 45cm 넘게 남을 때 */
-function tallWhyFx(x){ if (x?.opts?.젠다이) return "젠다이가 없을 때만 (키 120cm)"; const a = Math.min(5.4, Math.max(1.1, x.dim?.w || 1.6)), b = Math.min(5.4, Math.max(1.1, x.dim?.l || 2.3)), W = Math.max(a, b), tub = !!x.opts?.욕조, dry = x.lay === "x", SZ = dry ? 0 : tub ? .75 : Math.max(.62, Math.min(1, Math.max(.8, W * .36), W - 1.14)), f0 = -W/2 + (x.opts?.비드벽 ? .14 : 0), sp = W/2 - SZ - .05 - (dry ? 0 : .05) - f0, B9 = x.prod?.basin || "", vw = Math.min(/^(타일 세면대|언더볼)$/.test(B9) ? 1 : B9 === "반다리" ? .6 : /긴다리/.test(B9) ? .56 : .8, Math.max(.48, sp - .82)), G = (sp - .4 - vw)/3, gl = Math.max(G, .17), gm = Math.max(.03, (sp - .4 - vw - gl)/2), xv = x.swap ? f0 + Math.max(.03, Math.min(G, .2)) + vw/2 : f0 + gl + .4 + gm + vw/2, free = x.swap ? W/2 - SZ - .11 - (xv + .35) : xv - .35 - (-W/2 + (x.opts?.비드벽 ? .2 : .06));
+function tallWhyFx(x){ if (x?.opts?.젠다이) return "젠다이가 없을 때만 (키 120cm)"; const a = Math.min(5.4, Math.max(1.1, x.dim?.w || 1.6)), b = Math.min(5.4, Math.max(1.1, x.dim?.l || 2.3)), W = Math.max(a, b), tub = !!x.opts?.욕조, dry = x.lay === "x", SZ = dry ? 0 : tub ? .75 : Math.max(.62, Math.min(.83, Math.max(.8, W * .36), W - 1.14)), f0 = -W/2 + (x.opts?.비드벽 ? .14 : 0), sp = W/2 - SZ - .05 - (dry ? 0 : .05) - f0, B9 = x.prod?.basin || "", vw = Math.min(/^(타일 세면대|언더볼)$/.test(B9) ? 1 : B9 === "반다리" ? .6 : /긴다리/.test(B9) ? .56 : .8, Math.max(.48, sp - .82)), G = (sp - .4 - vw)/3, gl = Math.max(G, .17), gm = Math.max(.03, (sp - .4 - vw - gl)/2), xv = x.swap ? f0 + Math.max(.03, Math.min(G, .2)) + vw/2 : f0 + gl + .4 + gm + vw/2, free = x.swap ? W/2 - SZ - .11 - (xv + .35) : xv - .35 - (-W/2 + (x.opts?.비드벽 ? .2 : .06));
   return free >= .45 ? "" : "변기 쪽 벽이 45cm 넘게 비어야 해요"; }
 /* 둥근 모서리 부채꼴 판 (벽 모서리 = 원점, -x 와 +z 쪽) */
 const fanFx = (r, t, mat, cast = false) => { const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(r, 0); s.absarc(0, 0, r, 0, Math.PI/2); s.lineTo(0, 0); const e = extFx(s, t, 20); e.rotateX(-Math.PI/2); e.rotateY(Math.PI); return mesh(e, mat, cast); };
@@ -4355,12 +4355,12 @@ function buildBath(r, x){
   GRID = [-W/2, D/2];
   GRIDY = o.젠다이 || (o.파티션 && o.파티션 !== "유리" && !/^풀/.test(String(o.파티션))) || LT || (o.욕조 && o.파티션) ? 1.0 : o["샤워 단내림"] && canDrop9(x) ? -.06 : 0; // 젠다이(1m) 윗면 마감 라인에서 위아래로 타일을 나눠 붙임 → 가로 메지 기준 (벽을 만들기 전에 정해야 함)
   const nz0 = -D/2 + (x.lay === "d" && !o.욕조 ? .45 : 0) + .3, NIC = o["벽 매립 선반"] && x.lay !== "x" ? [nz0, Math.min(nz0 + .42, D/2 - .12), 1.08, 1.68] : null;
-  const DY = .06, SZ0 = Math.max(0.62, Math.min(1.0, Math.max(0.8, W * 0.36), W - 1.14)), DROP = o["샤워 단내림"] && canDrop9(x) ? [o.파티션 === "유리" ? W/2 - SZ0 - .084 : W/2 - SZ0, DY] : null;
+  const DY = .06, SZ0 = Math.max(0.62, Math.min(.83, Math.max(.8, W * .36), W - 1.14)), DROP = o["샤워 단내림"] && canDrop9(x) ? [o.파티션 === "유리" ? W/2 - SZ0 - .084 : W/2 - SZ0, DY] : null;
   buildRoomShell(W, D, H, (w, h, ou = 0) => tileMat(x.size, wc, w, h, 0.42, ou, 0), (w, h, ou = 0) => { side9(true); if (TFL) TCUR = TFL; const m = tileMat(x.fsize || "300각", fc, w, h, 0.8, ou); side9(false); return m; }, parts, NIC, DROP);
   if (LT){ const g = P("room"), e = .0025; side9(true); /* 투톤: 벽 네 면의 1m 아래 */
     const p = (w, ou, y, px, pz) => { const m = plane(w, 1, tileMat(x.size, wc, w, 1, .42, ou, 0)); m.rotation.y = y; g.add(at(m, px, .5, pz)); };
     p(W, 0, 0, 0, -D/2 + e); p(D, 0, Math.PI/2, -W/2 + e, 0); p(D, D, -Math.PI/2, W/2 - e, 0); side9(false); }
-  const BIG9 = W >= 2.6 /* 큰 편 */, tub = !!o.욕조, TUBW = BIG9 ? 0.80 : 0.75, dry = x.lay === "x", duct = x.lay === "d" && !tub, DU = duct ? 0.45 : 0 /* 배관 벽 깊이 */, SZ = dry ? 0 : tub ? TUBW : Math.max(0.62, Math.min(1.0, Math.max(0.8, W * 0.36), W - 1.14)) /* 좁으면 샤워 자리를 줄여 세면대가 유리에 안 걸리게 */; // 오른쪽 샤워·욕조 구역 폭
+  const BIG9 = W >= 2.6 /* 큰 편 */, tub = !!o.욕조, TUBW = BIG9 ? 0.80 : 0.75, dry = x.lay === "x", duct = x.lay === "d" && !tub, DU = duct ? 0.45 : 0 /* 배관 벽 깊이 */, SZ = dry ? 0 : tub ? TUBW : Math.max(0.62, Math.min(.83, Math.max(.8, W * .36), W - 1.14)) /* 좁으면 샤워 자리를 줄여 세면대가 유리에 안 걸리게 */; // 오른쪽 샤워·욕조 구역 폭
   const back = -D/2, JD = 0.13 /* 젠다이는 벽에서 13cm */, JH = 1.0, /* 젠다이 높이 1m */ jd = !!o.젠다이, jfull = o.젠다이 === "옆까지 풀 조적" && !duct;
   const jx0 = -W/2, jx1 = jfull || dry ? W/2 : tub ? W/2 - TUBW : W/2 - SZ - 0.1; /* 욕조가 있으면 젠다이 끝이 욕조 끝에 맞닿음 */ /* 옆까지 풀 조적은 욕조가 있어도 샤워 수전(물 조절) 쪽 끝 벽까지 */
   const clinsBasin = productDetail && (x.prod?.basin || "긴다리") === "긴다리";
