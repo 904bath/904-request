@@ -657,8 +657,9 @@ body.s8edit:not(.v3dfull) .more9{display:none!important}body.s8edit .tip9{bottom
 .pull9{display:none}
 @media(max-width:999px){
  body:is(.s8work,.s8home,.s8style,.s8edit) .pull9{display:flex;align-items:center;justify-content:center;position:sticky;top:var(--vh8);z-index:31;width:calc(100% + 28px);height:30px;margin:0 -14px;padding:0 14px;border:0;background:var(--bg);color:#121212;font:800 13px/1 var(--font);letter-spacing:-.03em;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
- .pull9::before{content:"";position:absolute;left:0;right:0;top:-16px;bottom:0}.pull9 i{width:46px;height:5px;border-radius:9px;background:#a59d8f}.pull9 span{position:absolute;right:14px;top:50%;transform:translateY(-50%);padding:6px 0}.pull9 span::after{content:"";display:inline-block;width:7px;height:7px;margin:0 2px 0 7px;border:solid #121212;border-width:2px 0 0 2px;transform:translateY(2px) rotate(45deg)}.pull9[aria-expanded=true] span::after{transform:translateY(-2px) rotate(225deg)}
+ .pull9::before{content:"";position:absolute;left:0;right:0;top:-16px;bottom:0}.pull9 i{width:56px;height:6px;border-radius:9px;background:#a59d8f}.hold9 .pull9 i{background:#121212}.pull9 span{position:absolute;right:14px;top:50%;transform:translateY(-50%);padding:6px 0}.pull9 span::after{content:"";display:inline-block;width:7px;height:7px;margin:0 2px 0 7px;border:solid #121212;border-width:2px 0 0 2px;transform:translateY(2px) rotate(45deg)}.pull9[aria-expanded=true] span::after{transform:translateY(-2px) rotate(225deg)}
  body:is(.s8work,.s8home,.s8style,.s8edit) .sp8{top:calc(var(--vh8) + 30px)!important;padding-top:0}
+ body.usr9:is(.s8work,.s8home,.s8style,.s8edit){--vh8:var(--vu8)}
  body.big9:is(.s8work,.s8home,.s8style,.s8edit){--vh8:16svh}
  body.big9:is(.s8work,.s8home,.s8style,.s8edit) :is(.vbtns,.more9,.tip9,.dots9,.hint){display:none!important}
  body.big9.s8style .nw :is(h1,.ld){display:none}body.big9 .bn9{gap:4px;margin:0 0 7px}body.big9 .bn9 button{flex:0 0 auto;padding:0 clamp(8px,2.5vw,13px);font-size:13px}body.big9 .gk9 img{aspect-ratio:2.05/1}body.big9 .gk9 .c>span{padding:5px 11px 6px}
@@ -697,6 +698,12 @@ body.s8edit:not(.v3dfull) .more9{display:none!important}body.s8edit .tip9{bottom
 @media(max-width:999px){.pb8 span{padding-right:48px!important}.pb8 small{display:block;line-height:1.35;word-break:keep-all}.pb8 button{height:100%}}
 .mn8 small{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .gk9 q,.gk9 small{font-size:13px}.sh8 p,.sh8 dt,.sh8 dd,.sh8 small{font-size:14px}}
+/* 3D 위 글자·버튼: 작고 옅게 (욕실이 먼저 보이게) */
+body:not(.v3dfull) .view :is(.rm8,.ibtn,.ibtn.big,.tip9),body:not(.v3dfull) .rm8{height:30px!important;padding:0 10px;font-size:12px!important;font-weight:600;letter-spacing:-.03em;background:rgba(255,255,255,.5)!important;color:#3d382f!important;box-shadow:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+body:not(.v3dfull) .rm8{top:12px!important;left:12px}
+body:not(.v3dfull) .vbtns{top:12px!important;right:12px!important;gap:6px}body:not(.v3dfull) .ibtn{position:relative}body:not(.v3dfull) .ibtn::after{content:"";position:absolute;inset:-7px -3px}
+body:not(.v3dfull) #bigBtn{font-size:0!important;width:30px;padding:0;display:inline-flex;align-items:center;justify-content:center}body:not(.v3dfull) #bigBtn svg{width:15px;height:15px;margin:0}
+body:not(.v3dfull) .view .tip9{display:flex;align-items:center}body:not(.v3dfull) .view .tip9[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -706,7 +713,7 @@ body.s8edit:not(.v3dfull) .more9{display:none!important}body.s8edit .tip9{bottom
     <div class="stage">
       <div class="view" id="view">
         <div class="vtabs" id="vtabs"></div>
-        <div class="vbtns"><button type="button" class="ibtn" data-reset="1" data-lbl="↺ 이 곳 처음부터">↺ 이 곳 처음부터</button><button type="button" class="ibtn" id="reset">정면으로</button><button type="button" class="ibtn big" id="bigBtn"><svg class="ic9" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5l-5 5M6.5 13.5h-4v-4M2.5 13.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 크게 보기</button></div>
+        <div class="vbtns"><button type="button" class="ibtn" data-reset="1" data-lbl="↺ 이 곳 처음부터">↺ 이 곳 처음부터</button><button type="button" class="ibtn" id="reset">정면으로</button><button type="button" class="ibtn big" id="bigBtn" aria-label="3D 크게 보기"><svg class="ic9" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5l-5 5M6.5 13.5h-4v-4M2.5 13.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 크게 보기</button></div>
         <div class="case" id="case"></div>
         <div class="pop" id="pop"></div>
         <div class="nb9"><b>체크만 하시면 돼요</b><span>3D는 욕실만 볼 수 있어요.<br>다른 곳은 연락처를 남겨 주시면 상담 때 크기와 타일을 같이 정해요.</span></div>
@@ -783,7 +790,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12260330", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12260340", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -7392,7 +7399,7 @@ function tapHTML(k){ const r = S.active, x = X(), o = x.opts, P = x.prod, kinds 
 function drawTap(){ const box = $("#tap9"); if (tapKey && (!tapOK() || inEdit9())) tapKey = ""; const same = box.dataset.k === tapKey, sT = box.scrollTop, desk = innerWidth >= 1000 && !document.body.classList.contains("v3dfull"), was = document.body.classList.contains("tapd"), pn = $(".panel .bd8");
   if (desk && pn){ if (box.parentElement !== pn.parentElement) pn.before(box); } else if (box.previousElementSibling !== view) view.after(box);
   { const on = desk && !!tapKey && !!pn; if (on && !was) tapY9 = scrollY; document.body.classList.toggle("tapd", on); if (on && !same) scrollTo(0, 0); else if (!on && was && tapY9 !== null){ const y = tapY9; tapY9 = null; scrollTo(0, y); } } /* 닫으면 보던 자리로 */
-  if (tapKey) pull9(false); /* 고르는 칸이 뜨면 3D를 다시 크게 */
+  if (tapKey && document.body.classList.contains("big9")) pull9(false); /* 고르는 칸이 뜨면 3D를 다시 크게 */
   box.hidden = !tapKey; view.classList.toggle("tapon", !!tapKey); document.querySelectorAll(".dot9,.dk9").forEach(b => b.classList.toggle("on", b.dataset.tap === tapKey)); $("#more9").hidden = !ok || !tapOK();
   box.dataset.k = tapKey; if (!tapKey){ box.innerHTML = ""; return; }
   box.innerHTML = `<div class="tph9"><b>${tapKey === "more" ? "더 넣기" : TAPN[tapKey] || tapKey}</b>${!X().opts[tapKey] ? "" : tapKey === "욕조" && tubLock9(X()) ? `<button type="button" class="rmv9 lock9" disabled>빼기는 철거 후 시공일 때만 돼요</button>` : `<button type="button" class="rmv9" data-opt="${tapKey}">빼기</button>`}<button type="button" data-tap="" aria-label="닫기">✕</button></div>${pickGate(tapHTML(tapKey), X()).split("\u0001").map(v => `<div class="tr9">${v}</div>`).join("")}`;
@@ -7522,7 +7529,7 @@ document.addEventListener("input", e => { const t = e.target, x = X();
 $("#reset").addEventListener("click", () => { view9 = view9 === "door" ? "front" : "door"; resetCam(); });
 /* 3D 크게 보기: 화면 가득 + 두 손가락 확대·모든 방향 돌리기 */
 $("#bigBtn").addEventListener("click", () => { const v = $("#view"), on = !v.classList.contains("full"); v.classList.toggle("full", on); document.body.classList.toggle("v3dfull", on);
-  $("#bigBtn").innerHTML = on ? "✕ 닫기" : `<svg class="ic9" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5l-5 5M6.5 13.5h-4v-4M2.5 13.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 크게 보기`;
+  $("#bigBtn").setAttribute("aria-label", on ? "닫기" : "3D 크게 보기"); $("#bigBtn").innerHTML = on ? "✕ 닫기" : `<svg class="ic9" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5l-5 5M6.5 13.5h-4v-4M2.5 13.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 크게 보기`;
   { const h = $("#hint"); if (h){ h.textContent = on ? "두 손가락으로 벌리면 확대돼요" : ""; h.style.opacity = on ? 1 : 0; if (on) setTimeout(() => { h.style.opacity = 0; }, 2200); } }
   if (ok && controls){ controls.enableZoom = on; renderer.domElement.style.touchAction = on ? "none" : "pan-y"; controls.minPolarAngle = on ? 0.4 : 0.8; controls.minAzimuthAngle = on ? -1.8 : -1.66; controls.maxAzimuthAngle = on ? 1.4 : 1.0; }
   setTimeout(() => { try { resize(); resetCam(); } catch(_){} }, 60); });
@@ -7772,7 +7779,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
     window.nv9?.({start:"1-space", work:"2-state", home:"3-shape", style:"4-style", edit:"5-edit", sheet:"6-estimate"}[st] || "");
     step9 = st; for (const c of ["start","work","home","style","edit","cmp","sheet"]) document.body.classList.toggle("s8" + c, st === c); document.body.classList.toggle("s8in", st !== "start"); document.body.classList.toggle("nobath9", F.only);
     SP.innerHTML = (st === "start" ? "" : `<button type="button" class="bk9" data-n8="prev">← 이전</button>`) + ST.map((k, i) => `<button type="button" data-n8="go:${k}" class="${i === at ? "on" : i < at ? "dn" : ""}" ${i === at ? 'aria-current="step"' : ""}>${NM[k]}</button>`).join("");
-    tag.textContent = F.only ? "" : st === "start" && !done.includes(S.active) ? "예: 베이지 욕실" : S.active + (st === "cmp" ? ` · 후보 ${sel[r] + 1}` : ""); FM.hidden = st !== "sheet";
+    tag.textContent = F.only ? "" : st === "start" && !done.includes(S.active) ? "예: 베이지 욕실" : new Set([...F.want, ...done]).size < 2 && st !== "cmp" ? "" /* 한 칸만 하면 이름표 필요 없음 */ : S.active + (st === "cmp" ? ` · 후보 ${sel[r] + 1}` : ""); FM.hidden = st !== "sheet";
     const key = st + r + F.tab + (sel[r] || 0), keep = key === seen, cls9 = !keep && seen && tapKey && innerWidth >= 1000 && (tapKey = "", tapY9 = null, 1), sl = keep ? [".st8",".tf9"].map(c => BD.querySelector(c)?.scrollLeft || 0) : null, op = keep ? [...BD.querySelectorAll("details")].map(d => d.open) : [];
     BD.innerHTML = draws[st](r); anim = ""; [".st8",".tf9"].forEach((c, i) => { const n = BD.querySelector(c); if (!n) return; if (keep) n.scrollLeft = sl[i]; else { const on = n.querySelector("[aria-pressed=true]"); if (on) n.scrollLeft = on.offsetLeft - n.offsetLeft - (i ? 60 : 14); } }); BD.querySelectorAll("details").forEach((d, i) => { if (op[i]) d.open = true; }); seen = key;
     if (!tapOK() && tapKey){ tapKey = ""; drawTap(); } drawDots(); drawTap(); bar(); keepAll(); }
@@ -7869,15 +7876,16 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
     P8.addEventListener("touchend", () => end(true), {passive:true}); P8.addEventListener("touchcancel", () => end(Math.abs(d?.x || 0) > 45), {passive:true}); }
   { const H9 = document.createElement("button"), B = document.body, STP = () => ["work","home","style","edit"].includes(F.step), big = () => B.classList.contains("big9"); let D = null, drag = false, T = 0;
     H9.type = "button"; H9.className = "pull9"; BD.id ||= "bd9"; H9.setAttribute("aria-controls", BD.id); SP.before(H9);
-    const mark = () => { const on = big(); H9.setAttribute("aria-expanded", on); H9.setAttribute("aria-label", on ? "3D 보기, 목록을 원래 크기로" : "목록 크게 보기"); H9.innerHTML = `<i></i><span>${on ? "3D 보기" : "목록 크게"}</span>`; }; mark();
+    const mark = () => { const on = big(); H9.setAttribute("aria-expanded", on); H9.setAttribute("aria-label", on ? "끌어서 크기 조절, 누르면 원래 크기로" : "끌어서 크기 조절, 누르면 목록 크게"); H9.innerHTML = "<i></i>"; }; mark();
     const done9 = y => { clearTimeout(T); T = 0; B.classList.remove("anim9","hold9"); hold9 = false; if (ok){ if (cam9.strip || !turned9()) resetCam(); else resize(); } if (Math.abs(scrollY - y) > 1) scrollTo(0, y); placeDots(); };
-    pull9 = on => { if (on === big() && !D) return; const y = scrollY, slow = STP() && innerWidth < 1000 && !matchMedia("(prefers-reduced-motion:reduce)").matches; hold9 = true; B.classList.add("hold9"); if (slow){ B.classList.add("anim9"); void B.offsetHeight; }
-      B.classList.toggle("big9", on); B.style.removeProperty("--vh8"); mark(); clearTimeout(T); T = setTimeout(() => done9(y), slow ? 250 : 0); };
+    pull9 = on => { if (on === big() && !D && !B.classList.contains("usr9")) return; const y = scrollY, slow = STP() && innerWidth < 1000 && !matchMedia("(prefers-reduced-motion:reduce)").matches; hold9 = true; B.classList.add("hold9"); if (slow){ B.classList.add("anim9"); void B.offsetHeight; }
+      B.classList.toggle("big9", on); B.classList.remove("usr9"); B.style.removeProperty("--vh8"); mark(); clearTimeout(T); T = setTimeout(() => done9(y), slow ? 250 : 0); };
     const size = on => { const was = big(), s = B.style.getPropertyValue("--vh8"); B.style.removeProperty("--vh8"); B.classList.toggle("big9", on); const v = view.offsetHeight; B.classList.toggle("big9", was); if (s) B.style.setProperty("--vh8", s); return v; };
     H9.addEventListener("pointerdown", e => { if (!e.isPrimary || e.button || T) return; drag = false; D = {y:e.clientY, h:view.offsetHeight, on:big(), lo:0, hi:0}; try { H9.setPointerCapture(e.pointerId); } catch(_){} });
-    H9.addEventListener("pointermove", e => { if (!D) return; const m = e.clientY - D.y; if (!drag){ if (Math.abs(m) < 6) return; drag = true; hold9 = true; B.classList.add("hold9"); D.lo = size(true); D.hi = size(false); } B.style.setProperty("--vh8", Math.max(D.lo, Math.min(D.hi, D.h + m)) + "px"); });
-    const up = (e, off) => { if (!D) return; if (drag){ const m = off ? 0 : e.clientY - D.y; pull9(Math.abs(m) < 28 ? D.on : m < 0); setTimeout(() => { drag = false; }, 60); } D = null; };
-    H9.addEventListener("pointerup", e => up(e)); H9.addEventListener("pointercancel", e => up(e, true)); H9.addEventListener("click", e => { e.stopPropagation(); if (!drag) pull9(!big()); }); }
+    H9.addEventListener("pointermove", e => { if (!D) return; const m = e.clientY - D.y; if (!drag){ if (Math.abs(m) < 6) return; drag = true; hold9 = true; B.classList.add("hold9"); D.lo = size(true); D.hi = Math.round(innerHeight * .6); } B.style.setProperty("--vh8", Math.max(D.lo, Math.min(D.hi, D.h + m)) + "px"); });
+    /* 놓은 자리에 그대로 멈춤 · 끝까지 올리면 목록 크게 */
+    const up = (e, off) => { if (!D) return; if (drag){ const y = scrollY, v = view.offsetHeight, on = v < D.lo + 24; B.classList.toggle("big9", on); B.classList.toggle("usr9", !on); if (!on) B.style.setProperty("--vu8", (v / innerHeight * 100).toFixed(1) + "svh"); B.style.removeProperty("--vh8"); mark(); clearTimeout(T); T = setTimeout(() => done9(y), 0); setTimeout(() => { drag = false; }, 60); } D = null; };
+    H9.addEventListener("pointerup", e => up(e)); H9.addEventListener("pointercancel", e => up(e, true)); H9.addEventListener("click", e => { e.stopPropagation(); if (!drag) pull9(!big() && !B.classList.contains("usr9")); }); }
   let w0 = innerWidth < 1000; addEventListener("resize", () => { if (w0 !== innerWidth < 1000){ w0 = !w0; paint(); } });
   function info(){ const D = F.step === "start" ? BR.filter(z => F.pk.includes(z)) : BR.filter(z => done.includes(z)), L = (D.length || F.pk.length || F.zones.length ? D : ["외욕실"]).map(r => ({r, v:one(r, F.pk.length && cur(r) || (F.step !== "start" && cur(r)) || fresh(r), true)})), Z = F.step === "start" ? F.pk.filter(z => !isBath(z)) : F.zones;
     pop9("금액 안내", `<div class="ho8 if8">${L.map(({r, v}) => `<h4>${r}${v.part ? " · 부분 보수는 전화로 상담해요" : ` · 총 ${rg(v.lo, v.ask)}만원`}</h4>${v.part ? "" : v.sc}`).join("")}${Z.length ? `<h4>${Z.join("·")}</h4><p class="sm9">타일 시공비만이에요. 타일값은 따로예요.</p>` : ""}</div><p class="sm9">부가세 별도예요. ≒ 는 대략이라는 뜻이고, 정확한 금액은 현장을 보고 2차 견적서로 드려요.</p>`); }
