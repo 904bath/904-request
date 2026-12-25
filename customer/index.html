@@ -684,7 +684,11 @@ body.s8edit:not(.v3dfull) .more9{display:none!important}body.s8edit .tip9{bottom
 @media(max-width:999px){.sh8{gap:9px}.ad8{min-height:50px}.lt8{padding:11px 16px}}
 /* 폰 글씨 키움 */
 .rb8 .sz9 .pr9{width:100%;text-align:center;margin:2px 0 0!important}.rb8 .sz9 .opt{align-items:center}
-@media(max-width:999px){.b8 .la{font-size:13px}.zb9{font-size:14px}.b8 .vt8,.b8 .vt8 button{font-size:13px}.b8 .rw9{gap:7px!important}.rb8 .opts small,.rb8 .oc9 small,.rb8 .sz9 .pr9,.rb8 .oc9 .pr9{font-size:13px}.ti9 small{font-size:12.5px}.ti9 b{font-size:13.5px}.mn8 small{font-size:14px}.gk9 q,.gk9 small{font-size:13px}.sh8 p,.sh8 dt,.sh8 dd,.sh8 small{font-size:14px}}
+@media(max-width:999px){.b8 .la{font-size:13px}.zb9{font-size:14px}.b8 .vt8,.b8 .vt8 button{font-size:13px}.b8 .rw9{gap:7px!important}.rb8 .opts small,.rb8 .oc9 small,.rb8 .sz9 .pr9,.rb8 .oc9 .pr9{font-size:13px}.ti9 small{font-size:12.5px}.ti9 b{font-size:13.5px}.mn8 small{font-size:14px}
+/* 고른 이름이 길어도 줄이 화면 밖으로 안 나가게 · 긴 설명은 두 줄까지 */
+.mn8{grid-template-columns:minmax(0,1fr)}
+.mn8 small{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.gk9 q,.gk9 small{font-size:13px}.sh8 p,.sh8 dt,.sh8 dd,.sh8 small{font-size:14px}}
 </style>
 </head>
 <body>
@@ -771,7 +775,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12252355", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12252358", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
