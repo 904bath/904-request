@@ -468,7 +468,7 @@ button.c9.no{background:none;font-family:var(--font);cursor:pointer;color:#d8d3c
 #specCard .hrow{margin-bottom:0}#specCard>.q:not(.w9off),#prodCard>.q:not(.w9off){border-top:0;padding:14px 0 6px}
 #specCard .q:has(>.pset){display:grid;grid-template-columns:1fr 1fr;gap:8px}#specCard .q:has(>.pset)>.ql{grid-column:1/-1;margin:0}#specCard .pset{display:contents}
 #specCard .pbtn2,#specCard .pcustom{margin:0;min-height:84px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;text-align:left;padding:12px 14px}
-.q:has([data-dimp="custom"][aria-pressed="false"]) .dim{display:none}
+.q .dim{display:none}
 button.quickgo{display:block;width:100%;margin:12px 0 0;min-height:48px;border:1.5px solid #121212;border-radius:99px;background:none;color:#121212;font:700 15px var(--font);cursor:pointer}
 .tnav{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:10px 0 0}.tnav span{margin-right:auto;font-size:13px;color:var(--muted)}.tnav button{width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);font:700 20px var(--font);cursor:pointer}
 #specCard .q[data-w="opt"]>.opts{display:grid;grid-template-columns:1fr 1fr}
@@ -782,7 +782,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12260200", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12260220", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -2823,7 +2823,7 @@ const canDrop9 = x => !!x.opts?.파티션 && !x.opts.욕조 && x.lay !== "x";
 const ptFull9 = x => !!x.opts?.["모자이크 포인트"] && !x.opts.파티션 && (x.lay === "s" || x.lay === "t"); /* 파티션 없이 포인트 벽이면 젠다이도 샤워 쪽 끝까지 */
 /* 포인트 벽 금액: 시공비(파티션까지 / 벽 전체) + 기본 타일값에 포인트 타일값을 더함 */
 const ptWhole9 = x => ptFull9(x) || x.lay === "x", ptLab9 = x => ((typeof PRICE === "object" && PRICE?.["욕실 추가 항목"]) || {})[`모자이크 포인트|${ptWhole9(x) ? "벽 전체" : "파티션까지"}`] || null;
-const ptArea9 = x => { const a = Math.max(1.1, x.dim?.w || 1.6), b = Math.max(1.1, x.dim?.l || 2.3), W = Math.max(a, b), SZ = x.opts?.욕조 ? W >= 2.6 ? .8 : .75 : Math.max(.62, Math.min(.83, Math.max(.8, W * .36), W - 1.14)), w = ptWhole9(x) ? W : x.opts?.욕조 ? W - SZ : W - SZ - .1; return w * (x.opts?.젠다이 ? 1.2 : 2.2); };
+const ptArea9 = x => { const a = Math.max(1.1, x.dim?.w || 1.6), b = Math.max(1.1, x.dim?.l || 2.3), W = Math.max(a, b), SZ = x.opts?.욕조 ? W >= 2.6 ? .8 : .75 : Math.max(.62, Math.min(shw9(W) - .1, W - 1.14)), w = ptWhole9(x) ? W : x.opts?.욕조 ? W - SZ : W - SZ - .1; return w * (x.opts?.젠다이 ? 1.2 : 2.2); };
 const ptMat9 = x => { const q = ptQty9(x); return q ? Math.max(1, Math.round(q.n * q.won / 10000)) : 0; };
 const ptQty9 = x => { const k = pkd9(x), T = (PRICE?.["포인트 타일 단가"] || {})[k]; if (!T) return null; const c = x[PT9[k].k] || PT9[k].d, [won, m2, unit] = T[c] || T.기타; return {n:Math.ceil(ptArea9(x) * 1.1 / m2), won, unit}; }; /* 10% 여유 넣고 장·박스 단위로 올림 */
 const wood36 = x => x.size === "300×600"; /* 우드톤 타일은 300×600만 */
@@ -4308,7 +4308,7 @@ const accTagFx = (x, v) => { const w = accWhyFx(x, v); if (w) return w; if (!PRI
 const cabPickFx = P => { const s = shape9(P); return s?.m ? s : null; };
 Object.assign(SHP9, CABFX);
 /* 키큰장 자리: 젠다이가 없고(높이 120cm), 거울을 50cm로 줄여도 변기 쪽 벽이 45cm 넘게 남을 때 */
-function tallWhyFx(x){ if (x?.opts?.젠다이) return "젠다이가 없을 때만 (키 120cm)"; const a = Math.min(5.4, Math.max(1.1, x.dim?.w || 1.6)), b = Math.min(5.4, Math.max(1.1, x.dim?.l || 2.3)), W = Math.max(a, b), tub = !!x.opts?.욕조, dry = x.lay === "x", SZ = dry ? 0 : tub ? .75 : Math.max(.62, Math.min(.83, Math.max(.8, W * .36), W - 1.14)), f0 = -W/2 + (x.opts?.비드벽 ? .14 : 0), sp = W/2 - SZ - .05 - (dry ? 0 : .05) - f0, B9 = x.prod?.basin || "", vw = Math.min(/^(타일 세면대|언더볼)$/.test(B9) ? 1 : B9 === "반다리" ? .6 : /긴다리/.test(B9) ? .56 : .8, Math.max(.48, sp - .82)), G = (sp - .4 - vw)/3, gl = Math.max(G, .17), gm = Math.max(.03, (sp - .4 - vw - gl)/2), xv = x.swap ? f0 + Math.max(.03, Math.min(G, .2)) + vw/2 : f0 + gl + .4 + gm + vw/2, free = x.swap ? W/2 - SZ - .11 - (xv + .35) : xv - .35 - (-W/2 + (x.opts?.비드벽 ? .2 : .06));
+function tallWhyFx(x){ if (x?.opts?.젠다이) return "젠다이가 없을 때만 (키 120cm)"; const a = Math.min(5.4, Math.max(1.1, x.dim?.w || 1.6)), b = Math.min(5.4, Math.max(1.1, x.dim?.l || 2.3)), W = Math.max(a, b), tub = !!x.opts?.욕조, dry = x.lay === "x", SZ = dry ? 0 : tub ? .75 : Math.max(.62, Math.min(shw9(W) - .1, W - 1.14)), f0 = -W/2 + (x.opts?.비드벽 ? .14 : 0), sp = W/2 - SZ - .05 - (dry ? 0 : .05) - f0, B9 = x.prod?.basin || "", vw = Math.min(/^(타일 세면대|언더볼)$/.test(B9) ? 1 : B9 === "반다리" ? .6 : /긴다리/.test(B9) ? .56 : .8, Math.max(.48, sp - .82)), G = (sp - .4 - vw)/3, gl = Math.max(G, .17), gm = Math.max(.03, (sp - .4 - vw - gl)/2), xv = x.swap ? f0 + Math.max(.03, Math.min(G, .2)) + vw/2 : f0 + gl + .4 + gm + vw/2, free = x.swap ? W/2 - SZ - .11 - (xv + .35) : xv - .35 - (-W/2 + (x.opts?.비드벽 ? .2 : .06));
   return free >= .45 ? "" : "변기 쪽 벽이 45cm 넘게 비어야 해요"; }
 /* 둥근 모서리 부채꼴 판 (벽 모서리 = 원점, -x 와 +z 쪽) */
 const fanFx = (r, t, mat, cast = false) => { const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(r, 0); s.absarc(0, 0, r, 0, Math.PI/2); s.lineTo(0, 0); const e = extFx(s, t, 20); e.rotateX(-Math.PI/2); e.rotateY(Math.PI); return mesh(e, mat, cast); };
@@ -4336,6 +4336,7 @@ function accFx(c, A){ const {gL, gR, gB, sMat, LX, RX, W, D, back, DU, JH, jd, j
       for (const [dx, dz] of [[r - .014, .006],[.006, r - .014],[(r - .014) * .707, (r - .014) * .707]]) ad(gR, cy(.0035, .0035, .034 + (/2단/.test(k) ? .030 : 0), M), X9 - dx, y + (/2단/.test(k) ? 0 : .014), zb + dz); }
     for (const [dx, dz, w, d] of [[.075, .010, .034, .020],[.010, .075, .020, .034]]) ad(gR, rbox(w, .020, d, .004, M, false), X9 - dx, y + .002, zb + dz); } }
 let MIRXFX = null;
+function shw9(W){ return W < 2.25 ? .75 : W < 2.6 ? .80 : .90; } /* 샤워 자리 폭: 작은 편 75 · 보통 80 · 큰 편 90cm */
 const glowTex9 = c => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }, glowK9 = lum => THREE.MathUtils.clamp(1.15 - lum * 1.12, .13, .66); /* 간접등 세기: 밝은 타일은 약하게(하얗게 안 날아가게), 어두운 타일은 세게 */
 const dark9Fx = new THREE.MeshStandardMaterial({color:0x2c2c2e, roughness:.45});
 
@@ -4355,12 +4356,12 @@ function buildBath(r, x){
   GRID = [-W/2, D/2];
   GRIDY = o.젠다이 || (o.파티션 && o.파티션 !== "유리" && !/^풀/.test(String(o.파티션))) || LT || (o.욕조 && o.파티션) ? 1.0 : o["샤워 단내림"] && canDrop9(x) ? -.06 : 0; // 젠다이(1m) 윗면 마감 라인에서 위아래로 타일을 나눠 붙임 → 가로 메지 기준 (벽을 만들기 전에 정해야 함)
   const nz0 = -D/2 + (x.lay === "d" && !o.욕조 ? .45 : 0) + .3, NIC = o["벽 매립 선반"] && x.lay !== "x" ? [nz0, Math.min(nz0 + .42, D/2 - .12), 1.08, 1.68] : null;
-  const DY = .06, SZ0 = Math.max(0.62, Math.min(.83, Math.max(.8, W * .36), W - 1.14)), DROP = o["샤워 단내림"] && canDrop9(x) ? [o.파티션 === "유리" ? W/2 - SZ0 - .084 : W/2 - SZ0, DY] : null;
+  const DY = .06, SZ0 = Math.max(0.62, Math.min(shw9(W) - .1, W - 1.14)), DROP = o["샤워 단내림"] && canDrop9(x) ? [o.파티션 === "유리" ? W/2 - SZ0 - .084 : W/2 - SZ0, DY] : null;
   buildRoomShell(W, D, H, (w, h, ou = 0) => tileMat(x.size, wc, w, h, 0.42, ou, 0), (w, h, ou = 0) => { side9(true); if (TFL) TCUR = TFL; const m = tileMat(x.fsize || "300각", fc, w, h, 0.8, ou); side9(false); return m; }, parts, NIC, DROP);
   if (LT){ const g = P("room"), e = .0025; side9(true); /* 투톤: 벽 네 면의 1m 아래 */
     const p = (w, ou, y, px, pz) => { const m = plane(w, 1, tileMat(x.size, wc, w, 1, .42, ou, 0)); m.rotation.y = y; g.add(at(m, px, .5, pz)); };
     p(W, 0, 0, 0, -D/2 + e); p(D, 0, Math.PI/2, -W/2 + e, 0); p(D, D, -Math.PI/2, W/2 - e, 0); side9(false); }
-  const BIG9 = W >= 2.6 /* 큰 편 */, tub = !!o.욕조, TUBW = BIG9 ? 0.80 : 0.75, dry = x.lay === "x", duct = x.lay === "d" && !tub, DU = duct ? 0.45 : 0 /* 배관 벽 깊이 */, SZ = dry ? 0 : tub ? TUBW : Math.max(0.62, Math.min(.83, Math.max(.8, W * .36), W - 1.14)) /* 좁으면 샤워 자리를 줄여 세면대가 유리에 안 걸리게 */; // 오른쪽 샤워·욕조 구역 폭
+  const BIG9 = W >= 2.6 /* 큰 편 */, tub = !!o.욕조, TUBW = BIG9 ? 0.80 : 0.75, dry = x.lay === "x", duct = x.lay === "d" && !tub, DU = duct ? 0.45 : 0 /* 배관 벽 깊이 */, SZ = dry ? 0 : tub ? TUBW : Math.max(0.62, Math.min(shw9(W) - .1, W - 1.14)) /* 좁으면 샤워 자리를 줄여 세면대가 유리에 안 걸리게 */; // 오른쪽 샤워·욕조 구역 폭
   const back = -D/2, JD = 0.13 /* 젠다이는 벽에서 13cm */, JH = 1.0, /* 젠다이 높이 1m */ jd = !!o.젠다이, jfull = o.젠다이 === "옆까지 풀 조적" && !duct;
   const jx0 = -W/2, jx1 = jfull || dry ? W/2 : tub ? W/2 - TUBW : W/2 - SZ - 0.1; /* 욕조가 있으면 젠다이 끝이 욕조 끝에 맞닿음 */ /* 옆까지 풀 조적은 욕조가 있어도 샤워 수전(물 조절) 쪽 끝 벽까지 */
   const clinsBasin = productDetail && (x.prod?.basin || "긴다리") === "긴다리";
@@ -4368,7 +4369,7 @@ function buildBath(r, x){
   const fxT = fxFx("toilet", x.prod), fxB = fxFx("basin", x.prod), fxF = fxFx("faucet", x.prod), fxS = fxFx("shower", x.prod), fxV = (x.prod?.valve || "단일 레버") === "단일 레버" ? fxFx("valve", x.prod) || (fxS?.v ? {f:fxS.v} : null) : null;
   const Bn = x.prod?.basin || "긴다리", smallB = /^(긴다리|반다리)$/.test(Bn), TW = 0.40; // 변기 폭 400 · 긴·반다리 세면대 폭 560
   const fx0 = -W/2 + (o.비드벽 ? 0.14 : 0), inb9 = !!o.젠다이 && !jfull && o.젠다이 !== "기존 젠다이" && x.prod?.toilet !== "벽걸이", fSpan = (inb9 ? jx1 : W/2 - SZ - 0.05 - (dry ? 0 : 0.05)) - fx0; // 왼쪽 벽(비드벽) ~ 파티션까지
-  const vw = Math.min(Bn === "반다리" ? fxB ? Math.min(BIG9 ? .66 : .60, fxB.z[0] + (BIG9 ? .06 : 0)) : BIG9 ? 0.60 : 0.52 : smallB ? BIG9 ? 0.62 : 0.56 : /^(타일 세면대|언더볼)$/.test(Bn) ? BIG9 ? 1.2 : 1.0 : BIG9 ? 1.0 : 0.8, Math.max(0.48, fSpan - TW - 0.42)); // 방이 좁으면 세면대를 줄임 (최소 480)
+  const vw = Math.min(Bn === "반다리" ? fxB ? Math.min(BIG9 ? .66 : .60, fxB.z[0] + (BIG9 ? .06 : 0)) : BIG9 ? 0.60 : 0.52 : smallB ? BIG9 ? 0.62 : 0.56 : /^(타일 세면대|언더볼)$/.test(Bn) ? BIG9 ? .95 : .80 : BIG9 ? 1.0 : 0.8, Math.max(0.48, fSpan - TW - (/^(타일 세면대|언더볼)$/.test(Bn) ? .30 : 0.42))); // 방이 좁으면 세면대를 줄임 (최소 480)
   const fGap = (fSpan - TW - vw) / 3, gapL = Math.max(inb9 ? fGap * .9 : fGap, 0.17), gapM = Math.max(0.03, (fSpan - TW - vw - gapL) * (inb9 ? .58 : .5)), gapR = Math.max(0, fSpan - TW - vw - gapL - gapM); // 세 간격 같게 · 좁은 방은 변기 옆 벽 간격 먼저 확보
   const sw = !!x.swap, gB9 = Math.max(0.03, Math.min(inb9 ? fGap * .85 : fGap, 0.2)), gT9 = Math.max(0.03, (fSpan - TW - vw - gB9) / 2); // sw: 세면대가 왼쪽 벽 쪽 · 변기가 샤워 옆
   const xt = sw ? fx0 + gB9 + vw + gT9 + TW/2 : fx0 + gapL + TW/2, xv = sw ? fx0 + gB9 + vw/2 : fx0 + gapL + TW + gapM + vw/2; FIXX = [xt, xv];
@@ -4938,20 +4939,22 @@ function buildBath(r, x){
             g.add(at(rbox(0.014,0.012,0.024,0.003,sMat),pull+end*0.032,pullY,front+0.014));
           }
         } else g.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.1,0.012,0.014),sMat),xv+sx*0.06,top-0.09,z0+dep+0.012)); } }
-    else if (tileB){ // 타일 세면대: 조적 상판에 볼까지 타일로 만듦 (네모난 볼 · 안쪽 바닥은 뒤쪽 슬롯 배수로 물매)
-      const fl = 0.18, ct = top, bd0 = 0.13, fm = 0.07, bm = 0.11, tw = Math.min(0.62, vw - 0.26), sw = (vw - tw) / 2, zc = z0 + dep/2;
-      const low = tiledBox(vw, ct - bd0 - fl, dep, x.size, wc, ["front","top","left","right"], false, [xv, zc], fl); low.position.set(xv, fl, zc); g.add(low); // 아래 몸통 (윗면 = 볼 바닥)
-      const yb = ct - bd0, part = (w, d, cx, cz, faces) => { const b = tiledBox(w, bd0, d, x.size, wc, faces, false, [cx, cz], yb); b.position.set(cx, yb, cz); g.add(b); };
-      part(sw, dep, xv - vw/2 + sw/2, zc, ["front","top","left","right"]); part(sw, dep, xv + vw/2 - sw/2, zc, ["front","top","left","right"]); // 양옆 (안쪽 면 = 볼 옆벽)
-      part(tw, fm, xv, z0 + dep - fm/2, ["front","top","back"]); part(tw, bm, xv, z0 + bm/2, ["top","front"]); // 앞턱 · 뒤턱 (볼 앞뒤 벽)
-      g.add(at(box(tw - 0.04, 0.004, 0.025, new THREE.MeshStandardMaterial({color:0x2a2b2d, roughness:0.5}), false), xv, yb + 0.002, z0 + bm + 0.02)); // 슬롯 배수
-      if (!jolly.size) beads(g, [[xv, ct, z0 + dep, vw, "x"], [xv, fl, z0 + dep, vw, "x"]]); }
-    else if (underB){ // 언더볼: 조적해서 벽 타일로 감싼 상판 + 상판 아래 붙인 도기 볼 (아래는 띄워 간접등 자리)
-      const fl = 0.18, ct = top; // 바닥에서 띄운 높이
-      const tbx = tiledBox(vw, ct - fl, dep, x.size, wc, ["front","left","right"], false, [xv, z0 + dep/2], fl); tbx.position.set(xv, fl, z0 + dep/2); g.add(tbx);
-      if (!jolly.size) beads(g, [[xv, ct, z0 + dep, vw, "x"], [xv, fl, z0 + dep, vw, "x"]]);
-      const uz = fxB?.z || [.495,.40,.175], bw = Math.min(uz[0], vw - .24), bd = Math.min(uz[1], dep - .15), bz = z0 + dep/2 + .035;
-      g.add(at(holeTopFx(vw, dep, bw/2, bd/2, bz - z0 - dep/2, tileMat(x.size, wc, vw, dep, .5, 0, null)), xv, ct + .001, z0 + dep/2)); g.add(at(underFx(bw, bd, uz[2], sMat, dk9), xv, ct, bz)); }
+    else if (tileB || underB){ /* 벽에 띄워 다는 얇은 상판 (아래는 비어 있고 배수관만 보임) */
+      const ct = top, hh = tileB ? .16 : .18, yb = ct - hh, zc = z0 + dep/2;
+      const part = (w, d, cx, cz, faces) => { const b = tiledBox(w, hh, d, x.size, wc, faces, false, [cx, cz], yb); b.position.set(cx, yb, cz); g.add(b); };
+      if (tileB){ /* 타일 세면대: 볼까지 타일로 만듦 — 넓고 얕은 네모 볼, 바닥은 뒤쪽 틈새 배수로 기울어짐 */
+        const e = .035, fm = .035, bm = .115, tw = vw - e * 2, bl = dep - fm - bm, yF = ct - .075, yB = ct - .112;
+        part(e, dep, xv - vw/2 + e/2, zc, ["front","top","left","right"]); part(e, dep, xv + vw/2 - e/2, zc, ["front","top","left","right"]);
+        part(tw, fm, xv, z0 + dep - fm/2, ["front","top","back"]); part(tw, bm, xv, z0 + bm/2, ["top","front"]);
+        const gap = .022, fl = plane(tw, Math.hypot(bl - gap, yF - yB), tileMat(x.size, wc, tw, bl, .45, 0, null)); fl.rotation.x = -Math.PI/2 - Math.atan2(yF - yB, bl - gap); g.add(at(fl, xv, (yF + yB)/2, z0 + bm + gap + (bl - gap)/2)); /* 기울어진 바닥 */
+        g.add(at(box(tw, .002, gap, new THREE.MeshStandardMaterial({color:0x1d1e20, roughness:.7}), false), xv, yB - .012, z0 + bm + gap/2)); /* 틈새 배수 */ }
+      else { part(vw, dep, xv, zc, ["front","left","right"]);
+        const uz = fxB?.z || [.495,.36,.165], bw = Math.min(uz[0], .46, vw - .16), bd = Math.min(uz[1], .33, dep - .15), bz = z0 + dep/2 + .04;
+        g.add(at(holeTopFx(vw, dep, bw/2, bd/2, bz - z0 - dep/2, tileMat(x.size, wc, vw, dep, .5, 0, null)), xv, ct + .001, zc)); g.add(at(underFx(bw, bd, Math.min(uz[2], .165), sMat, dk9), xv, ct, bz)); }
+      { const u = plane(vw, dep, new THREE.MeshStandardMaterial({color:0xbab7b1, roughness:.85})); u.rotation.x = Math.PI/2; g.add(at(u, xv, yb + .001, zc)); } /* 밑면 */
+      { const pz = z0 + dep * .42, cyl = (r, h) => mesh(new THREE.CylinderGeometry(r, r, h, 22), sMat, false), hp = cyl(.016, pz - z0); hp.rotation.x = Math.PI/2; /* 배수관 */
+        g.add(at(cyl(.017, .13), xv, yb - .065, pz)); g.add(at(cyl(.036, .10), xv, yb - .165, pz)); g.add(at(hp, xv, yb - .15, (z0 + pz)/2)); const ro = cyl(.036, .008); ro.rotation.x = Math.PI/2; g.add(at(ro, xv, yb - .15, z0 + .005)); }
+      if (!jolly.size) beads(g, [[xv, ct, z0 + dep, vw, "x"]]); }
     else { // 탑볼: 상판 위에 올린 그릇
       const ct = 0.8; ftop = ct;
       g.add(at(rbox(vw + 0.02, 0.08, dep + 0.02, 0.01, new THREE.MeshStandardMaterial({color:0xefede8, roughness:0.3})), xv, ct - 0.04, z0 + dep/2 + 0.01));
@@ -5322,7 +5325,7 @@ function buildBath(r, x){
           }
           else { for (const sx of [-1, 1]) box(cw/2 - 0.012, ch - 0.02, 0.012, new THREE.MeshStandardMaterial({color:0xe9e7e1, roughness:0.45}), cx + sx * cw/4, cy, fz + 0.006);
             box(0.006, ch - 0.02, 0.008, dark, cx, cy, fz + 0.008); box(0.008, 0.12, 0.012, sMat, cx - 0.025, cy, fz + 0.018); box(0.008, 0.12, 0.012, sMat, cx + 0.025, cy, fz + 0.018); } } } }
-    if (sani.includes("간접등") && !smallB && !(refined && x.prod?.cabinet === "슬라이드장") &&
+    if (sani.includes("간접등") && cab && !(refined && x.prod?.cabinet === "슬라이드장") &&
       !(teamFinish && ["와이드 플랩장","거울 여닫이장"].includes(x.prod?.cabinet))){ g.add(at(new THREE.Mesh(new THREE.BoxGeometry(vw - 0.1, 0.008, 0.02), glow), xv, tb ? 0.716 : cabin ? 0.150 : top - 0.145, z0 + (cabin && !tb ? 0.05 : dep - (cabin ? 0.05 : 0.1))));
       const gl = new THREE.PointLight(0xffdcab, cabin && !tb ? 0.16 : 1.4, 1.6); gl.position.set(xv, tb ? 0.62 : cabin ? 0.08 : top - 0.2, z0 + dep/2); g.add(gl);
        }
@@ -7028,7 +7031,7 @@ function specHTML(){
   // 크기 · 양
   if (isKitchen(r)) h += q("타일 양", `<div class="opts">${KQTY.map(v => ob(`data-k="qty" data-v="${v}"`, x.qty === v, v)).join("")}${ob(`data-k="qty" data-v=""`, !x.qty, "잘 모르겠어요")}</div>`, "주방 벽 타일 장수", true);
   else { const std = ZDIM_STD[kindOf(r)], d = x.dim || {};
-    h += q("욕실 모양", `<div class="lay9${x.flip ? " flip" : ""}">${Object.entries(LAYN).map(([k, [n, m]]) => ob(`data-lay="${k}"`, x.lay === k, planSvg(k, doorOf(x), !!x.swap) + n, `${std[k][0]}×${std[k][1]}m · ${m}`)).join("")}</div><div class="sz8"><b>크기는 어느 정도예요?<small>대충 골라도 돼요</small></b>${x.lay === "x" ? "" : `<div>${[["S","작은 편"],["","보통"],["L","큰 편"]].map(([k, t]) => { const v = std[x.lay + k]; return `<button type="button" data-dimp="${x.lay + k}" aria-pressed="${d.pk === x.lay + k}">${t}<small>${v[0].toFixed(1)}×${v[1].toFixed(1)}m</small></button>`; }).join("")}</div>`}<button type="button" class="cu8" data-dimp="custom" aria-pressed="${d.pk === "custom"}">${x.lay === "x" ? "보통 1.5×1.5m · " : ""}재 본 치수가 있어요 ›</button></div><div class="lb9"><button type="button" data-flip="1" aria-pressed="${!!x.flip}"><svg class="ic9" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5h11M10 2.5l3 3-3 3M14 10.5H3M6 7.5l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 좌우 바꾸기</button></div><div class="dr9"><span>${x.lay === "x" ? "오른쪽에" : "샤워 옆에"}</span><div class="lb9">${[["0","세면대"],["1","변기"]].map(([v, t]) => `<button type="button" data-swap="${v}" aria-pressed="${(x.swap ? "1" : "0") === v}">${t}</button>`).join("")}</div></div><div class="dr9"><span>욕실 문을 열면</span><div class="lb9">${[["s", x.lay === "x" ? "안쪽 벽이 정면" : x.opts.욕조 ? "욕조가 정면" : "샤워가 정면"], ["l", x.swap ? "세면대가 정면" : "변기가 정면"]].map(([v, t]) => `<button type="button" data-door="${v}" aria-pressed="${doorOf(x) === v}">${t}</button>`).join("")}</div></div>
+    h += q("욕실 모양", `<div class="lay9${x.flip ? " flip" : ""}">${Object.entries(LAYN).map(([k, [n, m]]) => ob(`data-lay="${k}"`, x.lay === k, planSvg(k, doorOf(x), !!x.swap) + n, `${std[k][0]}×${std[k][1]}m · ${m}`)).join("")}</div><div class="sz8"${x.lay === "x" ? " hidden" : ""}><b>크기는 어느 정도예요?<small>대충 골라도 돼요</small></b>${x.lay === "x" ? "" : `<div>${[["S","작은 편"],["","보통"],["L","큰 편"]].map(([k, t]) => { const v = std[x.lay + k]; return `<button type="button" data-dimp="${x.lay + k}" aria-pressed="${d.pk === x.lay + k}">${t}<small>${v[0].toFixed(1)}×${v[1].toFixed(1)}m</small></button>`; }).join("")}</div>`}</div><div class="lb9"><button type="button" data-flip="1" aria-pressed="${!!x.flip}"><svg class="ic9" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5h11M10 2.5l3 3-3 3M14 10.5H3M6 7.5l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 좌우 바꾸기</button></div><div class="dr9"><span>${x.lay === "x" ? "오른쪽에" : "샤워 옆에"}</span><div class="lb9">${[["0","세면대"],["1","변기"]].map(([v, t]) => `<button type="button" data-swap="${v}" aria-pressed="${(x.swap ? "1" : "0") === v}">${t}</button>`).join("")}</div></div><div class="dr9"><span>욕실 문을 열면</span><div class="lb9">${[["s", x.lay === "x" ? "안쪽 벽이 정면" : x.opts.욕조 ? "욕조가 정면" : "샤워가 정면"], ["l", x.swap ? "세면대가 정면" : "변기가 정면"]].map(([v, t]) => `<button type="button" data-door="${v}" aria-pressed="${doorOf(x) === v}">${t}</button>`).join("")}</div></div>
       <div class="dim"><input data-dim="w" inputmode="decimal" value="${d.w || ""}" aria-label="가로(m)">×<input data-dim="l" inputmode="decimal" value="${d.l || ""}" aria-label="세로(m)">m<span class="a" id="dimA">${dimTxt(r, d)}</span></div>`, "제일 비슷한 걸로 골라 주세요", true); }
   // 욕실: 시공 범위 (난방은 상담 때 확인)
   if (isBath(r)){
