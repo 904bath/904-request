@@ -761,7 +761,7 @@ body.s8edit:not(.v3dfull) .more9{display:none!important}body.s8edit .tip9{bottom
 
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12252340", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12252350", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -6946,7 +6946,8 @@ const roundB9 = P => { const g = picked9("basin", P); return g ? /라운드|둥�
 const basS9 = i => i.k !== "basin" ? i.label || nmT9(i.t) : (/라운드/.test(i.n) ? "둥근 " : /스퀘어|큐브/.test(i.n) ? "네모 " : /오발|오바|오발린/.test(i.n) ? "타원 " : /씬엣지/.test(i.n) ? "얇은 테두리 " : "") + (/일체형/.test(i.n) ? i.t + " 일체형" : i.t) + (/비누대/.test(i.n) ? " · 비누대" : "");
 const nmT9 = t => t === "기본 유가" ? "도무스 라인 유가" : t; /* 저장값은 그대로, 보이는 이름만 */
 const jz9 = o => Object.entries(o || {}).filter(([n]) => n !== "젠다이 조적 추가" && n !== "졸리컷").map(([n, v]) => n === "젠다이" && v === "기존 젠다이" && o["젠다이 조적 추가"] ? [n, "기존 젠다이 · 조적 추가"] : [n, v]); /* 글로 적을 때: 조적 추가를 젠다이에 붙임 */
-const jzTxt9 = v => { const p = PRICE?.["욕실 추가 항목"]?.[`젠다이|${v}`]?.[0] || 0; return /조적$/.test(v) && v !== "기존 젠다이" && p ? `젠다이 (조적 ${p / 2} + 타일 시공 ${p / 2})` : `기존 젠다이 (타일 시공 ${p})`; };
+const newJz9 = x => /조적$/.test(x?.opts?.젠다이 || ""); /* 젠다이를 새로 쌓을 때만 설비가 같이 들어감 */
+const jzTxt9 = v => { const p = PRICE?.["욕실 추가 항목"]?.[`젠다이|${v}`]?.[0] || 0; return /조적$/.test(v) && v !== "기존 젠다이" && p ? `젠다이 (조적 10 + 타일 시공 10 + 설비 ${p - 20})` : `기존 젠다이 (타일 시공 ${p})`; };
 const optTxt = (n, v) => v === true || (Array.isArray(v) && !v.length) ? n : `${n}(${Array.isArray(v) ? v.join("·") : String(v).replace(/ 싯기/, "").replace("거울장 쪽 벽", "젠다이 위")})`;
 const dmTxt = a => { if (!a?.length) return "철거"; if (a.includes(DM_ALL)) return DM_ALL; return a.map(v => v.replace(" 철거", "")).join("·") + " 철거"; };
 const dimTxt = (r, d) => { if (!d?.w || !d?.l) return ""; const f = d.w * d.l, wall = isBath(r) ? Math.max(0, 2 * (d.w + d.l) * ZH - 1.6) : 0; return `바닥 ${z1(f)}㎡(${z1(f / PY)}평)${wall ? ` · 벽 ${z1(wall)}㎡` : ""}`; };
@@ -7244,7 +7245,7 @@ function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add 
     zones.push([r, sum, items]); tot = add(tot, sum); }
   const extra = [];
   { const lv = pt["사람이 살고 있는 집 (보양 등)"]; if (S.live === "살고 있어요" && lv && S.rooms.some(r => !isPart(r))){ extra.push(["사람이 살고 있는 집", lv]); tot = add(tot, lv); } }
-  if (P.plumb.on && S.rooms.some(r => isBath(r) && !isPart(r)) && pt["설비 (고르면)"]){ extra.push(["설비", pt["설비 (고르면)"]]); tot = add(tot, pt["설비 (고르면)"]); }
+  if (P.plumb.on && !S.rooms.some(r => newJz9(S.spec[r])) && S.rooms.some(r => isBath(r) && !isPart(r)) && pt["설비 (고르면)"]){ /* 새 젠다이 금액에는 설비가 이미 들어 있음 */ extra.push(["설비", pt["설비 (고르면)"]]); tot = add(tot, pt["설비 (고르면)"]); }
   if (P.dome.on && P.dome.환풍기 && pt["환풍기(휴젠트)"]){ pt9.h = pt["환풍기(휴젠트)"][0]; extra.push(["환풍기(휴젠트)", pt["환풍기(휴젠트)"]]); tot = add(tot, pt["환풍기(휴젠트)"]); }
   pt9.g += mat; return {zones, extra, ask, raw:tot[0], mraw:mat, pt:pt9, nego:[...NEGO], mat:matOk ? Math.round(mat / 5) * 5 : 0, tot:[Math.floor(tot[0] / 5) * 5, Math.ceil(tot[1] / 5) * 5]}; }
 // 예상 공사 기간 (904 기준): 덧방 3~5일 · 철거 후 시공 5~8일(철거 1 + 방수 2 + 타일 1~3 + 돔·도기 1~2) · 케라폭시 +1 · 사람이 살면 보양 +1 · 욕실 여러 칸은 같이 진행
@@ -7282,7 +7283,7 @@ let lastLo = null, dltT = 0;
   const s = document.createElement("span"); s.className = "dlt" + (d < 0 ? " dn" : ""); s.textContent = `${d > 0 ? "+" : "−"}${Math.abs(d)}만원`; box.querySelector(".ecol").after(s); clearTimeout(dltT); dltT = setTimeout(() => s.remove(), 2600); }; }
 // 자동 체크: 바뀌는 순간에만 켬 (손님이 끄면 그대로 둠)
 function autoProc(){ const P = S.proc, B = S.rooms.filter(isBath), was = S.autoWas || {};
-  const tear = B.some(r => S.spec[r]?.work === "철거 후 시공"), now = {prot:S.live === "살고 있어요", demo:tear, sani:tear, dome:false /* 철거 후 시공이어도 돔천장은 자동으로 안 붙음 (손님이 고르면) */, wp:B.some(r => wpFor(r)?.v.length), plumb:B.some(r => S.spec[r]?.opts?.젠다이)};
+  const tear = B.some(r => S.spec[r]?.work === "철거 후 시공"), now = {prot:S.live === "살고 있어요", demo:tear, sani:tear, dome:false /* 철거 후 시공이어도 돔천장은 자동으로 안 붙음 (손님이 고르면) */, wp:B.some(r => wpFor(r)?.v.length), plumb:B.some(r => newJz9(S.spec[r]))};
   for (const k of Object.keys(now)){ if (!now[k] && was[k]) P[k].on = false; /* 자동으로 켜졌던 건 이유가 없어지면 같이 끔 */
     if (now[k] && !was[k]){ P[k].on = true; if (k === "sani" && !P.sani.항목.length) P.sani.항목 = ["양변기","세면대","수전","샤워기","악세사리"]; } }
   S.autoWas = now; }
