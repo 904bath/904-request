@@ -732,7 +732,7 @@ body.s8start .dots9,body.s8start .more9,body.s8start .tip9,body.s8sheet .tip9,bo
 
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12252055", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12252105", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -7568,7 +7568,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
   const CUT9 = {
     s6:["타일을 600각으로", x => x.size === "600×1200", x => { x.size = "600각"; x.fsize = FLOOR_AUTO["600각"]; sizeTile9(x); }],
     size:["타일을 300×600으로", x => x.size !== "300×600" && !/조적|폼/.test(x.opts.파티션 || ""), x => { x.size = "300×600"; x.fsize = FLOOR_AUTO["300×600"]; sizeTile9(x); delete x.opts.졸리컷; if (x.opts.코너선반) x.opts.코너선반 = "기성 제품"; }],
-    prod:["거울·수납장을 기본으로", x => { const b = n => PRICE?.["도기 바꿀 때 추가 (기본 도기·악세사리는 기본 금액에 포함)"]?.[n]?.[0] > 0; return b("거울|" + x.prod.mirror) || b("수납장|" + x.prod.cabinet); }, x => { x.prod.mirror = "원형 거울"; x.prod.cabinet = "플랩장"; }],
+    prod:["거울·수납장을 기본으로", x => { const b = n => PRICE?.["도기 바꿀 때 추가 (기본 도기·악세사리는 기본 금액에 포함)"]?.[n]?.[0] > 0; return b("거울|" + x.prod.mirror) || b("수납장|" + x.prod.cabinet); }, x => { x.prod.mirror = "원형 거울"; x.prod.cabinet = "플랩장"; if (x.prod.pick){ delete x.prod.pick.mirror; delete x.prod.pick.cabinet; } }],
     fin:["수전을 니켈로", x => fin9(x.prod.finish)[0] > 0, x => { x.prod.finish = "니켈"; }],
     foam:["파티션을 폼세라믹으로", x => /조적$/.test(x.opts.파티션 || ""), x => { x.opts.파티션 = /^풀/.test(x.opts.파티션) ? "풀 폼" : "하프 폼"; }],
     pt:["포인트 벽 빼기", x => !!x.opts["모자이크 포인트"], x => { delete x.opts["모자이크 포인트"]; }]};
@@ -7579,7 +7579,8 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
   const band9 = n => { const w = Math.floor(n / 100); return [`${w}00~`, w]; };
   const grid9 = (r, eq) => { const x = S.spec[r], T9 = tiers9(x), all = list9(x), fr = cur(r)?.from, cus = !eq && !x.cut9 && !PRESETS[x.preset] && all.includes(fr), on = eq ? "" : x.cut9?.n || (PRESETS[x.preset] ? x.preset : cus ? fr : ""), ks = x.cut9?.k || [], BN = fitName9("기본형", x), tn9 = tiny9(x), tr = F.tier = Object.keys(T9).find(k => T9[k].l.includes(on)) || (T9[F.tier] ? F.tier : "기본"), PK = T9[tr].w, L = T9[tr].l.map(n => [n, at9(r, n).lo]), base = at9(r, BN).lo;
     const bs = `<div class="tier9" role="group" aria-label="구성">${Object.entries(T9).map(([k, v]) => `<button type="button" data-n8="tier:${k}" aria-pressed="${tr === k}"><b>${k}</b><small>${v.s}</small></button>`).join("")}</div>`;
-    const more = c => { const W = cus ? [] : why9(r, on, ks), now = at9(r, on, ks).lo; return W.length ? `<div class="mq9" style="--c:${c}"><p class="wy9"><b>기본보다 ${now >= base ? "더 드는" : "덜 드는"} 이유</b>${W.map(([k, v]) => `<span>${k} ${v > 0 ? "+" : "−"}${Math.abs(v)}</span>`).join("")}</p></div>` : ""; };
+    const more = c => { if (cus) return ""; const W = why9(r, on, ks), now = at9(r, on, ks).lo, can = swap(() => { restyle(r, on); return Object.keys(CUT9).filter(k => CUT9[k][1](S.spec[r])); }), cs = can.map(k => { const y = ks.includes(k), o = at9(r, on, tg9(ks, k)).lo; return [k, y, y ? o - now : now - o]; }).filter(v => v[1] || v[2] > 0);
+      return W.length || cs.length ? `<div class="mq9" style="--c:${c}">${W.length ? `<p class="wy9"><b>기본보다 ${now >= base ? "더 드는" : "덜 드는"} 이유</b>${W.map(([k, v]) => `<span>${k} ${v > 0 ? "+" : "−"}${Math.abs(v)}</span>`).join("")}</p>` : ""}${cs.length ? `<p class="ct9">여기서 줄이기</p><div class="cu9">${cs.map(([k, y, n]) => `<button type="button" data-n8="cut:${k}" aria-pressed="${y}"><span>${CUT9[k][0]}</span><b>−${n}만원</b></button>`).join("")}</div>` : ""}</div>` : ""; };
     const card = ([n, lo], k) => { const pk = k < PK.length; return `<button type="button" class="c${pk ? " pk9" : ""}" data-n8="style:${n}" aria-pressed="${n === on}"><img src="${picOf(n, x)}" alt="${nm9(n)} 3D" loading="lazy">${pk ? `<i class="by9">${T9[tr].b[k]} 추천</i>` : ""}<span><b class="t">${nm9(n)}</b>${pk ? `<q>${PK[k]}</q>` : tn9 && easy9(n) ? `<u>작은 욕실에 잘 맞아요</u>` : ""}<em>${nf(lo)}만원<small>${n === BN ? "기본" : lo === base ? "기본과 같음" : `기본${lo > base ? "+" : "−"}${Math.abs(lo - base)}`}</small></em></span></button>`; };
     const at = L.findIndex(v => v[0] === on), end = at < 0 ? -1 : Math.min(at | 1, L.length - 1);
     return `${bs}<div class="gk9">${L.map((v, k) => card(v, k) + (k === end ? more(at % 2 ? "75%" : "25%") : "")).join("")}</div>`; };
