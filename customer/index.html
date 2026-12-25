@@ -782,7 +782,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12260310", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12260320", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -7394,7 +7394,7 @@ function drawTap(){ const box = $("#tap9"); if (tapKey && (!tapOK() || inEdit9()
   if (tapKey) pull9(false); /* 고르는 칸이 뜨면 3D를 다시 크게 */
   box.hidden = !tapKey; view.classList.toggle("tapon", !!tapKey); document.querySelectorAll(".dot9,.dk9").forEach(b => b.classList.toggle("on", b.dataset.tap === tapKey)); $("#more9").hidden = !ok || !tapOK();
   box.dataset.k = tapKey; if (!tapKey){ box.innerHTML = ""; return; }
-  box.innerHTML = `<div class="tph9"><b>${tapKey === "more" ? "더 넣기" : TAPN[tapKey] || tapKey}</b>${PROD.some(p => p[0] === tapKey) && X().prod[tapKey] !== "없음" ? `<button type="button" data-open9="${tapKey}">제품 보기 ›</button>` : ""}${!X().opts[tapKey] ? "" : tapKey === "욕조" && tubLock9(X()) ? `<button type="button" class="rmv9 lock9" disabled>빼기는 철거 후 시공일 때만 돼요</button>` : `<button type="button" class="rmv9" data-opt="${tapKey}">빼기</button>`}<button type="button" data-tap="" aria-label="닫기">✕</button></div>${pickGate(tapHTML(tapKey), X()).split("\u0001").map(v => `<div class="tr9">${v}</div>`).join("")}`;
+  box.innerHTML = `<div class="tph9"><b>${tapKey === "more" ? "더 넣기" : TAPN[tapKey] || tapKey}</b>${!X().opts[tapKey] ? "" : tapKey === "욕조" && tubLock9(X()) ? `<button type="button" class="rmv9 lock9" disabled>빼기는 철거 후 시공일 때만 돼요</button>` : `<button type="button" class="rmv9" data-opt="${tapKey}">빼기</button>`}<button type="button" data-tap="" aria-label="닫기">✕</button></div>${pickGate(tapHTML(tapKey), X()).split("\u0001").map(v => `<div class="tr9">${v}</div>`).join("")}`;
   box.scrollTop = same ? sT : 0; tapFade9(); }
 const tapFade9 = () => { const b = $("#tap9"); b.classList.toggle("fade", !b.hidden && b.scrollHeight - b.scrollTop - b.clientHeight > 6); }; $("#tap9").addEventListener("scroll", tapFade9, {passive:true}); $("#bigBtn").addEventListener("click", () => setTimeout(drawTap, 80));
 const drop9 = x => { const o = x.opts; return ob(o["샤워 단내림"] ? `data-opt="샤워 단내림"` : "data-keep9", !o["샤워 단내림"], "평평하게") + (floorDemo(x) ? ob(o["샤워 단내림"] ? "data-keep9" : `data-sub="샤워 단내림|새로 만들기"`, !!o["샤워 단내림"], "단내림 만들기", optTag("샤워 단내림", "새로 만들기")) : ob("data-keep9", false, "단내림 만들기", x.work === "덧방" ? "덧방은 안 돼요 · 철거할 때만" : "바닥 철거할 때만", true) + (x.work === "덧방" ? ob(o["샤워 단내림"] ? "data-keep9" : `data-sub="샤워 단내림|기존 유지"`, !!o["샤워 단내림"], "이미 돼 있어요", "지금 모양 그대로") : "")); }; /* 샤워 바닥: 새로 만들기는 바닥 철거할 때만 */
@@ -7690,7 +7690,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
   const pt9n = o => o.샤워부스 ? "샤워부스" : !o.파티션 ? "파티션 없음" : o.파티션 === "유리" ? "유리 파티션" : `${o.파티션.split(" ").reverse().join(" ")} 파티션`;
   /* 줄 목록: [이름, 지금 고른 것, 펼친 내용] */
   function rows9(T){ const r = S.active, x = X(), o = x.opts, P = x.prod, lo = lowOf(x), now = tileOf(x), fl = flOf(x), on9 = !!o["모자이크 포인트"];
-    const g = h => `<div class="opts">${h}</div>`, prod = k => pics9(tap9(k)) + (P[k] === "없음" ? "" : `<button type="button" class="pg9" data-open9="${k}">등급별 제품 보기 ›</button>`), sub = (n, t) => pics9(none9(n, t) + tap9(n)), tn = T === 1 && x.fsize;
+    const g = h => `<div class="opts">${h}</div>`, prod = k => pics9(tap9(k)), sub = (n, t) => pics9(none9(n, t) + tap9(n)), tn = T === 1 && x.fsize;
     if (T === 1) return [
       ["크기", x.size, `<div class="opts sz9">${SIZES(r).map(v => ob(`data-k="size" data-v="${v}"`, x.size === v, v, sizeTag(r, v))).join("")}</div>`],
       ["벽", lo ? `위 ${esc(now?.[1] || "")} · 아래 ${esc(lo[1])}` : esc(now?.[1] || ""), g(ob(`data-two9="off"`, !lo, "한 가지로") + ob(`data-two9="on"`, !!lo, "위아래 다르게", "젠다이 높이에서 나눠요")) + (lo ? `<div class="opts two9">${pair9(x).map(([a, b, n]) => ob(`data-pair9="${a}|${b}"`, x.tile === a && x.lowT === b, `<span class="pr2"><i style="background:${COLORS[TILES.find(t => t[0] === a)[3]][1]}"></i><i style="background:${COLORS[TILES.find(t => t[0] === b)[3]][1]}"></i></span>${n}`)).join("")}</div><div class="opts sd9">${ob(`data-side9="hi"`, S.side9 !== "lo", "위쪽 타일", esc(now?.[1] || ""))}${ob(`data-side9="lo"`, S.side9 === "lo", "아래쪽 타일", esc(lo[1]))}</div>` : "") + tgrid9()],
