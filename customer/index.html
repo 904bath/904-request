@@ -782,7 +782,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12260300", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12260310", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -7710,8 +7710,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
       ...(o["벽 매립 선반"] || canOpt(x, "벽 매립 선반") ? [["벽 매립 선반", o["벽 매립 선반"] ? o["벽 매립 선반"] === "가로형" ? "가로형" : "세로형" : "없음", pics9(none9("벽 매립 선반") + [["세로형","위아래 두 칸"],["가로형","옆으로 길게"]].map(([v, n]) => ob(`data-sub="벽 매립 선반|${v}"`, !!o["벽 매립 선반"] && (o["벽 매립 선반"] === "가로형") === (v === "가로형"), v, n + optTag("벽 매립 선반"))).join("")) + `<p class="nt9">기존 벽은 뚫기 어려워요. 가능한지는 현장을 보고 정해요.</p>`]] : []),
       ...(buy9(x) ? [["배수구", pn9("drain", P), prod("drain")]] : []),
       ...(S.proc.dome.on ? [["환풍기", S.proc.dome.환풍기 ? "휴젠뜨" : "기본 환풍기", g(ob(S.proc.dome.환풍기 ? `data-pv="dome|환풍기|t"` : "data-keep9", !S.proc.dome.환풍기, "기본 환풍기", "환기만" + tag9("포함", "z")) + ob(S.proc.dome.환풍기 ? "data-keep9" : `data-pv="dome|환풍기|t"`, !!S.proc.dome.환풍기, "휴젠뜨", "환기 · 온풍 · 제습 · 드라이" + work9("환풍기(휴젠트)")))]] : []),
-      ["줄눈", S.proc.tile.메지, g(ob(`data-pv="tile|메지|일반 메지"`, S.proc.tile.메지 === "일반 메지", "일반 메지", "기본") + ob(`data-pv="tile|메지|케라폭시"`, S.proc.tile.메지 === "케라폭시", "케라폭시", "곰팡이·오염에 강해요" + work9("케라폭시 (욕실 칸마다)")))],
-      ...(buy9(x) ? [["제품 등급", GR9.map(v => v[0]).find(v => isAll9(x, v)) || "섞어서", `<div class="opts">${GR9.map(([v, n]) => `<button type="button" class="opt" data-all9="${v}" aria-pressed="${isAll9(x, v)}">${v}<small>${n}</small>${v === "기본" ? "" : amt9(allRng9(P, v))}</button>`).join("")}</div><p class="nt9">도기·수전·수납장 등급을 한 번에 바꿔요</p>`]] : [])]; }
+      ["줄눈", S.proc.tile.메지, g(ob(`data-pv="tile|메지|일반 메지"`, S.proc.tile.메지 === "일반 메지", "일반 메지", "기본") + ob(`data-pv="tile|메지|케라폭시"`, S.proc.tile.메지 === "케라폭시", "케라폭시", "곰팡이·오염에 강해요" + work9("케라폭시 (욕실 칸마다)")))]]; }
   /* 첫 화면: 지금 고른 것 여섯 줄 */
   const menu9 = () => { const x = X(), o = x.opts, P = x.prod, t = tileOf(x), lo = lowOf(x), fl = flOf(x), re = buy9(x) ? "" : "있던 거 다시 달아요", mc = MIRCAB.includes(P.cabinet);
     const I = v => v || `<img src="opt/${OIMG.젠다이[""]}.jpg" alt="">`, L = [
