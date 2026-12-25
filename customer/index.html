@@ -757,11 +757,21 @@ body.s8edit:not(.v3dfull) .more9{display:none!important}body.s8edit .tip9{bottom
     </div>
   </div>
 </div>
-<footer><b>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越</b><br>구공사(90.4BATH) · 공동사업자 · 대구<br><span id="ver">버전 12231010</span></footer>
+<footer><b>90.4 BATH INTERIOR DESIGN WITH TILO X 楚越</b><br>구공사(90.4BATH) · 공동사업자 · 대구<br>방문 통계 · 네이버 애널리틱스로 본 페이지와 들어온 경로만 모아요 (이름·연락처는 모으지 않아요)<br><span id="ver">버전 12231010</span></footer>
 
 <script>
+/* 방문 통계 (네이버 애널리틱스) · 주소에 ?team=1 을 붙여 한 번 열면 그 기기는 기록에서 빠짐, ?team=0 이면 다시 기록 */
+var wcs_add = {wa:"2064d801f635b60"};
+(function(){ var off = false, q = [], ready = false; try { var t = new URLSearchParams(location.search).get("team"); if (t === "1") localStorage.setItem("904-team", "1"); if (t === "0") localStorage.removeItem("904-team"); off = localStorage.getItem("904-team") === "1"; if (t !== null) addEventListener("load", function(){ var d = document.createElement("div"); d.textContent = off ? "이 기기는 이제 방문 기록에서 빠져요" : "이 기기도 방문 기록에 들어가요"; d.style.cssText = "position:fixed;left:50%;top:80px;transform:translateX(-50%);z-index:9999;background:#121212;color:#fff;padding:14px 20px;border-radius:99px;font:700 15px sans-serif;white-space:nowrap"; document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 4000); }); } catch(e){}
+  if (off || !/(^|\.)904bath\.com$/.test(location.hostname)){ window.nv9 = function(){}; return; }
+  var hit = function(){ try { if (window.wcs && window.wcs_do) wcs_do(); } catch(e){} }, last = "";
+  /* 견적 화면은 주소가 하나라서 단계마다 ?step= 을 바꿔 한 번씩만 기록 */
+  window.nv9 = function(step){ if (!step || step === last) return; last = step; if (!ready){ q.push(step); return; } try { history.replaceState(history.state, "", location.pathname + "?step=" + step + location.hash); } catch(e){} hit(); };
+  var s = document.createElement("script"); s.async = true; s.src = "https://wcs.pstatic.net/wcslog.js"; s.onload = function(){ ready = true; hit(); var a = q; q = []; last = ""; a.forEach(function(v){ window.nv9(v); }); }; document.head.appendChild(s); })();
+</script>
+<script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12252350", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12252355", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -7520,7 +7530,7 @@ $("#send").addEventListener("click", async () => {
   try {
     const res = await fetch(SEND_TO, {method:"POST", headers:{"Content-Type":"application/json", "Accept":"application/json"}, body, signal:stop9.signal});
     const j = await res.json().catch(() => ({})); if (!res.ok || j.success === false || j.success === "false") throw new Error(j.message || res.status);
-    try { sessionStorage.removeItem(FORMK); } catch(_){} b.disabled = false; b.textContent = "견적 요청 보내기"; sentN++; $("#form").querySelector(".done")?.remove(); $("#form").classList.add("sent9"); $("#form").insertAdjacentHTML("afterbegin", `<div class="done"><h2>견적 요청을 보냈어요 ✓</h2><p>${esc(name)}님, 확인하고 1시간 안에 연락드리고, 1차 견적서를 보내 드릴게요.<br>지금 욕실 사진이 있으면 연락드릴 때 같이 보내 주세요. 더 정확하게 알려드릴 수 있어요.</p><p style="margin-top:10px">급하시면 <a href="tel:050714209904" style="color:inherit;font-weight:800">☎ 0507-1420-9904</a></p><p style="margin-top:10px"><a href="https://www.instagram.com/904bath/" target="_blank" rel="noopener" style="color:inherit;font-weight:800">904 시공 사례 보기 · 인스타그램 @904bath</a></p><button type="button" class="lk8" data-resend="1">바꾼 내용으로 다시 보내기</button></div>`);
+    try { sessionStorage.removeItem(FORMK); } catch(_){} b.disabled = false; b.textContent = "견적 요청 보내기"; sentN++; window.nv9?.("7-sent"); $("#form").querySelector(".done")?.remove(); $("#form").classList.add("sent9"); $("#form").insertAdjacentHTML("afterbegin", `<div class="done"><h2>견적 요청을 보냈어요 ✓</h2><p>${esc(name)}님, 확인하고 1시간 안에 연락드리고, 1차 견적서를 보내 드릴게요.<br>지금 욕실 사진이 있으면 연락드릴 때 같이 보내 주세요. 더 정확하게 알려드릴 수 있어요.</p><p style="margin-top:10px">급하시면 <a href="tel:050714209904" style="color:inherit;font-weight:800">☎ 0507-1420-9904</a></p><p style="margin-top:10px"><a href="https://www.instagram.com/904bath/" target="_blank" rel="noopener" style="color:inherit;font-weight:800">904 시공 사례 보기 · 인스타그램 @904bath</a></p><button type="button" class="lk8" data-resend="1">바꾼 내용으로 다시 보내기</button></div>`);
     $("#form").scrollIntoView({behavior:"smooth", block:"center"});
   } catch(_){ fail9(); } finally { clearTimeout(late9); }
   sending = false;
@@ -7724,6 +7734,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
   const alike = (r, v0) => swap(() => { S.spec[r] = fit(cl(v0.x), own(cur(r).x)); put(v0); S.rooms = [r]; S.active = r; norm(r, S.spec[r]); autoProc(); if (S.spec[r].work === "철거 후 시공") S.proc.demo.on = S.proc.wp.on = true; return {...grab(r), from:v0.from || (PRESETS[v0.x.preset] ? v0.x.preset : ""), img:""}; });
   function paint(){ const r = F.room, st = F.step, ST = F.only ? ["start","sheet"] : ["start","work","home","style","edit","sheet"], NM = {start:"공간", work:"공사", home:"구조", style:"스타일", edit:"꾸미기", sheet:"견적"}, at = ST.indexOf(st === "cmp" ? "sheet" : st);
     if (["start","sheet"].includes(st)) F.solo = false; if (["style","edit","cmp"].includes(st)) saw.add(r); if (st === "sheet") for (const z of done) saw.add(z);
+    window.nv9?.({start:"1-space", work:"2-state", home:"3-shape", style:"4-style", edit:"5-edit", sheet:"6-estimate"}[st] || "");
     step9 = st; for (const c of ["start","work","home","style","edit","cmp","sheet"]) document.body.classList.toggle("s8" + c, st === c); document.body.classList.toggle("s8in", st !== "start"); document.body.classList.toggle("nobath9", F.only);
     SP.innerHTML = (st === "start" ? "" : `<button type="button" class="bk9" data-n8="prev">← 이전</button>`) + ST.map((k, i) => `<button type="button" data-n8="go:${k}" class="${i === at ? "on" : i < at ? "dn" : ""}" ${i === at ? 'aria-current="step"' : ""}>${NM[k]}</button>`).join("");
     tag.textContent = F.only ? "" : st === "start" && !done.includes(S.active) ? "예: 깔끔한 화이트 욕실" : S.active + (st === "cmp" ? ` · 후보 ${sel[r] + 1}` : ""); FM.hidden = st !== "sheet";
