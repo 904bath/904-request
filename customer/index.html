@@ -791,7 +791,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12262300", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12262400", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -3346,9 +3346,12 @@ const ZT = Object.entries(ZEAL_TILES).map(([id, t]) => [id, t.title, "지얼 " +
 const availableTiles = room => isBath(room) ? [...TILES, ...ZT] : TILES;
 const TGRP = {wgl:"w", wmat:"w", carrara:"m", calacatta:"m", lgstone:"g", warmstone:"g", cement:"g", charcoal:"g", travertine:"b", sand:"b", terrazzo:"m", wood:"d"};
 for (const t of NEW16) TGRP[t[0]] = t[5] === "g" && ((c => (c >> 16) * .3 + (c >> 8 & 255) * .59 + (c & 255) * .11)(parseInt(t[3].slice(1), 16)) >= 200) ? "l" : t[5];
-const TF9 = [["hot","많이 나가는 타일"],["w","화이트·아이보리"],["b","베이지"],["l","라이트그레이"],["g","그레이"],["k","어두운 색"],["c","컬러"],["m","대리석·테라조"],["d","우드"]];
+const TF9 = [["hot","추천 타일"],["w","화이트·아이보리"],["b","베이지"],["l","라이트그레이"],["g","그레이"],["k","어두운 색"],["c","컬러"],["m","대리석·테라조"],["d","우드"]];
 const tfs9 = () => { const L = TS9[tsKey9(S.spec[S.active]?.size)] || []; return TF9.filter(v => v[0] === "hot" || L.some(k => TGRP[k] === v[0])); }, tfOn9 = () => tfs9().some(v => v[0] === S.tf) ? S.tf : "hot";
-const tileAll9 = () => { const f = tfOn9(), z = tsKey9(S.spec[S.active]?.size), L = TS9[z]; return (f === "hot" ? L.slice(0, HOT9[z]) : L).map(k => TILES.find(t => t[0] === k)).filter(t => t && (f === "hot" || TGRP[t[0]] === f)); };
+const tileAll9 = () => { const f = tfOn9(), x9 = S.spec[S.active]?.size, z = tsKey9(S.spec[S.active]?.size), L = TS9[z]; return (f === "hot" ? L.slice(0, HOT9[z]) : L).map(k => TILES.find(t => t[0] === k)).filter(t => t && (f === "hot" || TGRP[t[0]] === f)).sort((a, b) => f === "hot" ? 0 : so9(a, f, x9) - so9(b, f, x9)); };
+/* 색감별 목록 순서: 밝은 색 → 어두운 색, 밝기가 비슷하면 추가금 적은 순 · 컬러는 같은 색끼리 모은 뒤 밝은 순 */
+const so9 = (t, f, size) => { const c = parseInt(COLORS[t[3]][1].slice(1), 16), r = c >> 16, g = c >> 8 & 255, b = c & 255, M = Math.max(r, g, b), d = M - Math.min(r, g, b), h = !d ? 0 : M === r ? ((g - b) / d * 60 + 360) % 360 : M === g ? (b - r) / d * 60 + 120 : (r - g) / d * 60 + 240;
+  return (f === "c" ? Math.floor(((h + 20) % 360) / 40) * 1e5 : 0) + Math.floor((255 - (r * .3 + g * .59 + b * .11)) / 5) * 1e3 + tx9(t[0], size); };
 const tileShow = fl => { const L = tileAll9(), x = S.spec[S.active]; if (L.length <= 14 || S.tm9 === tsKey9(x?.size) + (S.tf || "")) return L; const H = L.slice(0, 12), on = [fl ? x?.flT : x?.lowT && S.side9 === "lo" ? x.lowT : x?.tile].map(k => L.find(t => t[0] === k)).filter(t => t && !H.includes(t)); return [...H, ...on]; }; /* 먼저 12개, 나머지는 펼쳐서 */
 const moreT9 = fl => { const n = tileAll9().length - tileShow(fl).length; return n > 0 ? `<button type="button" class="mrt9 opt" data-more9="tile">더 보기 (${n}개)</button>` : ""; };
 const swSt9 = (size, t) => { const s = tsKey9(size), i = TS9[s].indexOf(t[0]), n = Math.ceil(TS9[s].length / 6); return i < 0 ? `background-image:url(${tileSw(s, t)});background-color:${COLORS[t[3]][1]}` : `background:${COLORS[t[3]][1]} url(./tiles/sw-${SZF9[s]}.webp) ${i % 6 * 20}% ${n > 1 ? (i / 6 | 0) / (n - 1) * 100 : 0}%/600% ${n * 100}%`; };
