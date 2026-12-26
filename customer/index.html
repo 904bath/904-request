@@ -814,7 +814,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12270920", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12270930", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -7936,7 +7936,7 @@ function scope9(e){
   for (const r of B){ const x = S.spec[r], o = x.opts || {}, X2 = x.prod || {}, dj = x.preset === "직접" && !!x.picked, pk = x.picked || {}, w = x.work || "", base = !dj || pk.work || pk.size, re = x.fix === "있던 거 다시 달아요", L = [], G = [];
     if (base) L.push("벽·바닥 타일 시공");
     if (w === "철거 후 시공" && P.demo.on) L.push("철거"); { const v = wpFor(r)?.v || []; if (w === "철거 후 시공" && P.wp.on && v.length) L.push(v.includes("액방") ? "방수(액방·도막 1·2차)" : "방수(도막)"); }
-    for (const [n, v] of Object.entries(o)) if (n === "젠다이" && jzOn9(x)) G.push(`젠다이 인조대리석 상판 ${jzPick9(x).n}장`); if (n === "샤워부스") G.push(`샤워부스(${v})`); else if (n === "파티션" && o.샤워부스); else if (n === "젠다이") L.push(jzTxt9(v)); else if (n === "젠다이 조적 추가") L.push("기존 젠다이 조적 추가 10"); else if (n === "벽 매립 선반") ask.push(`벽 매립 선반(${v === "가로형" ? "가로형" : "세로형"}) · 금액 협의`); else if (n !== "졸리컷") n === "모자이크 포인트" ? (L.push(`포인트 벽(${ptn9(x)})`), pkd9(x) !== "우드" && (ptMat9(x) ? G.push(`${PT9[pkd9(x)].l === "모자이크" ? "모자이크 타일" : PT9[pkd9(x)].l} ${ptQty9(x).n}${ptQty9(x).unit}`) : ask.push(`${PT9[pkd9(x)].l} 타일값`))) : L.push(n === "코너선반" ? `코너선반(${v})` : typeof v === "string" ? `${n}(${(SUBL[v] || v)})` : n); else if (v.length) L.push(`졸리컷(${v.join("·")})`);
+    for (const [n, v] of Object.entries(o)){ if (n === "젠다이" && jzOn9(x)) G.push(`젠다이 인조대리석 상판 ${jzPick9(x).n}장`); if (n === "샤워부스") G.push(`샤워부스(${v})`); else if (n === "파티션" && o.샤워부스); else if (n === "젠다이") L.push(jzTxt9(v)); else if (n === "젠다이 조적 추가") L.push("기존 젠다이 조적 추가 10"); else if (n === "벽 매립 선반") ask.push(`벽 매립 선반(${v === "가로형" ? "가로형" : "세로형"}) · 금액 협의`); else if (n !== "졸리컷") n === "모자이크 포인트" ? (L.push(`포인트 벽(${ptn9(x)})`), pkd9(x) !== "우드" && (ptMat9(x) ? G.push(`${PT9[pkd9(x)].l === "모자이크" ? "모자이크 타일" : PT9[pkd9(x)].l} ${ptQty9(x).n}${ptQty9(x).unit}`) : ask.push(`${PT9[pkd9(x)].l} 타일값`))) : L.push(n === "코너선반" ? `코너선반(${v})` : typeof v === "string" ? `${n}(${(SUBL[v] || v)})` : n); else if (v.length) L.push(`졸리컷(${v.join("·")})`); }
     if (P.dome.on) G.push("돔천장(2인치 조명 포함)");
     if (base){ G.push("벽·바닥 타일"); if (!re){ G.push("양변기", "세면대", x.lay === "x" ? "수전" : "수전·샤워기"); for (const k of ["cabinet","mirror"]) if (X2[k] && X2[k] !== "없음") G.push(X2[k] === "와이드 플랩장" ? `와이드 플랩장(${wide9(X2)})` : X2[k]); if ((X2.acc || []).length) G.push(`악세사리(${X2.acc.filter(v => v !== "매립 휴지걸이").join("·")})`); } }
     if (P.sani.on && !re && X2.cabinet && X2.cabinet !== "없음" && !(t5Can(X2) && S.spec[r]?.noT5)) L.push(t5Can(X2) ? "장 밑 T5 간접등" : "장 밑 간접등");
