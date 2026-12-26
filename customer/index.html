@@ -793,7 +793,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12270600", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12270620", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -4722,10 +4722,10 @@ const BARFX = {b03:{sq:[.018,.012]}, b04:{sq:[.030,.012]}, b05:{shelf:1}};
 const GLASSFX = [["투명","맑은 유리"],["불투명","속이 안 비쳐요"],["줄무늬","가로줄 불투명"],["브론즈","갈색 유리"],["검정 테두리","네모 틀"],["골드 테두리","네모 틀"],["검정 격자","칸 나눈 틀"],["골드 격자","칸 나눈 틀"],["검정 메쉬","가운데 그물 무늬"]];
 const glassKFx = P => GLASSFX.some(v => v[0] === P?.glass) ? P.glass : "투명";
 const extraFx = (t, v) => (PRICE?.[t] || {})[v] || [0, 0];
-/* 젠다이 인조대리석 상판 (300×600일 때): 기성 길이 1.5m·1.7m, 더 길면 1.5m 두 장을 이어서 잘라 맞춤 */
+/* 젠다이 인조대리석 상판 (300×600일 때): 1.8m 한 장을 잘라 쓰고, 더 길면 두 장을 이음 */
 const jzCan9 = x => !!x?.opts?.젠다이 && x.size === "300×600", jzOn9 = x => jzCan9(x) && !!x.jzTop;
 function jzLen9(x){ const o = x.opts || {}, a = Math.min(5.4, Math.max(1.1, x.dim?.w || 1.6)), b = Math.min(5.4, Math.max(1.1, x.dim?.l || 2.3)), W = Math.max(a, b), tub = !!o.욕조, dry = x.lay === "x", duct = x.lay === "d" && !tub, SZ = Math.max(.62, Math.min(shw9(W) - .1, W - 1.14)); return o.젠다이 === "옆까지 풀 조적" && !duct || dry ? W : tub ? W - .75 : W - SZ - .1; }
-const jzPick9 = x => { const l = jzLen9(x), T = PRICE?.["젠다이 인조대리석 상판"] || {}; return l <= 1.5 ? {n:1, len:1.5, won:T["1.5m"] || 0} : l <= 1.7 ? {n:1, len:1.7, won:T["1.7m"] || 0} : {n:Math.ceil(l / 1.5), len:1.5, won:Math.ceil(l / 1.5) * (T["1.5m"] || 0)}; };
+const jzPick9 = x => { const n = Math.ceil((jzLen9(x) - .001) / 1.8), won = (PRICE?.["젠다이 인조대리석 상판"] || {})["1.8m"] || 0; return {n, len:1.8, won:n * won}; };
 /* 샤워부스 (실제 시공 사례 기준): 위·양옆 알루미늄 틀 + 8T 강화유리 + 문에 가로 봉 손잡이(수건걸이 겸용) */
 const BOOTH9 = [["일자형","벽에서 벽까지 · 여닫이문"],["미닫이","옆으로 미는 문"]], BGLASS9 = ["투명","불투명","줄무늬","브론즈"];
 function boothFx(g, {px, z0, back, W, D, JH, over, type, kind, M}){
