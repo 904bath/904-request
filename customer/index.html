@@ -793,7 +793,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12270530", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12270550", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -7714,7 +7714,7 @@ const cut9 = (lo, p) => { const t = p.t || 0, g = Math.round((p.g - t) / 5) * 5 
 const rest9 = c => [["폐기물", c.w], ["부자재", c.s], ["도기·타일", c.g], ["기타", c.etc]].filter(v => v[1]);
 function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add = (a, b) => [a[0] + b[0], a[1] + b[1]], Z = [0, 0];
   const bt = PRICE["욕실 기본"] || {}, tt = PRICE["욕실 타일 추가"] || {}, ot = PRICE["욕실 추가 항목"] || {}, pt = PRICE["함께 할 공사 추가"] || {}, zt = PRICE["다른 구역"] || {};
-  let tot = [0, 0], mat = 0, matOk = true, ask = 0; /* ask: 공사 방식을 모를 때 철거·방수가 들어가면 더해질 금액 */ const pt9 = {w:0, s:0, g:0, k:0, h:0, t:0}; /* 나눠 보여 줄 몫: 폐기물 · 부자재 · 도기·타일 · 케라폭시 · 휴젠뜨 (나머지가 시공비) */ const NEGO = new Set(), MAT9 = {"300×600":125, "600각":134, "600×1200":148, "기타":125} /* 기본 도기 95 + 타일 30·39·53 */;
+  let tot = [0, 0], mat = 0, matOk = true, ask = 0; /* ask: 공사 방식을 모를 때 철거·방수가 들어가면 더해질 금액 */ const pt9 = {w:0, s:0, g:0, k:0, h:0, t:0, e:0}; /* 나눠 보여 줄 몫: 폐기물 · 부자재 · 도기·타일 · 케라폭시 · 휴젠뜨 (나머지가 시공비) */ const NEGO = new Set(), MAT9 = {"300×600":125, "600각":134, "600×1200":148, "기타":125} /* 기본 도기 95 + 타일 30·39·53 */;
   for (const r of S.rooms){ const x = S.spec[r]; if (!x || isPart(r)) continue; let sum = [0, 0]; const items = [];
     const put = (label, v) => { if (!v) return; sum = add(sum, v); if (v[0] || v[1]) items.push([label, v]); };
     if (isBath(r)){ const w = x.work || "잘 모르겠어요", dt = PRICE["철거 후 시공 추가"] || {}, dj = x.preset === "직접" && !!x.picked, pk = x.picked || {}; /* 직접 고르기: 손님이 고른 것만 금액에 넣음 (아무것도 안 고르면 0원) */
@@ -7732,6 +7732,7 @@ function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add 
       { const ft = PRICE["도기 바꿀 때 추가 (기본 도기·악세사리는 기본 금액에 포함)"] || {}, X2 = x.prod || {}; // 기본 도기는 기본 금액에 포함 · 바꾼 것만 추가
         if (x.fix !== "있던 거 다시 달아요") for (const [k, l] of [["toilet","양변기"],["basin","세면대"],["faucet","세면대 수전"],["valve","샤워 수전"],["shower","샤워기"],["drain","배수구"],["mirror","거울"],["cabinet","수납장"]]) if ((!dj || pk["prod:" + k]) && !(x.lay === "x" && (k === "shower" || k === "valve")) && !(k === "drain" && x.opts?.욕조)){ const g = PNEGO[k] === X2[k] || X2[k] === "없음" ? "기본" : picked9(k, X2) ? "기본" : grade9(k, X2), a = g === "기본" ? null : rng9(k, X2[k], g); const pg = picked9(k, X2), pa = pg ? itemAdd9(pg) : null, v9 = pa !== null ? [pa, pa] : a !== null ? a : k === "drain" && gradeTr(x) ? null : X2[k] === "없음" && dj && !pk.work && !pk.size ? null : ft[`${l}|${X2[k]}`]; put(X2[k] === "없음" ? `${l} 빼기` : `${l} ${X2[k]}${g === "기본" ? "" : ` · ${g}`}`, v9); if (v9){ const top = web9(k, X2[k]) ? 10 : k === "basin" ? (GOODS.기준[`basin|${X2.basin}`] || [0])[0] : 0; mat += v9[0] - top; pt9.g += web9(k, X2[k]) ? 0 : top; } /* 탑볼·언더볼 기본 추가는 상판 시공이라 시공비 쪽 */ }
         if (x.fix !== "있던 거 다시 달아요" && (!dj || pk["prod:finish"]) && fin9(X2.finish)[0]){ const fv = fin9(X2.finish); put(`수전 색 ${X2.finish}`, fv); mat += fv[0]; }
+        if (x.size === "300×600" && /조적|폼/.test(String(x.opts?.파티션 || ""))){ const a = extraFx("에폭시 추가", "300×600 조적·폼 파티션"); if (a[0]){ put("파티션 타일 에폭시", a); pt9.s += a[0]; pt9.e += a[0]; } } /* 300×600은 본드·압착이라 조적·폼 파티션에 붙일 에폭시를 따로 더함 (600각부터는 부자재에 이미 있음) */
         if (x.fix !== "있던 거 다시 달아요" && (!dj || pk["prod:cabinet"]) && t5On(x)){ const a = extraFx("간접등 추가", "T5 간접등"); if (a[0]){ put("T5 간접등", a); mat += a[0]; pt9.t += a[0]; } }
         for (const v of X2.acc || []) if (ACCFX.includes(v)){ const a = extraFx("악세사리 추가", v); if (a[0]){ put(v, a); mat += a[0]; } }
         if (x.opts?.파티션 === "유리" && glassKFx(X2) !== "투명"){ const a = extraFx("유리 종류 추가", glassKFx(X2)); if (a[0]){ put(`유리 ${glassKFx(X2)}`, a); mat += a[0]; } }
@@ -7744,7 +7745,7 @@ function estimate(){ if (!PRICE) return null; const P = S.proc, zones = [], add 
   { const lv = pt["사람이 살고 있는 집 (보양 등)"]; if (S.live === "살고 있어요" && lv && S.rooms.some(r => !isPart(r))){ extra.push(["사람이 살고 있는 집", lv]); tot = add(tot, lv); } }
   if (P.plumb.on && !S.rooms.some(r => newJz9(S.spec[r])) && S.rooms.some(r => isBath(r) && !isPart(r)) && pt["설비 (고르면)"]){ /* 새 젠다이 금액에는 설비가 이미 들어 있음 */ extra.push(["설비", pt["설비 (고르면)"]]); tot = add(tot, pt["설비 (고르면)"]); }
   if (P.dome.on && P.dome.환풍기 && pt["환풍기(휴젠트)"]){ pt9.h = pt["환풍기(휴젠트)"][0]; extra.push(["환풍기(휴젠트)", pt["환풍기(휴젠트)"]]); tot = add(tot, pt["환풍기(휴젠트)"]); }
-  pt9.g += mat; return {zones, extra, ask, raw:tot[0], mraw:mat, pt:pt9, nego:[...NEGO], mat:matOk ? Math.round((mat - pt9.t) / 5) * 5 + pt9.t : 0, tot:[Math.round((tot[0] - pt9.t) / 5) * 5 + pt9.t, Math.ceil((tot[1] - pt9.t) / 5) * 5 + pt9.t]}; }
+  pt9.g += mat; return {zones, extra, ask, raw:tot[0], mraw:mat, pt:pt9, nego:[...NEGO], mat:matOk ? Math.round((mat - pt9.t) / 5) * 5 + pt9.t : 0, tot:[Math.round((tot[0] - pt9.t - pt9.e) / 5) * 5 + pt9.t + pt9.e, Math.ceil((tot[1] - pt9.t - pt9.e) / 5) * 5 + pt9.t + pt9.e]}; }
 // 예상 공사 기간 (904 기준): 덧방 3~5일 · 철거 후 시공 5~8일(철거 1 + 방수 2 + 타일 1~3 + 돔·도기 1~2) · 케라폭시 +1 · 사람이 살면 보양 +1 · 욕실 여러 칸은 같이 진행
 function days(){ const P = S.proc, B = S.rooms.filter(r => isBath(r) && S.spec[r]); if (!B.length) return null; let lo = 0, hi = 0;
   for (const r of B){ const x = S.spec[r], w = x.work || "잘 모르겠어요", ds = (P.dome.on || P.sani.on) ? [1, 2] : [0, 0];
