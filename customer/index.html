@@ -707,6 +707,25 @@ body:not(.v3dfull) .vbtns{top:12px!important;right:12px!important;gap:6px}body:n
 body:not(.v3dfull) #bigBtn{font-size:0!important;width:30px;padding:0;display:inline-flex;align-items:center;justify-content:center}body:not(.v3dfull) #bigBtn svg{width:15px;height:15px;margin:0}
 body:not(.v3dfull) .view .tip9{display:flex;align-items:center}body:not(.v3dfull) .view .tip9[hidden]{display:none}
 </style>
+<style>
+.tb9,.ud9{display:none}
+body.v3dfull .more9:not([hidden]){display:flex;align-items:center}
+body.v3dfull .tb9,body.v3dfull .ud9:not([hidden]){display:flex;align-items:center;position:absolute;z-index:2;height:40px;padding:0 16px;border:0;border-radius:99px;background:rgba(18,18,18,.82);color:#fff;font:700 13.5px var(--font);letter-spacing:-.03em;cursor:pointer}
+body.v3dfull .more9,body.v3dfull .tb9{bottom:calc(16px + env(safe-area-inset-bottom))!important}body.v3dfull .more9{right:14px!important}
+body.v3dfull .dots9,body.v3dfull .dot9{pointer-events:none!important}body.v3dfull .tb9{right:102px;padding:0 20px;background:#fff;color:#121212}
+body.v3dfull .ud9:not([hidden]){right:14px;top:calc(62px + env(safe-area-inset-top))}
+body.v3dfull .tip9{bottom:calc(66px + env(safe-area-inset-bottom))!important;left:auto;right:14px}
+body.v3dfull .view.tapon :is(.more9,.tb9,.tip9){visibility:hidden}
+body.v3dfull .sw9.tl3{grid-template-columns:repeat(3,1fr)}body.v3dfull .sw9.tl3 button{padding:0 6px}body.v3dfull #tap9 .sw9 button{min-height:38px;height:38px}
+body.v3dfull .tap9{max-height:min(37svh,330px);bottom:calc(8px + env(safe-area-inset-bottom))!important}
+@media(min-width:1000px){body.v3dfull .tap9{max-width:760px;margin:0 auto}}
+@media(max-width:999px){
+body.v3dfull .tr9{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-top:3px;padding-bottom:3px}body.v3dfull .tr9+.tr9{margin-top:5px}
+body.v3dfull .tl9{flex:none;margin:0;padding:0 2px 0 4px!important;white-space:nowrap}body.v3dfull .tl9.wr9{flex:1 1 auto;white-space:normal}body.v3dfull .tl9 br{display:inline}
+body.v3dfull .tr9 .gi9,body.v3dfull .tr9 .mr99{flex:0 0 156px!important;max-width:156px!important}body.v3dfull .tr9 .tt19{width:80px}body.v3dfull .tr9 .tt19 span{height:54px}
+body.v3dfull .tr9 .mrt9{flex:0 0 auto!important;align-self:flex-start;min-height:54px}
+}
+</style>
 </head>
 <body>
 <header class="nav9"><a class="logo" href="https://904bath.com/">90.4 BATH<small>INTERIOR DESIGN</small></a><nav class="m"><a href="https://904bath.com/#about">904 소개</a><a href="https://blog.naver.com/904bath">시공사례</a><a href="https://904bath.com/#craft">공정</a><a href="https://904bath.com/#price">금액</a><a href="https://904bath.com/#faq">자주 묻는 질문</a><a href="#mt9" data-openmat="1">마감재</a><a href="#form" aria-current="page">견적요청</a></nav><a class="b t" href="http://pf.kakao.com/_xlxeVxmX/chat">카톡 문의</a><a class="b g" href="tel:050714209904" aria-label="전화 상담 0507-1420-9904"><span class="tn9">0507-1420-9904</span><span class="tc9">전화 상담</span></a></header>
@@ -723,6 +742,7 @@ body:not(.v3dfull) .view .tip9{display:flex;align-items:center}body:not(.v3dfull
         <div class="dots9" id="dots9"></div>
         <div class="tip9" id="tip9" hidden>3D 속 물건을 눌러 보세요</div>
         <button type="button" class="more9" id="more9" data-tap="more">+ 더 넣기</button>
+        <button type="button" class="tb9" id="tb9">타일</button><button type="button" class="ud9" id="ud9" hidden>↶ 되돌리기</button>
         <div class="hint" id="hint" style="opacity:0"></div>
         <div class="chips" id="chips"></div>
         <button id="physicalView" type="button" hidden></button><span id="physicalStatus" hidden></span>
@@ -793,7 +813,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12270710", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12270800", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -3385,7 +3405,11 @@ let S = START(), loaded = false;
 try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.spec && s.rooms?.length){ S = Object.assign(S, s, {proc:Object.assign(blankProc(), s.proc || {})}); loaded = true; } } catch(_){}
 if (!loaded) applyPreset("외욕실", "기본 베이지");
 if (!S.live) S.live = "비어 있어요";
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(_){} };
+let hist9 = null, now9 = "";
+const snp9 = () => JSON.stringify([S.spec, S.proc]), mark9 = () => { if (hist9 && !hist9.length) now9 = snp9(); const b = $("#ud9"); if (b) b.hidden = !hist9?.length; };
+const step99 = () => { if (!hist9) return; const v = snp9(); if (v === now9) return; hist9.push(now9); if (hist9.length > 20) hist9.shift(); now9 = v; $("#ud9").hidden = false; };
+const undo9 = () => { const v = hist9?.pop(); if (!v) return; [S.spec, S.proc] = JSON.parse(v); now9 = v; renderAll(); now9 = snp9(); $("#ud9").hidden = !hist9.length; };
+const save = () => { step99(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(_){} };
 const X = () => S.spec[S.active];
 // 고른 값 중 더는 안 맞는 것 정리 (업체용 zsNorm과 같은 규칙)
 function norm(r, x){ if (x && x.fix === "있던 거 다시 달아요") x.fix = "새로 사요"; /* 다시 달기는 없앰 */ if (x?.jzTop && !jzCan9(x)) delete x.jzTop; if (x?.opts){ if (!isFoam9(x)) delete x.foamT; else { if (!x.foamT) x.foamT = x.opts["파티션 선반"] ? "80T" : "50T"; if (x.opts["파티션 선반"] && !nicheOK9(x)) delete x.opts["파티션 선반"]; } } if (x?.opts?.샤워부스){ if (!BOOTH9.some(v => v[0] === x.opts.샤워부스)) x.opts.샤워부스 = "일자형"; if (x.prod?.glass && !BGLASS9.includes(x.prod.glass)) x.prod.glass = ""; }
@@ -3456,6 +3480,7 @@ const stoneFinish = surfaceFinish && renderVersion !== "stone-before";
 const USE3D = true; // 3D 미리보기 · 3D가 안 열리는 기기에서만 비슷한 실제 사진으로 대신 보여줌
 let renderer, scene, camera, controls, ok = true;
 /* 폰에서 메모리가 모자라 3D가 꺼지면(깨진 그림 표시) 가볍게 낮춰서 스스로 다시 켬: 0 그대로 · 1 조금 가볍게 · 2 더 가볍게 · 3 글로 안내 (창을 닫으면 처음 화질로) */
+const full9 = () => document.body.classList.contains("v3dfull"), FZ9 = {lift:0, to:0, ax:0, cam:null, slow:0, n:0, last:0, low:false, mv:0, see:""};
 let GL9 = 0; try { localStorage.removeItem("904-gl"); GL9 = Math.min(3, +sessionStorage.getItem("904-gl") || 0); } catch(_){}
 const PHONE9 = matchMedia("(pointer:coarse)").matches; /* 폰은 실사 조명 계산만 빼고 선명도·음영은 그대로 */
 let glWhy = "", lampOK9 = false, expo9 = 0;
@@ -3529,7 +3554,8 @@ if (ok){
   controls.addEventListener("change", () => { frameDirty = true; });
   controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false; controls.enableZoom = false; renderer.domElement.style.touchAction = "pan-y"; /* 위아래로 쓸면 페이지가 내려가고 옆으로 쓸면 3D가 돌아감 */
   controls.minPolarAngle = 0.8; controls.maxPolarAngle = 1.58; controls.minAzimuthAngle = -1.66; controls.maxAzimuthAngle = 1.0;
-  controls.addEventListener("start", () => { $("#hint").style.opacity = 0; });
+  controls.addEventListener("start", () => { $("#hint").style.opacity = 0; FZ9.cam = null; });
+  controls.addEventListener("end", () => { if (full9() && cam9.t && view9 !== "back" && turned9() && camera.position.distanceTo(controls.target) > .5 && camera.position.distanceTo(cam9.t) > cam9.p.distanceTo(cam9.t) + .12) fly9(cam9.p.clone(), cam9.t.clone()); }); /* 다 줄이면 처음 자리로 */
   scene.add(new THREE.HemisphereLight(0xfffaf2, 0xcfc8bc, teamFinish ? 0.56 : photoLighting ? 0.22 : improved ? 0.43 : 0.7));
   keyLight = new THREE.PointLight(0xfff4e6, 7, 9, 1.6); keyLight.castShadow = false;
   keyLight.shadow.mapSize.set(improved ? 512 : 1024, improved ? 512 : 1024); keyLight.shadow.normalBias = photoLighting ? 0.009 : 0.018; keyLight.shadow.bias = -0.0003; keyLight.shadow.radius = 4; scene.add(keyLight);
@@ -3563,8 +3589,20 @@ function resetCam(){ if (!ok) return; entryCamera = false; resize(); $("#reset")
   { const b9 = view9 === "back" && isBath(S.active), on = document.body.classList.contains("v3dfull"); /* 수전 쪽에서 돌아본 모습: 맞은편에 단 선반이 보이게 */
     controls.minAzimuthAngle = b9 ? -Infinity : on ? -1.8 : -1.66; controls.maxAzimuthAngle = b9 ? Infinity : on ? 1.4 : 1.0;
     if (b9){ const xm = WALLACC?.xm ?? W/2 - .4; camera.position.set(xm - .16, 1.62, (WALLACC?.zb ?? -D/2) + .16); controls.target.set(xm + .10, 1.24, D/2 - .02); } }
-  controls.minDistance = 1.4; controls.maxDistance = Math.max(3 + m * 2, camera.position.distanceTo(controls.target) + .5); controls.update(); cam9.p = camera.position.clone(); }
-function resize(){ if (hold9) return; frameDirty = true; view.classList.toggle("entry-angle",surfaceFinish && entryCamera); const r = view.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return; { const z = renderer.getSize(new THREE.Vector2()); if (z.x !== Math.floor(r.width) && z.x !== r.width || z.y !== Math.floor(r.height) && z.y !== r.height) renderer.setSize(r.width, r.height, false); } /* 크기가 그대로면 다시 안 잡음 (깜빡임 방지) */ camera.aspect = r.width / Math.max(1, r.height); camera.fov = entryCamera ? Math.min(87,THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(surfaceFinish ? (photoProportions ? 37 : 38.2) : drawnProducts ? 33 : 37))/camera.aspect))) : camera.aspect < 0.9 ? 62 : 48; camera.updateProjectionMatrix(); }
+  controls.minDistance = full9() ? .7 : 1.4; controls.maxDistance = Math.max(3 + m * 2, camera.position.distanceTo(controls.target) + .5) + (full9() ? 1 : 0); FZ9.cam = null; controls.update(); cam9.p = camera.position.clone(); cam9.t = controls.target.clone(); }
+/* ── 전체화면: 손가락 벌린 곳으로 확대 · 두 손가락으로 옮기기 · 고르는 창 위로 올려 보이기 ── */
+function up99(v){ FZ9.lift = v; const w = view.clientWidth, h = view.clientHeight; if (Math.abs(v) < .5) { FZ9.lift = 0; if (camera.view?.enabled) camera.clearViewOffset(); } else camera.setViewOffset(w, h, 0, v, w, h); frameDirty = true; }
+function lock9(){ /* 욕실 밖으로 나가지 않게: 보는 방향은 그대로 두고 자리만 밀어 넣음 */
+  const t = controls.target, c = camera.position, {W, D} = room, cl = THREE.MathUtils.clamp, dx = cl(t.x, -W/2, W/2) - t.x, dy = cl(t.y, .05, 2.2) - t.y, dz = cl(t.z, -D/2, D/2) - t.z; if (dx || dy || dz){ t.x += dx; t.y += dy; t.z += dz; c.x += dx; c.y += dy; c.z += dz; frameDirty = true; } }
+const fly9 = (p, t, ms = 320) => { FZ9.cam = {p0:camera.position.clone(), t0:controls.target.clone(), p, t, s:performance.now(), ms}; };
+function glide9(now){ if (!full9()) return;
+  if (FZ9.lift !== FZ9.to){ const d = FZ9.to - FZ9.lift; up99(Math.abs(d) < 1 ? FZ9.to : FZ9.lift + d * .22); }
+  const c = FZ9.cam; if (c){ const k = Math.min(1, (now - c.s) / c.ms), e = 1 - (1 - k) ** 3; camera.position.lerpVectors(c.p0, c.p, Math.max(0, e)); controls.target.lerpVectors(c.t0, c.t, Math.max(0, e)); frameDirty = true; if (k >= 1) FZ9.cam = null; } }
+/* 느린 폰만: 움직이는 동안 화질을 낮추고 멈추면 바로 되돌림 */
+function pace9(moving, now){ if (FZ9.low && !pointerHeld && now - lastInput > 250) moving = false, FZ9.mv = 0; if (moving && (pointerHeld || now - lastInput < 250)){ const g = now - FZ9.last; if (full9() && now - FZ9.mv <= g + 5 && g < 1500){ FZ9.slow += g; if (++FZ9.n >= 6){ if (!FZ9.low && FZ9.slow / FZ9.n > 30 && renderer.getPixelRatio() > 1.1){ FZ9.low = renderer.getPixelRatio(); renderer.setPixelRatio(Math.max(1, FZ9.low * .6)); } FZ9.slow = FZ9.n = 0; } } FZ9.mv = now; }
+  else if (now - FZ9.mv > 160){ FZ9.slow = FZ9.n = 0; if (FZ9.low){ renderer.setPixelRatio(FZ9.low); FZ9.low = false; frameDirty = true; } } FZ9.last = now; }
+function free9(on){ controls.enablePan = on; controls.zoomToCursor = on; if (!on){ FZ9.to = 0; FZ9.cam = null; up99(0); if (FZ9.low){ renderer.setPixelRatio(FZ9.low); FZ9.low = false; } } }
+function resize(){ if (hold9) return; frameDirty = true; view.classList.toggle("entry-angle",surfaceFinish && entryCamera); const r = view.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return; { const z = renderer.getSize(new THREE.Vector2()); if (z.x !== Math.floor(r.width) && z.x !== r.width || z.y !== Math.floor(r.height) && z.y !== r.height) renderer.setSize(r.width, r.height, false); } /* 크기가 그대로면 다시 안 잡음 (깜빡임 방지) */ camera.aspect = r.width / Math.max(1, r.height); camera.fov = entryCamera ? Math.min(87,THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(surfaceFinish ? (photoProportions ? 37 : 38.2) : drawnProducts ? 33 : 37))/camera.aspect))) : camera.aspect < 0.9 ? 62 : 48; camera.updateProjectionMatrix(); if (FZ9.lift) up99(FZ9.lift); }
 
 const TILE = {"600×1200세로":[0.6,1.2,2,1], "300×600":[0.3,0.6,4,2], "600각":[0.6,0.6,2,2], "800각":[0.8,0.8,2,2], "600×1200":[1.2,0.6,1,2] /* 가로 시공 — 메지가 적게 보이게 */, "300각":[0.3,0.3,4,4], "모자이크":[0.048,0.048,8,8], "쪽타일":[0.068,0.28,10,2],  "기타":[0.4,0.4,3,3]};
 const texCache = new Map();
@@ -7416,7 +7454,7 @@ if (ok){
   renderer.setAnimationLoop(now => { if (!visible) return;
     const animating = anims.length > 0;
     anims = anims.filter(a => { const t = Math.min(1, (now - a.t0) / a.dur); a.g.scale.y = Math.max(0.001, easeOutBack(t)); return t < 1; });
-    const moved=controls.update();
+    glide9(now); const moved=controls.update(); if (moved && full9()) lock9(); pace9(moved || FZ9.lift !== FZ9.to || !!FZ9.cam, now);
     if(moved || frameDirty)placeDots();
     if(!physicalTried && built && !building && now-lastInput>900 && document.body.dataset.ready==="1" && isBath(S.active))switchPhysicalView();
     if(drawPhysical(frameDirty || moved || animating,now))return;
@@ -7806,7 +7844,7 @@ const inEdit9 = () => step9 === "edit" && !document.body.classList.contains("v3d
 let tapKey = "", dotAt = {}, more9 = "", tapY9 = null;
 const TAPN = {toilet:"양변기", basin:"세면대", cabinet:"수납장", mirror:"거울", shower:"샤워기", 젠다이:"젠다이", 파티션:"파티션", 욕조:"욕조", "벽 매립 선반":"벽 매립 선반", "샤워 간접등":"샤워 간접등", 코너선반:"샤워 선반", "모자이크 포인트":"포인트 벽", tile:"벽 타일", floor:"바닥 타일", lamp:"조명 색", faucet:"세면대 수전", valve:"샤워 수전", drain:"배수구", acc:"악세사리"};
 /* 붙어 있는 물건은 누르면 둘 중에 고르게: 세면대 ↔ 수전, 샤워기 ↔ 샤워 수전 */
-const PAIR9 = [["basin","세면대"],["faucet","수전"]], PAIR9S = [["shower","샤워기"],["valve","샤워 수전"]], sw9 = k => { const L = [PAIR9, PAIR9S].find(v => v.some(q => q[0] === k)); return L ? `<div class="sw9" role="group" aria-label="고를 것">${L.map(([q, n]) => `<button type="button" ${q === k ? "" : `data-tap="${q}"`} aria-pressed="${q === k}">${n}</button>`).join("")}</div>` : ""; };
+const TILE3 = [["tile","벽"],["floor","바닥"],["모자이크 포인트","포인트 벽"]]; const PAIR9 = [["basin","세면대"],["faucet","수전"]], PAIR9S = [["shower","샤워기"],["valve","샤워 수전"]], sw9 = k => { const L = [PAIR9, PAIR9S, ...(full9() ? [TILE3.filter(v => v[0] !== "모자이크 포인트" || X().opts[v[0]] || canOpt(X(), v[0]))] : [])].find(v => v.some(q => q[0] === k)); return L ? `<div class="sw9${L.length > 2 ? " tl3" : ""}" role="group" aria-label="고를 것">${L.map(([q, n]) => `<button type="button" ${q === k ? "" : `data-tap="${q}"`} aria-pressed="${q === k}">${n}</button>`).join("")}</div>` : ""; };
 /* 수전·샤워기·악세사리 색은 늘 한 가지로 통일 */
 const fin9 = n => (PRICE?.["수전 색 (세면대 수전 + 샤워 수전)"] || {})[n] || [0, 0];
 const finBtns = P => FINISH.map(([n, hex]) => ob(`data-prod="finish|${n}"`, P.finish === n, `<span class="fin" style="background:${hex}"></span>${n}`, band9(fin9(n)[0]))).join("");
@@ -7825,7 +7863,8 @@ function anchorDots(){ dotAt = {}; if (!ok || !tapOK() || !built){ drawDots(); r
   { const m = mid("벽 매립 선반"); if (m) put("벽 매립 선반", room.W/2, m.c.y, m.c.z); }
   { const m = mid("코너선반"); if (m) put("코너선반", m.c.x, m.c.y, m.c.z); }
   { const m = mid("모자이크 포인트"); if (m) put("모자이크 포인트", m.b.min.x + 0.12, m.b.max.y - 0.14, m.b.max.z); }
-  drawDots(); }
+  drawDots(); see9(); }
+let low99 = () => false; /* 가운데에 바닥이 보이는지 */
 function drawDots(){ $("#dots9").innerHTML = Object.keys(dotAt).map(k => `<button type="button" class="dot9${tapKey === k ? " on" : ""}" data-tap="${k}" aria-label="${TAPN[k]} 바꾸기"></button>`).join(""); $("#more9").hidden = !ok || !tapOK(); placeDots(); if (document.body.dataset.ready === "1") flashDots(); }
 /* 처음 3D가 떴을 때 한 번: 점이 잠깐 보였다 사라지고, 안내 글은 하나라도 눌러 볼 때까지 */
 const px9 = {}; let tapUsed = false, shownOnce = false; try { tapUsed = localStorage.getItem("904-tapped") === "1"; } catch(_){}
@@ -7853,11 +7892,12 @@ function tapHTML(k){ const r = S.active, x = X(), o = x.opts, P = x.prod, kinds 
       + (q === "cabinet" && P.cabinet === "플랩장" ? "\u0001" + grp("간격", ["띄워서","붙여서"].map(v => ob(`data-prod="flapGap|${v}"`, (P.flapGap || "띄워서") === v, v, v === "띄워서" ? "두 개 사이 약 10cm" : "두 개를 딱 맞붙여요")).join("")) : ""); };
   const edge = () => ""; /* 졸리컷은 600각부터 기본이라 따로 안 고름 */
     if (k === "more"){ const L = ["젠다이","욕조","파티션","샤워 간접등","벽 매립 선반","코너선반","모자이크 포인트"].filter(n => !o[n] && canOpt(x, n)); return L.length ? L.map(n => ob(`data-opt="${n}" data-then="${n}"`, false, `+ ${TAPN[n]}`, optTag(n))).join("") : `<span class="tl9">넣을 수 있는 건 다 넣었어요</span>`; }
+  if (k === "tile" && full9()) return (x.lowT ? ob(`data-side9="hi"`, S.side9 !== "lo", "위쪽 고르기") + ob(`data-side9="lo"`, S.side9 === "lo", "아래쪽 고르기") + "\u0001" : "") + tileShow().map(t => `<button type="button" class="tt19" data-tile="${t[0]}" aria-pressed="${(x.lowT && S.side9 === "lo" ? x.lowT : tileOf(x)?.[0]) === t[0]}"><span style="${swSt9(x.size, t)}"></span>${t[1]}<small>${t[2]}</small>${tpb9(t[0], x.size)}</button>`).join("") + moreT9() + "\u0001" + grp("색감", tfs9().map(([c, l]) => ob(`data-tf9="${c}"`, tfOn9() === c, l)).join("")) + "\u0001" + grp("크기", SIZES(r).map(v => ob(`data-k="size" data-v="${v}"`, x.size === v, v, sizeTag(r, v))).join("")) + (x.size === "600×1200" ? grp("바닥", ["600각","600×1200"].map(v => ob(`data-k="fsize" data-v="${v}"`, x.fsize === v, v)).join("")) : "") + "\u0001" + grp("나누기", ob(`data-two9="off"`, !x.lowT, "한 가지로") + ob(`data-two9="on"`, !!x.lowT, "위아래 다르게")); /* 전체화면은 타일 그림부터 */
   if (k === "tile") return grp("나누기", ob(`data-two9="off"`, !x.lowT, "한 가지로") + ob(`data-two9="on"`, !!x.lowT, "위아래 다르게") + (x.lowT ? ob(`data-side9="hi"`, S.side9 !== "lo", "위쪽 고르기") + ob(`data-side9="lo"`, S.side9 === "lo", "아래쪽 고르기") : "")) + grp("크기", SIZES(r).map(v => ob(`data-k="size" data-v="${v}"`, x.size === v, v, sizeTag(r, v))).join("")) + (x.size === "600×1200" ? grp("바닥", ["600각","600×1200"].map(v => ob(`data-k="fsize" data-v="${v}"`, x.fsize === v, v)).join("")) : "") + grp("색감", tfs9().map(([c, l]) => ob(`data-tf9="${c}"`, tfOn9() === c, l)).join("")) + "\u0001" + tileShow().map(t => `<button type="button" class="tt19" data-tile="${t[0]}" aria-pressed="${(x.lowT && S.side9 === "lo" ? x.lowT : tileOf(x)?.[0]) === t[0]}"><span style="${swSt9(x.size, t)}"></span>${t[1]}<small>${t[2]}</small>${tpb9(t[0], x.size)}</button>`).join("") + moreT9();
   if (k === "lamp") return LAMP9.map(([v, n, d]) => ob(`data-lamp9="${v}"`, (x.lamp || "") === v, n, d)).join("");
   if (k === "floor"){ const fl = flOf(x); return (x.size === "600×1200" ? grp("바닥 크기", ["600각","600×1200"].map(v => ob(`data-k="fsize" data-v="${v}"`, x.fsize === v, v)).join("")) : "") + grp("바닥", ob(`data-fl9=""`, !fl, lowOf(x) ? "벽 아래쪽이랑 같이" : "벽이랑 같이") + ob(`data-fl9="on"`, !!fl, "바닥만 다르게")) + grp("색감", tfs9().map(([c, l]) => ob(`data-tf9="${c}"`, tfOn9() === c, l)).join("")) + "\u0001" + tileShow(true).map(t => `<button type="button" class="tt19" data-ft9="${t[0]}" aria-pressed="${x.flT === t[0]}"><span style="${swSt9(x.size, t)}"></span>${t[1]}<small>${t[2]}</small>${tpb9(t[0], x.size)}</button>`).join("") + moreT9(true); }
   if (k === "벽 매립 선반") return `<span class="tl9 wr9">기존 벽은 뚫기 어려워요. 가능한지와 금액은 현장을 보고 따로 상의해요.</span>`;
-  if (k === "모자이크 포인트") return kind9(x) + "\u0001" + col9(x) + (inl9 || !document.body.classList.contains("v3dfull") ? "" : "\u0001" + `<button type="button" class="opt" data-tap="tile">벽 타일 바꾸기</button>`);
+  if (k === "모자이크 포인트") return kind9(x) + "\u0001" + col9(x) + "";
   if (k === "acc") return grp("색", finBtns(P)) + "\u0001" + ACC.filter(v => !CORNFX.includes(v) && !(WALLS9.includes(v) && canOpt(x, "코너선반"))).map(v => ob(`data-acc="${v}"`, P.acc.includes(v), `${P.acc.includes(v) ? "✓" : "+"} ${v}`, v === "매립 휴지걸이" ? "비용은 현장 보고" : v === "청소건" ? "포함" : accTagFx(x, v), !!accWhyFx(x, v))).join("") + (P.acc.includes("청소건") ? "\u0001" + grp("청소건", ob(sprayPickFx(P) ? `data-gi9="spray|"` : "data-keep9", !sprayPickFx(P), "<b>904 추천</b>", "", false, "opt gi9") + GOODS.items.filter(i => i.k === "spray").map(i => ob(`data-gi9="spray|${i.id}"`, sprayPickFx(P) === i, chipFx(i), "", false, "opt gi9")).join("")) : "");
   const fin = !inl9 && (["faucet","valve","shower"].includes(k) || k === "basin") ? "\u0001" + grp(k === "basin" ? "수전 색" : "색", finBtns(P)) : "";
   if (PROD.some(p => p[0] === k)) return KINDS9[k] ? cabKind(k) + cabItems(k) + (k === "cabinet" && P.cabinet === "와이드 플랩장" && !picked9(k, P) ? "\u0001" + grp("크기", WIDE9.map(([v, n]) => ob(`data-prod="wide|${v}"`, (P.wide || WIDE9[0][0]) === v, v, n)).join("")) : "") : prod(k) + items(k) + fin;
@@ -7866,41 +7906,54 @@ function tapHTML(k){ const r = S.active, x = X(), o = x.opts, P = x.prod, kinds 
   const subs = (OPT_BATH.find(v => v[0] === k) || [])[1] || [];
   return subs.map(v => { const pf = k === "젠다이" && v === "세면대까지 조적" && ptFull9(x), off = pf || k === "코너선반" && v === "타일 수제" && !bigTile(x); return ob(`data-sub="${k}|${v}"`, o[k] === v && !(v === "유리" && o.샤워부스), SUBL[v] || v, pf ? "포인트 벽은 파티션 있을 때" : off ? "600각 이상만" : optTag(k, v), off); }).join("") + (k === "파티션" && !o.욕조 ? ob(o.샤워부스 ? `data-keep9 data-im="파티션|샤워부스"` : `data-booth9="일자형" data-im="파티션|샤워부스"`, !!o.샤워부스, "샤워부스", "유리에 문까지" + amt9(extraFx("샤워부스", o.샤워부스 || "일자형"))) : "") + (k === "파티션" && o.샤워부스 ? "\u0001" + grp("샤워부스 모양", BOOTH9.map(([v, n]) => ob(o.샤워부스 === v ? `data-keep9 data-im="파티션|${v}"` : `data-booth9="${v}" data-im="파티션|${v}"`, o.샤워부스 === v, v, n + amt9(extraFx("샤워부스", v)))).join("")) : "") + (k === "젠다이" && o.젠다이 === "기존 젠다이" ? "\u0001" + grp("있던 젠다이", ob(o["젠다이 조적 추가"] ? `data-opt="젠다이 조적 추가"` : "data-keep9", !o["젠다이 조적 추가"], "그대로 써요", "포함") + ob(o["젠다이 조적 추가"] ? "data-keep9" : `data-opt="젠다이 조적 추가"`, !!o["젠다이 조적 추가"], "조적을 더 쌓아요", optTag("젠다이 조적 추가"))) : "")
     + (k === "파티션" && isFoam9(x) ? "\u0001" + grp("폼 두께 (타일까지 붙인 두께)", FOAM9.map(([v, c, n]) => ob(foam9(x)[0] === v ? "data-keep9" : `data-foam9="${v}"`, foam9(x)[0] === v, `${c}cm`, `${v} · ${n}`)).join("")) + "\u0001" : "") + (k === "파티션" && /^풀/.test(String(o.파티션 || "")) ? grp("매립 선반", ob(o["파티션 선반"] ? `data-opt="파티션 선반"` : "data-keep9", !o["파티션 선반"], "없이") + ob(o["파티션 선반"] ? "data-keep9" : `data-opt="파티션 선반"`, !!o["파티션 선반"], "넣기", nicheOK9(x) ? optTag("파티션 선반") : "두께 12cm부터 돼요", !nicheOK9(x))) : "") + (k === "파티션" && o.파티션 === "유리" ? "\u0001" + grp(o.샤워부스 ? "부스 유리" : "유리 종류", GLASSFX.filter(v => !o.샤워부스 || BGLASS9.includes(v[0])).map(([v, n]) => ob(`data-prod="glass|${v}"`, glassKFx(P) === v, v, n + (extraFx("유리 종류 추가", v)[0] ? amt9(extraFx("유리 종류 추가", v)) : tag9("포함", "z")))).join("")) : "") + (k === "젠다이" && jzCan9(x) ? "\u0001" + grp("젠다이 윗면", ob(x.jzTop ? `data-jt9="off"` : "data-keep9", !x.jzTop, "타일", "벽이랑 같은 타일" + tag9("포함", "z")) + ob(x.jzTop ? "data-keep9" : `data-jt9="on"`, !!x.jzTop, "인조대리석 상판", (jzPick9(x).n > 1 ? `길어서 ${jzPick9(x).n}장을 이어요` : "이음매 없이 한 장") + amt9([jzPick9(x).won, jzPick9(x).won]))) : "") + (k === "파티션" && canDrop9(x) && !inl9 ? grp("샤워 바닥", drop9(x)) : "") + edge(k); }
-function drawTap(){ const box = $("#tap9"); if (tapKey && (!tapOK() || inEdit9())) tapKey = ""; const same = box.dataset.k === tapKey, sT = box.scrollTop, desk = innerWidth >= 1000 && !document.body.classList.contains("v3dfull"), was = document.body.classList.contains("tapd"), pn = $(".panel .bd8");
+function drawTap(){ const box = $("#tap9"); if (tapKey && (!tapOK() || inEdit9())) tapKey = ""; const same = box.dataset.k === tapKey, sT = box.scrollTop, sL = same && full9() ? [...box.querySelectorAll(".tr9")].map(v => v.scrollLeft) : null, desk = innerWidth >= 1000 && !document.body.classList.contains("v3dfull"), was = document.body.classList.contains("tapd"), pn = $(".panel .bd8");
   if (desk && pn){ if (box.parentElement !== pn.parentElement) pn.before(box); } else if (box.previousElementSibling !== view) view.after(box);
   { const on = desk && !!tapKey && !!pn; if (on && !was) tapY9 = scrollY; document.body.classList.toggle("tapd", on); if (on && !same) scrollTo(0, 0); else if (!on && was && tapY9 !== null){ const y = tapY9; tapY9 = null; scrollTo(0, y); } } /* 닫으면 보던 자리로 */
   if (tapKey && document.body.classList.contains("big9")) pull9(false); /* 고르는 칸이 뜨면 3D를 다시 크게 */
   box.hidden = !tapKey; view.classList.toggle("tapon", !!tapKey); document.querySelectorAll(".dot9,.dk9").forEach(b => b.classList.toggle("on", b.dataset.tap === tapKey)); $("#more9").hidden = !ok || !tapOK();
-  box.dataset.k = tapKey; if (!tapKey){ box.innerHTML = ""; return; }
+  box.dataset.k = tapKey; if (!tapKey){ box.innerHTML = ""; FZ9.to = 0; return; }
   box.innerHTML = `<div class="tph9"><b>${tapKey === "more" ? "더 넣기" : TAPN[tapKey] || tapKey}</b>${!X().opts[tapKey] ? "" : tapKey === "욕조" && tubLock9(X()) ? `<button type="button" class="rmv9 lock9" disabled>빼기는 철거 후 시공일 때만 돼요</button>` : `<button type="button" class="rmv9" data-opt="${tapKey}">빼기</button>`}<button type="button" data-tap="" aria-label="닫기">✕</button></div>${sw9(tapKey)}${pickGate(tapHTML(tapKey), X()).split("\u0001").map(v => `<div class="tr9">${v}</div>`).join("")}`;
-  box.scrollTop = same ? sT : 0; tapFade9(); }
+  box.scrollTop = same ? sT : 0; tapFade9();
+  if (full9()){ box.querySelectorAll(".tr9").forEach((v, i) => { if (sL) v.scrollLeft = sL[i] || 0; else { const q = v.querySelector('[aria-pressed="true"]'); if (q && q.offsetLeft + q.offsetWidth > v.clientWidth) v.scrollLeft = q.offsetLeft - 60; } }); if (!same) rise9(); } }
+/* 누른 물건이 창 위 빈자리 가운데에 오게. 확대하지 않았으면 욕실 전체를 올림 */
+let tapAt9 = null;
+function rise9(){ if (!ok || !tapKey) return; const h = view.clientHeight, top = 70, bot = view.getBoundingClientRect().bottom - $("#tap9").getBoundingClientRect().height - 8, zoomed = camera.position.distanceTo(controls.target) < cam9.p.distanceTo(cam9.t) * .86 || Math.abs(controls.target.y - cam9.t.y) > .2;
+  let y = h / 2; if (zoomed){ if (tapAt9 !== null) y = tapAt9 + FZ9.lift; else if (dotAt[tapKey]){ dotV.copy(dotAt[tapKey]).project(camera); y = (1 - dotV.y) / 2 * h + FZ9.lift; } else if (FZ9.to) { tapAt9 = null; return; } } tapAt9 = null;
+  let mx = h * .42; dotV.set(0, 0, room.D / 2).project(camera); if (dotV.z < 1) mx = Math.min(mx, Math.max(0, (1 - dotV.y) / 2 * h + FZ9.lift - bot + 26)); /* 바닥 끝이 창에 닿을 만큼만 */
+  FZ9.to = Math.round(THREE.MathUtils.clamp(y - (top + bot) / 2, -h * .25, mx)); }
+/* 새로 넣은 물건이 화면 밖이면 그쪽으로 */
+function see9(){ const k = FZ9.see; if (!k || !full9() || !dotAt[k]) return; FZ9.see = ""; const p = dotAt[k], d = camera.position.clone().sub(controls.target), far = cam9.p.distanceTo(cam9.t); if (d.length() > far * .86 && Math.abs(controls.target.x - cam9.t.x) < .2) return; { dotV.copy(p).project(camera); const h = view.clientHeight, sx = (dotV.x + 1) / 2, sy = (1 - dotV.y) / 2 * h; if (dotV.z < 1 && sx > .08 && sx < .92 && sy > 80 && sy < h - $("#tap9").offsetHeight - 30) return; } const t = p.clone(); t.y = THREE.MathUtils.clamp(t.y, .6, 1.6); FZ9.to = Math.round((view.clientHeight - $("#tap9").offsetHeight - 78) / -2 + view.clientHeight / 2 - 35); fly9(t.clone().add(d.setLength(Math.max(d.length(), Math.min(far, 2.1)))), t, 420); }
 const tapFade9 = () => { const b = $("#tap9"); b.classList.toggle("fade", !b.hidden && b.scrollHeight - b.scrollTop - b.clientHeight > 6); }; $("#tap9").addEventListener("scroll", tapFade9, {passive:true}); $("#bigBtn").addEventListener("click", () => setTimeout(drawTap, 80));
 const drop9 = x => { const o = x.opts; return ob(o["샤워 단내림"] ? `data-opt="샤워 단내림"` : "data-keep9", !o["샤워 단내림"], "평평하게") + (floorDemo(x) ? ob(o["샤워 단내림"] ? "data-keep9" : `data-sub="샤워 단내림|새로 만들기"`, !!o["샤워 단내림"], "단내림 만들기", optTag("샤워 단내림", "새로 만들기")) : ob("data-keep9", false, "단내림 만들기", x.work === "덧방" ? "덧방은 안 돼요 · 철거할 때만" : "바닥 철거할 때만", true) + (x.work === "덧방" ? ob(o["샤워 단내림"] ? "data-keep9" : `data-sub="샤워 단내림|기존 유지"`, !!o["샤워 단내림"], "이미 돼 있어요", "지금 모양 그대로") : "")); }; /* 샤워 바닥: 새로 만들기는 바닥 철거할 때만 */
 const openTap = k => { more9 = ""; if (k && inEdit9()){ tapDone(); goSec(k); return; } tapKey = k === tapKey ? "" : k; drawTap(); if (tapKey) tapDone(); };
-document.addEventListener("click", e => { const b = e.target.closest("[data-tap],[data-then],#tap9 .rmv9"); if (!b) return;
+document.addEventListener("click", e => { const b = e.target.closest("[data-tap],[data-then],#tap9 .rmv9,#tb9,#ud9"); if (!b){ if (full9() && e.target.closest("#tap9 [data-pk9]") && !X()?.opts["모자이크 포인트"]) FZ9.see = "모자이크 포인트"; return; }
+  if (b.id === "ud9") return undo9();
+  if (b.id === "tb9") return openTap(low99() ? "floor" : "tile");
   if (b.dataset.tap !== undefined) openTap(b.dataset.tap);
-  else if (b.dataset.then){ tapKey = b.dataset.then; tapDone(); }
+  else if (b.dataset.then){ tapKey = b.dataset.then; FZ9.see = tapKey; tapDone(); }
   else { tapKey = ""; drawTap(); } });
 { let px = 0, py = 0, pt = 0, on = false; const ray = ok ? new THREE.Raycaster() : null; if (ray) ray.layers.enable(1);
   const seen = o => { for (let v = o; v; v = v.parent) if (!v.visible) return false; return true; };
   const keyOf = h => { if ([].concat(h.object.material)[0]?.blending === THREE.CustomBlending) return ""; /* 벽에 비친 조명 빛은 통과 */ let g = h.object; while (g && g.parent !== built.all) g = g.parent; const n = g?.name; if (!n) return "";
     if (n === "vanity"){ if (h.point.y < 1.25) return h.point.y > .84 && Math.abs(h.point.x - FIXX[1]) < .09 ? "faucet" : "basin"; if (MIRCAB.includes(X().prod.cabinet)) return "cabinet"; return Math.abs(h.point.x - FIXX[0]) < Math.abs(h.point.x - FIXX[1]) ? "cabinet" : "mirror"; }
     if (n === "glass") return "glass"; if (n === "ceil") return "lamp"; if (n === "파티션 선반") return "파티션"; if (n === "room" || n === "duct") return DR9 && h.point.y < .03 && Math.abs(h.point.x - DR9[0]) < DR9[2] + .03 && Math.abs(h.point.z - DR9[1]) < DR9[3] + .03 ? "drain" : "tile"; if (n === "acc" && h.point.y > .85 && canOpt(X(), "코너선반") && (corn9(X()) || X().prod.acc.some(v => WALLS9.includes(v))) && (h.point.x > room.W/2 - .26 || h.point.x > room.W/2 - .9 && h.point.z > room.D/2 - .30)) return "코너선반"; if (n === "shower" && h.point.y < 1.12) return "valve"; return TAPN[n] ? n : ""; };
-  /* 젠다이 위 세면대 쪽 빈 벽인지 (포인트 벽이 붙는 자리와 같은 범위) */
-  let hit9 = null; const box9 = n => { const g = built.all.children.find(v => v.name === n && v.children.length); if (!g) return null; const b = new THREE.Box3().setFromObject(g); return b.isEmpty() ? null : b; };
-  const ptWallAt9 = q => { if (!q || !canOpt(X(), "모자이크 포인트") || Math.abs(q.z + room.D/2) > .03) return false; const j = X().opts.젠다이 && box9("젠다이"), w = box9("파티션") || box9("glass"); return q.y > (j ? j.max.y - .01 : .9) && (!w || q.x < w.min.x + .02); };
-  const pick = (x, y) => { hit9 = null; const r = view.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((x - r.left)/r.width*2 - 1, 1 - (y - r.top)/r.height*2), camera);
-    let glass = false; for (const h of ray.intersectObject(built.all, true)){ if (!seen(h.object)) continue; const k = keyOf(h); if (!k) continue; if (k === "glass" || (k === "파티션" && [].concat(h.object.material)[0]?.transparent)){ glass = true; continue; } if (k === "tile" && !glass) hit9 = h.point.clone(); return glass && k === "tile" ? "파티션" : k; } return glass ? "파티션" : ""; };
-  const cv = ok && renderer.domElement;
+  let hit9 = null, aim99 = null; 
+  const pick = (x, y) => { hit9 = aim99 = null; const r = view.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((x - r.left)/r.width*2 - 1, 1 - (y - r.top)/r.height*2), camera);
+    let glass = false; for (const h of ray.intersectObject(built.all, true)){ if (!seen(h.object)) continue; const k = keyOf(h); if (!k) continue; aim99 ||= h.point.clone(); if (k === "glass" || (k === "파티션" && [].concat(h.object.material)[0]?.transparent)){ glass = true; continue; } if (k === "tile" && !glass) hit9 = h.point.clone(); return glass && k === "tile" ? "파티션" : k; } return glass ? "파티션" : ""; };
+  const cv = ok && renderer.domElement; low99 = () => { const r = view.getBoundingClientRect(), n = [.42, .5, .58].filter(q => { pick(r.left + r.width * .5, r.top + r.height * q); return hit9 && hit9.y < .03; }).length; return n > 1; };
+  if (cv){ const aim = (x, y) => { if (!full9() || !built || building) return; pick(x, y); if (!aim99) return; const dir = new THREE.Vector3(); camera.getWorldDirection(dir); const d = THREE.MathUtils.clamp(aim99.clone().sub(camera.position).dot(dir), .72, 6); controls.target.copy(camera.position).addScaledVector(dir, d); }; /* 벌린 곳의 물건까지 거리에 맞춰 확대 */
+    const F2 = new Map(); let wT = 0; 
+    cv.addEventListener("pointerdown", e => { if (e.pointerType !== "touch") return; controls.zoomToCursor = full9(); F2.set(e.pointerId, [e.clientX, e.clientY]); if (F2.size === 2){ on = false; const [a, b] = [...F2.values()]; aim((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); } }, true);
+    for (const t of ["pointerup","pointercancel"]) addEventListener(t, e => F2.delete(e.pointerId), true);
+    cv.addEventListener("wheel", e => { controls.zoomToCursor = full9() && !view.classList.contains("flip9"); if (e.timeStamp - wT > 350 && controls.zoomToCursor) aim(e.clientX, e.clientY); wT = e.timeStamp; }, {capture:true, passive:true}); }
   if (cv){ cv.addEventListener("pointerdown", e => { on = e.isPrimary; px = e.clientX; py = e.clientY; pt = e.timeStamp; });
     cv.addEventListener("pointercancel", () => { on = false; });
     cv.addEventListener("pointerup", e => { if (!on || !e.isPrimary) return; on = false; if (Math.hypot(e.clientX - px, e.clientY - py) > 9 || e.timeStamp - pt > 600 || !tapOK() || !built || building) return;
-      let k = pick(px, py); if (k === "tile" && document.body.classList.contains("v3dfull") && ptWallAt9(hit9)){ k = "모자이크 포인트"; for (const [a, b] of [[0,-7],[7,0],[0,7],[-7,0]]){ const v = pick(px + a, py + b); if (v && v !== "tile"){ k = v; break; } } } /* 큰 화면에서 젠다이 위 빈 벽 → 포인트 벽 고르기 */
-      else if (k === "tile" && hit9 && hit9.y < .03) for (const [a, b] of [[0,-7],[7,0],[0,7],[-7,0]]){ const v = pick(px + a, py + b); if (v && v !== "tile"){ k = v; break; } } /* 바닥은 바로 옆 물건만 */
+      let k = pick(px, py); if (k === "tile" && hit9 && hit9.y < .03) for (const [a, b] of [[0,-7],[7,0],[0,7],[-7,0]]){ const v = pick(px + a, py + b); if (v && v !== "tile"){ k = v; break; } } /* 바닥은 바로 옆 물건만 */
       else if (!k || k === "tile") for (const [a, b] of [[0,-14],[14,0],[0,14],[-14,0],[0,-24],[24,0],[0,24],[-24,0]]){ const v = pick(px + a, py + b); if (v && v !== "tile"){ k = v; break; } } /* 손가락 끝에 살짝 빗나가도 가까운 물건으로 */
       if (k === "tile"){ pick(px, py); if (hit9 && hit9.y < .03) k = "floor"; } /* 바닥을 누르면 바닥 타일 */
       if ((k === "tile" || k === "floor") && !document.body.classList.contains("v3dfull")){ if (tapKey) openTap(tapKey); else { goStep("tile"); if (k === "floor") goSec("floor"); } return; } /* 벽·바닥을 누르면 타일 단계로 */
-      if (k && k !== tapKey) openTap(k); else if (!k && tapKey) openTap(tapKey); }); } }
+      tapAt9 = full9() ? py - view.getBoundingClientRect().top : null; if (k && k !== tapKey) openTap(k); else if (!k && tapKey) openTap(tapKey); }); } }
 function renderAll(three = true){
   S.more = true; S.proc.dome.매립등 = "2인치"; S.proc.etc = {on:false, note:""}; const rowKey = el => el.parentElement.querySelector(".ql")?.textContent.slice(0, 5), slides = [...document.querySelectorAll(".row9>.opts")].map(el => [el.className, rowKey(el), el.scrollLeft]);
 
@@ -8012,7 +8065,7 @@ $("#reset").addEventListener("click", () => { view9 = view9 === "front" ? "door"
 $("#bigBtn").addEventListener("click", () => { const v = $("#view"), on = !v.classList.contains("full"); v.classList.toggle("full", on); document.body.classList.toggle("v3dfull", on);
   $("#bigBtn").setAttribute("aria-label", on ? "닫기" : "3D 크게 보기"); $("#bigBtn").innerHTML = on ? "✕ 닫기" : `<svg class="ic9" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5l-5 5M6.5 13.5h-4v-4M2.5 13.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 크게 보기`;
   { const h = $("#hint"); if (h){ h.textContent = on ? "두 손가락으로 벌리면 확대돼요" : ""; h.style.opacity = on ? 1 : 0; if (on) setTimeout(() => { h.style.opacity = 0; }, 2200); } }
-  if (ok && controls){ controls.enableZoom = on; renderer.domElement.style.touchAction = on ? "none" : "pan-y"; controls.minPolarAngle = on ? 0.4 : 0.8; controls.minAzimuthAngle = on ? -1.8 : -1.66; controls.maxAzimuthAngle = on ? 1.4 : 1.0; }
+  if (ok && controls){ free9(on); hist9 = on ? [] : null; mark9(); controls.enableZoom = on; renderer.domElement.style.touchAction = on ? "none" : "pan-y"; controls.minPolarAngle = on ? 0.4 : 0.8; controls.minAzimuthAngle = on ? -1.8 : -1.66; controls.maxAzimuthAngle = on ? 1.4 : 1.0; }
   setTimeout(() => { try { resize(); resetCam(); } catch(_){} }, 60); });
 setTimeout(() => { $("#hint").style.opacity = 0; }, 4000);
 
@@ -8303,10 +8356,10 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
   renderEst = bar;
   /* ── 작은 그림 · 저장 ── */
   const wait = async () => { for (let i = 0; i < 120; i++){ await new Promise(f => setTimeout(f, 150)); if (document.body.dataset.ready === "1" && !building) return true; } return false; };
-  const shot = () => { try { if (!ok) return ""; const up9 = anims.map(a => [a.g, a.g.scale.y]); if (hold9) return ""; up9.forEach(([g]) => { g.scale.y = 1; }); if (up9.length) renderer.shadowMap.needsUpdate = true;
+  const shot = () => { try { if (!ok) return ""; const up9 = anims.map(a => [a.g, a.g.scale.y]); if (hold9) return ""; const L9 = FZ9.lift; if (L9) up99(0); up9.forEach(([g]) => { g.scale.y = 1; }); if (up9.length) renderer.shadowMap.needsUpdate = true;
     const alt = room.refined && (cam9.strip || view9 !== "front" || turned9()) ? {p:camera.position.clone(), q:camera.quaternion.clone(), a:camera.aspect, f:camera.fov, z:renderer.getSize(new THREE.Vector2())} : null; /* 작은 그림은 늘 정면으로 */
     if (alt){ const v = front9(4/3); renderer.setSize(560, 420, false); camera.aspect = 4/3; camera.fov = 48; camera.position.set(...v.p); camera.lookAt(...v.t); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); }
-    drawFrame(); up9.forEach(([g, y]) => { g.scale.y = y; }); const s = renderer.domElement, c = document.createElement("canvas"); c.width = 560; c.height = 420; const k = Math.min(s.width / 560, s.height / 420); if (!(k > .1)) return ""; const w = 560 * k, h = 420 * k, g = c.getContext("2d"); if (X()?.flip){ g.translate(560, 0); g.scale(-1, 1); } g.drawImage(s, (s.width - w) / 2, (s.height - h) / 2, w, h, 0, 0, 560, 420); if (alt){ renderer.setSize(alt.z.x, alt.z.y, false); camera.position.copy(alt.p); camera.quaternion.copy(alt.q); camera.aspect = alt.a; camera.fov = alt.f; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); drawFrame(); } frameDirty = true; return c.toDataURL("image/jpeg", .82); } catch(_){ return ""; } };
+    drawFrame(); up9.forEach(([g, y]) => { g.scale.y = y; }); const s = renderer.domElement, c = document.createElement("canvas"); c.width = 560; c.height = 420; const k = Math.min(s.width / 560, s.height / 420); if (!(k > .1)) return ""; const w = 560 * k, h = 420 * k, g = c.getContext("2d"); if (X()?.flip){ g.translate(560, 0); g.scale(-1, 1); } g.drawImage(s, (s.width - w) / 2, (s.height - h) / 2, w, h, 0, 0, 560, 420); if (alt){ renderer.setSize(alt.z.x, alt.z.y, false); camera.position.copy(alt.p); camera.quaternion.copy(alt.q); camera.aspect = alt.a; camera.fov = alt.f; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); } if (L9) up99(L9); if (alt || L9) drawFrame(); frameDirty = true; return c.toDataURL("image/jpeg", .82); } catch(_){ return ""; } };
   let sh = 0, kT = 0; const snap = () => { const r = F.room, v = cur(r); if (!v || !done.includes(r) || S.active !== r) return; clearTimeout(sh); sh = setTimeout(async () => { if (!await wait() || F.room !== r || cur(r) !== v || S.active !== r) return; const im = shot(); if (!im) return; v.img = im; if (["cmp","sheet"].includes(F.step)) paint(); else keepAll(); }, 500); };
   const keepNow = () => { clearTimeout(kT); try { localStorage.setItem(FK, JSON.stringify({v:1, C, sel, done, zones:F.zones, pk:F.pk, live:S.live, mat:S.mat})); } catch(_){} }, keepAll = () => { clearTimeout(kT); kT = setTimeout(keepNow, 150); }; addEventListener("pagehide", () => { syncNow(); keepNow(); }); /* 바로 닫거나 새로고침해도 안 잃게 */
   const spot = () => ({step:F.step, room:F.room, tab:F.tab, back:F.back, want:F.want, only:F.only, solo:F.solo});
