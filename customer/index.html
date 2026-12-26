@@ -793,7 +793,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12270510", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12270530", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -3403,7 +3403,7 @@ function norm(r, x){ if (x && x.fix === "있던 거 다시 달아요") x.fix = "
     if (P.toilet === "벽걸이") P.toilet = "원피스"; /* 시공 안 함 */
     P.model = P.model || {}; if (PRESETS[x.preset]) x.grade = x.preset; if (!P.drain) P.drain = "기본 유가"; P.like = P.like || {}; if (!P.grade) P.grade = allGrade("기본");
     if (PRESETS[x.preset]) { for (const k of ["toilet","basin","faucet","valve","shower","mirror","cabinet","drain"]) if (!P.model[k + "#"]) P[k] = PRESETS[x.preset].prod[k]; if (!x.pv2){ if (S.proc?.tile) S.proc.tile.메지 = PRESETS[x.preset].메지; x.pv2 = 1; } } /* 바뀐 기본 구성으로 */
-    if (P.basin === "하부장 일체형") P.basin = "반다리"; if (P.mirror === "사각 거울") P.mirror = "원형 거울"; /* 없앤 제품이 저장돼 있으면 바꿈 */
+    if (P.basin === "하부장 일체형" || P.basin === "하부장 세면대"){ P.basin = "반다리"; if (P.pick) delete P.pick.basin; if (P.model) delete P.model.basin; } /* 하부장은 시공 안 함 */ if (P.mirror === "사각 거울") P.mirror = "원형 거울"; /* 없앤 제품이 저장돼 있으면 바꿈 */
     if (P.bshape !== "둥근") delete P.bshape; if (P.cabinet !== "플랩장" || P.flapGap !== "붙여서") delete P.flapGap; /* 플랩장 간격: 기본은 띄워서 */
     P.brand = "상관없음"; /* 브랜드 고르기 없앰 */
     if (!P.accV){ P.acc = [...new Set([...ACC_DEF, ...(P.acc || []).filter(v => v !== "휴지걸이" || !(P.acc || []).includes("매립 휴지걸이"))])].filter(v => !(v === "휴지걸이" && (P.acc || []).includes("매립 휴지걸이"))); P.accV = 1; } P.acc = (P.acc || []).filter(v => v !== "칫솔꽂이" && v !== "로브 후크"); gapNormFx(x, P); /* 예전 저장값도 기본 악세사리 채움 */ }
@@ -7549,7 +7549,7 @@ let summary = () => S.rooms.map(zoneText).join("\n") + (S.live ? `\n· 거주: $
 /* ═══════════ 제품 고르기 (욕실마다) ═══════════ */
 const PROD = [
   ["toilet","양변기",[["원피스","일체형 · 가장 많이 써요"],["투피스","물탱크 분리형"],["비데 일체형","전자식 비데"]]],
-  ["basin","세면대",[["반다리","짧은 다리 · 가장 많이 써요"],["탑볼","상판 위에 올리는 볼"],["언더볼","상판 아래 붙인 도기 볼"],["하부장 세면대","아래 수납장까지 한 번에"],["타일 세면대","볼까지 타일로 만든 세면대"]]],
+  ["basin","세면대",[["반다리","짧은 다리 · 가장 많이 써요"],["탑볼","상판 위에 올리는 볼"],["언더볼","상판 아래 붙인 도기 볼"],["타일 세면대","볼까지 타일로 만든 세면대"]]],
   ["faucet","세면대 수전",[["원홀","기본형"],["높은 원홀","탑볼용 · 모던"],["벽부 매립","벽에서 나오는 수전"]]],
   ["valve","샤워 수전 (물 조절)",[["단일 레버","냉온 한 레버 · 기본"],["온도조절(써모)","다이얼 2개 · 온도 고정"],["매립 플레이트","벽에 납작하게 매립"]]],
   ["shower","샤워기",[["슬라이드바","핸드샤워만 · 높이 조절 · 기본"],["해바라기","머리 위 레인샤워 + 핸드샤워"]]],
@@ -8155,7 +8155,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
     const card = ([n, lo], k) => { const pk = k < PK.length; return `<button type="button" class="c" data-n8="style:${n}" aria-pressed="${n === on}"><img src="${picOf(n, x)}" alt="${nm9(n)} 3D" loading="lazy">${pk ? `<i class="by9">${T9[tr].b[k]} 추천</i>` : ""}<span><b class="t">${nm9(n)}</b>${pk ? `<q>${PK[k]}</q>` : tn9 && easy9(n) ? `<u>작은 욕실에 잘 맞아요</u>` : `<q>${PRESETS[n].opts["샤워 간접등"] && canOpt(x, "샤워 간접등") ? "샤워 간접등이 있는" : PRESETS[n].opts["모자이크 포인트"] ? "포인트 벽이 있는" : PRESETS[n].opts.파티션 ? "파티션이 있는" : PRESETS[n].opts.젠다이 ? "파티션 없이 트인" : "젠다이 없이 깔끔한"} 구성</q>`}<em>약 ${nf(lo)}만원</em></span></button>`; };
     const at = L.findIndex(v => v[0] === on), end = at < 0 ? -1 : Math.min(at | 1, L.length - 1);
     return `${bs}<button type="button" class="bg9" data-n8="bud">예산으로 찾기 ›</button><div class="gk9">${L.map((v, k) => card(v, k) + (k === end ? more(at % 2 ? "75%" : "25%") : "")).join("")}</div>`; };
-  const OIMG = {"젠다이":{"":"j0","기존 젠다이":"j1","세면대까지 조적":"j2","옆까지 풀 조적":"j3"},"파티션":{"":"p0","하프 조적":"p1","풀 조적":"p2","하프 폼":"p3","풀 폼":"p4","유리":"p5","샤워부스":"p6","일자형":"p6","미닫이":"p8"},"욕조":{"치마 타일":"u0","플라스틱":"u1"},"코너선반":{"기성 제품":"c0","타일 수제":"c1","유리 코너선반 1단":"c2","유리 코너선반 2단":"c3","알루미늄 코너선반":"c4","스텐 판 코너선반 1단":"c5","스텐 판 코너선반 2단":"c6","일자선반":"c7","샴푸선반":"c8","샤워 선반":"c9"},"toilet":{"원피스":"ti0","투피스":"ti1","비데 일체형":"ti2"},"basin":{"반다리":"bs0","탑볼":"bs1","언더볼":"bs2","하부장 세면대":"bs4","타일 세면대":"bs3"},"faucet":{"원홀":"fu0","높은 원홀":"fu1","벽부 매립":"fu2"},"valve":{"단일 레버":"vl0","온도조절(써모)":"vl1","매립 플레이트":"vl2"},"shower":{"슬라이드바":"so0","해바라기":"so1"},"mirror":{"원형 거울":"mr0","세로 타원 거울":"mr1","가로 타원 거울":"mr2","아치 거울":"mr3","곡선 거울":"mr4","LED 원형 거울":"mr5","LED 사각 거울":"mr6","네모 거울":"mr7","팔각 거울":"mr8","스트랩 거울":"mr9","LED 곡선 거울":"mr10","LED 꽃테 거울":"mr11","LED 둥근네모 거울":"mr12"},"cabinet":{"슬라이드장":"cb0","여닫이장":"cb1","플랩장":"cb2","우드톤 여닫이장":"cb3","둥근 모서리장":"cb4","좁은 여닫이장":"cb5","와이드 플랩장":"cb6","거울 여닫이장":"cb7","키큰장":"cb8"},"drain":{"기본 유가":"dr0","트렌치 유가":"dr1"},"샤워 간접등":{"":"l0","넣기":"l1"},"벽 매립 선반":{"":"nc0","세로형":"nc1","가로형":"nc2"},"point":{"모자이크":"w0","쪽타일":"w1","우드":"w2"}};
+  const OIMG = {"젠다이":{"":"j0","기존 젠다이":"j1","세면대까지 조적":"j2","옆까지 풀 조적":"j3"},"파티션":{"":"p0","하프 조적":"p1","풀 조적":"p2","하프 폼":"p3","풀 폼":"p4","유리":"p5","샤워부스":"p6","일자형":"p6","미닫이":"p8"},"욕조":{"치마 타일":"u0","플라스틱":"u1"},"코너선반":{"기성 제품":"c0","타일 수제":"c1","유리 코너선반 1단":"c2","유리 코너선반 2단":"c3","알루미늄 코너선반":"c4","스텐 판 코너선반 1단":"c5","스텐 판 코너선반 2단":"c6","일자선반":"c7","샴푸선반":"c8","샤워 선반":"c9"},"toilet":{"원피스":"ti0","투피스":"ti1","비데 일체형":"ti2"},"basin":{"반다리":"bs0","탑볼":"bs1","언더볼":"bs2","타일 세면대":"bs3"},"faucet":{"원홀":"fu0","높은 원홀":"fu1","벽부 매립":"fu2"},"valve":{"단일 레버":"vl0","온도조절(써모)":"vl1","매립 플레이트":"vl2"},"shower":{"슬라이드바":"so0","해바라기":"so1"},"mirror":{"원형 거울":"mr0","세로 타원 거울":"mr1","가로 타원 거울":"mr2","아치 거울":"mr3","곡선 거울":"mr4","LED 원형 거울":"mr5","LED 사각 거울":"mr6","네모 거울":"mr7","팔각 거울":"mr8","스트랩 거울":"mr9","LED 곡선 거울":"mr10","LED 꽃테 거울":"mr11","LED 둥근네모 거울":"mr12"},"cabinet":{"슬라이드장":"cb0","여닫이장":"cb1","플랩장":"cb2","우드톤 여닫이장":"cb3","둥근 모서리장":"cb4","좁은 여닫이장":"cb5","와이드 플랩장":"cb6","거울 여닫이장":"cb7","키큰장":"cb8"},"drain":{"기본 유가":"dr0","트렌치 유가":"dr1"},"샤워 간접등":{"":"l0","넣기":"l1"},"벽 매립 선반":{"":"nc0","세로형":"nc1","가로형":"nc2"},"point":{"모자이크":"w0","쪽타일":"w1","우드":"w2"}};
   const TABS = [, "타일","젠다이·파티션","세면대·변기","수전·샤워기","수납장","거울","그 밖에"], ROW0 = [, ["벽"],["젠다이","파티션"],["세면대"],["색"],["수납장"],["거울"],[]];
   const SEC9 = {tile:[1,"벽"], floor:[1,"바닥"], lamp:[7,"조명 색"], "모자이크 포인트":[1,"포인트 벽"], 젠다이:[2,"젠다이"], 파티션:[2,"파티션"], 욕조:[2,"욕조"], more:[2,""], basin:[3,"세면대"], toilet:[3,"변기"], faucet:[4,"세면대 수전"], shower:[4,"샤워기"], valve:[4,"샤워 수전"], cabinet:[5,"수납장"], mirror:[6,"거울"], drain:[7,"배수구"], 코너선반:[7,"샤워 선반"], "벽 매립 선반":[7,"벽 매립 선반"], "샤워 간접등":[7,"샤워 간접등"], acc:[7,"악세사리"]};
   let rowT = 0, rowO = []; /* 펼쳐 둔 줄 */
