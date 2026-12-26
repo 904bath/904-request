@@ -791,7 +791,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12260350", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12261800", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -7391,7 +7391,7 @@ function tapHTML(k){ const r = S.active, x = X(), o = x.opts, P = x.prod, kinds 
     if (k === "more"){ const L = ["젠다이","욕조","파티션","샤워 간접등","벽 매립 선반","코너선반","모자이크 포인트"].filter(n => !o[n] && canOpt(x, n)); return L.length ? L.map(n => ob(`data-opt="${n}" data-then="${n}"`, false, `+ ${TAPN[n]}`, optTag(n))).join("") : `<span class="tl9">넣을 수 있는 건 다 넣었어요</span>`; }
   if (k === "tile") return grp("나누기", ob(`data-two9="off"`, !x.lowT, "한 가지로") + ob(`data-two9="on"`, !!x.lowT, "위아래 다르게") + (x.lowT ? ob(`data-side9="hi"`, S.side9 !== "lo", "위쪽 고르기") + ob(`data-side9="lo"`, S.side9 === "lo", "아래쪽 고르기") : "")) + grp("크기", SIZES(r).map(v => ob(`data-k="size" data-v="${v}"`, x.size === v, v, sizeTag(r, v))).join("")) + (x.size === "600×1200" ? grp("바닥", ["600각","600×1200"].map(v => ob(`data-k="fsize" data-v="${v}"`, x.fsize === v, v)).join("")) : "") + grp("색감", TF9.map(([c, l]) => ob(`data-tf9="${c}"`, (["w","b","g","k","m"].includes(S.tf) ? S.tf : "hot") === c, l)).join("")) + "\u0001" + tileShow().map(t => `<button type="button" class="tt19" data-tile="${t[0]}" aria-pressed="${(x.lowT && S.side9 === "lo" ? x.lowT : tileOf(x)?.[0]) === t[0]}"><span style="${swSt9(x.size, t)}"></span>${t[1]}<small>${t[2]}</small>${HI9.has(t[0]) ? `<em>타일값 더 들어요</em>` : ""}</button>`).join("") + moreT9();
   if (k === "벽 매립 선반") return `<span class="tl9 wr9">기존 벽은 뚫기 어려워요. 가능한지와 금액은 현장을 보고 따로 상의해요.</span>`;
-  if (k === "모자이크 포인트") return kind9(x) + "\u0001" + col9(x);
+  if (k === "모자이크 포인트") return kind9(x) + "\u0001" + col9(x) + (inl9 || !document.body.classList.contains("v3dfull") ? "" : "\u0001" + `<button type="button" class="opt" data-tap="tile">벽 타일 바꾸기</button>`);
   if (k === "acc") return grp("색", finBtns(P)) + "\u0001" + ACC.map(v => ob(`data-acc="${v}"`, P.acc.includes(v), `${P.acc.includes(v) ? "✓" : "+"} ${v}`, v === "매립 휴지걸이" ? "비용은 현장 보고" : v === "청소건" ? "포함" : accTagFx(x, v), !!accWhyFx(x, v))).join("") + (P.acc.includes("청소건") ? "\u0001" + grp("청소건", ob(sprayPickFx(P) ? `data-gi9="spray|"` : "data-keep9", !sprayPickFx(P), "<b>904 추천</b>", "", false, "opt gi9") + GOODS.items.filter(i => i.k === "spray").map(i => ob(`data-gi9="spray|${i.id}"`, sprayPickFx(P) === i, chipFx(i), "", false, "opt gi9")).join("")) : "");
   const fin = !inl9 && (["faucet","valve","shower"].includes(k) || k === "basin") ? "\u0001" + grp(k === "basin" ? "수전 색" : "색", finBtns(P)) : "";
   if (PROD.some(p => p[0] === k)) return KINDS9[k] ? cabKind(k) + cabItems(k) + (k === "cabinet" && P.cabinet === "와이드 플랩장" && !picked9(k, P) ? "\u0001" + grp("크기", WIDE9.map(([v, n]) => ob(`data-prod="wide|${v}"`, (P.wide || WIDE9[0][0]) === v, v, n)).join("")) : "") : prod(k) + items(k) + fin;
@@ -7415,16 +7415,20 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-tap]
   else { tapKey = ""; drawTap(); } });
 { let px = 0, py = 0, pt = 0, on = false; const ray = ok ? new THREE.Raycaster() : null; if (ray) ray.layers.enable(1);
   const seen = o => { for (let v = o; v; v = v.parent) if (!v.visible) return false; return true; };
-  const keyOf = h => { let g = h.object; while (g && g.parent !== built.all) g = g.parent; const n = g?.name; if (!n) return "";
+  const keyOf = h => { if ([].concat(h.object.material)[0]?.blending === THREE.CustomBlending) return ""; /* 벽에 비친 조명 빛은 통과 */ let g = h.object; while (g && g.parent !== built.all) g = g.parent; const n = g?.name; if (!n) return "";
     if (n === "vanity"){ if (h.point.y < 1.25) return "basin"; if (MIRCAB.includes(X().prod.cabinet)) return "cabinet"; return Math.abs(h.point.x - FIXX[0]) < Math.abs(h.point.x - FIXX[1]) ? "cabinet" : "mirror"; }
     if (n === "glass") return "glass"; if (n === "파티션 선반") return "파티션"; if (n === "room" || n === "duct") return DR9 && h.point.y < .03 && Math.abs(h.point.x - DR9[0]) < DR9[2] + .03 && Math.abs(h.point.z - DR9[1]) < DR9[3] + .03 ? "drain" : "tile"; return TAPN[n] ? n : ""; };
-  const pick = (x, y) => { const r = view.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((x - r.left)/r.width*2 - 1, 1 - (y - r.top)/r.height*2), camera);
-    let glass = false; for (const h of ray.intersectObject(built.all, true)){ if (!seen(h.object)) continue; const k = keyOf(h); if (!k) continue; if (k === "glass" || (k === "파티션" && [].concat(h.object.material)[0]?.transparent)){ glass = true; continue; } return glass && k === "tile" ? "파티션" : k; } return glass ? "파티션" : ""; };
+  /* 젠다이 위 세면대 쪽 빈 벽인지 (포인트 벽이 붙는 자리와 같은 범위) */
+  let hit9 = null; const box9 = n => { const g = built.all.children.find(v => v.name === n && v.children.length); if (!g) return null; const b = new THREE.Box3().setFromObject(g); return b.isEmpty() ? null : b; };
+  const ptWallAt9 = q => { if (!q || !canOpt(X(), "모자이크 포인트") || Math.abs(q.z + room.D/2) > .03) return false; const j = X().opts.젠다이 && box9("젠다이"), w = box9("파티션") || box9("glass"); return q.y > (j ? j.max.y - .01 : .9) && (!w || q.x < w.min.x + .02); };
+  const pick = (x, y) => { hit9 = null; const r = view.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((x - r.left)/r.width*2 - 1, 1 - (y - r.top)/r.height*2), camera);
+    let glass = false; for (const h of ray.intersectObject(built.all, true)){ if (!seen(h.object)) continue; const k = keyOf(h); if (!k) continue; if (k === "glass" || (k === "파티션" && [].concat(h.object.material)[0]?.transparent)){ glass = true; continue; } if (k === "tile" && !glass) hit9 = h.point.clone(); return glass && k === "tile" ? "파티션" : k; } return glass ? "파티션" : ""; };
   const cv = ok && renderer.domElement;
   if (cv){ cv.addEventListener("pointerdown", e => { on = e.isPrimary; px = e.clientX; py = e.clientY; pt = e.timeStamp; });
     cv.addEventListener("pointercancel", () => { on = false; });
     cv.addEventListener("pointerup", e => { if (!on || !e.isPrimary) return; on = false; if (Math.hypot(e.clientX - px, e.clientY - py) > 9 || e.timeStamp - pt > 600 || !tapOK() || !built || building) return;
-      let k = pick(px, py); if (!k || k === "tile") for (const [a, b] of [[0,-14],[14,0],[0,14],[-14,0],[0,-24],[24,0],[0,24],[-24,0]]){ const v = pick(px + a, py + b); if (v && v !== "tile"){ k = v; break; } } /* 손가락 끝에 살짝 빗나가도 가까운 물건으로 */
+      let k = pick(px, py); if (k === "tile" && document.body.classList.contains("v3dfull") && ptWallAt9(hit9)){ k = "모자이크 포인트"; for (const [a, b] of [[0,-7],[7,0],[0,7],[-7,0]]){ const v = pick(px + a, py + b); if (v && v !== "tile"){ k = v; break; } } } /* 큰 화면에서 젠다이 위 빈 벽 → 포인트 벽 고르기 */
+      else if (!k || k === "tile") for (const [a, b] of [[0,-14],[14,0],[0,14],[-14,0],[0,-24],[24,0],[0,24],[-24,0]]){ const v = pick(px + a, py + b); if (v && v !== "tile"){ k = v; break; } } /* 손가락 끝에 살짝 빗나가도 가까운 물건으로 */
       if (k === "tile" && !document.body.classList.contains("v3dfull")){ if (tapKey) openTap(tapKey); else goStep("tile"); return; } /* 벽·바닥을 누르면 타일 단계로 */
       if (k && k !== tapKey) openTap(k); else if (!k && tapKey) openTap(tapKey); }); } }
 function renderAll(three = true){
