@@ -913,7 +913,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12280130", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12280140", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -4089,9 +4089,9 @@ function photoHex(id, hex){ if (id !== "lgstone" || !zealSurface) return hex; if
 function plate9(g, im, id, size, x, y, px, py, w, h, last, nx){ const k = plKey9(id, size).slice(-2), h9 = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7 + id.length * 7 + id.charCodeAt(id.length - 1) * 3.3) * 43758.5453; return v - Math.floor(v); }; let f = h9(x + 1, y + 1) * 4 | 0; const no = [last[y * nx + x - 1], last[(y - 1) * nx + x], last[(y - 1) * nx + x - 1]]; for (let i = 0; i < 4 && no.includes(f); i++) f = (f + 1) % 4; last[y * nx + x] = f;
   const sq = k === "66", fw = sq ? im.width / 2 : im.width / 4, fh = sq ? im.height / 2 : im.height, fx = sq ? f % 2 * fw : f * fw, fy = sq ? (f >> 1) * fh : 0, tw = TILE[size][0], th = TILE[size][1], full = {33:[.3,.3], 36:[.3,.6], 66:[.6,.6], 61:[.6,1.2]}[k], sw = Math.min(fw, fw * tw / full[0]), sh = Math.min(fh, fh * th / full[1]), sx = fx + (fw - sw) * (h9(x, y + 9) > .5 ? 1 : 0), sy = fy + (fh - sh) * (h9(x + 5, y) > .5 ? 1 : 0);
   g.save(); g.translate(px + w/2, py + h/2); if (h9(x + 3, y + 7) > .5 && !/^wd/.test(id)) g.rotate(Math.PI); g.drawImage(im, sx, sy, sw, sh, -w/2, -h/2, w, h); g.restore(); }
-function sheet9(size, hex, pat){ if (TCUR.zeal && hex === COLORS.lgray[1]) hex = photoHex("lgstone", hex); const gw = grtH9(), lg9 = c => { const n = parseInt(c.slice(1), 16); return (n >> 16 & 255) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11; }, gc = gw ? 1 + Math.min(1, Math.max(0, Math.abs(lg9(gw) - lg9(hex)) - 85) / 90) : 1 /* 타일과 색 차이가 큰 줄눈은 화면에서 가늘어 흐려지지 않게 조금 굵게 */, k = "n9" + size + hex + pat + gw; if (texCache.has(k)) return texCache.get(k);
+function sheet9(size, hex, pat){ if (TCUR.zeal && hex === COLORS.lgray[1]) hex = photoHex("lgstone", hex); const gw = grtH9(), k = "n9" + size + hex + pat + gw; if (texCache.has(k)) return texCache.get(k);
   const [tw, th, nx0, ny0] = TILE[size] || TILE["기타"], nx = nx0 * 2, ny = ny0 * 2, ppm = GL9 >= 2 ? 360 : PHONE9 ? pat.startsWith("판:") ? 640 : 520 : pat.startsWith("판:") ? 853.4 : 680, cw = Math.round(tw * nx * ppm), ch = Math.round(th * ny * ppm), c = document.createElement("canvas"); c.width = cw; c.height = ch;
-  const g = c.getContext("2d"), long = size.startsWith("600×1200"), plate = pat.startsWith("판:"), gt = plate ? Math.max(1.6, (size === "300×600" ? .0034 : .003) * gc * ppm) : Math.max(1.9, (long ? .0048 : .0038) * gc * ppm), pw = cw / nx, ph = ch / ny; g.fillStyle = gw || grout9(hex); g.fillRect(0, 0, cw, ch);
+  const g = c.getContext("2d"), long = size.startsWith("600×1200"), plate = pat.startsWith("판:"), gt = size[0] === "쪽" ? Math.max(1.9, .0038 * ppm) : .0015 * ppm /* 줄눈 1.5mm: 화면에 가늘게 보여도 실제 간격 그대로 (2026-12-28) */, pw = cw / nx, ph = ch / ny; g.fillStyle = gw || grout9(hex); g.fillRect(0, 0, cw, ch);
   const pv = plate ? PLT9.get(plKey9(pat.slice(2), size)) : null, last = []; if (plate) g.imageSmoothingQuality = "high";
   for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) if (pv?.ok) plate9(g, pv.im, pat.slice(2), size, x, y, x * pw + gt / 2, y * ph + gt / 2, pw - gt, ph - gt, last, nx); else paintTile9(g, x * pw + gt / 2, y * ph + gt / 2, pw - gt, ph - gt, hex, plate ? "매트" : pat, y * nx + x + 1, ppm, long ? 11 : size[0] === "쪽" ? 5 : 0);
   if (size === "쪽68") for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) frame68(g, x * pw + gt / 2, y * ph + gt / 2, pw - gt, ph - gt, ppm, new THREE.Color(hex).getHSL({h:0, s:0, l:0}).l);
@@ -4100,7 +4100,7 @@ function sheet9(size, hex, pat){ if (TCUR.zeal && hex === COLORS.lgray[1]) hex =
 function sheet(size, hex, patIn, matteFloor = false, fineStone = false){
   const pat = size === "모자이크" ? "단색" : (patIn || "단색"), gw = size === "모자이크" ? null : grtH9(), k = size + hex + pat + (gm9 ? "g" + gm9.join() : gw || "") + (matteFloor ? "floor" : "") + (fineStone ? "-fine-stone" : ""); if (texCache.has(k)) return texCache.get(k);
   const [tw, th, nx, ny] = TILE[size] || TILE["기타"];
-  const ppm = size === "모자이크" ? 1100 : fineStone ? 760 : 760, grout = fineStone ? 0.0028*ppm : size === "모자이크" ? .003 * ppm : realistic ? Math.max(1.6, 0.0028 * ppm) : Math.max(3, Math.round(0.003 * ppm));
+  const ppm = size === "모자이크" ? 1100 : fineStone ? 760 : 760, grout = (size === "모자이크" ? .003 /* 300 시트에 97각이라 3mm */ : size[0] === "쪽" ? .0028 : .0015) * ppm;
   const cw = Math.round(tw * nx * ppm), ch = Math.round(th * ny * ppm);
   const groutedPorcelain=surfaceFinish && matteFloor;
   const c = document.createElement("canvas"); c.width = cw; c.height = ch;
@@ -4251,9 +4251,9 @@ function tileMaps(size, floorPorcelain=false, fineStone=false, matteWall=false){
   if (mapCache.has(key)) return mapCache.get(key);
   const [tw, th, nx, ny] = TILE[size] || TILE["기타"], ppm = size === "모자이크" ? 700 : 760;
   const cw = Math.round(tw * nx * ppm), ch = Math.round(th * ny * ppm), pw = cw / nx, ph = ch / ny;
-  const gr = Math.max(0.8, (size === "모자이크" ? .0015 : 0.00105) * ppm);
-  const bevelWidth=size==="모자이크" ? .003 : .0018;
-  const bev=fineStone ? 1.35 : Math.max(1.2,bevelWidth*ppm);
+  const jo9 = size[0] === "쪽", gr = (size === "모자이크" ? .0015 : jo9 ? .00105 : .00075) * ppm; /* 모자이크·쪽타일은 1.5mm 아님 */
+  const bevelWidth=size==="모자이크" ? .003 : jo9 ? .0018 : .001;
+  const bev=Math.max(.8,bevelWidth*ppm);
   const Hm = new Float32Array(cw * ch);
   for (let y = 0; y < ch; y++){ const ly = y % ph, dy = Math.min(ly, ph - ly) - gr;
     for (let x = 0; x < cw; x++){ const lx = x % pw, dx = Math.min(lx, pw - lx) - gr, d = Math.min(dx, dy);
