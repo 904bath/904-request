@@ -7994,14 +7994,14 @@ fetch("prices.json?" + Date.now(), {cache:"no-store"}).then(r => r.json()).then(
 const WASTE9 = 40, SUB9 = [{"300×600":15, "600각":20, "600×1200":20}, {"300×600":20, "600각":30, "600×1200":30}];
 const cut9 = (lo, p) => { const t = p.t || 0, g = Math.round((p.g - t) / 5) * 5 + t, etc = p.k + p.h; return {lab:lo - p.w - p.s - g - etc, w:p.w, s:p.s, g, etc}; };
 /* 품목별로 나누기: [이름, 금액, 제품명들] · 5만원 단위로 맞추며 남는 몫은 도기에 */
-const pn9 = (k, P) => { const g = picked9(k, P) || def9(k, P); return P[k] === "없음" ? "없음" : g ? [g.b, g.n].filter(Boolean).join(" ") : PNEGO[k] === P[k] ? `${P[k]} (금액 협의)` : `${nmT9(P[k])} (904 추천)`; };
+const pnm9 = (k, P) => { const g = picked9(k, P) || def9(k, P); return P[k] === "없음" ? "없음" : g ? [g.b, g.n].filter(Boolean).join(" ") : PNEGO[k] === P[k] ? `${P[k]} (금액 협의)` : `${nmT9(P[k])} (904 추천)`; };
 const tl99 = t => t ? `${t[1]}${t[2] ? ` ${t[2]}` : ""}` : "";
 const split99 = (lo, pt, x, p) => { const c = cut9(lo, pt), q = {...(pt.x || {})}, P = x.prod || {}, V = Object.values(q).reduce((a, b) => a + b, 0), lx = x.lay === "x", mc = MIRCAB.includes(P.cabinet); q.san = (q.san || 0) + c.g - V;
   const cv = s => esc(s), A = (P.acc || []).map(v => v === "청소건" ? `청소건 ${[sprayPickFx(P)?.b, sprayPickFx(P)?.n].filter(Boolean).join(" ")}`.trim() : v), low = lowOf(x), f = flOf(x);
   return {c, L:[["시공비", c.lab, []],
-    ["도기·수전", q.san, [["변기", pn9("toilet", P)], ["세면대", pn9("basin", P)], ["세면대 수전", pn9("faucet", P)], ...(lx ? [] : [["샤워 수전", pn9("valve", P)], ["샤워기", pn9("shower", P)]]), ...(x.opts?.욕조 ? [["욕조", x.tubK ? tubK9(x)[1] : "기본 욕조"]] : P.drain !== "기본 유가" ? [["배수구", pn9("drain", P)]] : [])]],
+    ["도기·수전", q.san, [["변기", pnm9("toilet", P)], ["세면대", pnm9("basin", P)], ["세면대 수전", pnm9("faucet", P)], ...(lx ? [] : [["샤워 수전", pnm9("valve", P)], ["샤워기", pnm9("shower", P)]]), ...(x.opts?.욕조 ? [["욕조", x.tubK ? tubK9(x)[1] : "기본 욕조"]] : P.drain !== "기본 유가" ? [["배수구", pnm9("drain", P)]] : [])]],
     ["타일", q.tile || 0, [[low ? "벽 위" : "벽", `${tl99(tileOf(x))} · ${x.size}`], ...(low ? [["벽 아래", tl99(low)]] : []), ...(f ? [["바닥", tl99(f)]] : []), ...(x.opts?.["모자이크 포인트"] ? [["포인트", ptn9(x)]] : [])]],
-    ["수납장·거울", q.cab || 0, [["수납장", pn9("cabinet", P)], ...(mc || P.mirror === "없음" ? [] : [["거울", pn9("mirror", P)]]), ...(t5On(x) ? [["조명", "장 밑 T5 간접등"]] : []), ...(x.outC && outC9(x) ? [["콘센트", "수납장 안"]] : [])]],
+    ["수납장·거울", q.cab || 0, [["수납장", pnm9("cabinet", P)], ...(mc || P.mirror === "없음" ? [] : [["거울", pnm9("mirror", P)]]), ...(t5On(x) ? [["조명", "장 밑 T5 간접등"]] : []), ...(x.outC && outC9(x) ? [["콘센트", "수납장 안"]] : [])]],
     ["악세사리", q.acc || 0, A.length ? [["", A.join(" · ")]] : []],
     ["돔천장", q.dome || 0, [["", "시공비 포함 · 2인치 조명까지"]]],
     ["유리", q.gls || 0, [["", x.opts?.샤워부스 ? `샤워부스 ${x.opts.샤워부스 === true ? "" : x.opts.샤워부스}` : "유리 종류 추가"]]],
@@ -8655,10 +8655,10 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
     if (k === "젠다이") return [s(k) || "없음", o["젠다이 조적 추가"] ? "조적 추가" : "", x.jzTop ? "인조대리석 상판" : ""].filter(Boolean).join(" · ");
     if (k === "파티션") return [o.샤워부스 ? `샤워부스 ${o.샤워부스}` : s(k) || "없음", o["파티션 선반"] ? "매립 선반" : "", o["파티션 유리"] ? "위에 유리" : "", o["샤워 단내림"] ? "단내림" : "", P.glass && /유리/.test(String(o.파티션)) ? P.glass : "", isFoam9(x) ? `두께 ${foam9(x)[1]}cm` : ""].filter(Boolean).join(" · ");
     if (k === "욕조") return o.욕조 ? tubK9(x)[1] === "기본" ? "기본 욕조" : tubK9(x)[1] : "없음";
-    if (k === "cabinet") return [pn9("cabinet", P), MIRCAB.includes(P.cabinet) || P.mirror === "없음" ? "" : pn9("mirror", P), x.outC ? "안쪽 콘센트" : "", x.noT5 ? "간접등 없이" : ""].filter(Boolean).join(" · ");
+    if (k === "cabinet") return [pnm9("cabinet", P), MIRCAB.includes(P.cabinet) || P.mirror === "없음" ? "" : pnm9("mirror", P), x.outC ? "안쪽 콘센트" : "", x.noT5 ? "간접등 없이" : ""].filter(Boolean).join(" · ");
     if (k === "코너선반") return corn9(x) || WALLS9.some(v => (P.acc || []).includes(v)) ? shelf9(x) : "없음";
     if (k === "lamp") return lampN9(x); if (k === "환풍기") return p.dome?.환풍기 ? "휴젠뜨" : "기본"; if (k === "줄눈") return p.tile?.메지 || "기본";
-    if (PKO[k]) return pn9(k, P); return s(k) || "없음"; };
+    if (PKO[k]) return pnm9(k, P); return s(k) || "없음"; };
   const accT9 = (a, b) => { const A = a.prod.acc || [], B = b.prod.acc || [], n = v => v === "청소건" ? `청소건 ${sprayPickFx(b.prod)?.n || ""}`.trim() : v, k = v => !shf9(v), add = B.filter(v => k(v) && !A.includes(v)).map(n), del = A.filter(v => k(v) && !B.includes(v)); return [add.length ? `${add.join("·")} 추가` : "", del.length ? `${del.join("·")} 뺌` : ""].filter(Boolean).join(" · ") || "종류 바꿈"; };
   const chg9 = (r, v) => in9(r, v, () => { const x = S.spec[r], p = S.proc, B = base99(); if (!B) return []; const now = one(r, v).lo;
     return DK9.filter(k => catV9(k, x, p) !== catV9(k, B.x, B.p)).map(k => { const was = swap(() => { catSet9(k, S.spec[r], S.proc, B); return calc(r).lo; }), a = nmC9(k, B.x, B.p), b = nmC9(k, x, p); return {k, n:({tile:"타일", cabinet:"수납장·거울", 코너선반:"샤워 선반", 환풍기:"환풍기", 줄눈:"줄눈"})[k] || TAPN[k] || k, t:k === "acc" ? accT9(B.x, x) : a === b ? `${b} · 세부 바꿈` : `<s>${esc(a)}</s> → ${esc(b)}`, d:now - was}; }); });
