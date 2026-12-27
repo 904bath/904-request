@@ -842,7 +842,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12272600", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12272601", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -8782,7 +8782,7 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
     { const b = $("#fe9"); b.innerHTML = `<strong class="lg9">90.4 BATH<small>INTERIOR DESIGN</small></strong>` + (lo ? `<b>${rg(lo, ask)}<small>만원</small></b><span>${many && nmz ? `${nmz} · ` : ""}${dd ? `공사 ${dd[0] === dd[1] ? dd[0] : `${dd[0]}~${dd[1]}`}일 · ` : ""}부가세 별도</span>${dL || dM ? `<div class="fd9">${dt9(dL, "시공비 ")}${dt9(dM, "자재 ")}</div>` : ""}` : ""); } /* 크게 보기 왼쪽 위 */
       if (im9()){ const B9 = F.step === "edit" && lo ? window.base99?.() : null, o9 = h.R.find(v => v.r === r), l1 = o9 && o9.lo, dl9 = B9 && l1 ? cut9(l1, o9.pt).lab - B9.lab : 0, dm9 = B9 && l1 ? l1 - B9.lo - dl9 : 0, df9 = v => v ? `<em class="dz9${v < 0 ? " dn" : ""}">${v > 0 ? "+" : "−"}${Math.abs(v)}</em>` : ""; /* 처음 고른 스타일보다 얼마 */
       const d9 = dd ? dd[0] === dd[1] ? dd[0] : `${dd[0]}~${dd[1]}` : "", b = $("#fe9"); b.innerHTML = st && none ? "" : lo ? `<div class="p1"><s>${many && nmz ? nmz + " " : ""}시공비${df9(dl9)}</s><b>${rg(c.lab, ask)}<u>만원</u></b></div>${go > 0 ? `<q>+</q><div class="p1"><s>자재·폐기물${df9(dm9)}</s><b>${nf(go)}<u>만원</u></b></div>` : ""}<div class="p2"><s>총</s><b>약 ${rg(lo, ask)}<u>만원</u></b></div>${d9 ? `<div class="p3"><s>공사 기간</s><b>${d9}일</b></div>` : ""}` : `<div class="p1"><b>${part ? "부분 보수는 전화로 상담해요" : "전화로 상담해요"}</b></div>`; document.body.classList.toggle("pz9", !!b.innerHTML); 
-        go99.textContent = st || ["work","home"].includes(F.step) && !F.back && !part ? "다음" : F.step === "style" && !F.back ? "꾸미러 가기" : F.step === "edit" && !F.back && !nr ? "견적 받기" : nx; go99.hidden = st && !F.pk.length; } }
+        go99.textContent = st || ["work","home"].includes(F.step) && !F.back && !part ? "다음" : F.step === "style" && !F.back ? "꾸미러 가기" : F.step === "edit" && !F.back && !nr ? "다음" : nx; go99.hidden = st && !F.pk.length; } }
   { const b = $("#send"), q = document.createElement("p"); q.id = "lkf9"; q.className = "lkf9"; b.before(q); renderEst = () => { bar(); lkf9(); }; window.lkf9 = () => { const n = lkT9().length; q.hidden = !n; q.innerHTML = `${HRT9}담아 둔 것 ${n}개도 같이 보내 드려요`; }; lkf9(); }
   /* ── 작은 그림 · 저장 ── */
   const wait = async () => { for (let i = 0; i < 120; i++){ await new Promise(f => setTimeout(f, 150)); if (document.body.dataset.ready === "1" && !building) return true; } return false; };
