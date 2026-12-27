@@ -797,6 +797,8 @@ body.fmpg9 .bd8{display:none!important}.fm8 .steps,.fm8 .evs99{display:none}.fm8
 body.im9.low99.s8edit:not(.up9) #tap9#tap9{height:calc(68px + env(safe-area-inset-bottom))!important;min-height:0!important;max-height:none!important;overflow:hidden!important}body.im9.low99.s8edit #tap9 .ch99{border-bottom-color:transparent}}
 @media(max-width:999px){html body.im9:not(.solo9):not(.up9) .view .vbtns{align-items:center}html body.im9:not(.solo9):not(.up9) .view .vbtns #reset.ibtn.ibtn,html body.im9:not(.solo9):not(.up9) .view .vbtns .so9.ibtn.ibtn{position:static!important;height:38px;min-height:38px;box-shadow:0 2px 10px rgba(0,0,0,.18)}html body.im9:not(.solo9):not(.up9) .view .vbtns .so9.ibtn.ibtn{width:38px}
 body.im9.s8edit:not(.solo9):not(.up9) .lk99:not([hidden]){right:12px}body.im9.s8edit:not(.solo9):not(.up9) #rvf9:not([hidden]){bottom:auto;top:calc(var(--vt) + 9px);height:36px}}
+/* 목록을 내려도 손잡이와 제목 줄은 위에 그대로 */
+@media(max-width:999px){body.im9.s8style .bd8>.hn9{position:sticky;top:0;z-index:7;background:#fff}body.im9.s8style .bd8>.tt99{position:sticky;top:24px;z-index:6;background:#fff;margin-bottom:0;padding-bottom:9px}}
 .hdx9 button{display:none}@media(max-width:999px){body.im9:not(.up9):not(.low99) #tap9#tap9{min-height:290px!important}body.im9:not(.up9):not(.low99) #tap9#tap9:has(.szr8){height:min(46dvh,342px)!important}body.im9 #tap9 .hdx9.hdx9{height:32px}body.im9 #tap9 .hdx9~.ch99{top:32px}.hdx9 button{display:block;position:absolute;top:0;height:32px;padding:3px 16px 0;border:0;background:none;color:#4b463e;font:600 12.5px/1 var(--font);letter-spacing:-.03em;white-space:nowrap}.hdl9{left:0}.hdr9{right:0}
 .hdx9 button::before{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.8px 1.8px 0;margin-right:7px;transform:translateY(-2px) rotate(45deg)}.hdr9.hdr9::before{transform:translateY(2px) rotate(225deg)}.hdl9::after{content:"욕실 크게"}.hdr9::after{content:"목록 크게"}
 .low99 .hdl9.hdl9,.up9 .hdl9.hdl9{display:none}.low99 .hdr9::after{content:"목록 올리기"}.up9 .hdr9::after{content:"목록 줄이기"}.up9 .hdr9.hdr9::before{transform:translateY(-2px) rotate(45deg)}
@@ -893,7 +895,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12280070", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12280075", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
