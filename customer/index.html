@@ -865,7 +865,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12272841", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12272850", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -7876,7 +7876,7 @@ let summary = () => S.rooms.map(zoneText).join("\n") + (S.live ? `\n· 거주: $
 
 /* ═══════════ 제품 고르기 (욕실마다) ═══════════ */
 const PROD = [
-  ["toilet","양변기",[["원피스","일체형 · 가장 많이 써요"],["투피스","물탱크 분리형"],["비데 일체형","전자식 비데"]]],
+  ["toilet","양변기",[["투피스","물탱크 분리형"],["원피스","일체형 · 가장 많이 써요"],["비데 일체형","전자식 비데"]]],
   ["basin","세면대",[["반다리","짧은 다리 · 가장 많이 써요"],["탑볼","상판 위에 올리는 볼"],["언더볼","상판 아래 붙인 도기 볼"],["타일 세면대","볼까지 타일로 만든 세면대"]]],
   ["faucet","세면대 수전",[["원홀","기본형"],["높은 원홀","탑볼용 · 모던"],["벽부 매립","벽에서 나오는 수전"]]],
   ["valve","샤워 수전 (물 조절)",[["단일 레버","냉온 한 레버 · 기본"],["온도조절(써모)","다이얼 2개 · 온도 고정"],["매립 플레이트","벽에 납작하게 매립"]]],
