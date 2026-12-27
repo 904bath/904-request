@@ -23,7 +23,7 @@ export default function(K){
   const D = document.createElement("dialog"); D.id = "rcp"; document.body.append(D);
   const WH = ["한팀장","오팀장","김팀장",""], whoN = n => n in R.by ? R.by[n] : K.WHO9[n]?.[0] || "", nameOf = n => R.add.find(a => a.id === n)?.n || R.name[n] || K.nm9(n);
   /* 지금 3D 욕실 → 스타일 한 벌 */
-  const grab = () => { const x = K.X(), S = K.S(), P = cl(x.prod), o = cl(x.opts); delete o.욕조; const pick = cl(P.pick || {}), glass = P.glass || ""; for (const k of ["model","pick","grade","like","glass"]) delete P[k]; const ex = {}; for (const k of ["flT","flA","fsize","jzTop","foamT","cornB","shelfB","outC","noT5","lamp"]) if (x[k] !== undefined && x[k] !== "") ex[k] = cl(x[k]);
+  const grab = () => { const x = K.X(), S = K.S(), P = cl(x.prod), o = cl(x.opts); delete o.욕조; const pick = cl(P.pick || {}), glass = P.glass || ""; for (const k of ["model","pick","grade","like","glass"]) delete P[k]; const ex = {}; for (const k of ["flT","flA","fsize","jzTop","foamT","cornB","shelfB","outC","noT5","lamp","ptG"]) if (x[k] !== undefined && x[k] !== "") ex[k] = cl(x[k]);
     const t = K.tileOf(x) || K.TILES.find(v => v[0] === x.tile), low = x.lowT ? K.TILES.find(v => v[0] === x.lowT) : null, pt = o["모자이크 포인트"];
     const note = [x.size, low ? `위 ${t[1]}, 아래 ${low[1]}` : t[1], o.젠다이 ? o.젠다이 === "옆까지 풀 조적" ? "풀 젠다이" : "젠다이" : "젠다이 없이", pt ? K.ptn9(x) : "", o.샤워부스 ? "샤워부스" : o.파티션 ? `${SUBL[o.파티션] || o.파티션} 파티션`.replace("유리 파티션 파티션", "유리 파티션") : ""].filter(Boolean).join(" · ");
     return {work:"덧방", note, size:x.size, tile:t[0], low:x.lowT || "", ...(pt ? {point:[K.pkd9(x), K.ptk9(x)]} : {}), opts:o, prod:P, pick, glass, 메지:S.proc.tile.메지, 간접등:S.proc.sani.항목.includes("간접등"), 등:"2인치", ex}; };
