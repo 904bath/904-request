@@ -820,7 +820,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12271710", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12271730", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -7912,7 +7912,7 @@ const tier9 = g => { const a = modelAdd(g), b = base9(g.k, g.t); if (a === null 
 const in9 = (k, v, g) => GOODS.items.filter(i => i.k === k && i.t === v && tier9(i) === g).sort((a, b) => (a.b || "힣").localeCompare(b.b || "힣", "ko") || (a.p || 0) - (b.p || 0));
 const rng9 = (k, v, g) => { if (g === "기본") return base9(k, v); const a = in9(k, v, g).map(modelAdd); if (!a.length) return null; const lo = Math.min(...a), hi = Math.max(...a); return [lo, hi === lo ? lo + 5 : hi]; };
 const picked9 = (k, P) => { const g = P?.pick?.[k] && GOODS.items.find(i => i.id === P.pick[k]); return g && g.k === k && g.t === P[k] ? g : null; }; /* 손님이 콕 집은 제품 */
-const itemAdd9 = g => { const a = modelAdd(g), b = base9(g.k, g.t); return a === null ? null : web9(g.k, g.t) ? a : Math.max(a, b ? b[0] : 0); };
+const itemAdd9 = g => { const a = modelAdd(g), b = base9(g.k, g.t); return a === null ? null : web9(g.k, g.t) ? a : Math.max(a, b ? b[0] : 0) + (g.k === "toilet" || g.k === "basin" ? 5 : 0); }; /* 변기·세면대는 배송비로 5만원씩 더함 (2026-12-27) · 904 추천은 기본 금액 그대로 */
 const grade9 = (k, P) => { const w = GR9.findIndex(([g]) => g === (P.grade?.[k] || "기본")); for (let i = w; i > 0; i--) if (rng9(k, P[k], GR9[i][0])) return GR9[i][0]; return "기본"; }; /* 그 등급 제품이 없으면 바로 아래 등급 */
 const gtag9 = (k, v, g) => g === "기본" ? prodTag(k, v) : pamt9(rng9(k, v, g));
 const psay9 = (k, P) => { if (P[k] === "없음" || PNEGO[k] === P[k] || (k === "drain" && gradeTr(X()))) return ""; const g = picked9(k, P), a = g ? itemAdd9(g) : null; return say9(g ? (a === null ? null : [a, a]) : rng9(k, P[k], grade9(k, P))); };
