@@ -2720,7 +2720,7 @@ const isPart = r => isBath(r) && (((S.spec[r]?.scope || []).length > 0) || !!S.s
 // 한 번에 고르기: 기본형·고급형·하이엔드형 (고른 뒤 하나씩 바꿔도 됨)
 const PRESETS = {
   "기본형":{work:"덧방", note:"36 화이트 · 젠다이 · 유리 부스", size:"300×600", tile:"wgl", opts:{젠다이:"세면대까지 조적", 코너선반:"기성 제품"},
-    prod:{toilet:"원피스", basin:"반다리", faucet:"원홀", valve:"단일 레버", shower:"슬라이드바", drain:"기본 유가", mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+    prod:{toilet:"원피스", basin:"반다리", faucet:"원홀", valve:"단일 레버", shower:"슬라이드바", drain:"기본 유가", mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
   "고급형":{work:"덧방", note:"600각 스톤 · 하프 파티션 · 원형 거울", size:"600각", tile:"lgstone", opts:{젠다이:"세면대까지 조적", 파티션:"하프 조적", 코너선반:"타일 수제", 졸리컷:["젠다이","파티션"]},
     prod:{toilet:"원피스", basin:"반다리", faucet:"원홀", valve:"단일 레버", shower:"슬라이드바", drain:"트렌치 유가", mirror:"원형 거울", cabinet:"플랩장", finish:"건메탈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
   "하이엔드형":{work:"덧방", note:"600×1200 대리석 · 풀 젠다이 · 니치", size:"600×1200", tile:"calacatta", opts:{젠다이:"옆까지 풀 조적", 파티션:"풀 조적", "파티션 선반":true, 코너선반:"타일 수제", 졸리컷:["젠다이","파티션"]},
@@ -2730,15 +2730,15 @@ const PRESETS = {
 const PD9 = {toilet:"원피스", basin:"반다리", faucet:"원홀", valve:"단일 레버", shower:"슬라이드바", drain:"기본 유가"};
 Object.assign(PRESETS, {
   "투톤":{work:"덧방", note:"600각 · 아래 브라운 그레이, 위 샌드 베이지 · 곡선 거울", size:"600각", tile:"n03", low:"rv1", opts:{젠다이:"세면대까지 조적", 코너선반:"타일 수제", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"곡선 거울", cabinet:"플랩장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "크림 모자이크":{work:"덧방", note:"600각 아이보리 · 풀 젠다이 위 크림 모자이크 · 타원 거울", size:"600각", tile:"n01", point:["모자이크","cream9"], opts:{젠다이:"옆까지 풀 조적", 코너선반:"타일 수제", "모자이크 포인트":"거울장 쪽 벽", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"세로 타원 거울", cabinet:"플랩장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "그린 쪽타일":{work:"덧방", note:"600각 스톤 · 진녹색 쪽타일 · 원형 거울 · 유리 파티션", size:"600각", tile:"hm1", point:["쪽타일","dgreen"], opts:{젠다이:"세면대까지 조적", 파티션:"유리", 코너선반:"타일 수제", "모자이크 포인트":"거울장 쪽 벽", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"원형 거울", cabinet:"플랩장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "우드 포인트":{work:"덧방", note:"300×600 크림 베이지 · 우드 타일 · 우드톤 장 · 유리 파티션", size:"300×600", tile:"s251", point:["우드","mid"], opts:{젠다이:"세면대까지 조적", 파티션:"유리", 코너선반:"기성 제품", "모자이크 포인트":"거울장 쪽 벽"}, prod:{...PD9, mirror:"세로 타원 거울", cabinet:"우드톤 여닫이장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "따뜻한 베이지":{work:"덧방", note:"600각 구름무늬 베이지 · 세로 타원 거울 · 유리 파티션", size:"600각", tile:"n06", opts:{"샤워 간접등":true, 젠다이:"세면대까지 조적", 파티션:"유리", 코너선반:"타일 수제", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"세로 타원 거울", cabinet:"플랩장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "크림 모자이크":{work:"덧방", note:"600각 아이보리 · 풀 젠다이 위 크림 모자이크 · 타원 거울", size:"600각", tile:"n01", point:["모자이크","cream9"], opts:{젠다이:"옆까지 풀 조적", 코너선반:"타일 수제", "모자이크 포인트":"거울장 쪽 벽", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"세로 타원 거울", cabinet:"플랩장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "그린 쪽타일":{work:"덧방", note:"600각 스톤 · 진녹색 쪽타일 · 원형 거울 · 유리 파티션", size:"600각", tile:"hm1", point:["쪽타일","dgreen"], opts:{젠다이:"세면대까지 조적", 파티션:"유리", 코너선반:"타일 수제", "모자이크 포인트":"거울장 쪽 벽", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"원형 거울", cabinet:"플랩장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "우드 포인트":{work:"덧방", note:"300×600 크림 베이지 · 우드 타일 · 우드톤 장 · 유리 파티션", size:"300×600", tile:"s251", point:["우드","mid"], opts:{젠다이:"세면대까지 조적", 파티션:"유리", 코너선반:"기성 제품", "모자이크 포인트":"거울장 쪽 벽"}, prod:{...PD9, mirror:"세로 타원 거울", cabinet:"우드톤 여닫이장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "따뜻한 베이지":{work:"덧방", note:"600각 구름무늬 베이지 · 세로 타원 거울 · 유리 파티션", size:"600각", tile:"n06", opts:{"샤워 간접등":true, 젠다이:"세면대까지 조적", 파티션:"유리", 코너선반:"타일 수제", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"세로 타원 거울", cabinet:"플랩장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
   "블랙 모던":{work:"덧방", note:"600각 차콜 · 거울 슬라이드장 · 풀 파티션", size:"600각", tile:"lc2", opts:{젠다이:"세면대까지 조적", 파티션:"풀 조적", 코너선반:"타일 수제", 졸리컷:["젠다이","파티션"]}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"무광 블랙"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
   "라이트그레이":{work:"덧방", note:"300×600 연회색 · 슬라이드장 · 니켈 수전", size:"300×600", tile:"e1", opts:{젠다이:"세면대까지 조적", 코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
   "밝은 베이지":{work:"덧방", note:"300×600 베이지 · 원형 거울 · 유리 파티션", size:"300×600", tile:"oz849", opts:{젠다이:"세면대까지 조적", 파티션:"유리", 코너선반:"기성 제품"}, prod:{...PD9, mirror:"원형 거울", cabinet:"플랩장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "블루 쪽타일":{work:"덧방", note:"300×600 화이트 · 풀 젠다이 위 블루 쪽타일 · 원형 거울", size:"300×600", tile:"oz712", point:["쪽타일","sblue"], opts:{젠다이:"옆까지 풀 조적", 코너선반:"기성 제품", "모자이크 포인트":"거울장 쪽 벽"}, prod:{...PD9, mirror:"원형 거울", cabinet:"플랩장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "모던 화이트":{work:"덧방", note:"600각 흰 대리석 · 슬라이드장 · 크롬 수전", size:"600각", tile:"p72", opts:{젠다이:"세면대까지 조적", 코너선반:"타일 수제", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "블루 쪽타일":{work:"덧방", note:"300×600 화이트 · 풀 젠다이 위 블루 쪽타일 · 원형 거울", size:"300×600", tile:"oz712", point:["쪽타일","sblue"], opts:{젠다이:"옆까지 풀 조적", 코너선반:"기성 제품", "모자이크 포인트":"거울장 쪽 벽"}, prod:{...PD9, mirror:"원형 거울", cabinet:"플랩장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "모던 화이트":{work:"덧방", note:"600각 흰 대리석 · 슬라이드장 · 크롬 수전", size:"600각", tile:"p72", opts:{젠다이:"세면대까지 조적", 코너선반:"타일 수제", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
   "모던 그레이":{work:"덧방", note:"600각 진회색 · 슬라이드장 · 니켈 수전", size:"600각", tile:"n11", opts:{"샤워 간접등":true, 젠다이:"세면대까지 조적", 코너선반:"타일 수제", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
   "그레이 투톤":{work:"덧방", note:"600각 · 아래 진회색, 위 연회색 · 아치 거울 · 하프 파티션", size:"600각", tile:"n04", low:"n11", opts:{젠다이:"세면대까지 조적", 파티션:"하프 조적", 코너선반:"타일 수제", 졸리컷:["젠다이","파티션"]}, prod:{...PD9, mirror:"아치 거울", cabinet:"플랩장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
   "큰 타일 화이트":{work:"덧방", note:"600×1200 화이트 · 유리 파티션 · 슬라이드장 · 니켈 수전", size:"600×1200", tile:"n02", opts:{젠다이:"세면대까지 조적", 파티션:"유리", 코너선반:"타일 수제", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
@@ -2751,38 +2751,38 @@ Object.assign(PRESETS, {
   "언더볼 그레이":{work:"덧방", note:"600×1200 연회색 · 언더볼 세면대 · 해바라기 샤워 · 유리 파티션", size:"600×1200", tile:"n12", opts:{젠다이:"세면대까지 조적", 파티션:"유리", 코너선반:"타일 수제", 졸리컷:["젠다이"]}, prod:{...PD9, basin:"언더볼", shower:"해바라기", mirror:"세로 타원 거울", cabinet:"없음", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"}
 });
 Object.assign(PRESETS, {
-  "작은 기본":{work:"덧방", note:"300×600 화이트 · 거울 달린 슬라이드장", size:"300×600", tile:"wgl", opts:{젠다이:"세면대까지 조적"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "작은 기본":{work:"덧방", note:"300×600 화이트 · 거울 달린 슬라이드장", size:"300×600", tile:"wgl", opts:{젠다이:"세면대까지 조적"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
   "작은 라이트그레이":{work:"덧방", note:"300×600 연회색 · 거울 달린 슬라이드장 · 니켈 수전", size:"300×600", tile:"e1", opts:{젠다이:"세면대까지 조적"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
   "작은 밝은 베이지":{work:"덧방", note:"300×600 베이지 · 원형 거울 · 폭 좁은 장", size:"300×600", tile:"oz849", opts:{젠다이:"세면대까지 조적"}, prod:{...PD9, mirror:"원형 거울", cabinet:"좁은 여닫이장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "작은 블루 쪽타일":{work:"덧방", note:"300×600 화이트 · 세면대 뒤 블루 쪽타일 · 원형 거울", size:"300×600", tile:"oz712", point:["쪽타일","sblue"], opts:{젠다이:"옆까지 풀 조적", "모자이크 포인트":"거울장 쪽 벽"}, prod:{...PD9, mirror:"원형 거울", cabinet:"플랩장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "작은 우드 포인트":{work:"덧방", note:"300×600 크림 베이지 · 세면대 뒤 우드 타일 · 우드톤 장", size:"300×600", tile:"s251", point:["우드","mid"], opts:{젠다이:"옆까지 풀 조적", "모자이크 포인트":"거울장 쪽 벽"}, prod:{...PD9, mirror:"세로 타원 거울", cabinet:"우드톤 여닫이장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "작은 따뜻한 베이지":{work:"덧방", note:"600각 베이지 · 세로 타원 거울 · 위아래 플랩장", size:"600각", tile:"n06", opts:{젠다이:"세면대까지 조적", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"세로 타원 거울", cabinet:"플랩장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "작은 블루 쪽타일":{work:"덧방", note:"300×600 화이트 · 세면대 뒤 블루 쪽타일 · 원형 거울", size:"300×600", tile:"oz712", point:["쪽타일","sblue"], opts:{젠다이:"옆까지 풀 조적", "모자이크 포인트":"거울장 쪽 벽"}, prod:{...PD9, mirror:"원형 거울", cabinet:"플랩장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "작은 우드 포인트":{work:"덧방", note:"300×600 크림 베이지 · 세면대 뒤 우드 타일 · 우드톤 장", size:"300×600", tile:"s251", point:["우드","mid"], opts:{젠다이:"옆까지 풀 조적", "모자이크 포인트":"거울장 쪽 벽"}, prod:{...PD9, mirror:"세로 타원 거울", cabinet:"우드톤 여닫이장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "작은 따뜻한 베이지":{work:"덧방", note:"600각 베이지 · 세로 타원 거울 · 위아래 플랩장", size:"600각", tile:"n06", opts:{젠다이:"세면대까지 조적", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"세로 타원 거울", cabinet:"플랩장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
   "작은 모던 라이트그레이":{work:"덧방", note:"600각 실버 그레이 · 원형 거울 · 폭 좁은 장", size:"600각", tile:"ms1", opts:{젠다이:"세면대까지 조적", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"원형 거울", cabinet:"좁은 여닫이장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
   "작은 블랙 모던":{work:"덧방", note:"600각 차콜 · 거울 달린 슬라이드장 · 블랙 수전", size:"600각", tile:"lc2", opts:{젠다이:"세면대까지 조적", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"무광 블랙"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
 });
 Object.assign(PRESETS, {
-  "실속 화이트":{work:"덧방", note:"300×600 화이트 · 젠다이 없이 깔끔하게", size:"300×600", tile:"wgl", opts:{코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "실속 베이지":{work:"덧방", note:"300×600 베이지 · 젠다이 없이", size:"300×600", tile:"oz849", opts:{코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "실속 그레이":{work:"덧방", note:"300×600 연회색 · 젠다이 없이", size:"300×600", tile:"e1", opts:{코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "실속 대리석":{work:"덧방", note:"300×600 은은한 대리석 · 젠다이 없이", size:"300×600", tile:"e3", opts:{코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "실속 차콜":{work:"덧방", note:"300×600 진회색 · 젠다이 없이", size:"300×600", tile:"oz882", opts:{코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "실속 크림베이지":{work:"덧방", note:"300×600 크림 베이지 · 젠다이 없이", size:"300×600", tile:"s251", opts:{코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "실속 웜화이트":{work:"덧방", note:"300×600 웜화이트 · 젠다이 없이", size:"300×600", tile:"oz712", opts:{코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "실속 카키 베이지":{work:"덧방", note:"300×600 카키 베이지 · 젠다이 없이", size:"300×600", tile:"s252", opts:{코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "실속 블루 그레이":{work:"덧방", note:"300×600 블루 그레이 · 젠다이 없이", size:"300×600", tile:"e8", opts:{코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "실속 베이지 대리석":{work:"덧방", note:"300×600 베이지 대리석 · 젠다이 없이", size:"300×600", tile:"e5", opts:{코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "기본 대리석":{work:"덧방", note:"300×600 은은한 대리석 · 슬라이드장", size:"300×600", tile:"e3", opts:{젠다이:"세면대까지 조적", 코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "기본 화이트 유리":{work:"덧방", note:"300×600 화이트 · 유리 파티션 · 슬라이드장", size:"300×600", tile:"wgl", opts:{젠다이:"세면대까지 조적", 파티션:"유리", 코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "실속 화이트":{work:"덧방", note:"300×600 화이트 · 젠다이 없이 깔끔하게", size:"300×600", tile:"wgl", opts:{코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "실속 베이지":{work:"덧방", note:"300×600 베이지 · 젠다이 없이", size:"300×600", tile:"oz849", opts:{코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "실속 그레이":{work:"덧방", note:"300×600 연회색 · 젠다이 없이", size:"300×600", tile:"e1", opts:{코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "실속 대리석":{work:"덧방", note:"300×600 은은한 대리석 · 젠다이 없이", size:"300×600", tile:"e3", opts:{코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "실속 차콜":{work:"덧방", note:"300×600 진회색 · 젠다이 없이", size:"300×600", tile:"oz882", opts:{코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "실속 크림베이지":{work:"덧방", note:"300×600 크림 베이지 · 젠다이 없이", size:"300×600", tile:"s251", opts:{코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "실속 웜화이트":{work:"덧방", note:"300×600 웜화이트 · 젠다이 없이", size:"300×600", tile:"oz712", opts:{코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "실속 카키 베이지":{work:"덧방", note:"300×600 카키 베이지 · 젠다이 없이", size:"300×600", tile:"s252", opts:{코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "실속 블루 그레이":{work:"덧방", note:"300×600 블루 그레이 · 젠다이 없이", size:"300×600", tile:"e8", opts:{코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "실속 베이지 대리석":{work:"덧방", note:"300×600 베이지 대리석 · 젠다이 없이", size:"300×600", tile:"e5", opts:{코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "기본 대리석":{work:"덧방", note:"300×600 은은한 대리석 · 슬라이드장", size:"300×600", tile:"e3", opts:{젠다이:"세면대까지 조적", 코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "기본 화이트 유리":{work:"덧방", note:"300×600 화이트 · 유리 파티션 · 슬라이드장", size:"300×600", tile:"wgl", opts:{젠다이:"세면대까지 조적", 파티션:"유리", 코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
   "기본 그레이 유리":{work:"덧방", note:"300×600 연회색 · 유리 파티션 · 원형 거울", size:"300×600", tile:"e1", opts:{젠다이:"세면대까지 조적", 파티션:"유리", 코너선반:"기성 제품"}, prod:{...PD9, mirror:"원형 거울", cabinet:"플랩장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "기본 모자이크":{work:"덧방", note:"300×600 화이트 · 풀 젠다이 위 크림 모자이크 · 원형 거울", size:"300×600", tile:"oz712", point:["모자이크","cream9"], opts:{젠다이:"옆까지 풀 조적", "모자이크 포인트":"거울장 쪽 벽", 코너선반:"기성 제품"}, prod:{...PD9, mirror:"원형 거울", cabinet:"플랩장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "기본 베이지":{work:"덧방", note:"300×600 베이지 · 양옆 선반 슬라이드장", size:"300×600", tile:"s251", opts:{젠다이:"세면대까지 조적", 코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "인기 베이지":{work:"덧방", note:"600각 구름무늬 베이지 · 슬라이드장", size:"600각", tile:"n06", opts:{젠다이:"세면대까지 조적", 코너선반:"타일 수제", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "큰 타일 모자이크":{work:"덧방", note:"600×1200 화이트 · 크림 모자이크 · 원형 거울 · 유리 파티션", size:"600×1200", tile:"n02", point:["모자이크","cream9"], opts:{젠다이:"세면대까지 조적", 파티션:"유리", "모자이크 포인트":"거울장 쪽 벽", 코너선반:"타일 수제", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"원형 거울", cabinet:"플랩장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "작은 실속 화이트":{work:"덧방", note:"300×600 화이트 · 젠다이 없이", size:"300×600", tile:"wgl", opts:{}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "작은 실속 베이지":{work:"덧방", note:"300×600 베이지 · 젠다이 없이", size:"300×600", tile:"oz849", opts:{}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "작은 실속 그레이":{work:"덧방", note:"300×600 연회색 · 젠다이 없이", size:"300×600", tile:"e1", opts:{}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "작은 모던 화이트":{work:"덧방", note:"600각 흰 대리석 · 거울 달린 슬라이드장", size:"600각", tile:"p72", opts:{젠다이:"세면대까지 조적", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
-  "작은 크림 모자이크":{work:"덧방", note:"600각 아이보리 · 세면대 뒤 크림 모자이크 · 세로 타원 거울", size:"600각", tile:"n01", point:["모자이크","cream9"], opts:{젠다이:"세면대까지 조적", "모자이크 포인트":"거울장 쪽 벽", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"세로 타원 거울", cabinet:"플랩장", finish:"크롬"}, 메지:"일반 메지", 간접등:true, 등:"2인치"}
+  "기본 모자이크":{work:"덧방", note:"300×600 화이트 · 풀 젠다이 위 크림 모자이크 · 원형 거울", size:"300×600", tile:"oz712", point:["모자이크","cream9"], opts:{젠다이:"옆까지 풀 조적", "모자이크 포인트":"거울장 쪽 벽", 코너선반:"기성 제품"}, prod:{...PD9, mirror:"원형 거울", cabinet:"플랩장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "기본 베이지":{work:"덧방", note:"300×600 베이지 · 양옆 선반 슬라이드장", size:"300×600", tile:"s251", opts:{젠다이:"세면대까지 조적", 코너선반:"기성 제품"}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "인기 베이지":{work:"덧방", note:"600각 구름무늬 베이지 · 슬라이드장", size:"600각", tile:"n06", opts:{젠다이:"세면대까지 조적", 코너선반:"타일 수제", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "큰 타일 모자이크":{work:"덧방", note:"600×1200 화이트 · 크림 모자이크 · 원형 거울 · 유리 파티션", size:"600×1200", tile:"n02", point:["모자이크","cream9"], opts:{젠다이:"세면대까지 조적", 파티션:"유리", "모자이크 포인트":"거울장 쪽 벽", 코너선반:"타일 수제", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"원형 거울", cabinet:"플랩장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "작은 실속 화이트":{work:"덧방", note:"300×600 화이트 · 젠다이 없이", size:"300×600", tile:"wgl", opts:{}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "작은 실속 베이지":{work:"덧방", note:"300×600 베이지 · 젠다이 없이", size:"300×600", tile:"oz849", opts:{}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "작은 실속 그레이":{work:"덧방", note:"300×600 연회색 · 젠다이 없이", size:"300×600", tile:"e1", opts:{}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "작은 모던 화이트":{work:"덧방", note:"600각 흰 대리석 · 거울 달린 슬라이드장", size:"600각", tile:"p72", opts:{젠다이:"세면대까지 조적", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"없음", cabinet:"슬라이드장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"},
+  "작은 크림 모자이크":{work:"덧방", note:"600각 아이보리 · 세면대 뒤 크림 모자이크 · 세로 타원 거울", size:"600각", tile:"n01", point:["모자이크","cream9"], opts:{젠다이:"세면대까지 조적", "모자이크 포인트":"거울장 쪽 벽", 졸리컷:["젠다이"]}, prod:{...PD9, mirror:"세로 타원 거울", cabinet:"플랩장", finish:"니켈"}, 메지:"일반 메지", 간접등:true, 등:"2인치"}
 });
 /* 스타일마다 다른 수납장·거울: [수납장 종류, 제품, 거울 종류, 제품] · 제품이 비면 904 추천 모양 */
 for (const [n, c, ci, m, mi] of [
@@ -7857,7 +7857,7 @@ const ACC = ["수건걸이","두 줄 수건걸이","수건 고리","휴지걸이
 const ACCN = {"휴지걸이":"벽 밖으로","매립 휴지걸이":"벽에 파 넣음 · 비용 따로 (현장 보고)"};
 const TFIN = [["유광","반짝 · 청소 쉬움"],["무광","차분 · 덜 미끄러움"],["폴리싱","대리석 광택"]];
 const TPAT = [["단색","깔끔한 기본"],["대리석","결무늬"],["테라조","알갱이 무늬"],["콘크리트","시멘트 느낌"],["우드","나무결"]];
-function blankProd(){ return {toilet:"원피스", basin:"반다리", faucet:"원홀", valve:"단일 레버", shower:"슬라이드바", drain:"기본 유가", mirror:"없음", cabinet:"슬라이드장", finish:"크롬", brand:"상관없음", acc:[...ACC_DEF], accV:1, model:{}}; }
+function blankProd(){ return {toilet:"원피스", basin:"반다리", faucet:"원홀", valve:"단일 레버", shower:"슬라이드바", drain:"기본 유가", mirror:"없음", cabinet:"슬라이드장", finish:"니켈", brand:"상관없음", acc:[...ACC_DEF], accV:1, model:{}}; }
 /* 타일: 메인이라 따로 한 단계 · 크기 → 색감 → 타일을 크게 보고 고름 */
 function tileStep(){
   const r = S.active, x = X(); if (!isBath(r)) return ""; const on = S.rooms.filter(isBath), now = tileOf(x);
@@ -7928,7 +7928,7 @@ const base9 = (k, v) => PBASE[k].includes(v) ? [0, 0] : (PRICE?.["도기 바꿀 
 const tier9 = g => { const a = modelAdd(g), b = base9(g.k, g.t); if (a === null || !b) return "상담"; const d = a - b[0]; return d <= 0 ? "기본" : d <= 10 ? "중급" : d <= 35 ? "고급" : "상담"; };
 const in9 = (k, v, g) => GOODS.items.filter(i => i.k === k && i.t === v && tier9(i) === g).sort((a, b) => (a.b || "힣").localeCompare(b.b || "힣", "ko") || (a.p || 0) - (b.p || 0));
 const rng9 = (k, v, g) => { if (g === "기본") return base9(k, v); const a = in9(k, v, g).map(modelAdd); if (!a.length) return null; const lo = Math.min(...a), hi = Math.max(...a); return [lo, hi === lo ? lo + 5 : hi]; };
-const DEF9 = {"toilet|원피스":"ix41", "toilet|투피스":"ix42", "basin|반다리":"ix51"}, def9 = (k, P) => { const id = DEF9[`${k}|${P?.[k]}`]; return id && GOODS.items.find(i => i.id === id) || null; }; /* 안 고르면 다는 기본 제품 */
+const DEF9 = {"toilet|원피스":"ix41", "toilet|투피스":"ix42", "basin|반다리":"ix51", "faucet|원홀":"ix01", "valve|단일 레버":"ix23"}, def9 = (k, P) => { if ((k === "faucet" || k === "valve") && P?.finish !== "니켈") return null; const id = DEF9[`${k}|${P?.[k]}`]; return id && GOODS.items.find(i => i.id === id) || null; }; /* 안 고르면 다는 기본 제품 */
 const picked9 = (k, P) => { const g = P?.pick?.[k] && GOODS.items.find(i => i.id === P.pick[k]); return g && g.k === k && g.t === P[k] ? g : null; }; /* 손님이 콕 집은 제품 */
 const itemAdd9 = g => { const a = modelAdd(g), b = base9(g.k, g.t); return a === null ? null : web9(g.k, g.t) ? a : Math.max(a, b ? b[0] : 0); }; /* 기본 제품(아이녹스)과의 실제 차이만큼 더함 · 배송비는 어느 제품이든 비슷하게 들어 차이에 안 넣음 (2026-12-27) */
 const grade9 = (k, P) => { const w = GR9.findIndex(([g]) => g === (P.grade?.[k] || "기본")); for (let i = w; i > 0; i--) if (rng9(k, P[k], GR9[i][0])) return GR9[i][0]; return "기본"; }; /* 그 등급 제품이 없으면 바로 아래 등급 */
@@ -8173,7 +8173,7 @@ function tapHTML(k){ const r = S.active, x = X(), o = x.opts, P = x.prod, kinds 
   const grade = q => P[q] === "없음" || PNEGO[q] === P[q] ? "" : grp("등급", GR9.map(([n]) => { const no = n !== "기본" && !rng9(q, P[q], n); return no ? "" : ob(`data-g9="${q}|${n}"`, grade9(q, P) === n, n, gtag9(q, P[q], n)); }).join(""));
   const REC9 = {"원피스":"r0","투피스":"r1","비데 일체형":"r2","반다리":"r3","탑볼":"r4","언더볼":"r5"}; /* 904 추천(기본 모양) 그림 */
   const pc9 = q => ["toilet","basin","faucet","valve","shower","mirror","cabinet"].includes(q) && P[q] !== "긴다리", rec9 = q => pc9(q) ? REC9[P[q]] ? `<img src="opt/g_${REC9[P[q]]}.jpg" alt="" decoding="async">` : window.oi99?.(q, P[q]) || "" : "";
-  const items = q => { if (P[q] === "없음" || PNEGO[q] === P[q]) return ""; const on = picked9(q, P), g0 = (base9(q, P[q]) || [0])[0], now = nowB9(q, P), AL = GOODS.items.filter(i => i.k === q && i.t === P[q] && GPIC9.includes(i.id) && (i.id !== DEF9[`${q}|${P[q]}`] || on === i)); if (!AL.length) return "";
+  const items = q => { if (P[q] === "없음" || PNEGO[q] === P[q]) return ""; const on = picked9(q, P), g0 = (base9(q, P[q]) || [0])[0], now = nowB9(q, P), AL = GOODS.items.filter(i => i.k === q && i.t === P[q] && GPIC9.includes(i.id) && (i.id !== def9(q, P)?.id || on === i)); if (!AL.length) return "";
     const sh = SHK9.includes(q), gs = i => sh ? shk9(i) : [brN9(i)], ORD = ["둥근형","각진형","컬러"], min = sh ? 8 : 10, BR = [...new Set(AL.flatMap(gs))].map(b => [b, AL.filter(i => gs(i).includes(b)).length]).sort((a, b) => sh ? ORD.indexOf(a[0]) - ORD.indexOf(b[0]) : b[1] - a[1]), bf = AL.length > min && BR.some(b => b[0] === brF9[q]) ? brF9[q] : "";
     const L = AL.filter(i => !bf || gs(i).includes(bf)).map(i => [i, itemAdd9(i)]).sort((a, b) => (a[0].top || 50) - (b[0].top || 50) || (a[1] ?? 999) - (b[1] ?? 999) || (a[0].p || 0) - (b[0].p || 0)), S1 = more9 === q ? L.slice() : L.slice(0, L.length > 10 ? 9 : 10); if (on && !S1.some(v => v[0] === on) && (!bf || gs(on).includes(bf))) S1.unshift([on, itemAdd9(on)]);
     return (AL.length > min && BR.length > 1 ? "\u0001" + grp(sh ? "모양" : "브랜드", [["", "전체", AL.length], ...BR.map(b => [b[0], b[0], b[1]])].map(([v, n, c]) => ob(`data-br9="${q}|${v}"`, bf === v, `${n.replace("스탠다드", "")} <i>${c}</i>`)).join("")) : "")
