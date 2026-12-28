@@ -917,7 +917,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12280170", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12280180", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -6680,7 +6680,8 @@ function buildBath(r, x){ beadC9(x);
     /* 매립 레인샤워는 시공 안 함 */
     g.traverse(o => { o.castShadow = false; }); } // 샤워 수전·샤워기는 벽에 그림자 안 지게
   // 육가 (배수구): 세면대 밑 사각 · 샤워장은 안쪽 벽에 붙인 트렌치
-  const DRN9 = []; const squareDrain = (dx, dz) => { DRN9.push([dx, dz]);
+  const DW9 = (() => { if (x.fsize !== "600×1200" || o.파티션 && o.파티션 !== "유리") return .17; const f = back + (jd ? JD : 0), j = D/2 - 1.2 * Math.floor((D/2 - f - .15) / 1.2) - f; return j < .26 ? .073 : .17; })(); /* 600×1200: 안쪽 자투리가 좁으면 유가를 벽에 붙여 앞 장을 온장으로 */
+  const DRN9 = []; const squareDrain = (dx, dz) => { DRN9.push([dx, dz, g0.children.length]);
     { const S9 = .150, a = S9/2, plate = new THREE.Shape(), st = new THREE.MeshStandardMaterial({color:0xe2e4e3, metalness:.18, roughness:.40, envMapIntensity:.8}); /* 수전 색과 상관없이 늘 스테인리스 */
       plate.moveTo(-a, -a); plate.lineTo(a, -a); plate.lineTo(a, a); plate.lineTo(-a, a); plate.closePath();
       for (let i = 0; i < 17; i++){ const y = (i - 8) * .0082, w = a - .005, q = new THREE.Path(); q.moveTo(-w, y - .0012); q.lineTo(w, y - .0012); q.lineTo(w, y + .0012); q.lineTo(-w, y + .0012); q.closePath(); plate.holes.push(q); }
@@ -6720,10 +6721,11 @@ function buildBath(r, x){ beadC9(x);
     }
   };
   const trench = x.prod?.drain === "트렌치 유가"; // 배수구에서 고른 대로 (고급형·하이엔드형은 트렌치가 기본)
-  DR9 = [xv, wallZ(xv) + 0.17, .1, .1];
-  if (x.prod?.basin !== "긴다리") squareDrain(xv, wallZ(xv) + 0.17); /* 세면대 바로 아래 */
+  DR9 = [xv, wallZ(xv) + DW9, .1, .1];
+  const ONE9 = W * D <= 3.31 && !tub && !dry; /* 작은 욕실(1.5×2.2m까지)은 유가를 샤워 쪽 하나만 (2026-12-28) */
+  if (!ONE9 && x.prod?.basin !== "긴다리") squareDrain(xv, wallZ(xv) + DW9); /* 세면대 바로 아래 */
   const nd9 = g0.children.length;
-  if (!tub && !trench && !dry) { DR9 = [(xp + W/2)/2, Math.max(wallZ(xv), wallZ((xp + W/2)/2)) + 0.17, .1, .1]; squareDrain(DR9[0], DR9[1]); }
+  if (!tub && !trench && !dry) { DR9 = [(xp + W/2)/2, Math.max(wallZ(xv), wallZ((xp + W/2)/2)) + DW9, .1, .1]; squareDrain(DR9[0], DR9[1]); }
   if (!tub && trench && !dry){ const x0 = xp + (o.파티션 && o.파티션 !== "유리" ? PT/2 : -0.04) + 0.05, x1 = W/2 - 0.05, len = x1 - x0, cx = (x0 + x1)/2, wd = 0.075, cz = wallZ(cx) + 0.008 + wd/2; // 폭 75mm · 샤워장 폭에 맞춰 길게
     DR9 = [cx, cz, len/2, .07];
     const steel = new THREE.MeshPhysicalMaterial({color:0x8d9294, metalness:.72, roughness:.36, clearcoat:.12, envMapIntensity:.95}), rim = new THREE.MeshPhysicalMaterial({color:0x767c7f, metalness:.65, roughness:.42});
@@ -6959,14 +6961,18 @@ function buildBath(r, x){ beadC9(x);
   { const tw = (TILE[x.size === "600×1200" ? "600×1200세로" : x.size] || TILE["기타"])[0], pt9 = !!o.파티션 && o.파티션 !== "유리", pL = tub ? W/2 - TUBW : dry ? W/2 : W/2 - SZ - PT, pR = pL + (tub ? Math.min(PT, .10) : PT), zs = back + (jd ? JD : 0), split = pt9 || duct || tub;
     const gx = start9(tw, split ? [[-W/2, pL, 1], [pt9 ? pR : pL, W/2, tub ? .75 : .8], ...(inb ? [sw ? [jx0, xs, .3] : [xs, jx1, .3]] : [])] : [[-W/2, W/2, 1], [-W/2, o.파티션 ? pL : W/2, .3], ...(jd && jx1 < W/2 - .01 ? [[-W/2, jx1, .9]] : []), ...(inb ? [sw ? [jx0, xs, .5] : [xs, jx1, .5]] : []) /* 세면대 밑 조적 벽 모서리에 실오라기 조각이 안 생기게 */], split || o.파티션 ? [[pL, 0], [pR, .1], [W/2, .3], [-W/2, .35], [(pL - W/2) / 2, .4], [(pL - W/2) / 2 + tw/2, .4]] : [[-W/2, 0], [W/2, .05], [0, .1], [tw/2, .1]]);
     const px9 = tub ? W/2 - TUBW + .04 : xp, z9 = wallZ(px9), pz = pt9 ? z9 + Math.min(Math.max(.3, D - (z9 - back) - .765), .6 + Math.max(0, (jd ? JD : 0) - (z9 - back))) : null; /* 파티션 앞 끝 = 타일 한 장이 끝나는 줄 */
-    const fw9 = back + (jd ? JD : 0) + .26, fr9 = D/2 - 1.2 * Math.floor((D/2 - fw9) / 1.2); /* 600×1200 바닥: 문 쪽(앞)에서 온장으로 시작해 자투리가 안쪽 유가 자리로 — 유가 재단선이 짧아짐 (2026-12-28) */
+    const fw9 = back + (jd ? JD : 0) + (DW9 < .1 ? .15 : .26), fr9 = D/2 - 1.2 * Math.floor((D/2 - fw9) / 1.2); /* 600×1200 바닥: 문 쪽(앞)에서 온장으로 시작해 자투리가 안쪽 유가 자리로 — 유가 재단선이 짧아짐 (2026-12-28) */
     const gz = pz !== null ? pz : x.fsize === "600×1200" ? (fr9 > D/2 - .01 ? fw9 : fr9) : start9(tw, [[zs, D/2, 1], ...(jd ? [[back, D/2, .8]] : []), ...(duct ? [[back + DU, D/2, .6], [back, back + DU, .7]] : []), ...(tub && !(jd && jfull) && jd ? [[back, D/2, .3]] : [])], [[zs, 0], [back, .05], [D/2, .1], ...(duct ? [[back + DU, .1]] : []), [(zs + D/2) / 2, .3], [(zs + D/2) / 2 + tw/2, .3]]);
     if (NIC && NGZ9 === null){ NGZ9 = gz; try { return buildBath(r, x); } finally { NGZ9 = null; } } /* 매립 선반은 줄눈 자리가 정해진 뒤 한 번 더 */
     GO9 = {x:gx, y:GRIDY, z:gz}; joints9(parts, GO9);
+    /* 600×1200: 유가를 줄눈에 걸리게 — 옆은 세로 줄눈, 앞은 가로 줄눈에 붙여 온장을 덜 자름 (2026-12-28) */
+    if (x.fsize === "600×1200") DRN9.forEach((d, i) => { const [dx, dz, n0] = d, e = .077, fw = .6, inS = dx > xp, lo = Math.max(inS ? xp + .1 : -W/2 + .1, dx - .32), hi = Math.min(inS ? W/2 - .085 : xp - .1, dx + .32), j = gx + Math.round((dx - gx) / fw) * fw, c = [j - fw + e, j - e, j + e, j + fw - e].filter(v => v >= lo && v <= hi).sort((a, b) => Math.abs(a - dx) - Math.abs(b - dx)), nx = c.length ? c[0] : dx, wz = wallZ(nx), zj = gz + Math.ceil((wz + 2*e - gz) / 1.2 - 1e-6) * 1.2, nz = zj - e - wz < .34 ? zj - e : wz + (dz - wallZ(dx));
+      const n1 = i + 1 < DRN9.length ? DRN9[i + 1][2] : n0 + 3; for (const m of g0.children.slice(n0, Math.min(n1, n0 + 3))){ m.position.x += nx - dx; m.position.z += nz - dz; }
+      if (DR9 && Math.abs(DR9[0] - dx) < .001 && Math.abs(DR9[1] - dz) < .001) DR9 = [nx, nz, .1, .1]; d[0] = nx; d[1] = nz; });
     /* 유가 둘레 물매(구배) 재단선: 유가 네 모서리에서 그 타일 모서리로 (904 시공 사진) */
     { const [fw, fh] = TILE[x.fsize === "600×1200" ? "600×1200세로" : x.fsize] || TILE["300각"], h = .0665, mt = new THREE.MeshStandardMaterial({color:grtH9() || 0x8d8a85, roughness:.95}), pL9 = pt9 ? pL : -9, pR9 = pt9 ? pR : -9;
-      for (const [dx, dz] of DRN9){ const inS = dx > xp, yy = DROP && dx > DROP[0] ? -DY : 0, x0 = Math.max(gx + Math.floor((dx - h - gx + .004) / fw) * fw, inS && pt9 ? pR9 : DROP && inS ? DROP[0] : -W/2, dx - .45, ...DRN9.filter(v => v[0] < dx - .01).map(v => (v[0] + dx) / 2)) /* 옆 유가 재단선과 엇갈리지 않게 */, x1 = Math.min(gx + Math.ceil((dx + h - gx - .004) / fw) * fw, !inS && tub ? W/2 - TUBW : !inS && pt9 ? pL9 : DROP && !inS ? DROP[0] : W/2, dx + .45, ...DRN9.filter(v => v[0] > dx + .01).map(v => (v[0] + dx) / 2)), z0 = Math.max(gz - Math.ceil((gz - dz + h - .004) / fh) * fh, wallZ(dx)), z1 = Math.min(gz - Math.floor((gz - dz - h + .004) / fh) * fh, D/2);
-        for (const [sx, sz, ex, ez] of [[-h, -h, x0, z0], [h, -h, x1, z0], [-h, h, x0, z1], [h, h, x1, z1]]){ const ax = dx + sx, az = dz + sz, vx = ex - ax, vz = ez - az, L = Math.hypot(vx, vz); if (L < .03) continue; const q = plane(L, .0015, mt); q.rotation.set(-Math.PI/2, 0, 0); const k = new THREE.Group(); k.add(q); k.rotation.y = -Math.atan2(vz, vx); g0.add(at(k, ax + vx/2, yy + .0012, az + vz/2)); } } } }
+      for (const [dx, dz] of DRN9){ const R9 = x.fsize === "600×1200" ? .53 : .45, inS = dx > xp, yy = DROP && dx > DROP[0] ? -DY : 0, x0 = Math.max(gx + Math.floor((dx - h - gx + .004) / fw) * fw, inS && pt9 ? pR9 : DROP && inS ? DROP[0] : -W/2, dx - R9, ...DRN9.filter(v => v[0] < dx - .01).map(v => (v[0] + dx) / 2)) /* 옆 유가 재단선과 엇갈리지 않게 */, x1 = Math.min(gx + Math.ceil((dx + h - gx - .004) / fw) * fw, !inS && tub ? W/2 - TUBW : !inS && pt9 ? pL9 : DROP && !inS ? DROP[0] : W/2, dx + R9, ...DRN9.filter(v => v[0] > dx + .01).map(v => (v[0] + dx) / 2)), z0 = Math.max(gz - Math.ceil((gz - dz + h - .004) / fh) * fh, wallZ(dx)), z1 = Math.min(gz - Math.floor((gz - dz - h + .004) / fh) * fh, D/2);
+        for (const [sx, sz, ex, ez] of [[-h, -h, x0, z0], [h, -h, x1, z0], [-h, h, x0, z1], [h, h, x1, z1]]){ const ax = dx + sx, az = dz + sz, vx = ex - ax, vz = ez - az, L = Math.hypot(vx, vz); if (L < .03 || Math.abs(vx) < .014 || Math.abs(vz) < .014) continue; /* 줄눈에 걸린 쪽은 안 자름 */ const q = plane(L, .0015, mt); q.rotation.set(-Math.PI/2, 0, 0); const k = new THREE.Group(); k.add(q); k.rotation.y = -Math.atan2(vz, vx); g0.add(at(k, ax + vx/2, yy + .0012, az + vz/2)); } } } }
   return {parts, W, D};
 }
 
