@@ -929,7 +929,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12280190", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12280195", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -9056,7 +9056,8 @@ if (ok) Promise.allSettled([loadZealSurface().then(v => { zealSurface = v; }), .
   { const b = $("#send"), q = document.createElement("p"); q.id = "lkf9"; q.className = "lkf9"; b.before(q); renderEst = () => { bar(); lkf9(); }; window.lkf9 = () => { const n = lkT9().length; q.hidden = !n; q.innerHTML = `${HRT9}담아 둔 것 ${n}개도 같이 보내 드려요`; }; lkf9(); }
   /* ── 작은 그림 · 저장 ── */
   const wait = async () => { for (let i = 0; i < 120; i++){ await new Promise(f => setTimeout(f, 150)); if (document.body.dataset.ready === "1" && !building) return true; } return false; };
-  if (OWN9) setTimeout(() => import("./rec.js?12280090").then(m => m.default({RC9, REC0, PRESETS, TIER9, TIERX9, SHOW9, SMALL9, NAME9, WHO9, DEF9, REC99, nm9, PT9, TILES, SEND_TO, esc, toast, picOf, kd:() => PROD, goods:() => GOODS, X, S:() => S, tileOf, pkd9, ptk9, ptn9, SUBL, shot:() => shot(), from:() => cur(S.active)?.from || "", ready:() => done.length > 0 || F.want.length > 0})), 600);
+  if (OWN9) setTimeout(() => import("./rec.js?12280195").then(m => m.default({RC9, REC0, PRESETS, TIER9, TIERX9, SHOW9, SMALL9, NAME9, WHO9, DEF9, REC99, nm9, PT9, TILES, SEND_TO, esc, toast, picOf, kd:() => PROD, goods:() => GOODS, X, S:() => S, tileOf, pkd9, ptk9, ptn9, SUBL, shot:() => shot(), from:() => cur(S.active)?.from || "", ready:() => done.length > 0 || F.want.length > 0, gp:GPIC9, price:n => { try { return at9(S.spec.외욕실 ? "외욕실" : S.active, n).lo; } catch(_){ return 0; } },
+    go:n => { const r = "외욕실", sm = n && (/^작은/.test(n) || !!RC9.add.find(a => a.id === n)?.x); F.pk = [r]; F.want = [r]; F.zones = []; F.only = false; F.back = ""; F.solo = false; done = []; delete C[r]; open(r); const x = S.spec[r], k = sm ? "x" : "s", z = ZDIM_STD.outBath[k]; x.lay = k; x.dim = {pk:k, w:z[0], l:z[1]}; restyle(r, n || "기본 베이지"); Object.assign(cur(r), {from:n || "기본 베이지", img:""}); F.step = "edit"; F.tab = 0; renderAll(); push(); }})), 600);
   const shot = () => { try { if (!ok) return ""; const up9 = anims.map(a => [a.g, a.g.scale.y]); if (hold9) return ""; const L9 = FZ9.lift; if (L9) up99(0); up9.forEach(([g]) => { g.scale.y = 1; }); if (up9.length) renderer.shadowMap.needsUpdate = true;
     const alt = room.refined && (cam9.strip || view9 !== "front" || turned9()) ? {p:camera.position.clone(), q:camera.quaternion.clone(), a:camera.aspect, f:camera.fov, z:renderer.getSize(new THREE.Vector2())} : null; /* 작은 그림은 늘 정면으로 */
     if (alt){ const v = front9(4/3); renderer.setSize(560, 420, false); camera.aspect = 4/3; camera.fov = 48; camera.position.set(...v.p); camera.lookAt(...v.t); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); }
