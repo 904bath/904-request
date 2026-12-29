@@ -788,7 +788,7 @@ body.im9 #tap9 .tr9.pl9x.fit9.six9{gap:4px!important}body.im9 #tap9 .tr9.pl9x.fi
 body.v3dfull .more9:not([hidden]){display:flex;align-items:center}
 body.v3dfull .tb9,body.v3dfull .ud9:not([hidden]){display:flex;align-items:center;position:absolute;z-index:2;height:40px;padding:0 16px;border:0;border-radius:99px;background:rgba(18,18,18,.82);color:#fff;font:700 13.5px var(--font);letter-spacing:-.03em;cursor:pointer}
 body.v3dfull .more9,body.v3dfull .tb9{bottom:calc(16px + env(safe-area-inset-bottom))!important}body.v3dfull .more9{right:14px!important}
-body.v3dfull .dots9,body.v3dfull .dot9{pointer-events:none!important}body.v3dfull .tb9{right:102px;padding:0 20px;background:#fff;color:#121212}
+body.v3dfull .dots9,body.v3dfull .dot9,body.im9 .dots9,body.im9 .dot9{pointer-events:none!important}body.solo9 .dots9{visibility:hidden}body.v3dfull .tb9{right:102px;padding:0 20px;background:#fff;color:#121212}
 body.v3dfull .ud9:not([hidden]){right:14px;top:calc(62px + env(safe-area-inset-top))}
 body.v3dfull .tip9{bottom:calc(66px + env(safe-area-inset-bottom))!important;left:auto;right:14px}
 body.v3dfull .more9[hidden]~.tb9{display:none}
@@ -958,7 +958,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12300155", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12300210", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -8648,7 +8648,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-tap]
     cv.addEventListener("wheel", e => { controls.zoomToCursor = full9() && !view.classList.contains("flip9"); if (e.timeStamp - wT > 350 && controls.zoomToCursor) aim(e.clientX, e.clientY); wT = e.timeStamp; }, {capture:true, passive:true}); }
   if (cv){ cv.addEventListener("pointerdown", e => { on = e.isPrimary; px = e.clientX; py = e.clientY; pt = e.timeStamp; });
     cv.addEventListener("pointercancel", () => { on = false; });
-    cv.addEventListener("pointerup", e => { if (!on || !e.isPrimary) return; on = false; if (Math.hypot(e.clientX - px, e.clientY - py) > 9 || e.timeStamp - pt > 600 || !tapOK() || !built || building) return;
+    cv.addEventListener("pointerup", e => { if (!on || !e.isPrimary) return; on = false; if (Math.hypot(e.clientX - px, e.clientY - py) > 9 || e.timeStamp - pt > 1500 || !tapOK() || !built || building) return;
       let k = pick(px, py); if (k === "tile" && hit9 && hit9.y < .03) for (const [a, b] of [[0,-7],[7,0],[0,7],[-7,0]]){ const v = pick(px + a, py + b); if (v && v !== "tile"){ k = v; break; } } /* 바닥은 바로 옆 물건만 */
       else if (!k || k === "tile") for (const [a, b] of [[0,-14],[14,0],[0,14],[-14,0],[0,-24],[24,0],[0,24],[-24,0]]){ const v = pick(px + a, py + b); if (v && v !== "tile"){ k = v; break; } } /* 손가락 끝에 살짝 빗나가도 가까운 물건으로 */
       if (k === "tile"){ pick(px, py); if (hit9 && hit9.y < .03) k = "floor"; } /* 바닥을 누르면 바닥 타일 */
