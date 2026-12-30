@@ -958,7 +958,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12302230", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12302218", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -7140,7 +7140,7 @@ function buildBath(r, x){ beadC9(x);
     { const [fw, fh] = TILE[x.fsize === "600×1200" ? "600×1200세로" : x.fsize] || TILE["300각"], h = .0665, mt = new THREE.MeshStandardMaterial({color:grtH9() || 0x8d8a85, roughness:.95}), pL9 = pt9 ? pL : -9, pR9 = pt9 ? pR : -9;
       for (const [dx, dz] of DRN9){ const R9 = x.fsize === "600×1200" ? .53 : .45, inS = dx > xp, yy = DROP && dx > DROP[0] ? -DY : 0, x0 = Math.max(gx + Math.floor((dx - h - gx + .004) / fw) * fw, inS && pt9 ? pR9 : DROP && inS ? DROP[0] : -W/2, dx - R9, ...DRN9.filter(v => v[0] < dx - .01).map(v => (v[0] + dx) / 2)) /* 옆 유가 재단선과 엇갈리지 않게 */, x1 = Math.min(gx + Math.ceil((dx + h - gx - .004) / fw) * fw, !inS && tub ? W/2 - TUBW : !inS && pt9 ? pL9 : DROP && !inS ? DROP[0] : W/2, dx + R9, ...DRN9.filter(v => v[0] > dx + .01).map(v => (v[0] + dx) / 2)), z0 = Math.max(gz - Math.ceil((gz - dz + h - .004) / fh) * fh, wallZ(dx)), z1 = Math.min(gz - Math.floor((gz - dz - h + .004) / fh) * fh, D/2);
         for (const [sx, sz, ex, ez] of [[-h, -h, x0, z0], [h, -h, x1, z0], [-h, h, x0, z1], [h, h, x1, z1]]){ const ax = dx + sx, az = dz + sz, vx = ex - ax, vz = ez - az, L = Math.hypot(vx, vz); if (L < .03 || Math.abs(vx) < .014 || Math.abs(vz) < .014) continue; /* 줄눈에 걸린 쪽은 안 자름 */ const q = plane(L, .0015, mt); q.rotation.set(-Math.PI/2, 0, 0); const k = new THREE.Group(); k.add(q); k.rotation.y = -Math.atan2(vz, vx); g0.add(at(k, ax + vx/2, yy + .0012, az + vz/2)); } } } }
-  const F9 = flOf(x) || tileOf(x), ff9 = F9?.[5], X0 = -W/2, X1 = DROP ? DROP[0] : W/2;
+  const F9 = flR9(x) || lowOf(x) || tileOf(x), ff9 = F9?.[5], X0 = -W/2, X1 = DROP ? DROP[0] : W/2;
   if (!GL9 && x.fsize !== "모자이크" && (ff9 === "폴리싱" || ff9 === "유광")){ const f = new Reflector(new THREE.PlaneGeometry(X1 - X0, D), {textureWidth:640, textureHeight:640, clipBias:.002, multisample:2, shader:floorMirror9(ff9 === "폴리싱" ? .80 : .45)}); f.material.transparent = true; f.material.depthWrite = false; f.rotation.x = -Math.PI/2; f.layers.set(1); f.userData.fm9 = 1; P("room").add(at(f, (X0 + X1)/2, .0011, 0)); }
   return {parts, W, D};
 }
