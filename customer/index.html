@@ -958,7 +958,7 @@ var wcs_add = {wa:"2064d801f635b60"};
 </script>
 <script>
 /* 새 버전이 올라가면 자동으로 새로고침 (옛 화면이 남아 있는 것 방지) */
-(function(){ var VER = "12302218", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
+(function(){ var VER = "12302244", HASH = location.hash; try { document.getElementById("ver").textContent = "버전 " + VER; } catch(_){}
   /* 유입 경로: 링크 끝 ?from=insta 같은 값을 기억해 두고 요청 메일에만 붙임 (고객 화면엔 안 보임) */
   try { var f = new URLSearchParams(location.search).get("from"); if (f) sessionStorage.setItem("from904", f.slice(0, 30)); } catch(e){}
   fetch("version.json?" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -7557,6 +7557,7 @@ function clearPhysicalScene(){
   physicalScene=null;
 }
 async function switchPhysicalView(){
+  if(!location.search.includes("light=on"))return; /* 실사 조명 끔 (2026-12-30 팀장님): 멈추면 켜지면서 부옇고 얼룩지고 어두운 장·타일이 까맣게 나와서, 움직일 때 화면 그대로 유지. 시험할 때만 ?light=on */
   if(PHONE9 || GL9 || physicalMode || physicalPending || physicalTried)return;
   if(isBath(S.active))physicalTried=true; // 안 되는 기기는 한 번만 시도하고 기본 3D로
   if(!ok || !renderer.capabilities.isWebGL2 || !renderer.extensions.has("EXT_color_buffer_float")){
